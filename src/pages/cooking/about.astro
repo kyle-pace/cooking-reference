@@ -1,11 +1,10 @@
 ---
 // About Cooking reference. The title, headings, order and step format follow the about-page
 // skill (.agents/skills/about-page/SKILL.md). Numbers come from the data at build time.
-import LabLayout from 'kp-design/layouts/LabLayout.astro';
+import Page from '../../components/Page.astro';
 import { ratios, blends } from '../../data/foundations';
-import '../../styles/theme.css';
 // Only the totals are used; the page is prerendered, so none of this reaches the browser.
-import data from '../../../public/cooking-reference/pairings.json';
+import data from '../../../public/cooking/pairings.json';
 
 const n = (x: number) => x.toLocaleString('en-US');
 const built = new Date(data.built + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
@@ -21,16 +20,16 @@ const steps = [
   },
   {
     name: 'Count which ingredients share recipes',
-    where: 'This lab’s build script, run when Findish’s index has grown',
+    where: 'This reference’s build script, run when Findish’s index has grown',
     body: [
       `The script reads that index and counts, for every pair of ingredients, how many recipes use both, on how many sites, and in which cuisines. The current counts are from ${n(data.recipes)} recipes as of ${built}, covering ${n(data.ing.length)} ingredients. The counts are saved with the lab.`,
     ],
   },
   {
     name: 'Write the ratios, blends and sauces',
-    where: 'This lab’s code, by hand',
+    where: 'This reference’s code, by hand',
     body: [
-      `The ratio pages and the blend and sauce pages are written for this lab, not collected from anywhere. They start from Kyle’s own cooking notes and common kitchen knowledge, and the less familiar blends were compared with several published versions. There are ${ratios.length} ratios and ${blends.length} blends, pastes and sauces so far.`,
+      `The ratio pages and the blend and sauce pages are written for this reference, not collected from anywhere. They start from Kyle’s own cooking notes and common kitchen knowledge, and the less familiar blends were compared with several published versions. There are ${ratios.length} ratios and ${blends.length} blends, pastes and sauces so far.`,
     ],
   },
   {
@@ -43,24 +42,25 @@ const steps = [
 ];
 ---
 
-<LabLayout
-  lab={{ name: 'Cooking reference', href: '/cooking-reference/' }}
-  about="/cooking-reference/about/"
+<Page
   title="About Cooking reference"
   description="What Cooking reference is, how the pairings are worked out and what it collects."
-  image="/cooking-reference/og-about.png"
-  imageAlt="About Cooking reference: what it is and how it works, on kylepace.dev."
-  themeColor={{ light: '#f2f5f1', dark: '#131917' }}
+  current="about"
+  image="/cooking/og-about.png"
+  imageAlt="About Cooking reference by Kyle Pace: what it is and how it works."
 >
-  <article class="lab-page about-page prose">
+  <article class="page about-page prose">
     <h1 class="title">About Cooking reference</h1>
 
     <section aria-labelledby="what-title">
       <h2 id="what-title">What it is</h2>
       <p>
-        <a href="/cooking-reference/">Cooking reference</a> is for cooking without a recipe. It has three parts: pairings (what an ingredient
-        is cooked with, drawn from thousands of real recipes), <a href="/cooking-reference/ratios/">ratios</a> (the proportions behind the
-        classics, with a calculator) and <a href="/cooking-reference/blends/">blends and sauces</a> to make yourself: spice blends, herb mixes, pastes and sauces from around the world.
+        <a href="/cooking/">Cooking reference</a> is about how to cook well without a recipe. It has five parts:
+        <a href="/cooking/techniques/">techniques</a> (knife work and other basics, step by step),
+        <a href="/cooking/coffee/">coffee</a> (brewing by weight, espresso and milk),
+        <a href="/cooking/ratios/">ratios</a> (the proportions behind the classics, with a calculator),
+        <a href="/cooking/blends/">blends and sauces</a> to make yourself, and
+        <a href="/cooking/pairings/">pairings</a> (what an ingredient is cooked with, drawn from thousands of real recipes).
       </p>
       <p>It’s for home cooks who already cook a little and want to understand why things work, so they can improvise.</p>
     </section>
@@ -79,6 +79,11 @@ const steps = [
         On a ratio page, type how much you have of any one part and the rest follows. Doughs, brines and cures are worked out by
         weight, sauces and grains by spoons and cups. Where a ratio has one part cooks adjust, like the water in bread, a slider
         changes it. On the Ratios and the Blends and sauces lists, the box at the top narrows the list by name or ingredient.
+      </p>
+      <p>
+        A technique or coffee page has the steps, a short list of what you need and how you know it’s going right (beside the
+        steps on a wide screen), the usual mistakes, and “Learn it from”: the best videos, guides and classes on it, by the
+        people who made them. Those links go to the creators’ own sites; nothing is copied or embedded here.
       </p>
       <p>Each ratio and blend page links to the pairings for its ingredients, and to recipes on Findish.</p>
     </section>
@@ -102,8 +107,8 @@ const steps = [
       <h2 id="data-title">Where the data comes from</h2>
       <p>
         The pairings come from the recipes <a href="https://findish.now/creators/">Findish searches</a>, which link back to each cook’s own
-        site. Ingredient names come from KitchenCatalog, the list shared by Kyle’s kitchen apps. The ratios, blends and sauces are common
-        cooking knowledge, written up here in our own words. Blends vary from kitchen to kitchen, so treat the amounts as a
+        site. Ingredient names come from KitchenCatalog, the list shared by Kyle’s kitchen apps. The techniques, coffee guides, ratios, blends and sauces are common
+        cooking knowledge, written up here in our own words, with the people who teach each one best credited and linked. Blends vary from kitchen to kitchen, so treat the amounts as a
         place to start. Books that cover the same ground are listed on each page as further
         reading.
       </p>
@@ -134,8 +139,8 @@ const steps = [
       <p>
         Analytics works the same as the rest of kylepace.dev: anonymous, no cookies, and you can turn it off (<a
           href="https://kylepace.dev/privacy/">privacy</a
-        >). Events name the ingredients you pick by their catalog id, never anything you type. This lab doesn’t contact any other
-        sites.
+        >). Events name the ingredients you pick by their catalog id and which outside guide you open by its site, never anything you
+        type. The pages don’t load anything from other sites.
       </p>
     </section>
 
@@ -147,4 +152,4 @@ const steps = [
       </p>
     </section>
   </article>
-</LabLayout>
+</Page>

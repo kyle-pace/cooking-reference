@@ -1,27 +1,21 @@
 ---
-// Cooking reference, at kylepace.dev/cooking-reference/. The main page is the pairings tool:
+// Cooking reference, at kylepace.dev/cooking/. The main page is the pairings tool:
 // pick an ingredient, see what it's cooked with. Ratios and blends are their own pages.
 // The look is src/styles/theme.css (plan: design/PLAN.md); the explanation is the About page.
-import LabLayout from 'kp-design/layouts/LabLayout.astro';
-import Sections from '../../components/Sections.astro';
-import '../../styles/theme.css';
-import '../../styles/pairings.css';
+import Page from '../../../components/Page.astro';
+import '../../../styles/pairings.css';
 ---
 
-<LabLayout
-  lab={{ name: 'Cooking reference', href: '/cooking-reference/' }}
-  about="/cooking-reference/about/"
-  title="Cooking reference: flavor pairings, ratios, blends and sauces"
+<Page
+  title="Pairings: what goes with what"
   description="Cook without a recipe: what goes with what, from thousands of real recipes, plus the ratios behind the classics and blends and sauces to make yourself."
-  image="/cooking-reference/og.png"
-  imageAlt="Cooking reference: flavor pairings, ratios, blends and sauces. A lab on kylepace.dev."
-  themeColor={{ light: '#f2f5f1', dark: '#131917' }}
+  current="pairings"
 >
-  <link slot="head" rel="preload" href="/cooking-reference/pairings.json" as="fetch" crossorigin="anonymous" />
+  <link slot="head" rel="preload" href="/cooking/pairings.json" as="fetch" crossorigin="anonymous" />
 
-  <div class="lab-page">
-    <h1 class="title">Cooking reference</h1>
-    <Sections current="pairings" />
+  <div class="page">
+    <h1 class="title">Pairings</h1>
+    <p class="section-lead">What an ingredient is cooked with, counted across thousands of real recipes. Try <a href="#miso">miso</a>, <a href="#lamb">lamb</a> or <a href="#basil">basil</a>, or find your own below.</p>
 
     <div class="pairings">
       <div class="side">
@@ -61,8 +55,8 @@ import '../../styles/pairings.css';
       <p class="pairing-notes" id="about-data"></p>
     </div>
   </div>
-</LabLayout>
+</Page>
 
 <script>
-  import '../../scripts/pairings.js';
+  import '../../../scripts/pairings.js';
 </script>

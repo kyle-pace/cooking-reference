@@ -1,0 +1,29 @@
+---
+// "Learn it from": the best outside places to learn something, credited to who made them.
+// Ruled rows that link out; nothing is embedded. Clicks are counted as "Opened Resource"
+// (src/scripts/links.ts), with the host but never the page's text.
+import type { Resource } from '../data/types';
+
+interface Props {
+  resources: Resource[];
+  page: string;
+}
+const { resources, page } = Astro.props;
+---
+
+<section class="resources" aria-labelledby="learn-h" data-page={page}>
+  <h2 id="learn-h">Learn it from</h2>
+  <ul class="ruled">
+    {
+      resources.map((r) => (
+        <li>
+          <p class="res-title">
+            <a href={r.url} data-resource={r.kind.toLowerCase()} rel="noopener">{r.title}</a>
+          </p>
+          <p class="res-by"><span class="res-kind">{r.kind}</span> by {r.by}</p>
+          <p>{r.note}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

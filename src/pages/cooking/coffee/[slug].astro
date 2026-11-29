@@ -1,0 +1,21 @@
+---
+// One coffee page: a brew ratio (pour over, French press, espresso) with its calculator, or a
+// coffee skill (steaming milk) as a guide.
+import Page from '../../../components/Page.astro';
+import RatioArticle from '../../../components/RatioArticle.astro';
+import GuideArticle from '../../../components/GuideArticle.astro';
+import { coffeeRatios, guides, type Ratio, type Guide } from '../../../data/foundations';
+
+export function getStaticPaths() {
+  return [
+    ...coffeeRatios.map((r) => ({ params: { slug: r.slug }, props: { entry: r as Ratio | Guide } })),
+    ...guides.filter((g) => g.section === 'coffee').map((g) => ({ params: { slug: g.slug }, props: { entry: g as Ratio | Guide } })),
+  ];
+}
+const { entry } = Astro.props as { entry: Ratio | Guide };
+const title = entry.kind === 'ratio' ? `${entry.name}: coffee to water ratio` : entry.name;
+---
+
+<Page title={title} description={entry.summary} current="coffee">
+  {entry.kind === 'ratio' ? <RatioArticle r={entry} /> : <GuideArticle g={entry} />}
+</Page>

@@ -8,7 +8,7 @@
 // The entries live in ratios-*.ts and blends-*.ts. This file gathers them and refuses to build
 // if one is put together wrong (a link to a page that doesn't exist, a swap table with a
 // missing cell), so a typo fails here and not on the live page.
-import { RATIO_GROUPS, BLEND_REGIONS, R, B, type Ratio, type Blend, type Foundation } from './types';
+import { RATIO_GROUPS, BLEND_REGIONS, GUIDE_SECTIONS, B, T, C, ratioHref, type Ratio, type Blend, type Foundation, type Guide } from './types';
 import { doughs } from './ratios-doughs';
 import { sauces } from './ratios-sauces';
 import { pantry } from './ratios-pantry';
@@ -16,20 +16,30 @@ import { sweets } from './ratios-sweets';
 import { asia } from './blends-asia';
 import { middleEastAfrica } from './blends-middle-east-africa';
 import { west } from './blends-west';
+import { coffee } from './ratios-coffee';
+import { techniques, coffeeGuides } from './guides-techniques';
 
 export * from './types';
 
 const byGroup = <T, K extends string>(items: T[], groups: readonly { key: K }[], key: (item: T) => K) =>
   groups.flatMap((g) => items.filter((item) => key(item) === g.key));
 
-export const ratios: Ratio[] = byGroup([...doughs, ...sauces, ...pantry, ...sweets], RATIO_GROUPS, (r) => r.group);
+/** Every ratio, coffee included. Coffee ratios live in the Coffee section (ratioHref). */
+export const ratios: Ratio[] = byGroup([...doughs, ...sauces, ...pantry, ...sweets, ...coffee], RATIO_GROUPS, (r) => r.group);
+/** The ratios on the Ratios index: everything but coffee. */
+export const cookingRatios = ratios.filter((r) => r.group !== 'coffee');
+export const coffeeRatios = ratios.filter((r) => r.group === 'coffee');
+/** Techniques and coffee guides. Guide pages live at /cooking/<section>/<slug>/. */
+export const guides: Guide[] = [...techniques, ...coffeeGuides];
+export const guideHref = (g: Pick<Guide, 'section' | 'slug'>) => (g.section === 'coffee' ? C : T) + g.slug + '/';
 export const blends: Blend[] = byGroup([...asia, ...middleEastAfrica, ...west], BLEND_REGIONS, (b) => b.region);
 export const foundations: Foundation[] = [...ratios, ...blends];
+export { GUIDE_SECTIONS };
 
 // ---------- Checks, run whenever the site builds ----------
 const problems: string[] = [];
-const pages = new Set([...ratios.map((r) => R + r.slug + '/'), ...blends.map((b) => B + b.slug + '/')]);
-if (pages.size !== foundations.length) problems.push('two entries share a slug');
+const pages = new Set([...ratios.map(ratioHref), ...blends.map((b) => B + b.slug + '/'), ...guides.map(guideHref)]);
+if (pages.size !== foundations.length + guides.length) problems.push('two entries share a slug');
 
 for (const r of ratios) {
   const say = (what: string) => problems.push(`ratio ${r.slug}: ${what}`);
@@ -51,5 +61,11 @@ for (const r of ratios) {
 }
 for (const b of blends) {
   if (!b.amounts.length || !b.method.length || !b.uses.length) problems.push(`blend ${b.slug}: missing amounts, method or uses`);
+}
+for (const g of guides) {
+  const say = (what: string) => problems.push(`guide ${g.slug}: ${what}`);
+  if (!g.steps.length || !g.cues.length || !g.resources.length) say('needs steps, cues and at least one resource');
+  for (const x of g.related) if (!pages.has(x.href)) say(`related link to a page that doesn't exist (${x.href})`);
+  for (const r of g.resources) if (!/^https:\/\//.test(r.url)) say(`resource "${r.title}" needs a full https link`);
 }
 if (problems.length) throw new Error('foundations.ts:\n  ' + problems.join('\n  '));

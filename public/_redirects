@@ -1,0 +1,6 @@
+# Cooking reference moved from kylepace.dev/cooking-reference/ to kylepace.dev/cooking/ on
+# 2026-11-29. Every old address goes to the same page under /cooking/. The pairings tool was
+# the old home page; an old #ingredient link lands on the new contents page, which forwards
+# it to /cooking/pairings/#ingredient.
+/cooking-reference/*  /cooking/:splat  301
+/cooking-reference    /cooking/  301

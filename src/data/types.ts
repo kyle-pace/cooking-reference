@@ -25,6 +25,9 @@ export const RATIO_GROUPS = [
   { key: 'grains', name: 'Rice and grains' },
   { key: 'stocks', name: 'Stocks' },
   { key: 'sweets', name: 'Custards and sweets' },
+  // Coffee ratios are listed in the Coffee section, not on the Ratios index, and live at
+  // /cooking/coffee/<slug>/.
+  { key: 'coffee', name: 'Coffee' },
 ] as const;
 export type RatioGroup = (typeof RATIO_GROUPS)[number]['key'];
 
@@ -80,8 +83,55 @@ export interface Ratio {
   swapRows: string[];
   swaps: Swap[];
   related: { name: string; note: string; href?: string }[];
-  findish: { label: string; query: string };
+  /** Recipes on Findish. Left out where recipes don't apply (coffee). */
+  findish?: { label: string; query: string };
   reading: { title: string; author: string }[];
+  /** The best outside places to learn it: videos, articles, classes. */
+  resources?: Resource[];
+}
+
+/** An outside place to learn something, credited to who made it. Linked, never embedded. */
+export interface Resource {
+  title: string;
+  /** Who made it: a person, a shop, a publication. */
+  by: string;
+  url: string;
+  kind: 'Video' | 'Article' | 'Class' | 'Guide';
+  /** One line on why it's worth the time, in our words. */
+  note: string;
+}
+
+/** The two sections made of guides: how to do something well. */
+export const GUIDE_SECTIONS = [
+  { key: 'techniques', name: 'Techniques', path: '/cooking/techniques/' },
+  { key: 'coffee', name: 'Coffee', path: '/cooking/coffee/' },
+] as const;
+export type GuideSection = (typeof GUIDE_SECTIONS)[number]['key'];
+
+/** A technique or a coffee skill: what it is, the steps, how you know it's right, where to learn more. */
+export interface Guide {
+  kind: 'guide';
+  slug: string;
+  section: GuideSection;
+  /** The group it's listed under in its section ("Knives", "Prep", "Milk"). */
+  group: string;
+  name: string;
+  /** One sentence for the index and the share card. */
+  summary: string;
+  /** What it is and when you'd do it, a short paragraph or two. */
+  about: string[];
+  /** Roughly how long it takes, in words ("10 minutes"). */
+  time?: string;
+  gear: string[];
+  /** Each step: a short bold lead and the rest of the sentence. */
+  steps: { lead: string; text: string }[];
+  /** How you know it's going right, at a glance. */
+  cues: string[];
+  why: string[];
+  mistakes: { problem: string; fix: string }[];
+  resources: Resource[];
+  related: { name: string; note: string; href: string }[];
+  findish?: { label: string; query: string };
 }
 
 export const BLEND_REGIONS = [
@@ -119,8 +169,13 @@ export interface Blend {
 
 export type Foundation = Ratio | Blend;
 
+// World cuisine is the Explore section of Findish now; its old kylepace.dev address forwards.
 export const WC = 'https://kylepace.dev/world-cuisine/cuisine/';
 /** A World cuisine link: wc('French', 'french-cuisine'). */
 export const wc = (name: string, slug: string) => ({ name, href: `${WC}${slug}/` });
-export const R = '/cooking-reference/ratios/';
-export const B = '/cooking-reference/blends/';
+export const R = '/cooking/ratios/';
+export const B = '/cooking/blends/';
+export const T = '/cooking/techniques/';
+export const C = '/cooking/coffee/';
+/** Where a ratio lives: coffee ratios sit in the Coffee section. */
+export const ratioHref = (r: { slug: string; group: string }) => (r.group === 'coffee' ? C : R) + r.slug + '/';

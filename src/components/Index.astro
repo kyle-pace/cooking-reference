@@ -14,7 +14,8 @@ interface Entry {
   text: string;
 }
 interface Props {
-  list: 'ratios' | 'blends';
+  /** Which list it is, sent with "Changed List Filter": ratios, blends, techniques or coffee. */
+  list: string;
   label: string;
   groups: { key: string; name: string; entries: Entry[] }[];
 }

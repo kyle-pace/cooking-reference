@@ -1,0 +1,62 @@
+---
+// The shell for every page of Cooking reference at kylepace.dev/cooking/: kp-design's
+// LabLayout (the lab bar with "More labs by Kyle" and "About this project", the footer, display
+// settings and analytics), then the reference's own header: the proportion-bar mark, the
+// wordmark and the five sections.
+// The look is src/styles/theme.css; the plan is design/PLAN.md.
+import LabLayout from 'kp-design/layouts/LabLayout.astro';
+import { SECTIONS } from '../lib/sections';
+import '../styles/theme.css';
+
+export type Section = 'home' | 'techniques' | 'coffee' | 'ratios' | 'blends' | 'pairings' | 'about';
+
+interface Props {
+  title: string;
+  description: string;
+  current: Section;
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  current,
+  image = '/cooking/og.png',
+  imageAlt = 'Cooking reference by Kyle Pace: techniques, coffee, ratios, blends and sauces, and what goes with what.',
+  noindex,
+} = Astro.props;
+
+
+---
+
+<LabLayout
+  title={title}
+  description={description}
+  image={image}
+  imageAlt={imageAlt}
+  favicon="/cooking/favicon.svg"
+  themeColor={{ light: '#f2f5f1', dark: '#131917' }}
+  lab={{ name: 'Cooking reference', href: '/cooking/' }}
+  about="/cooking/about/"
+  noindex={noindex}
+>
+  <slot name="head" slot="head" />
+  <div class="cr">
+    <header class="cr-head">
+      <a class="mark" href="/cooking/" aria-current={current === 'home' ? 'page' : undefined}>
+        <span class="mark-bar" aria-hidden="true"><span></span><span></span><span></span></span>
+        Cooking reference
+      </a>
+      <nav aria-label="Sections">
+        <ul class="cr-nav">
+          {SECTIONS.map((s) => (
+            <li><a href={s.href} aria-current={s.key === current ? 'page' : undefined}>{s.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <slot />
+  </div>
+</LabLayout>

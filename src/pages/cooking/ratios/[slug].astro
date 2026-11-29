@@ -1,0 +1,15 @@
+---
+// One ratio (coffee ratios live in the Coffee section instead). The body is RatioArticle.
+import Page from '../../../components/Page.astro';
+import RatioArticle from '../../../components/RatioArticle.astro';
+import { cookingRatios, type Ratio } from '../../../data/foundations';
+
+export function getStaticPaths() {
+  return cookingRatios.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+const { r } = Astro.props as { r: Ratio };
+---
+
+<Page title={`${r.name} ratio`} description={r.summary} current="ratios">
+  <RatioArticle r={r} />
+</Page>

@@ -1,0 +1,54 @@
+/* Technique and coffee guide pages. Shares the detail layout in foundation.css. */
+.guide .time {
+  margin: 0 0 var(--space-4);
+}
+
+/* Gear and cues: ruled rows with a short beet tick, so the side column reads like a checklist
+   on the cupboard door. The tick is decoration; the list says it all in words. */
+.ticks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.ticks li {
+  position: relative;
+  padding: var(--space-2) 0 var(--space-2) var(--space-5, 1.25rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.ticks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(var(--space-2) + 0.55em);
+  width: 0.6rem;
+  height: 3px;
+  background: var(--accent);
+}
+
+.steps-list strong {
+  color: var(--ink);
+}
+
+/* Mistakes: the problem in bold, the fix under it, ruled like the rest. */
+.mistakes {
+  margin: 0;
+  border-top: 1px solid var(--line);
+  max-width: var(--measure);
+}
+
+.mistakes > div {
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.mistakes dt {
+  font-weight: 700;
+}
+
+.mistakes dd {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-muted);
+}

@@ -1,4 +1,4 @@
-// Builds public/cooking-reference/pairings.json from Findish's index: how often each pair of
+// Builds public/cooking/pairings.json from Findish's index: how often each pair of
 // ingredients shares a recipe, on how many sites, and in which cuisines. The page does the
 // scoring; this only counts.
 //
@@ -95,5 +95,5 @@ if (ing.length < 100 || pairs.length < 1000) {
   process.exit(1);
 }
 const out = { built: index.built, recipes: recipes.length, labeled: recipes.filter((r) => r.cuisine).length, sites: index.sources.length, cuisines, ing, pairs };
-writeFileSync('public/cooking-reference/pairings.json', JSON.stringify(out));
+writeFileSync('public/cooking/pairings.json', JSON.stringify(out));
 console.log(`${recipes.length} recipes (${out.labeled} with a cuisine), ${ing.length} ingredients, ${pairs.length} pairs, ${cuisines.length} cuisines; ${Math.round(JSON.stringify(out).length / 1024)} KB`);

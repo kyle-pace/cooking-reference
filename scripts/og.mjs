@@ -8,11 +8,12 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
-const slug = JSON.parse(readFileSync('package.json', 'utf8')).name;
+// The site's folder under public/ (the package is still named cooking-reference).
+const slug = 'cooking';
 const cards = readdirSync('design').filter((f) => /^og.*\.html$/.test(f));
 if (!cards.length) throw new Error('No design/og*.html files to render.');
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const card of cards) {
   await page.goto(pathToFileURL(resolve('design', card)).href);

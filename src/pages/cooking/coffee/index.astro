@@ -1,0 +1,38 @@
+---
+// Coffee: brew ratios with a calculator, and coffee skills like steaming milk.
+import Page from '../../../components/Page.astro';
+import Index from '../../../components/Index.astro';
+import { coffeeRatios, guides } from '../../../data/foundations';
+import { figures, said } from '../../../lib/ratio';
+import '../../../styles/index.css';
+
+const groups = [
+  {
+    key: 'brewing',
+    name: 'Brewing',
+    entries: coffeeRatios.map((r) => {
+      const calc = { show: r.show ?? ('parts' as const), parts: r.parts, measure: r.measure };
+      return { href: `/cooking/coffee/${r.slug}/`, name: r.name, summary: r.summary, figure: figures(calc), figureSaid: r.said ?? said(calc), text: [r.name, r.summary, ...r.swaps.map((s) => s.style)].join(' ') };
+    }),
+  },
+  ...[...new Set(guides.filter((g) => g.section === 'coffee').map((g) => g.group))].map((name) => ({
+    key: name.toLowerCase(),
+    name,
+    entries: guides
+      .filter((g) => g.section === 'coffee' && g.group === name)
+      .map((g) => ({ href: `/cooking/coffee/${g.slug}/`, name: g.name, summary: g.summary, text: [g.name, g.summary, ...g.gear].join(' ') })),
+  })),
+];
+---
+
+<Page
+  title="Coffee"
+  description="Pour over, French press and espresso by weight, each with a calculator, plus how to dial in a shot and steam milk for a latte."
+  current="coffee"
+>
+  <div class="page">
+    <h1 class="title">Coffee</h1>
+    <p class="section-lead">Coffee by weight. Each brew has a calculator for any amount, and a guide to getting it right.</p>
+    <Index list="coffee" label="Find a brew" groups={groups} />
+  </div>
+</Page>

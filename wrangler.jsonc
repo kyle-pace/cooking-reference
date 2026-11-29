@@ -5,9 +5,13 @@
   "name": "cooking-reference",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
-  // Claims kylepace.dev/cooking-reference on the hub's domain. Routes win over the hub's
-  // Custom Domain, so only these paths reach this Worker.
+  // Claims kylepace.dev/cooking on the hub's domain. Routes win over the hub's Custom
+  // Domain, so only these paths reach this Worker.
+  // /cooking-reference was the address until 2026-11-29. Those routes stay so every old link
+  // gets a 301 to the same page under /cooking/ (public/_redirects).
   "routes": [
+    { "pattern": "kylepace.dev/cooking", "zone_name": "kylepace.dev" },
+    { "pattern": "kylepace.dev/cooking/*", "zone_name": "kylepace.dev" },
     { "pattern": "kylepace.dev/cooking-reference", "zone_name": "kylepace.dev" },
     { "pattern": "kylepace.dev/cooking-reference/*", "zone_name": "kylepace.dev" }
   ]

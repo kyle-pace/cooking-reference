@@ -1,11 +1,12 @@
 # Design plan: Cooking reference
 
-Cooking reference is a standalone lab on kylepace.dev (kp-design's `LabLayout`). The tokens live
-in `src/styles/theme.css`.
+Cooking reference is a lab at kylepace.dev/cooking/ (kylepace.dev/cooking-reference/ until
+2026-11-29). kp-design's `LabLayout` gives it the lab bar; under that it has its own header. The tokens live in `src/styles/theme.css`.
 
 ## Subject and audience
 
-Reference for cooking without a recipe: what goes with what (pairings drawn from the recipes
+Kyle's public, shareable cooking reference: how to do things well, not what to cook. Techniques
+(knife work first), coffee and espresso, what goes with what (pairings drawn from the recipes
 Findish searches), the ratios behind the classics, and spice blends, pastes and sauces. For home cooks who already
 cook a bit and want to understand why things work, so they can improvise.
 
@@ -102,3 +103,57 @@ phone                          wide
   lists too, in groups; the group links are plain underlined words, not pills.
 - No small labels above headings, no decorative dots, no middle-dot meta lines, no monospace.
 - Two corner radii at most (2px on inputs, none on bars).
+
+## The November 29 redesign: a reference, not a lab
+
+What was wrong: the site opened on an empty pairings tool with no sense of what else was there;
+detail pages ran one narrow column with half
+of a wide screen empty, and every section had the same weight, so nothing led.
+
+### Same chart, now with a contents page
+
+The cupboard-door chart stays (palette, ruled lines, beet for the numbers). What changes:
+
+- **Its own header** under the lab bar. A small proportion-bar mark (three beet segments, the
+  bold element in miniature) and "Cooking reference" as the wordmark, then the five sections as
+  plain words with the beet rule under the current one. On a phone the sections wrap under the
+  wordmark.
+- **A contents page at /cooking/.** Like the index at the back of a cookbook, not a landing
+  page: one line saying what the reference is, a filter that narrows every entry at once, then
+  each section as a ruled block with its name and count in the left margin (the chart's row
+  labels) and its entries in columns. Techniques and Coffee show a one-line summary per entry;
+  Ratios show their figures in beet; Blends and sauces are names only, grouped by region, so the
+  whole reference fits on a few screens. Pairings is a single row with a search that jumps into
+  the tool.
+- **Two columns on wide screens.** Detail pages put the reading (why, method, steps) in a column
+  of about 70 characters and a side column for what a cook glances at while working: the
+  calculator on a ratio page, the gear and the cues on a technique page. The side column sticks
+  while the reading scrolls. On a phone it falls back into the flow, calculator first.
+- **Technique and coffee guide pages** follow one shape: what it is, what you need, the steps
+  (numbered, each with a short bold lead), how you know it's right (cues), why it works, common
+  mistakes as problem and fix, then "Learn it from": the best outside videos, articles and
+  classes, each credited with who made it and one line on why it's worth the time. Links go out
+  to the creator; nothing is embedded (an embed would load YouTube's scripts, which needs Kyle's
+  OK first).
+
+```
+phone                          wide
++----------------------+       +---------------------------------------------+
+| ▮▮▯ Cooking reference|       | ▮▮▯ Cooking reference   Techniques Coffee   |
+| Techniques Coffee    |       |   Ratios Blends Pairings                    |
+| Ratios Blends ...    |       |---------------------------------------------|
+|----------------------|       | Sharpening a knife                          |
+| Sharpening a knife   |       | Steps            ...      | You'll need     |
+| You'll need          |       | 1 Soak the stone ...      | Cues            |
+| Steps 1 2 3          |       | Why it works              | (sticky)        |
+| Learn it from        |       | Learn it from             |                 |
++----------------------+       +---------------------------------------------+
+```
+
+### Checked against the generated defaults (redesign)
+
+- The contents page has no hero, no big headline over a muted sentence, no buttons: one line of
+  title and one sentence, then the index itself.
+- Sections are ruled blocks with labels in the margin, not a grid of identical cards.
+- Resource links are ruled rows with the creator's name in plain text, not cards with icons;
+  the kind (video, article, class) is a word in the row, not a colored badge.

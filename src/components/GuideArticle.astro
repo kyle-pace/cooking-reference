@@ -1,0 +1,83 @@
+---
+// One technique or coffee skill. The reading column has what it is, the steps, why it works
+// and the mistakes; the side column holds what you glance at while doing it: the gear and the
+// cues. Then where to learn it from, and related pages.
+import Resources from './Resources.astro';
+import type { Guide } from '../data/types';
+import '../styles/foundation.css';
+import '../styles/guide.css';
+
+interface Props {
+  g: Guide;
+}
+const { g } = Astro.props;
+---
+
+<article class="detail guide" data-foundation={g.slug} data-kind={g.section === 'coffee' ? 'coffee' : 'technique'}>
+  <h1 class="title">{g.name}</h1>
+  <div class="intro">
+    <p class="lead">{g.summary}</p>
+    {g.about.map((t) => <p>{t}</p>)}
+  </div>
+
+  <aside class="side" aria-label="At a glance">
+    {g.time && <p class="time"><strong>Time:</strong> {g.time}</p>}
+    <section aria-labelledby="gear-h">
+      <h2 id="gear-h">You’ll need</h2>
+      <ul class="ticks">{g.gear.map((x) => <li>{x}</li>)}</ul>
+    </section>
+    <section aria-labelledby="cues-h">
+      <h2 id="cues-h">How you know it’s right</h2>
+      <ul class="ticks">{g.cues.map((x) => <li>{x}</li>)}</ul>
+    </section>
+  </aside>
+
+  <div class="reading">
+    <section aria-labelledby="steps-h">
+      <h2 id="steps-h">Steps</h2>
+      <ol class="method steps-list">
+        {g.steps.map((s) => <li><strong>{s.lead}</strong> {s.text}</li>)}
+      </ol>
+    </section>
+
+    <section aria-labelledby="why-h">
+      <h2 id="why-h">Why it works</h2>
+      {g.why.map((t) => <p>{t}</p>)}
+    </section>
+
+    <section aria-labelledby="mistakes-h">
+      <h2 id="mistakes-h">Common mistakes</h2>
+      <dl class="mistakes">
+        {
+          g.mistakes.map((m) => (
+            <div>
+              <dt>{m.problem}</dt>
+              <dd>{m.fix}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <Resources resources={g.resources} page={g.slug} />
+
+    <section aria-labelledby="related-h">
+      <h2 id="related-h">Related</h2>
+      <ul class="ruled">
+        {g.related.map((x) => <li><h3><a href={x.href}>{x.name}</a></h3><p>{x.note}</p></li>)}
+        {
+          g.findish && (
+            <li>
+              <h3><a href={`https://findish.now/?${g.findish.query}`} data-out-link="findish">{g.findish.label}</a></h3>
+              <p>Recipes from independent cooks, each linking to the original.</p>
+            </li>
+          )
+        }
+      </ul>
+    </section>
+  </div>
+</article>
+
+<script>
+  import '../scripts/links';
+</script>

@@ -1,15 +1,24 @@
 ---
-// "Go further": pairings for the ingredients on the page, recipes on Findish, and books.
+// "Learn it from" (outside resources, when a page has them), then "Go further": pairings for
+// the ingredients on the page, recipes on Findish, and books.
+import Resources from './Resources.astro';
+import type { Resource } from '../data/types';
+
 interface Props {
   foundation: string;
   ingredients: { name: string; id: string }[];
-  findish: { label: string; query: string };
+  findish?: { label: string; query: string };
   reading: { title: string; author: string }[];
+  resources?: Resource[];
 }
-const { foundation, ingredients, findish, reading } = Astro.props;
+const { foundation, ingredients, findish, reading, resources = [] } = Astro.props;
+const any = ingredients.length > 0 || !!findish || reading.length > 0;
 ---
 
-<section aria-labelledby="further-h" data-foundation={foundation}>
+{resources.length > 0 && <Resources resources={resources} page={foundation} />}
+
+{any && (
+<section aria-labelledby="further-h">
   <h2 id="further-h">Go further</h2>
   <ul class="ruled">
     {
@@ -19,7 +28,7 @@ const { foundation, ingredients, findish, reading } = Astro.props;
           <p>
             {ingredients.map((g, i) => (
               <>
-                <a href={`/cooking-reference/#${g.id}`} data-out-link="pairings">{g.name}</a>
+                <a href={`/cooking/pairings/#${g.id}`} data-out-link="pairings">{g.name}</a>
                 {i < ingredients.length - 2 ? ', ' : i === ingredients.length - 2 ? ' or ' : ''}
               </>
             ))}
@@ -27,10 +36,14 @@ const { foundation, ingredients, findish, reading } = Astro.props;
         </li>
       )
     }
-    <li>
-      <h3><a href={`https://findish.now/?${findish.query}`} data-out-link="findish">{findish.label}</a></h3>
-      <p>Recipes from independent cooks, each linking to the original.</p>
-    </li>
+    {
+      findish && (
+        <li>
+          <h3><a href={`https://findish.now/?${findish.query}`} data-out-link="findish">{findish.label}</a></h3>
+          <p>Recipes from independent cooks, each linking to the original.</p>
+        </li>
+      )
+    }
     {
       reading.length > 0 && (
         <li>
@@ -41,3 +54,4 @@ const { foundation, ingredients, findish, reading } = Astro.props;
     }
   </ul>
 </section>
+)}

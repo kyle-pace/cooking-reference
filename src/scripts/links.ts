@@ -1,13 +1,20 @@
-// Events for the links out of a ratio or blend page: to the pairings, to Findish and to
-// World cuisine. Each carries the page's foundation and never anything typed.
+// Events for the links out of a page: to the pairings, to Findish, to World cuisine, and to
+// the outside resources under "Learn it from". Each carries the page's slug and kind, and
+// never anything typed.
 import { track } from '../lib/track';
 
-const foundation = document.querySelector<HTMLElement>('[data-foundation]')?.dataset.foundation || '';
-const kind = location.pathname.includes('/blends/') ? 'blend' : 'ratio';
+const page = document.querySelector<HTMLElement>('[data-foundation]');
+const foundation = page?.dataset.foundation || '';
+// ratio, blend, technique or coffee
+const kind = page?.dataset.kind || (location.pathname.includes('/blends/') ? 'blend' : 'ratio');
 
 document.addEventListener('click', (e) => {
-  const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-out-link]');
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-out-link], a[data-resource]');
   if (!a) return;
+  if (a.dataset.resource) {
+    track('Opened Resource', { foundation, opened_from: kind, resource_kind: a.dataset.resource, resource_host: a.hostname.replace(/^www\./, '') });
+    return;
+  }
   const to = a.dataset.outLink;
   if (to === 'pairings') track('Opened Pairings', { foundation, opened_from: kind, ingredient_id: a.hash.slice(1) });
   else if (to === 'findish') track('Opened Findish Link', { foundation, opened_from: kind });

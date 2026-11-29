@@ -1,4 +1,4 @@
-// The filter on the Ratios and the Blends and sauces indexes: type a word and only the rows
+// The filter on the contents page and every section index: type a word and only the rows
 // that mention it stay (in the name, the summary or the ingredients). Groups with nothing
 // left are hidden. Without this script the filter box never shows.
 import { track } from '../lib/track';
@@ -9,7 +9,7 @@ if (index && find) {
   const input = find.querySelector<HTMLInputElement>('input')!;
   const count = find.querySelector<HTMLElement>('[data-count]')!;
   const none = index.querySelector<HTMLElement>('[data-none]')!;
-  const jump = index.querySelector<HTMLElement>('[data-jump]')!;
+  const jump = index.querySelector<HTMLElement>('[data-jump]');
   const groups = [...index.querySelectorAll<HTMLElement>('[data-group]')].map((el) => ({ el, rows: [...el.querySelectorAll<HTMLElement>('[data-text]')] }));
   const total = Number(count.dataset.total);
   find.hidden = false;
@@ -28,7 +28,7 @@ if (index && find) {
       }
       g.el.hidden = !any;
     }
-    jump.hidden = words.length > 0;
+    if (jump) jump.hidden = words.length > 0;
     none.hidden = shown > 0;
     count.textContent = words.length ? `${shown} of ${total}` : '';
     // One event once the typing stops, with how many matched and never what was typed.

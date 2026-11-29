@@ -1,11 +1,9 @@
 ---
 // One blend, paste or sauce: what it is, amounts, method, how it varies, make or buy, and uses.
-import LabLayout from 'kp-design/layouts/LabLayout.astro';
-import Sections from '../../../components/Sections.astro';
+import Page from '../../../components/Page.astro';
 import Further from '../../../components/Further.astro';
 import { blends, type Blend } from '../../../data/foundations';
 import { pairable } from '../../../lib/pairable';
-import '../../../styles/theme.css';
 import '../../../styles/foundation.css';
 
 export function getStaticPaths() {
@@ -21,18 +19,13 @@ const goesWith = pairable([{ name: lower, id: b.id }, ...b.amounts.map((a) => a.
 const AMOUNTS_NOTE = { dry: 'Whole spices unless it says ground.', herbs: '', paste: '', sauce: '' };
 ---
 
-<LabLayout
-  lab={{ name: 'Cooking reference', href: '/cooking-reference/' }}
-  about="/cooking-reference/about/"
+<Page
   title={`${b.name}: how to make it`}
   description={b.summary}
-  image="/cooking-reference/og.png"
-  imageAlt="Cooking reference: flavor pairings, ratios, blends and sauces. A lab on kylepace.dev."
-  themeColor={{ light: '#f2f5f1', dark: '#131917' }}
+  current="blends"
 >
-  <article class="lab-page foundation" data-foundation={b.slug}>
+  <article class="page foundation" data-foundation={b.slug} data-kind="blend">
     <h1 class="title">{b.name}</h1>
-    <Sections current="blends" />
 
     <section aria-labelledby="what-h">
       <h2 id="what-h" class="sr">What it is</h2>
@@ -86,7 +79,7 @@ const AMOUNTS_NOTE = { dry: 'Whole spices unless it says ground.', herbs: '', pa
       reading={b.reading}
     />
   </article>
-</LabLayout>
+</Page>
 
 <script>
   import '../../../scripts/links';
