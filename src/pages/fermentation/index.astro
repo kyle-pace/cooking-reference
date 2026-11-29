@@ -1,0 +1,30 @@
+---
+// Every fermentation guide, grouped, with the same filter as the other indexes.
+import Page from '../../components/Page.astro';
+import Index from '../../components/Index.astro';
+import { guides } from '../../data/foundations';
+import '../../styles/index.css';
+
+const list = guides.filter((g) => g.section === 'fermentation');
+const names = [...new Set(list.map((g) => g.group))];
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+const groups = names.map((name) => ({
+  key: slug(name),
+  name,
+  entries: list
+    .filter((g) => g.group === name)
+    .map((g) => ({ href: `/fermentation/${g.slug}/`, name: g.name, summary: g.summary, text: [g.name, g.summary, ...g.gear].join(' ') })),
+}));
+---
+
+<Page
+  title="Fermentation"
+  description="How to ferment vegetables at home, starting with sauerkraut: the salt by weight, the steps, how to tell good from bad, and tested sources to check against."
+  current="fermentation"
+>
+  <div class="page">
+    <h1 class="title">Fermentation</h1>
+    <p class="section-lead">Salt, vegetables and time. Each guide has the salt by weight, the steps, how to tell a good ferment from a bad one, and the tested sources its numbers come from.</p>
+    <Index list="fermentation" label="Find a ferment" groups={groups} />
+  </div>
+</Page>

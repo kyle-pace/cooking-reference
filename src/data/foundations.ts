@@ -18,6 +18,7 @@ import { middleEastAfrica } from './blends-middle-east-africa';
 import { west } from './blends-west';
 import { coffee } from './ratios-coffee';
 import { techniques, coffeeGuides } from './guides-techniques';
+import { fermentationGuides } from './guides-fermentation';
 
 export * from './types';
 
@@ -30,8 +31,8 @@ export const ratios: Ratio[] = byGroup([...doughs, ...sauces, ...pantry, ...swee
 export const cookingRatios = ratios.filter((r) => r.group !== 'coffee');
 export const coffeeRatios = ratios.filter((r) => r.group === 'coffee');
 /** Techniques and coffee guides. Guide pages live at /<section>/<slug>/. */
-export const guides: Guide[] = [...techniques, ...coffeeGuides];
-export const guideHref = (g: Pick<Guide, 'section' | 'slug'>) => (g.section === 'coffee' ? C : T) + g.slug + '/';
+export const guides: Guide[] = [...techniques, ...coffeeGuides, ...fermentationGuides];
+export const guideHref = (g: Pick<Guide, 'section' | 'slug'>) => GUIDE_SECTIONS.find((s) => s.key === g.section)!.path + g.slug + '/';
 export const blends: Blend[] = byGroup([...asia, ...middleEastAfrica, ...west], BLEND_REGIONS, (b) => b.region);
 export const foundations: Foundation[] = [...ratios, ...blends];
 export { GUIDE_SECTIONS };

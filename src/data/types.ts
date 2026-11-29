@@ -105,6 +105,7 @@ export interface Resource {
 export const GUIDE_SECTIONS = [
   { key: 'techniques', name: 'Techniques', path: '/techniques/' },
   { key: 'coffee', name: 'Coffee', path: '/coffee/' },
+  { key: 'fermentation', name: 'Fermentation', path: '/fermentation/' },
 ] as const;
 export type GuideSection = (typeof GUIDE_SECTIONS)[number]['key'];
 
@@ -179,5 +180,6 @@ export const R = '/ratios/';
 export const B = '/blends/';
 export const T = '/techniques/';
 export const C = '/coffee/';
+export const F = '/fermentation/';
 /** Where a ratio lives: coffee ratios sit in the Coffee section. */
 export const ratioHref = (r: { slug: string; group: string }) => (r.group === 'coffee' ? C : R) + r.slug + '/';

@@ -1,0 +1,15 @@
+---
+// One fermentation guide: how to do it, how you know it's right, and where to learn it.
+import Page from '../../components/Page.astro';
+import GuideArticle from '../../components/GuideArticle.astro';
+import { guides, type Guide } from '../../data/foundations';
+
+export function getStaticPaths() {
+  return guides.filter((g) => g.section === 'fermentation').map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+const { g } = Astro.props as { g: Guide };
+---
+
+<Page title={g.name} description={g.summary} current="fermentation">
+  <GuideArticle g={g} />
+</Page>

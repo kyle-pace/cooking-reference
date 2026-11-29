@@ -30,12 +30,16 @@ const coffee: Row[] = [
   ...coffeeRatios.map((r) => ({ href: ratioHref(r), name: r.name, note: r.summary, ...fig(r), text: [r.name, r.summary, 'coffee'].join(' ') })),
   ...guides.filter((g) => g.section === 'coffee').map((g) => ({ href: guideHref(g), name: g.name, note: g.summary, text: [g.name, g.summary, 'coffee'].join(' ') })),
 ];
+const fermentation: Row[] = guides
+  .filter((g) => g.section === 'fermentation')
+  .map((g) => ({ href: guideHref(g), name: g.name, note: g.summary, text: [g.name, g.summary, 'fermentation', g.group].join(' ') }));
 const ratioRows: Row[] = cookingRatios.map((r) => ({ href: ratioHref(r), name: r.name, ...fig(r), text: [r.name, r.summary, ...r.parts.map((p) => p.name)].join(' ') }));
 const blendRows: Row[] = blends.map((b) => ({ href: `/blends/${b.slug}/`, name: b.name, note: region(b.region), text: [b.name, b.summary, region(b.region), ...b.amounts.map((a) => a.ingredient.name)].join(' ') }));
 
 const shelves = [
   { key: 'techniques', name: 'Techniques', href: '/techniques/', blurb: 'How to do the basics well, and who teaches them best.', rows: techniques, kind: 'long' },
   { key: 'coffee', name: 'Coffee', href: '/coffee/', blurb: 'Brewing by weight, espresso and milk.', rows: coffee, kind: 'long' },
+  { key: 'fermentation', name: 'Fermentation', href: '/fermentation/', blurb: 'Salt, vegetables and time: how ferments work and how to keep them safe.', rows: fermentation, kind: 'long' },
   { key: 'ratios', name: 'Ratios', href: '/ratios/', blurb: 'The proportions behind the classics, with a calculator.', rows: ratioRows, kind: 'short' },
   { key: 'blends', name: 'Blends and sauces', href: '/blends/', blurb: 'Spice blends, pastes and sauces from around the world.', rows: blendRows, kind: 'short' },
 ];
@@ -49,7 +53,7 @@ const structuredData = {
       '@id': 'https://cooking.kylepace.net/#site',
       name: 'Cooking reference',
       url: 'https://cooking.kylepace.net/',
-      description: 'How to cook well without a recipe: techniques, coffee by weight, ratios, blends and sauces, and what goes with what.',
+      description: 'How to cook well without a recipe: techniques, coffee by weight, fermentation, ratios, blends and sauces, and what goes with what.',
       inLanguage: 'en',
       author: { '@id': 'https://kylepace.net/#kyle' },
     },
@@ -72,12 +76,12 @@ const starters = [
 <Page
   title="Cooking reference: techniques, coffee, ratios and blends for cooking without a recipe"
   structuredData={structuredData}
-  description="How to cook well without a recipe: knife skills and other techniques, coffee by weight, the ratios behind the classics, blends and sauces, and what goes with what. By Kyle Pace."
+  description="How to cook well without a recipe: knife skills and other techniques, coffee by weight, fermentation, the ratios behind the classics, blends and sauces, and what goes with what. By Kyle Pace."
   current="home"
 >
   <div class="page home index" data-index="home">
     <h1 class="title">Cooking reference</h1>
-    <p class="home-lead">How to cook well without a recipe: techniques to practice, coffee by weight, the ratios behind the classics, blends and sauces to make, and what goes with what.</p>
+    <p class="home-lead">How to cook well without a recipe: techniques to practice, coffee by weight, ferments to start, the ratios behind the classics, blends and sauces to make, and what goes with what.</p>
 
     <section class="start-path" aria-labelledby="start-h">
       <h2 id="start-h">New to cooking? Start here</h2>

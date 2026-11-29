@@ -15,7 +15,7 @@ const { g } = Astro.props;
 const watch = g.resources.find((r) => r.kind === 'Video');
 ---
 
-<article class="detail guide" data-foundation={g.slug} data-kind={g.section === 'coffee' ? 'coffee' : 'technique'}>
+<article class="detail guide" data-foundation={g.slug} data-kind={g.section === 'techniques' ? 'technique' : g.section}>
   <h1 class="title">{g.name}</h1>
   <div class="intro">
     <p class="lead">{g.summary}</p>
