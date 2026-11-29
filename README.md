@@ -6,6 +6,8 @@ Cook without a recipe. Three parts:
 - **Ratios**: the proportions behind the classics, from bread dough to vinaigrette, each with a calculator that works by weight or by volume.
 - **Blends and sauces**: spice blends, herb mixes, pastes and sauces from around the world, with amounts, a method and what to use them on.
 
+Coming next: **Techniques** (how to do the basics well, starting with knife sharpening, each with the best videos and articles credited and linked) and **Coffee and espresso**. See "Direction" in [AGENTS.md](AGENTS.md).
+
 Live at [kylepace.dev/cooking-reference/](https://kylepace.dev/cooking-reference/), one of the labs on [kylepace.dev](https://kylepace.dev/labs/).
 
 ## Working on it
