@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.6",
+    "@astrojs/sitemap": "^3.7.6",
     "astro": "^7.4.7",
     "kp-design": "github:kyle-pace/kp-design#a2ffe1b98771638ffbe3cfd208496e7e104e6d9a"
   },

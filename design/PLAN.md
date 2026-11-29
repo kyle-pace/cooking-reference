@@ -1,6 +1,6 @@
 # Design plan: Cooking reference
 
-Cooking reference is a lab at kylepace.dev/cooking/ (kylepace.dev/cooking-reference/ until
+Cooking reference is a lab at cooking.kylepace.net/ (cooking.kylepace.net-reference/ until
 2026-11-29). kp-design's `LabLayout` gives it the lab bar; under that it has its own header. The tokens live in `src/styles/theme.css`.
 
 ## Subject and audience
@@ -114,11 +114,11 @@ of a wide screen empty, and every section had the same weight, so nothing led.
 
 The cupboard-door chart stays (palette, ruled lines, beet for the numbers). What changes:
 
-- **Its own header** under the lab bar. A small proportion-bar mark (three beet segments, the
-  bold element in miniature) and "Cooking reference" as the wordmark, then the five sections as
-  plain words with the beet rule under the current one. On a phone the sections wrap under the
-  wordmark.
-- **A contents page at /cooking/.** Like the index at the back of a cookbook, not a landing
+- **Its own header.** A small proportion-bar mark (three beet segments, the bold element in
+  miniature) and "Cooking reference" as the wordmark, the five sections as plain words with the
+  beet rule under the current one, and "Kyle Pace" at the far end linking to kylepace.net. On a
+  phone the sections wrap under the wordmark.
+- **A contents page at /.** Like the index at the back of a cookbook, not a landing
   page: one line saying what the reference is, a filter that narrows every entry at once, then
   each section as a ruled block with its name and count in the left margin (the chart's row
   labels) and its entries in columns. Techniques and Coffee show a one-line summary per entry;
@@ -140,7 +140,7 @@ The cupboard-door chart stays (palette, ruled lines, beet for the numbers). What
 phone                          wide
 +----------------------+       +---------------------------------------------+
 | ▮▮▯ Cooking reference|       | ▮▮▯ Cooking reference   Techniques Coffee   |
-| Techniques Coffee    |       |   Ratios Blends Pairings                    |
+| Techniques Coffee    |       |   Ratios Blends Pairings          Kyle Pace |
 | Ratios Blends ...    |       |---------------------------------------------|
 |----------------------|       | Sharpening a knife                          |
 | Sharpening a knife   |       | Steps            ...      | You'll need     |

@@ -1,10 +1,10 @@
 ---
 // One blend, paste or sauce: what it is, amounts, method, how it varies, make or buy, and uses.
-import Page from '../../../components/Page.astro';
-import Further from '../../../components/Further.astro';
-import { blends, type Blend } from '../../../data/foundations';
-import { pairable } from '../../../lib/pairable';
-import '../../../styles/foundation.css';
+import Page from '../../components/Page.astro';
+import Further from '../../components/Further.astro';
+import { blends, type Blend } from '../../data/foundations';
+import { pairable } from '../../lib/pairable';
+import '../../styles/foundation.css';
 
 export function getStaticPaths() {
   return blends.map((b) => ({ params: { slug: b.slug }, props: { b } }));
@@ -82,5 +82,5 @@ const AMOUNTS_NOTE = { dry: 'Whole spices unless it says ground.', herbs: '', pa
 </Page>
 
 <script>
-  import '../../../scripts/links';
+  import '../../scripts/links';
 </script>

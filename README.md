@@ -1,6 +1,6 @@
 # Cooking reference
 
-How to cook well without a recipe, at [kylepace.dev/cooking/](https://kylepace.dev/cooking/). Five sections:
+How to cook well without a recipe, at [cooking.kylepace.net](https://cooking.kylepace.net/). Five sections:
 
 - **Techniques**: knife sharpening and honing, the pinch grip and the claw, dicing an onion, mincing garlic. Each has the steps, how you know it's right, common mistakes, and the best outside videos and guides to learn it from, credited and linked.
 - **Coffee**: pour over, French press and espresso by weight, each with a calculator, plus steaming milk for a latte.
@@ -8,13 +8,13 @@ How to cook well without a recipe, at [kylepace.dev/cooking/](https://kylepace.d
 - **Blends and sauces**: spice blends, herb mixes, pastes and sauces from around the world, with amounts, a method and what to use them on.
 - **Pairings**: pick an ingredient and see what it's cooked with, drawn from the recipes [Findish](https://findish.now/) indexes.
 
-It started as a lab in November 2026 at kylepace.dev/cooking-reference/; on 2026-11-29 it moved to the shorter kylepace.dev/cooking/, and the old addresses redirect.
+It started as a lab in November 2026 at kylepace.dev/cooking-reference/ and became its own site at cooking.kylepace.net on 2026-11-29; the old addresses redirect.
 
 ## Working on it
 
 ```sh
 npm install
-npm run dev      # local site at localhost:4321/cooking/
+npm run dev      # local site at localhost:4321/
 npm run build    # must pass before pushing
 npm run check    # accessibility, sideways scrolling, JavaScript weight, screenshots
 npm run og       # re-render the share cards from design/og*.html

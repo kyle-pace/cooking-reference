@@ -1,9 +1,9 @@
 ---
 // Every technique, grouped (Knives, Prep...), with the same filter as the other indexes.
-import Page from '../../../components/Page.astro';
-import Index from '../../../components/Index.astro';
-import { guides } from '../../../data/foundations';
-import '../../../styles/index.css';
+import Page from '../../components/Page.astro';
+import Index from '../../components/Index.astro';
+import { guides } from '../../data/foundations';
+import '../../styles/index.css';
 
 const list = guides.filter((g) => g.section === 'techniques');
 const names = [...new Set(list.map((g) => g.group))];
@@ -13,7 +13,7 @@ const groups = names.map((name) => ({
   name,
   entries: list
     .filter((g) => g.group === name)
-    .map((g) => ({ href: `/cooking/techniques/${g.slug}/`, name: g.name, summary: g.summary, text: [g.name, g.summary, ...g.gear].join(' ') })),
+    .map((g) => ({ href: `/techniques/${g.slug}/`, name: g.name, summary: g.summary, text: [g.name, g.summary, ...g.gear].join(' ') })),
 }));
 ---
 

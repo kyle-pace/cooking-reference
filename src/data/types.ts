@@ -26,7 +26,7 @@ export const RATIO_GROUPS = [
   { key: 'stocks', name: 'Stocks' },
   { key: 'sweets', name: 'Custards and sweets' },
   // Coffee ratios are listed in the Coffee section, not on the Ratios index, and live at
-  // /cooking/coffee/<slug>/.
+  // /coffee/<slug>/.
   { key: 'coffee', name: 'Coffee' },
 ] as const;
 export type RatioGroup = (typeof RATIO_GROUPS)[number]['key'];
@@ -103,8 +103,8 @@ export interface Resource {
 
 /** The two sections made of guides: how to do something well. */
 export const GUIDE_SECTIONS = [
-  { key: 'techniques', name: 'Techniques', path: '/cooking/techniques/' },
-  { key: 'coffee', name: 'Coffee', path: '/cooking/coffee/' },
+  { key: 'techniques', name: 'Techniques', path: '/techniques/' },
+  { key: 'coffee', name: 'Coffee', path: '/coffee/' },
 ] as const;
 export type GuideSection = (typeof GUIDE_SECTIONS)[number]['key'];
 
@@ -173,9 +173,9 @@ export type Foundation = Ratio | Blend;
 export const WC = 'https://kylepace.dev/world-cuisine/cuisine/';
 /** A World cuisine link: wc('French', 'french-cuisine'). */
 export const wc = (name: string, slug: string) => ({ name, href: `${WC}${slug}/` });
-export const R = '/cooking/ratios/';
-export const B = '/cooking/blends/';
-export const T = '/cooking/techniques/';
-export const C = '/cooking/coffee/';
+export const R = '/ratios/';
+export const B = '/blends/';
+export const T = '/techniques/';
+export const C = '/coffee/';
 /** Where a ratio lives: coffee ratios sit in the Coffee section. */
 export const ratioHref = (r: { slug: string; group: string }) => (r.group === 'coffee' ? C : R) + r.slug + '/';

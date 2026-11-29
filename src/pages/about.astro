@@ -1,10 +1,10 @@
 ---
 // About Cooking reference. The title, headings, order and step format follow the about-page
 // skill (.agents/skills/about-page/SKILL.md). Numbers come from the data at build time.
-import Page from '../../components/Page.astro';
-import { ratios, blends } from '../../data/foundations';
+import Page from '../components/Page.astro';
+import { ratios, blends } from '../data/foundations';
 // Only the totals are used; the page is prerendered, so none of this reaches the browser.
-import data from '../../../public/cooking/pairings.json';
+import data from '../../public/pairings.json';
 
 const n = (x: number) => x.toLocaleString('en-US');
 const built = new Date(data.built + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
@@ -46,7 +46,7 @@ const steps = [
   title="About Cooking reference"
   description="What Cooking reference is, how the pairings are worked out and what it collects."
   current="about"
-  image="/cooking/og-about.png"
+  image="/og-about.png"
   imageAlt="About Cooking reference by Kyle Pace: what it is and how it works."
 >
   <article class="page about-page prose">
@@ -55,12 +55,12 @@ const steps = [
     <section aria-labelledby="what-title">
       <h2 id="what-title">What it is</h2>
       <p>
-        <a href="/cooking/">Cooking reference</a> is about how to cook well without a recipe. It has five parts:
-        <a href="/cooking/techniques/">techniques</a> (knife work and other basics, step by step),
-        <a href="/cooking/coffee/">coffee</a> (brewing by weight, espresso and milk),
-        <a href="/cooking/ratios/">ratios</a> (the proportions behind the classics, with a calculator),
-        <a href="/cooking/blends/">blends and sauces</a> to make yourself, and
-        <a href="/cooking/pairings/">pairings</a> (what an ingredient is cooked with, drawn from thousands of real recipes).
+        <a href="/">Cooking reference</a> is about how to cook well without a recipe. It has five parts:
+        <a href="/techniques/">techniques</a> (knife work and other basics, step by step),
+        <a href="/coffee/">coffee</a> (brewing by weight, espresso and milk),
+        <a href="/ratios/">ratios</a> (the proportions behind the classics, with a calculator),
+        <a href="/blends/">blends and sauces</a> to make yourself, and
+        <a href="/pairings/">pairings</a> (what an ingredient is cooked with, drawn from thousands of real recipes).
       </p>
       <p>It’s for home cooks who already cook a little and want to understand why things work, so they can improvise.</p>
     </section>
@@ -137,7 +137,7 @@ const steps = [
     <section aria-labelledby="privacy-title">
       <h2 id="privacy-title">Privacy</h2>
       <p>
-        Analytics works the same as the rest of kylepace.dev: anonymous, no cookies, and you can turn it off (<a
+        Analytics works the same as on kylepace.dev, where Kyle keeps the rest of what he builds: anonymous, no cookies, and you can turn it off (<a
           href="https://kylepace.dev/privacy/">privacy</a
         >). Events name the ingredients you pick by their catalog id and which outside guide you open by its site, never anything you
         type. The pages don’t load anything from other sites.

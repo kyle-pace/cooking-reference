@@ -1,10 +1,10 @@
 ---
 // Coffee: brew ratios with a calculator, and coffee skills like steaming milk.
-import Page from '../../../components/Page.astro';
-import Index from '../../../components/Index.astro';
-import { coffeeRatios, guides } from '../../../data/foundations';
-import { figures, said } from '../../../lib/ratio';
-import '../../../styles/index.css';
+import Page from '../../components/Page.astro';
+import Index from '../../components/Index.astro';
+import { coffeeRatios, guides } from '../../data/foundations';
+import { figures, said } from '../../lib/ratio';
+import '../../styles/index.css';
 
 const groups = [
   {
@@ -12,7 +12,7 @@ const groups = [
     name: 'Brewing',
     entries: coffeeRatios.map((r) => {
       const calc = { show: r.show ?? ('parts' as const), parts: r.parts, measure: r.measure };
-      return { href: `/cooking/coffee/${r.slug}/`, name: r.name, summary: r.summary, figure: figures(calc), figureSaid: r.said ?? said(calc), text: [r.name, r.summary, ...r.swaps.map((s) => s.style)].join(' ') };
+      return { href: `/coffee/${r.slug}/`, name: r.name, summary: r.summary, figure: figures(calc), figureSaid: r.said ?? said(calc), text: [r.name, r.summary, ...r.swaps.map((s) => s.style)].join(' ') };
     }),
   },
   ...[...new Set(guides.filter((g) => g.section === 'coffee').map((g) => g.group))].map((name) => ({
@@ -20,7 +20,7 @@ const groups = [
     name,
     entries: guides
       .filter((g) => g.section === 'coffee' && g.group === name)
-      .map((g) => ({ href: `/cooking/coffee/${g.slug}/`, name: g.name, summary: g.summary, text: [g.name, g.summary, ...g.gear].join(' ') })),
+      .map((g) => ({ href: `/coffee/${g.slug}/`, name: g.name, summary: g.summary, text: [g.name, g.summary, ...g.gear].join(' ') })),
   })),
 ];
 ---

@@ -1,9 +1,9 @@
 ---
-// Cooking reference, at kylepace.dev/cooking/. The main page is the pairings tool:
+// Cooking reference, at cooking.kylepace.net/. The main page is the pairings tool:
 // pick an ingredient, see what it's cooked with. Ratios and blends are their own pages.
 // The look is src/styles/theme.css (plan: design/PLAN.md); the explanation is the About page.
-import Page from '../../../components/Page.astro';
-import '../../../styles/pairings.css';
+import Page from '../../components/Page.astro';
+import '../../styles/pairings.css';
 ---
 
 <Page
@@ -11,7 +11,7 @@ import '../../../styles/pairings.css';
   description="Cook without a recipe: what goes with what, from thousands of real recipes, plus the ratios behind the classics and blends and sauces to make yourself."
   current="pairings"
 >
-  <link slot="head" rel="preload" href="/cooking/pairings.json" as="fetch" crossorigin="anonymous" />
+  <link slot="head" rel="preload" href="/pairings.json" as="fetch" crossorigin="anonymous" />
 
   <div class="page">
     <h1 class="title">Pairings</h1>
@@ -58,5 +58,5 @@ import '../../../styles/pairings.css';
 </Page>
 
 <script>
-  import '../../../scripts/pairings.js';
+  import '../../scripts/pairings.js';
 </script>

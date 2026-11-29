@@ -1,6 +1,6 @@
 // Coffee ratios: pour over, French press and espresso. They're ratio entries (the same page,
 // bar and calculator as bread dough), listed in the Coffee section and living at
-// /cooking/coffee/<slug>/. Written in our own words; the people whose methods are widely
+// /coffee/<slug>/. Written in our own words; the people whose methods are widely
 // used are credited in `resources`, and their steps are summarized, not copied.
 import { C, type Ratio } from './types';
 

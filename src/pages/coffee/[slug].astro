@@ -1,10 +1,10 @@
 ---
 // One coffee page: a brew ratio (pour over, French press, espresso) with its calculator, or a
 // coffee skill (steaming milk) as a guide.
-import Page from '../../../components/Page.astro';
-import RatioArticle from '../../../components/RatioArticle.astro';
-import GuideArticle from '../../../components/GuideArticle.astro';
-import { coffeeRatios, guides, type Ratio, type Guide } from '../../../data/foundations';
+import Page from '../../components/Page.astro';
+import RatioArticle from '../../components/RatioArticle.astro';
+import GuideArticle from '../../components/GuideArticle.astro';
+import { coffeeRatios, guides, type Ratio, type Guide } from '../../data/foundations';
 
 export function getStaticPaths() {
   return [

@@ -1,4 +1,4 @@
-// Renders the share cards: every design/og*.html becomes public/<slug>/og*.png at
+// Renders the share cards: every design/og*.html becomes public/og*.png at
 // 1200×630 (the share-card skill). Run with `npm run og` after changing a card, then
 // look at the PNGs before committing.
 //
@@ -8,8 +8,8 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
-// The site's folder under public/ (the package is still named cooking-reference).
-const slug = 'cooking';
+// The site is served from the root of cooking.kylepace.net, so the cards go straight in public/.
+
 const cards = readdirSync('design').filter((f) => /^og.*\.html$/.test(f));
 if (!cards.length) throw new Error('No design/og*.html files to render.');
 
@@ -18,7 +18,7 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const card of cards) {
   await page.goto(pathToFileURL(resolve('design', card)).href);
   await page.evaluate(() => document.fonts.ready);
-  const out = `public/${slug}/${card.replace(/\.html$/, '.png')}`;
+  const out = `public/${card.replace(/\.html$/, '.png')}`;
   await page.screenshot({ path: out });
   console.log(`Rendered ${out}`);
 }

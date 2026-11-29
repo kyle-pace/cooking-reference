@@ -28,7 +28,7 @@ const any = ingredients.length > 0 || !!findish || reading.length > 0;
           <p>
             {ingredients.map((g, i) => (
               <>
-                <a href={`/cooking/pairings/#${g.id}`} data-out-link="pairings">{g.name}</a>
+                <a href={`/pairings/#${g.id}`} data-out-link="pairings">{g.name}</a>
                 {i < ingredients.length - 2 ? ', ' : i === ingredients.length - 2 ? ' or ' : ''}
               </>
             ))}

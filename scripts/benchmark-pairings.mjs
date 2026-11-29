@@ -72,7 +72,7 @@ for (const f of ['allr_recipes.txt', 'epic_recipes.txt', 'menu_recipes.txt']) {
 const unmatched = [...named].filter(([, id]) => !id).map(([n]) => n);
 
 // ---- Ours ----
-const data = JSON.parse(readFileSync(join(root, 'public', 'cooking', 'pairings.json'), 'utf8'));
+const data = JSON.parse(readFileSync(join(root, 'public', 'pairings.json'), 'utf8'));
 const links = linksOf(data);
 const at = new Map(data.ing.map((g, i) => [g.id, i]));
 const cuisineAt = new Map(data.cuisines.map((c, i) => [c.name, i]));

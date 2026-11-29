@@ -1,10 +1,11 @@
 ---
-// The shell for every page of Cooking reference at kylepace.dev/cooking/: kp-design's
+// The shell for every page of Cooking reference at cooking.kylepace.net/: kp-design's
 // LabLayout (the lab bar with "More labs by Kyle" and "About this project", the footer, display
 // settings and analytics), then the reference's own header: the proportion-bar mark, the
 // wordmark and the five sections.
 // The look is src/styles/theme.css; the plan is design/PLAN.md.
 import LabLayout from 'kp-design/layouts/LabLayout.astro';
+import { DEV_ANALYTICS } from 'kp-design/kylepace-dev';
 import { SECTIONS } from '../lib/sections';
 import '../styles/theme.css';
 
@@ -17,16 +18,34 @@ interface Props {
   image?: string;
   imageAlt?: string;
   noindex?: boolean;
+  structuredData?: object;
 }
 
 const {
   title,
   description,
   current,
-  image = '/cooking/og.png',
+  image = '/og.png',
   imageAlt = 'Cooking reference by Kyle Pace: techniques, coffee, ratios, blends and sauces, and what goes with what.',
   noindex,
+  structuredData,
 } = Astro.props;
+
+// Analytics stays in the kylepace.dev Amplitude project (902556), where this reference's events
+// have been since it started as a lab, so its history stays in one place. Only the live host
+// changed when it moved to cooking.kylepace.net.
+const site = {
+  name: 'Cooking reference',
+  analytics: { apiKey: DEV_ANALYTICS.apiKey, liveHosts: ['cooking.kylepace.net'] },
+  footer: [
+    { href: '/about/', label: 'About this reference' },
+    { href: 'https://kylepace.net/', label: 'kylepace.net' },
+    { href: 'https://kylepace.dev/', label: 'More of what I build' },
+    { href: 'https://kylepace.dev/privacy/', label: 'Privacy' },
+    { href: 'https://kylepace.dev/accessibility/', label: 'Accessibility' },
+  ],
+  accessibilityHref: 'https://kylepace.dev/accessibility/',
+};
 
 
 ---
@@ -36,16 +55,19 @@ const {
   description={description}
   image={image}
   imageAlt={imageAlt}
-  favicon="/cooking/favicon.svg"
+  favicon="/favicon.svg"
   themeColor={{ light: '#f2f5f1', dark: '#131917' }}
-  lab={{ name: 'Cooking reference', href: '/cooking/' }}
-  about="/cooking/about/"
+  site={site}
+  bar={false}
   noindex={noindex}
 >
-  <slot name="head" slot="head" />
+  <Fragment slot="head">
+    <slot name="head" />
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+  </Fragment>
   <div class="cr">
     <header class="cr-head">
-      <a class="mark" href="/cooking/" aria-current={current === 'home' ? 'page' : undefined}>
+      <a class="mark" href="/" aria-current={current === 'home' ? 'page' : undefined}>
         <span class="mark-bar" aria-hidden="true"><span></span><span></span><span></span></span>
         Cooking reference
       </a>
@@ -56,6 +78,7 @@ const {
           ))}
         </ul>
       </nav>
+      <a class="by" href="https://kylepace.net/">Kyle Pace</a>
     </header>
     <slot />
   </div>

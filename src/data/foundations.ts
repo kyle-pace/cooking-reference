@@ -29,7 +29,7 @@ export const ratios: Ratio[] = byGroup([...doughs, ...sauces, ...pantry, ...swee
 /** The ratios on the Ratios index: everything but coffee. */
 export const cookingRatios = ratios.filter((r) => r.group !== 'coffee');
 export const coffeeRatios = ratios.filter((r) => r.group === 'coffee');
-/** Techniques and coffee guides. Guide pages live at /cooking/<section>/<slug>/. */
+/** Techniques and coffee guides. Guide pages live at /<section>/<slug>/. */
 export const guides: Guide[] = [...techniques, ...coffeeGuides];
 export const guideHref = (g: Pick<Guide, 'section' | 'slug'>) => (g.section === 'coffee' ? C : T) + g.slug + '/';
 export const blends: Blend[] = byGroup([...asia, ...middleEastAfrica, ...west], BLEND_REGIONS, (b) => b.region);

@@ -1,11 +1,11 @@
 ---
 // Every ratio, grouped by what it makes, with its figures at the end of each row so the page
 // reads as a chart on its own.
-import Page from '../../../components/Page.astro';
-import Index from '../../../components/Index.astro';
-import { cookingRatios as ratios, RATIO_GROUPS } from '../../../data/foundations';
-import { figures, said } from '../../../lib/ratio';
-import '../../../styles/index.css';
+import Page from '../../components/Page.astro';
+import Index from '../../components/Index.astro';
+import { cookingRatios as ratios, RATIO_GROUPS } from '../../data/foundations';
+import { figures, said } from '../../lib/ratio';
+import '../../styles/index.css';
 
 const groups = RATIO_GROUPS.filter((g) => g.key !== 'coffee').map((g) => ({
   key: g.key,
@@ -15,7 +15,7 @@ const groups = RATIO_GROUPS.filter((g) => g.key !== 'coffee').map((g) => ({
     .map((r) => {
       const calc = { show: r.show ?? ('parts' as const), parts: r.parts, measure: r.measure };
       return {
-        href: `/cooking/ratios/${r.slug}/`,
+        href: `/ratios/${r.slug}/`,
         name: r.name,
         summary: r.summary,
         figure: figures(calc),

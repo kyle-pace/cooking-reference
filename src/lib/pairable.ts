@@ -1,7 +1,7 @@
 // Which ingredient ids the pairings page knows. A ratio or blend can name any KitchenCatalog
 // id, but "what goes with it" only links the ones the pairings data holds, so no link leads
 // to an empty page. Build-time only: the pages are prerendered, so this never reaches a browser.
-import data from '../../public/cooking/pairings.json';
+import data from '../../public/pairings.json';
 
 const known = new Set((data.ing as { id: string }[]).map((i) => i.id));
 

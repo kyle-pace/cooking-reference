@@ -198,11 +198,11 @@ const $ = (id) => /** @type {any} */ (document.getElementById(id));
   $('cuisine').addEventListener('change', () => data && setScope($('cuisine').value));
   addEventListener('hashchange', () => { if (data) { picked = readHash(); open = new Set(); render(); } });
 
-  fetch('/cooking/pairings.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+  fetch('/pairings.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
     prepare(d);
     $('cuisine').innerHTML = `<option value="-1">All cooking (${d.recipes.toLocaleString()} recipes)</option>` + d.cuisines.map((c, i) => `<option value="${i}">${esc(c.name)} (${c.n.toLocaleString()}${c.n < THIN ? ', few recipes' : ''})</option>`).join('');
-    $('about-data').innerHTML = `From ${d.recipes.toLocaleString()} recipes on the ${d.sites} sites Findish searches, as of ${esc(d.built)}. <a href="/cooking/about/#use-title">How the bands work</a>.`;
+    $('about-data').innerHTML = `From ${d.recipes.toLocaleString()} recipes on the ${d.sites} sites Findish searches, as of ${esc(d.built)}. <a href="/about/#use-title">How the bands work</a>.`;
     picked = readHash();
-    if (picked.length) sent('Picked Ingredient', picked[0], document.referrer.includes('/cooking/') ? 'reference' : 'link');
+    if (picked.length) sent('Picked Ingredient', picked[0], document.referrer.includes('/') ? 'reference' : 'link');
     render();
   }).catch(() => { $('title').textContent = "The pairings didn't load"; $('status').textContent = 'Reload the page to try again.'; });
