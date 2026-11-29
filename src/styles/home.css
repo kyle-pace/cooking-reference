@@ -108,3 +108,57 @@
     margin-top: var(--space-4);
   }
 }
+
+/* "Start here": a short numbered path for someone new, the steps in beet like a ratio's figures. */
+.start-path {
+  margin: 0 0 var(--space-8);
+  padding: var(--space-4);
+  background: var(--bg-raised);
+  border-top: 4px solid var(--accent);
+}
+
+.start-path h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--step-1);
+}
+
+.start-path ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: path;
+}
+
+.start-path li {
+  counter-increment: path;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.start-path li::before {
+  content: counter(path);
+  grid-row: 1 / span 2;
+  font-size: var(--step-2);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.start-path a {
+  font-weight: 700;
+}
+
+.start-path .note {
+  grid-column: 2;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+/* Long sections show their first nine on the contents page; a search shows every match. */
+.home:not(.filtering) .shelf-list .more {
+  display: none;
+}

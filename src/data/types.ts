@@ -122,6 +122,8 @@ export interface Guide {
   about: string[];
   /** Roughly how long it takes, in words ("10 minutes"). */
   time?: string;
+  /** Where it sits for a home cook: learn it first, or once the basics are in hand. */
+  level: 'Start here' | 'Next step';
   gear: string[];
   /** Each step: a short bold lead and the rest of the sentence. */
   steps: { lead: string; text: string }[];

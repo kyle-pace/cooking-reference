@@ -3,6 +3,7 @@
 // Ruled rows that link out; nothing is embedded. Clicks are counted as "Opened Resource"
 // (src/scripts/links.ts), with the host but never the page's text.
 import type { Resource } from '../data/types';
+import { creatorFor } from '../data/creators';
 
 interface Props {
   resources: Resource[];
@@ -20,7 +21,9 @@ const { resources, page } = Astro.props;
           <p class="res-title">
             <a href={r.url} data-resource={r.kind.toLowerCase()} rel="noopener">{r.title}</a>
           </p>
-          <p class="res-by"><span class="res-kind">{r.kind}</span> by {r.by}</p>
+          <p class="res-by">
+            <span class="res-kind">{r.kind}</span> by {creatorFor(r.by) ? <a href={`/learn/#${creatorFor(r.by)!.id}`}>{r.by}</a> : r.by}
+          </p>
           <p>{r.note}</p>
         </li>
       ))

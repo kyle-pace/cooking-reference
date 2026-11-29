@@ -52,3 +52,115 @@
   margin: var(--space-1) 0 0;
   color: var(--ink-muted);
 }
+
+/* Level and time, under the summary. */
+.guide .meta {
+  margin: 0 0 var(--space-4);
+  color: var(--ink-muted);
+}
+
+.guide .meta strong {
+  color: var(--accent);
+}
+
+/* The two ways in: cook mode, and a video for people who'd rather watch first. */
+.guide .do {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-4);
+}
+
+.cook-button {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  background: var(--ink);
+  color: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cook-button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.guide .watch {
+  margin: 0;
+}
+
+/* Steps you can tick off: the whole step is the label, so the target is big. */
+.tick-hint {
+  margin: 0 0 var(--space-3);
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+.steps-list {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: step;
+}
+
+.steps-list li {
+  counter-increment: step;
+  border-bottom: 1px solid var(--line);
+}
+
+.steps-list label {
+  display: grid;
+  grid-template-columns: 1.5rem 2rem minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: start;
+  padding-block: var(--space-3);
+  cursor: pointer;
+}
+
+.steps-list label::before {
+  content: counter(step);
+  grid-column: 2;
+  grid-row: 1;
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: 1.2;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps-list input {
+  grid-column: 1;
+  grid-row: 1;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+  accent-color: var(--accent);
+}
+
+.steps-list label > span {
+  grid-column: 3;
+}
+
+/* A ticked step fades back but stays easy to re-read. */
+.steps-list input:checked ~ span {
+  color: var(--ink-muted);
+}
+
+/* Cook mode: the steps, big, with gear and cues beside them; the reading steps aside. */
+.cook-mode .guide .reading > section:not([aria-labelledby='steps-h']),
+.cook-mode .guide .reading > .resources,
+.cook-mode .guide .intro > p:not(.lead):not(.meta),
+.cook-mode .guide .watch {
+  display: none;
+}
+
+.cook-mode .steps-list label > span {
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.cook-mode .steps-list label::before {
+  font-size: var(--step-2);
+}

@@ -157,3 +157,20 @@ phone                          wide
 - Sections are ruled blocks with labels in the margin, not a grid of identical cards.
 - Resource links are ruled rows with the creator's name in plain text, not cards with icons;
   the kind (video, article, class) is a word in the row, not a colored badge.
+
+## The home-cook pass (2026-11-29, afternoon)
+
+Kyle asked for a pass outside the earlier constraints, for the home cook, with more trusted creators.
+References looked at on Mobbin: Julienne (big numbered steps, a cook action), Blue Apron's recipe
+card (tick-off steps, tools first), Noom's library (short learning paths by topic) and a few
+directory pages (Base44, Meetup: a filter row over a list of people).
+
+- **Start here** on the contents page: five numbered techniques in order for someone new, on a
+  raised sheet with a beet top rule. Long sections show their first nine; searching shows all.
+- **Learn from** (`/learn/`): the trusted teachers as ruled rows in two columns: name (their own
+  link), what kind of source and who, why they're worth it, what they're good for, and the best
+  first thing to open. Square-cornered topic buttons above, like the tabs of a recipe card file;
+  the pressed one is filled beet.
+- **Guide pages for use at the stove:** level and time up front, a Cook mode button (ink fill,
+  beet when on), a "Rather watch?" link, and steps that tick off: big beet numbers, the whole step
+  is the tap target, a ticked step fades to the muted ink (not struck through, so it can still be re-read).

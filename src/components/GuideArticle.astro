@@ -11,17 +11,27 @@ interface Props {
   g: Guide;
 }
 const { g } = Astro.props;
+// The first video among the resources, offered up top for people who'd rather watch first.
+const watch = g.resources.find((r) => r.kind === 'Video');
 ---
 
 <article class="detail guide" data-foundation={g.slug} data-kind={g.section === 'coffee' ? 'coffee' : 'technique'}>
   <h1 class="title">{g.name}</h1>
   <div class="intro">
     <p class="lead">{g.summary}</p>
+    <p class="meta"><strong>{g.level}</strong>{g.time && <span>. {g.time}</span>}</p>
     {g.about.map((t) => <p>{t}</p>)}
+    <div class="do">
+      <button type="button" class="cook-button" data-cook-mode hidden aria-pressed="false">Cook mode</button>
+      {watch && (
+        <p class="watch">
+          Rather watch? <a href={watch.url} data-resource="video" rel="noopener">{watch.title}</a>, by {watch.by}
+        </p>
+      )}
+    </div>
   </div>
 
   <aside class="side" aria-label="At a glance">
-    {g.time && <p class="time"><strong>Time:</strong> {g.time}</p>}
     <section aria-labelledby="gear-h">
       <h2 id="gear-h">You’ll need</h2>
       <ul class="ticks">{g.gear.map((x) => <li>{x}</li>)}</ul>
@@ -35,8 +45,18 @@ const { g } = Astro.props;
   <div class="reading">
     <section aria-labelledby="steps-h">
       <h2 id="steps-h">Steps</h2>
+      <p class="tick-hint">Tick each step off as you go.</p>
       <ol class="method steps-list">
-        {g.steps.map((s) => <li><strong>{s.lead}</strong> {s.text}</li>)}
+        {
+          g.steps.map((s, i) => (
+            <li>
+              <label>
+                <input type="checkbox" name={`step-${i + 1}`} />
+                <span><strong>{s.lead}</strong> {s.text}</span>
+              </label>
+            </li>
+          ))
+        }
       </ol>
     </section>
 
@@ -80,4 +100,5 @@ const { g } = Astro.props;
 
 <script>
   import '../scripts/links';
+  import '../scripts/cook-mode';
 </script>

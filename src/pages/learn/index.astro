@@ -1,0 +1,70 @@
+---
+// Learn from: the catalogue of trusted teachers (src/data/creators.ts). A topic filter narrows
+// the list (src/scripts/learn.ts; without JavaScript every creator shows). Each row links to the
+// creator's own site and to the best first thing to open there.
+import Page from '../../components/Page.astro';
+import { creators, TOPICS } from '../../data/creators';
+import { guides, guideHref } from '../../data/foundations';
+import '../../styles/learn.css';
+
+const topicName = (key: string) => TOPICS.find((t) => t.key === key)!.name;
+// Only offer topics someone in the catalogue covers.
+const topics = TOPICS.filter((t) => creators.some((c) => c.topics.includes(t.key)));
+---
+
+<Page
+  title="Learn from: the cooks, bakers and baristas worth your time"
+  description="A catalogue of trusted teachers for home cooks, by topic: knife skills, heat, wok cooking, rice, bread, fermentation, food science and coffee. Every link goes to their own work."
+  current="learn"
+>
+  <div class="page learn">
+    <h1 class="title">Learn from</h1>
+    <p class="section-lead">
+      The cooks, bakers and baristas who teach these things best. Every link goes to their own site or channel. If one helps you, support them there.
+    </p>
+
+    <div class="topic-filter" data-topic-filter hidden>
+      <p id="topic-label">Show who teaches</p>
+      <div class="topic-buttons" role="group" aria-labelledby="topic-label">
+        <button type="button" data-topic="" aria-pressed="true">Everything</button>
+        {topics.map((t) => <button type="button" data-topic={t.key} aria-pressed="false">{t.name}</button>)}
+      </div>
+      <p class="count" role="status" data-topic-count></p>
+    </div>
+
+    <ul class="creators">
+      {
+        creators.map((c) => (
+          <li id={c.id} data-topics={c.topics.join(' ')}>
+            <h2>
+              <a href={c.url} data-resource="creator" rel="noopener">{c.name}</a>
+            </h2>
+            <p class="who">
+              <strong>{c.kind}.</strong> {c.who}
+              {c.local && <strong class="local"> In Seattle.</strong>}
+            </p>
+            <p class="why">{c.why}</p>
+            <p class="good-for">Good for: {c.topics.map(topicName).join(', ')}</p>
+            {c.start && (
+              <p class="start">
+                Start with <a href={c.start.url} data-resource="start" rel="noopener">{c.start.title}</a>
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    <section class="in-here" aria-labelledby="in-here-h">
+      <h2 id="in-here-h">In this reference</h2>
+      <p>Each technique and coffee page ends with “Learn it from”: the best videos and guides on that one thing.</p>
+      <ul class="ruled">
+        {guides.map((g) => <li><a href={guideHref(g)}>{g.name}</a></li>)}
+      </ul>
+    </section>
+  </div>
+</Page>
+
+<script>
+  import '../../scripts/learn';
+</script>

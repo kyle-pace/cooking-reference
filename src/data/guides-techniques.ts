@@ -8,6 +8,7 @@ export const techniques: Guide[] = [
   {
     kind: 'guide',
     slug: 'sharpening-a-knife',
+    level: 'Next step',
     section: 'techniques',
     group: 'Knives',
     name: 'Sharpening a knife on a whetstone',
@@ -88,6 +89,7 @@ export const techniques: Guide[] = [
   {
     kind: 'guide',
     slug: 'honing-a-knife',
+    level: 'Start here',
     section: 'techniques',
     group: 'Knives',
     name: 'Honing a knife',
@@ -140,6 +142,7 @@ export const techniques: Guide[] = [
   {
     kind: 'guide',
     slug: 'holding-a-knife',
+    level: 'Start here',
     section: 'techniques',
     group: 'Knives',
     name: 'Holding a knife: the pinch grip and the claw',
@@ -202,6 +205,7 @@ export const techniques: Guide[] = [
   {
     kind: 'guide',
     slug: 'dicing-an-onion',
+    level: 'Start here',
     section: 'techniques',
     group: 'Prep',
     name: 'Dicing an onion',
@@ -257,6 +261,7 @@ export const techniques: Guide[] = [
   {
     kind: 'guide',
     slug: 'mincing-garlic',
+    level: 'Start here',
     section: 'techniques',
     group: 'Prep',
     name: 'Mincing garlic',
@@ -311,6 +316,7 @@ export const coffeeGuides: Guide[] = [
   {
     kind: 'guide',
     slug: 'steaming-milk',
+    level: 'Next step',
     section: 'coffee',
     group: 'Milk',
     name: 'Steaming milk for a latte',

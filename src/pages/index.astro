@@ -5,6 +5,7 @@
 import Page from '../components/Page.astro';
 import { cookingRatios, coffeeRatios, blends, guides, BLEND_REGIONS, ratioHref, guideHref } from '../data/foundations';
 import { figures, said } from '../lib/ratio';
+import { creators } from '../data/creators';
 import '../styles/index.css';
 import '../styles/home.css';
 
@@ -55,6 +56,9 @@ const structuredData = {
     { '@type': 'Person', '@id': 'https://kylepace.net/#kyle', name: 'Kyle Pace', url: 'https://kylepace.net/' },
   ],
 };
+// A first path through the techniques for someone new: the grips, then the cuts, then sharpening.
+const PATH = ['holding-a-knife', 'honing-a-knife', 'dicing-an-onion', 'mincing-garlic', 'sharpening-a-knife'];
+const path = PATH.map((slug) => guides.find((g) => g.slug === slug)!).filter(Boolean);
 const total = shelves.reduce((n, s) => n + s.rows.length, 0);
 const starters = [
   { id: 'miso', name: 'Miso' },
@@ -85,6 +89,18 @@ const starters = [
     <h1 class="title">Cooking reference</h1>
     <p class="home-lead">How to cook well without a recipe: techniques to practice, coffee by weight, the ratios behind the classics, blends and sauces to make, and what goes with what.</p>
 
+    <section class="start-path" aria-labelledby="start-h">
+      <h2 id="start-h">New to cooking? Start here</h2>
+      <ol>
+        {path.map((g) => (
+          <li>
+            <a href={guideHref(g)}>{g.name.replace(/: .*/, '')}</a>
+            {g.time && <span class="note">{g.time}</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+
     <div class="find" data-find hidden>
       <label for="filter">Find anything</label>
       <input id="filter" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" />
@@ -99,11 +115,11 @@ const starters = [
               <a href={s.href}>{s.name}</a>
             </h2>
             <p>{s.blurb}</p>
-            <p class="shelf-all"><a href={s.href}>All {s.rows.length}</a></p>
+            <p class="shelf-all"><a href={s.href}>See all {s.rows.length}</a></p>
           </div>
           <ul class:list={['shelf-list', s.kind]}>
-            {s.rows.map((r) => (
-              <li data-text={r.text.toLowerCase()}>
+            {s.rows.map((r, i) => (
+              <li data-text={r.text.toLowerCase()} class:list={{ more: s.kind === 'short' && i >= 9 }}>
                 <a href={r.href}>{r.name}</a>
                 {r.figure && <span class="figure num" aria-hidden="true">{r.figure}</span>}
                 {r.figureSaid && <span class="sr">{r.figureSaid}.</span>}
@@ -128,6 +144,21 @@ const starters = [
             </>
           ))}
           or <a href="/pairings/">look up any ingredient</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="shelf" id="learn" aria-labelledby="learn-h">
+      <div class="shelf-head">
+        <h2 id="learn-h"><a href="/learn/">Learn from</a></h2>
+        <p>The cooks, bakers and baristas who teach these things best.</p>
+      </div>
+      <div class="pair-start">
+        <p>
+          {creators.slice(0, 8).map((c, i) => (
+            <><a href={`/learn/#${c.id}`}>{c.name}</a>{i < 7 ? ', ' : ''}</>
+          ))}{' '}
+          and <a href="/learn/">{creators.length - 8} more</a>.
         </p>
       </div>
     </section>

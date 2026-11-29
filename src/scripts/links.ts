@@ -5,8 +5,8 @@ import { track } from '../lib/track';
 
 const page = document.querySelector<HTMLElement>('[data-foundation]');
 const foundation = page?.dataset.foundation || '';
-// ratio, blend, technique or coffee
-const kind = page?.dataset.kind || (location.pathname.includes('/blends/') ? 'blend' : 'ratio');
+// ratio, blend, technique, coffee or learn
+const kind = page?.dataset.kind || (location.pathname.startsWith('/learn/') ? 'learn' : location.pathname.includes('/blends/') ? 'blend' : 'ratio');
 
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-out-link], a[data-resource]');
