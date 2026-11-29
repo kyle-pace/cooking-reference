@@ -53,6 +53,20 @@ export const techniques: Guide[] = [
     ],
     resources: [
       {
+        title: 'How to Sharpen a Dull Knife',
+        by: 'J. Kenji López-Alt',
+        url: 'https://www.youtube.com/watch?v=GfJoeykjzqk',
+        kind: 'Video',
+        note: 'Kenji sharpening and honing his own knives on whetstones, start to finish, in real time.',
+      },
+      {
+        title: 'How to Sharpen a Knife on a Whetstone',
+        by: 'Serious Eats',
+        url: 'https://www.youtube.com/watch?v=AFbjn0aUZAU',
+        kind: 'Video',
+        note: 'Kenji’s shorter Serious Eats version: the angle, the burr and the strokes.',
+      },
+      {
         title: 'The Basic Movements of Sharpening',
         by: 'Japanese Knife Imports',
         url: 'https://www.youtube.com/watch?v=SKeSRDMRpY0',
@@ -121,6 +135,13 @@ export const techniques: Guide[] = [
     ],
     resources: [
       {
+        title: 'How to Sharpen a Dull Knife',
+        by: 'J. Kenji López-Alt',
+        url: 'https://www.youtube.com/watch?v=GfJoeykjzqk',
+        kind: 'Video',
+        note: 'Kenji covers honing first, with a steel, before he ever reaches for a stone.',
+      },
+      {
         title: 'This Tool Does Not Actually Sharpen Your Knife',
         by: 'The Kitchn',
         url: 'https://www.thekitchn.com/did-you-know-this-steel-doesnt-actually-sharpen-knives-211855',
@@ -175,6 +196,13 @@ export const techniques: Guide[] = [
       { problem: 'Chopping straight down.', fix: 'Push forward as you cut; a sharp edge slices when it moves along its length.' },
     ],
     resources: [
+      {
+        title: 'Knife Skills: How to Chop',
+        by: 'Serious Eats',
+        url: 'https://www.youtube.com/watch?v=XyS915RynEQ',
+        kind: 'Video',
+        note: 'Kenji on the grip, the claw and the rocking chop, in under two minutes.',
+      },
       {
         title: 'A Guide to Using Your Chef’s Knife',
         by: 'America’s Test Kitchen',
@@ -238,6 +266,13 @@ export const techniques: Guide[] = [
     ],
     resources: [
       {
+        title: 'Knife Skills: How to Slice and Dice an Onion',
+        by: 'J. Kenji López-Alt',
+        url: 'https://www.youtube.com/watch?v=BuebC0CfD8E',
+        kind: 'Video',
+        note: 'Kenji’s classic: the dice, the slice, and why the direction you cut changes the flavor.',
+      },
+      {
         title: 'How to Dice an Onion',
         by: 'America’s Test Kitchen',
         url: 'https://www.americastestkitchen.com/cooksillustrated/articles/230-how-to-dice-an-onion',
@@ -289,6 +324,13 @@ export const techniques: Guide[] = [
       { problem: 'Sticky garlic clings to the knife.', fix: 'Wipe the blade, or use the salt paste method, which keeps it from sticking.' },
     ],
     resources: [
+      {
+        title: 'The Best Way to Mince Garlic',
+        by: 'Serious Eats',
+        url: 'https://www.youtube.com/watch?v=ZQd3hFf26R8',
+        kind: 'Video',
+        note: 'Serious Eats tests knife, press and grater, and shows how each one changes the taste.',
+      },
       {
         title: 'How to Mince Garlic',
         by: 'America’s Test Kitchen',

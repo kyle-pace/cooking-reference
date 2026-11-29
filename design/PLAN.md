@@ -12,11 +12,12 @@ cook a bit and want to understand why things work, so they can improvise.
 
 ## Concept
 
-Minimal (2026-11-29). Kyle felt the earlier look (mint paper, beet and leek, colored bars on
-the panels) read as AI-generated, and three illustrated or themed directions didn't land
-either, so the site is now plain: white and black, gray for secondary text and rules, square
-corners, no accent color and no decoration. Structure carries the page: type sizes, rules and
-whitespace. Dark mode is the same in reverse.
+finDish's palette (2026-11-29). Kyle found the plain black and white version (earlier the same
+day) too minimal, and wants this site and finDish to move toward one shared look, since they
+sit in the same world. So the reference now wears finDish's "Tomato and basil": a warm cream
+page, brown-black ink, tomato for links, focus, the current section, ratio figures and bars.
+Structure stays as it was: ruled lists, type sizes and whitespace, no cards or decoration.
+The shared look is meant to move into kp-design later, so both sites take it from one place.
 
 ## The one bold element
 
@@ -25,22 +26,24 @@ page, one wide bar split into parts ("3 parts oil", "1 part acid") is the bigges
 page, labeled in text so it never relies on color. Everything else is plain ruled lists.
 
 A ratio can have any number of parts (pie dough is three, bread dough four). The bar gets one
-segment for each, as wide as its share; the first is solid ink and the rest are pale gray. A part too thin for its name, like the salt in bread dough, stays as an unlabeled sliver:
+segment for each, as wide as its share; the first is solid tomato and the rest are the pale tomato wash. A part too thin for its name, like the salt in bread dough, stays as an unlabeled sliver:
 how small it is is the point, and the sentence beside the figures names every part. The bar is
 hidden from screen readers, which get that sentence.
 
 ## Color
 
+The same values as finDish (kyle-pace/recipe-search, `src/styles/theme.css`), checked for AA
+there. Keep the two in step.
+
 | Name | Light | Dark | Use |
 | --- | --- | --- | --- |
-| Page | #ffffff | #171717 | Page and panels |
-| Ink | #1a1a1a | #ececec | Text, links (underlined), bars, the current section |
-| Gray | #5f5f5f | #a6a6a6 | Secondary text (6.4:1 light, 7.6:1 dark) |
-| Rule | #e0e0e0 | #333333 | Decorative lines only |
-| Wash | #ebebeb | #2e2e2e | The pale part of a bar |
-
-There is no accent color. `--accent` and `--accent-ink` in theme.css point at ink, so the
-older styles that use them stay in step.
+| Cream (page) | #FBF5EC | #1D1714 | Background |
+| Raised | #FFFDF9 | #251E1A | Inputs |
+| Ink | #2A1712 | #F1E6DF | Text, buttons |
+| Muted | #6E5249 | #B8A49B | Secondary text |
+| Tomato | #C23B22 (links #B8341C) | #F2593C | Links, focus, the current section, ratio figures, the solid part of a bar |
+| Tomato wash | #F3C9BC | #5A2C22 | The pale part of a bar |
+| Line | #EFE2D6 | #332924 | Dividers |
 
 ## Type
 
