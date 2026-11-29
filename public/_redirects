@@ -1,7 +1,0 @@
-# Cooking reference was a lab at kylepace.dev/cooking-reference/ (until 2026-11-29), then briefly
-# at kylepace.dev/cooking/. Both now live at the root of cooking.kylepace.net. Old pairings links
-# (#ingredient) land on the contents page, which forwards them to /pairings/#ingredient.
-/cooking-reference/*  https://cooking.kylepace.net/:splat  301
-/cooking-reference    https://cooking.kylepace.net/  301
-/cooking/*  https://cooking.kylepace.net/:splat  301
-/cooking    https://cooking.kylepace.net/  301

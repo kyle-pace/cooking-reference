@@ -9,7 +9,7 @@ How to cook well without a recipe, for home cooks, at [cooking.kylepace.net](htt
 - **Learn from**: the cooks, bakers and baristas who teach these things best, by topic, each linking to their own work.
 - **Pairings**: pick an ingredient and see what it's cooked with, drawn from the recipes [Findish](https://findish.now/) indexes.
 
-It started as a lab in November 2026 at kylepace.dev/cooking-reference/ and became its own site at cooking.kylepace.net on 2026-11-29; the old addresses redirect.
+It started as a lab in November 2026 at kylepace.dev/cooking-reference/ and became its own site at cooking.kylepace.net on 2026-11-29.
 
 ## Working on it
 

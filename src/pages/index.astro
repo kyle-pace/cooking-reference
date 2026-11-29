@@ -75,16 +75,6 @@ const starters = [
   description="How to cook well without a recipe: knife skills and other techniques, coffee by weight, the ratios behind the classics, blends and sauces, and what goes with what. By Kyle Pace."
   current="home"
 >
-  <script is:inline>
-    // Old links to the pairings tool (cooking.kylepace.net/#miso) now land here.
-    // A hash that names no section on this page is an ingredient: send it on to the pairings.
-    (function () {
-      var h = location.hash.slice(1);
-      if (h && !document.getElementById(h) && /^[a-z0-9-]+$/.test(h) && !/^(techniques|coffee|ratios|blends|pairings)$/.test(h)) {
-        location.replace('/pairings/#' + h);
-      }
-    })();
-  </script>
   <div class="page home index" data-index="home">
     <h1 class="title">Cooking reference</h1>
     <p class="home-lead">How to cook well without a recipe: techniques to practice, coffee by weight, the ratios behind the classics, blends and sauces to make, and what goes with what.</p>
