@@ -7,7 +7,7 @@ import Resources from './Resources.astro';
 import { ratios, type Ratio } from '../data/foundations';
 import { UNITS, toBase, fraction } from '../lib/amounts';
 import { perText, said, work, type Calc } from '../lib/ratio';
-import { pairable } from '../lib/pairable';
+import { onFindish } from '../lib/findish';
 import '../styles/foundation.css';
 
 interface Props { r: Ratio }
@@ -168,7 +168,7 @@ const percent = r.show === 'percent';
       </ul>
     </section>
 
-    <Further foundation={r.slug} ingredients={pairable([...r.parts.map((p) => p.ingredient), ...r.extras.map((e) => e.ingredient)])} findish={r.findish} reading={r.reading} />
+    <Further foundation={r.slug} ingredients={onFindish([...r.parts.map((p) => p.ingredient), ...r.extras.map((e) => e.ingredient)])} findish={r.findish} reading={r.reading} />
   </div>
 </article>
 

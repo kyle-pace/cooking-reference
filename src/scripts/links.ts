@@ -1,4 +1,4 @@
-// Events for the links out of a page: to the pairings, to Findish, to World cuisine, and to
+// Events for the links out of a page: to an ingredient's pairings on finDish, to finDish's search, to World cuisine, and to
 // the outside resources under "Learn it from". Each carries the page's slug and kind, and
 // never anything typed.
 import { track } from '../lib/track';
@@ -16,7 +16,7 @@ document.addEventListener('click', (e) => {
     return;
   }
   const to = a.dataset.outLink;
-  if (to === 'pairings') track('Opened Pairings', { foundation, opened_from: kind, ingredient_id: a.hash.slice(1) });
+  if (to === 'pairings') track('Opened Pairings', { foundation, opened_from: kind, ingredient_id: a.pathname.split('/')[2] || '' });
   else if (to === 'findish') track('Opened Findish Link', { foundation, opened_from: kind });
   else if (to === 'world-cuisine') track('Opened World Cuisine', { foundation, opened_from: kind, cuisine: a.textContent?.trim() || '' });
 });

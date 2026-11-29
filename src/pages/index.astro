@@ -4,6 +4,7 @@
 // its entries in columns; one filter narrows all of them (src/scripts/filter.ts).
 import Page from '../components/Page.astro';
 import { cookingRatios, coffeeRatios, blends, guides, BLEND_REGIONS, ratioHref, guideHref } from '../data/foundations';
+import { findishPairs } from '../lib/findish';
 import { figures, said } from '../lib/ratio';
 import { creators } from '../data/creators';
 import '../styles/index.css';
@@ -127,17 +128,17 @@ const starters = [
 
     <section class="shelf" id="pairings" aria-labelledby="pairings-h">
       <div class="shelf-head">
-        <h2 id="pairings-h"><a href="/pairings/">Pairings</a></h2>
-        <p>What an ingredient is cooked with, across thousands of recipes.</p>
+        <h2 id="pairings-h">What goes with what</h2>
+        <p>On finDish: what an ingredient is cooked with, across thousands of recipes.</p>
       </div>
       <div class="pair-start">
         <p>Start with{' '}
           {starters.map((s, i) => (
             <>
-              <a href={`/pairings/#${s.id}`}>{s.name}</a>{i < starters.length - 2 ? ', ' : i === starters.length - 2 ? ' or ' : ', '}
+              <a href={findishPairs(s.id)} data-out-link="pairings">{s.name}</a>{i < starters.length - 2 ? ', ' : i === starters.length - 2 ? ' or ' : ', '}
             </>
           ))}
-          or <a href="/pairings/">look up any ingredient</a>.
+          or <a href="https://findish.now/browse/#ingredients" data-out-link="findish">any ingredient</a>.
         </p>
       </div>
     </section>

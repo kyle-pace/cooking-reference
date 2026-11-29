@@ -4,7 +4,7 @@ import type { Unit, WeightHelp } from '../lib/amounts';
 
 export interface Ingredient {
   name: string;
-  /** KitchenCatalog id, when the catalog has it: links to its pairings. */
+  /** KitchenCatalog id, when the catalog has it: links to its finDish page (what goes with it). */
   id?: string;
 }
 

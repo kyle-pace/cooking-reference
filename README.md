@@ -8,7 +8,7 @@ How to cook well without a recipe, for home cooks, at [cooking.kylepace.net](htt
 - **Ratios**: the proportions behind the classics, from bread dough to vinaigrette, each with a calculator that works by weight or by volume.
 - **Blends and sauces**: spice blends, herb mixes, pastes and sauces from around the world, with amounts, a method and what to use them on.
 - **Learn from**: the cooks, bakers and baristas who teach these things best, by topic, each linking to their own work.
-- **Pairings**: pick an ingredient and see what it's cooked with, drawn from the recipes [Findish](https://findish.now/) indexes.
+- What an ingredient goes well with lives on [finDish](https://findish.now/), on each ingredient's page (moved there 2026-11-29); ratio and blend pages link to it.
 
 It started as a lab in November 2026 at kylepace.dev/cooking-reference/ and became its own site at cooking.kylepace.net on 2026-11-29.
 
@@ -20,8 +20,7 @@ npm run dev      # local site at localhost:4321/
 npm run build    # must pass before pushing
 npm run check    # accessibility, sideways scrolling, JavaScript weight, screenshots
 npm run og       # re-render the share cards from design/og*.html
-npm run pairings # recount the pairings from Findish's index (needs ../recipe-search with its index built)
-npm run benchmark # check the pairings against the Ahn et al. flavor network recipes (CC BY 4.0)
+npm run findish-pages # refresh which ingredients have a finDish page (needs ../recipe-search, built)
 ```
 
 Adding a ratio is an entry in one of the `src/data/ratios-*.ts` files (coffee in `ratios-coffee.ts`), a blend or sauce in one of the `blends-*.ts` files, a technique or coffee skill in `guides-techniques.ts`, a ferment in `guides-fermentation.ts` (check its numbers against a tested source first), and a teacher in `creators.ts`; its page, index line and links are built from that. `src/data/types.ts` says what an entry holds, and the build fails if one is put together wrong.

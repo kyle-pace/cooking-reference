@@ -6,8 +6,7 @@ Cooking reference is its own site at cooking.kylepace.net/ (a lab on kylepace.de
 ## Subject and audience
 
 Kyle's public, shareable cooking reference: how to do things well, not what to cook. Techniques
-(knife work first), coffee and espresso, what goes with what (pairings drawn from the recipes
-Findish searches), the ratios behind the classics, and spice blends, pastes and sauces. For home cooks who already
+(knife work first), coffee and espresso, fermentation, the ratios behind the classics, and spice blends, pastes and sauces. For home cooks who already
 cook a bit and want to understand why things work, so they can improvise.
 
 ## Concept
@@ -21,7 +20,7 @@ The shared look is meant to move into kp-design later, so both sites take it fro
 
 ## The one bold element
 
-Proportion bars. On the pairings list, a bar shows how strong each pairing is. On a ratio
+Proportion bars. (Pairings, which also used them, moved to finDish on 2026-11-29.) On a ratio
 page, one wide bar split into parts ("3 parts oil", "1 part acid") is the biggest thing on the
 page, labeled in text so it never relies on color. Everything else is plain ruled lists.
 
@@ -52,6 +51,8 @@ step 4, the largest type on the site. A ratio of four or more parts ("100 : 65 :
 drops to step 3 so it fits a phone. Numbers use tabular figures.
 
 ## Layout
+
+The sketches below are history from before 2026-11-29; the Pairings page they show has moved to finDish's ingredient pages.
 
 ```
 phone                          wide

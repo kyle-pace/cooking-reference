@@ -2,8 +2,8 @@
 // common knowledge; the wording, choices and structure here are our own. Books that cover the
 // same ground are listed under `reading` as recommendations, never copied.
 //
-// Ingredient ids are KitchenCatalog ids (the same ones Findish and the pairings use), so each
-// one can link to "what goes with it" on the pairings page.
+// Ingredient ids are KitchenCatalog ids (the same ones finDish uses), so each one can link to
+// "what goes with it" on its finDish page.
 //
 // The entries live in ratios-*.ts and blends-*.ts. This file gathers them and refuses to build
 // if one is put together wrong (a link to a page that doesn't exist, a swap table with a
