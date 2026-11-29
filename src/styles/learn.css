@@ -15,7 +15,7 @@
   gap: var(--space-2);
 }
 
-/* Square-cornered toggles like the tabs of a recipe card file; the pressed one is filled beet. */
+/* Square-cornered toggles ; the pressed one is filled ink. */
 .topic-buttons button {
   min-height: 2.75rem;
   padding: var(--space-1) var(--space-3);
@@ -40,7 +40,7 @@
   margin: 0 0 var(--space-12);
   padding: 0;
   list-style: none;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--ink);
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
   column-gap: var(--space-8);

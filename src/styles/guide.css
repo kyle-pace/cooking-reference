@@ -3,8 +3,7 @@
   margin: 0 0 var(--space-4);
 }
 
-/* Gear and cues: ruled rows with a short beet tick, so the side column reads like a checklist
-   on the cupboard door. The tick is decoration; the list says it all in words. */
+/* Gear and cues: plain ruled rows. */
 .ticks {
   margin: 0;
   padding: 0;
@@ -14,18 +13,8 @@
 
 .ticks li {
   position: relative;
-  padding: var(--space-2) 0 var(--space-2) var(--space-5, 1.25rem);
+  padding: var(--space-2) 0;
   border-bottom: 1px solid var(--line);
-}
-
-.ticks li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: calc(var(--space-2) + 0.55em);
-  width: 0.6rem;
-  height: 3px;
-  background: var(--accent);
 }
 
 .steps-list strong {
@@ -77,7 +66,7 @@
   padding: var(--space-2) var(--space-4);
   background: var(--ink);
   color: var(--bg);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--ink);
   border-radius: var(--radius);
   font-weight: 700;
   cursor: pointer;

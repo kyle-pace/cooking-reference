@@ -1,24 +1,29 @@
 /*
-  Cooking reference's own look: a reference chart taped inside a cupboard door. The plan,
-  palette and layout are in design/PLAN.md. LabLayout loads kp-design's lab.css first; this
-  overrides its tokens.
+  Cooking reference's own look: minimal. White and black, gray for secondary text and rules,
+  no accent color. The plan is in design/PLAN.md. LabLayout loads kp-design's lab.css first;
+  this overrides its tokens.
 */
 :root {
-  --bg: light-dark(#f2f5f1, #131917); /* Paper */
-  --bg-raised: light-dark(#ffffff, #1b2320); /* Sheet */
-  --ink: light-dark(#1b2420, #e8eee9);
-  --ink-muted: light-dark(#55625b, #a3b1a9); /* Quiet */
-  --line: light-dark(#c9d3cc, #35423c); /* Rule */
-  --accent: light-dark(#8a1f4f, #ee8db4); /* Beet */
-  --accent-ink: light-dark(#2f6240, #93cfa3); /* Leek */
-  --beet-wash: light-dark(#f3dfe8, #3a2330);
-  --radius: 2px;
-  --radius-sm: 2px;
+  --bg: light-dark(#ffffff, #171717); /* Page */
+  --bg-raised: light-dark(#ffffff, #171717); /* Panels sit on the page, set off by a rule */
+  --ink: light-dark(#1a1a1a, #ececec);
+  --ink-muted: light-dark(#5f5f5f, #a6a6a6); /* Gray: 6.4:1 light, 7.6:1 dark */
+  --line: light-dark(#e0e0e0, #333333); /* Rule */
+  --accent: var(--ink); /* No accent color: the bars and figures are ink */
+  --accent-ink: var(--ink); /* Links are ink, underlined */
+  --beet-wash: light-dark(#ebebeb, #2e2e2e); /* The pale part of a bar */
+  --radius: 0;
+  --radius-sm: 0;
 }
 
 a {
   color: var(--accent-ink);
-  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
@@ -70,7 +75,7 @@ a {
   text-decoration: none;
 }
 
-/* The proportion bar in miniature: the one bold element, as the mark. */
+/* The proportion bar in miniature, as the mark. */
 .mark-bar {
   display: inline-flex;
   gap: 2px;
@@ -115,7 +120,7 @@ a {
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
-  border-bottom: 4px solid transparent;
+  border-bottom: 2px solid transparent;
 }
 
 .cr-nav a:hover {

@@ -1,6 +1,6 @@
-/* The contents page: each section is a shelf, its name in the margin like a chart's row label
-   under a heavy ink rule, its entries in columns. Techniques and Coffee rows carry a summary;
-   Ratios carry their figures in beet; Blends carry their region. */
+/* The contents page: each section is a shelf, its name in the margin under a rule, its entries
+   in columns. Techniques and Coffee rows carry a summary; Ratios carry their figures; Blends
+   carry their region. */
 .home-lead {
   max-width: 44rem;
   margin: 0 0 var(--space-8);
@@ -11,7 +11,7 @@
 .shelf {
   margin-bottom: var(--space-12);
   scroll-margin-top: var(--space-4);
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--ink);
 }
 
 .shelf-head h2 {
@@ -22,9 +22,11 @@
 
 .shelf-head h2 a {
   color: var(--ink);
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.2em;
+  text-decoration: none;
+}
+
+.shelf-head h2 a:hover {
+  text-decoration: underline;
 }
 
 .shelf-head p {
@@ -109,12 +111,11 @@
   }
 }
 
-/* "Start here": a short numbered path for someone new, the steps in beet like a ratio's figures. */
+/* "Start here": a short numbered path for someone new. */
 .start-path {
   margin: 0 0 var(--space-8);
-  padding: var(--space-4);
-  background: var(--bg-raised);
-  border-top: 4px solid var(--accent);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--ink);
 }
 
 .start-path h2 {

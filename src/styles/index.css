@@ -20,7 +20,7 @@
   min-height: 2.75rem;
   padding: var(--space-1) var(--space-2);
   background: var(--bg-raised);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--ink);
   border-radius: var(--radius);
 }
 
@@ -105,7 +105,7 @@
 
   .group > h2 {
     padding-top: var(--space-3);
-    border-top: 2px solid var(--ink);
+    border-top: 1px solid var(--ink);
   }
 
   /* Two columns of rows whose rules line up, because both columns share one grid. */
@@ -113,7 +113,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
     column-gap: var(--space-8);
-    border-top: 2px solid var(--ink);
+    border-top: 1px solid var(--ink);
   }
 
   .entries > li {
