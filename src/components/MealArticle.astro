@@ -1,0 +1,85 @@
+---
+// One meal: how a typical meal is put together in one cuisine. The side column lists the parts
+// at a glance; the reading column says what goes in each and links to the techniques, ratios
+// and blends here that make them, then how it balances, related pages, recipes on Findish and
+// the Wikipedia articles the facts come from.
+import Sources from './Sources.astro';
+import type { Meal } from '../data/types';
+import '../styles/foundation.css';
+import '../styles/guide.css';
+
+interface Props {
+  m: Meal;
+}
+const { m } = Astro.props;
+---
+
+<article class="detail guide meal" data-foundation={m.slug} data-kind="meal" data-region={m.region}>
+  <h1 class="title">{m.name}</h1>
+  <div class="intro">
+    <p class="lead">{m.summary}</p>
+    {m.aliases && m.aliases.length > 0 && <p class="aka">Also called {m.aliases.join(', ')}.</p>}
+    {m.about.map((t) => <p>{t}</p>)}
+  </div>
+
+  <aside class="side" aria-label="At a glance">
+    <section aria-labelledby="glance-h">
+      <h2 id="glance-h">On the table</h2>
+      <ul class="ticks">{m.parts.map((p) => <li>{p.name}</li>)}</ul>
+    </section>
+  </aside>
+
+  <div class="reading">
+    <section aria-labelledby="parts-h">
+      <h2 id="parts-h">The parts</h2>
+      <dl class="mistakes parts">
+        {
+          m.parts.map((p) => (
+            <div>
+              <dt>{p.name}</dt>
+              <dd>
+                {p.what}
+                {p.links && p.links.length > 0 && (
+                  <span class="part-links">
+                    {' '}See {p.links.map((l, i) => (
+                      <>
+                        <a href={l.href}>{l.name}</a>
+                        {i < p.links!.length - 2 ? ', ' : i === p.links!.length - 2 ? ' and ' : '.'}
+                      </>
+                    ))}
+                  </span>
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section aria-labelledby="balance-h">
+      <h2 id="balance-h">How it balances</h2>
+      {m.balance.map((t) => <p>{t}</p>)}
+    </section>
+
+    <section aria-labelledby="related-h">
+      <h2 id="related-h">Related</h2>
+      <ul class="ruled">
+        {m.related.map((x) => <li><h3><a href={x.href}>{x.name}</a></h3><p>{x.note}</p></li>)}
+        {
+          m.findish && (
+            <li>
+              <h3><a href={`https://findish.now/cuisine/${m.findish.cuisine}/`} data-out-link="findish">{m.findish.label}</a></h3>
+              <p>Recipes from independent cooks, each linking to the original.</p>
+            </li>
+          )
+        }
+      </ul>
+    </section>
+
+    <Sources sources={m.sources} />
+  </div>
+</article>
+
+<script>
+  import '../scripts/links';
+</script>

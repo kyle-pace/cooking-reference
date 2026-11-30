@@ -3,6 +3,8 @@
 // and the mistakes; the side column holds what you glance at while doing it: the gear and the
 // cues. Then where to learn it from, and related pages.
 import Resources from './Resources.astro';
+import Sources from './Sources.astro';
+import { onFindish, findishPairs } from '../lib/findish';
 import type { Guide } from '../data/types';
 import '../styles/foundation.css';
 import '../styles/guide.css';
@@ -13,13 +15,16 @@ interface Props {
 const { g } = Astro.props;
 // The first video among the resources, offered up top for people who'd rather watch first.
 const watch = g.resources.find((r) => r.kind === 'Video');
+// The ingredients it's most often done with, linked to what goes with them on finDish where it has a page.
+const goes = onFindish(g.ingredients ?? []);
 ---
 
-<article class="detail guide" data-foundation={g.slug} data-kind={g.section === 'techniques' ? 'technique' : g.section}>
+<article class="detail guide" data-foundation={g.slug} data-kind={g.section === 'techniques' ? 'technique' : g.section} data-group={g.group}>
   <h1 class="title">{g.name}</h1>
   <div class="intro">
     <p class="lead">{g.summary}</p>
     <p class="meta"><strong>{g.level}</strong>{g.time && <span>. {g.time}</span>}</p>
+    {g.aliases && g.aliases.length > 0 && <p class="aka">Also called {g.aliases.join(', ')}.</p>}
     {g.about.map((t) => <p>{t}</p>)}
     <div class="do">
       <button type="button" class="cook-button" data-cook-mode hidden aria-pressed="false">Cook mode</button>
@@ -65,7 +70,7 @@ const watch = g.resources.find((r) => r.kind === 'Video');
       {g.why.map((t) => <p>{t}</p>)}
     </section>
 
-    <section aria-labelledby="mistakes-h">
+    {g.mistakes.length > 0 && <section aria-labelledby="mistakes-h">
       <h2 id="mistakes-h">Common mistakes</h2>
       <dl class="mistakes">
         {
@@ -77,9 +82,9 @@ const watch = g.resources.find((r) => r.kind === 'Video');
           ))
         }
       </dl>
-    </section>
+    </section>}
 
-    <Resources resources={g.resources} page={g.slug} />
+    {g.resources.length > 0 && <Resources resources={g.resources} page={g.slug} />}
 
     <section aria-labelledby="related-h">
       <h2 id="related-h">Related</h2>
@@ -93,8 +98,33 @@ const watch = g.resources.find((r) => r.kind === 'Video');
             </li>
           )
         }
+        {
+          goes.length > 0 && (
+            <li>
+              <h3>What goes with them</h3>
+              <p>
+                {goes.map((x, i) => (
+                  <>
+                    <a href={findishPairs(x.id)} data-out-link="pairings">{x.name}</a>
+                    {i < goes.length - 2 ? ', ' : i === goes.length - 2 ? ' or ' : ''}
+                  </>
+                ))}
+              </p>
+            </li>
+          )
+        }
+        {
+          g.reading && g.reading.length > 0 && (
+            <li>
+              <h3>Books on this</h3>
+              <p>{g.reading.map((b, i) => <><cite>{b.title}</cite> by {b.author}{i < g.reading!.length - 1 ? '; ' : '.'}</>)}</p>
+            </li>
+          )
+        }
       </ul>
     </section>
+
+    {g.sources && g.sources.length > 0 && <Sources sources={g.sources} />}
   </div>
 </article>
 

@@ -101,12 +101,33 @@ export interface Resource {
   note: string;
 }
 
-/** The two sections made of guides: how to do something well. */
+/**
+ * Where a page's facts come from. For techniques and meals that's an English Wikipedia article
+ * (CC BY-SA: linked and credited, never copied) and the matching Wikidata item (CC0). The
+ * wording on our pages is our own; facts the cited articles don't support are left out.
+ */
+export interface Source {
+  /** The Wikipedia article's title, as Wikipedia shows it. */
+  title: string;
+  url: string;
+  /** The Wikidata item for the same thing, like "Q784148". */
+  wikidata?: string;
+}
+/** A Wikipedia article and its Wikidata item: wp('Braising', 'Q784148'). */
+export const wp = (title: string, wikidata?: string): Source => ({
+  title,
+  url: `https://en.wikipedia.org/wiki/${encodeURI(title.replace(/ /g, '_'))}`,
+  wikidata,
+});
+
+/** The sections made of guides: how to do something well. */
 export const GUIDE_SECTIONS = [
   { key: 'techniques', name: 'Techniques', path: '/techniques/' },
   { key: 'coffee', name: 'Coffee', path: '/coffee/' },
   { key: 'fermentation', name: 'Fermentation', path: '/fermentation/' },
 ] as const;
+/** How the cooking-method techniques are grouped on the Techniques index, after Knives and Prep. */
+export const METHOD_GROUPS = ['Wet heat', 'Dry heat', 'Frying', 'Sauces and finishing', 'Flavor', 'Dough', 'At the table', 'Pantry'] as const;
 export type GuideSection = (typeof GUIDE_SECTIONS)[number]['key'];
 
 /** A technique or a coffee skill: what it is, the steps, how you know it's right, where to learn more. */
@@ -135,6 +156,41 @@ export interface Guide {
   resources: Resource[];
   related: { name: string; note: string; href: string }[];
   findish?: { label: string; query: string };
+  /** Where the facts come from (see Source). Every cooking-method guide has at least one. */
+  sources?: Source[];
+  /** Other names it goes by ("tadka", "chaunk"), for the filter and the export. */
+  aliases?: string[];
+  /** The ingredients it's most often done with, by KitchenCatalog id where the catalog has one. */
+  ingredients?: Ingredient[];
+  reading?: { title: string; author: string }[];
+}
+
+/** One part of a meal: the rice, the soup, the side dishes. */
+export interface MealPart {
+  name: string;
+  /** What goes in it, in our words. */
+  what: string;
+  /** Pages here that make or explain it. */
+  links?: { name: string; href: string }[];
+}
+
+/** How a typical meal is put together in one cuisine: its parts and how they balance. */
+export interface Meal {
+  kind: 'meal';
+  slug: string;
+  name: string;
+  /** The cuisine or region, as it's listed on the Meals index. */
+  region: string;
+  summary: string;
+  about: string[];
+  parts: MealPart[];
+  /** How the parts balance each other, and how it's eaten. */
+  balance: string[];
+  related: { name: string; note: string; href: string }[];
+  /** Findish's cuisine page for recipes: findish.now/cuisine/<slug>/. */
+  findish?: { label: string; cuisine: string };
+  sources: Source[];
+  aliases?: string[];
 }
 
 export const BLEND_REGIONS = [
@@ -181,5 +237,6 @@ export const B = '/blends/';
 export const T = '/techniques/';
 export const C = '/coffee/';
 export const F = '/fermentation/';
+export const M = '/meals/';
 /** Where a ratio lives: coffee ratios sit in the Coffee section. */
 export const ratioHref = (r: { slug: string; group: string }) => (r.group === 'coffee' ? C : R) + r.slug + '/';

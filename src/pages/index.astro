@@ -3,7 +3,7 @@
 // the index at the back of a cookbook. Each section is a shelf with its name in the margin and
 // its entries in columns; one filter narrows all of them (src/scripts/filter.ts).
 import Page from '../components/Page.astro';
-import { cookingRatios, coffeeRatios, blends, guides, BLEND_REGIONS, ratioHref, guideHref } from '../data/foundations';
+import { cookingRatios, coffeeRatios, blends, guides, meals, BLEND_REGIONS, ratioHref, guideHref, mealHref } from '../data/foundations';
 import { findishPairs } from '../lib/findish';
 import { figures, said } from '../lib/ratio';
 import { creators } from '../data/creators';
@@ -34,11 +34,13 @@ const coffee: Row[] = [
 const fermentation: Row[] = guides
   .filter((g) => g.section === 'fermentation')
   .map((g) => ({ href: guideHref(g), name: g.name, note: g.summary, text: [g.name, g.summary, 'fermentation', g.group].join(' ') }));
+const mealRows: Row[] = meals.map((m) => ({ href: mealHref(m), name: m.name, note: m.summary, text: [m.name, m.summary, m.region, ...(m.aliases ?? [])].join(' ') }));
 const ratioRows: Row[] = cookingRatios.map((r) => ({ href: ratioHref(r), name: r.name, ...fig(r), text: [r.name, r.summary, ...r.parts.map((p) => p.name)].join(' ') }));
 const blendRows: Row[] = blends.map((b) => ({ href: `/blends/${b.slug}/`, name: b.name, note: region(b.region), text: [b.name, b.summary, region(b.region), ...b.amounts.map((a) => a.ingredient.name)].join(' ') }));
 
 const shelves = [
-  { key: 'techniques', name: 'Techniques', href: '/techniques/', blurb: 'How to do the basics well, and who teaches them best.', rows: techniques, kind: 'long' },
+  { key: 'techniques', name: 'Techniques', href: '/techniques/', blurb: 'How to do the basics well, from knife work to braising, stir-frying and tempering spices.', rows: techniques, kind: 'long' },
+  { key: 'meals', name: 'Meals', href: '/meals/', blurb: 'How a typical meal is put together around the world, and what each part is.', rows: mealRows, kind: 'long' },
   { key: 'coffee', name: 'Coffee', href: '/coffee/', blurb: 'Brewing by weight, espresso and milk.', rows: coffee, kind: 'long' },
   { key: 'fermentation', name: 'Fermentation', href: '/fermentation/', blurb: 'Salt, vegetables and time: how ferments work and how to keep them safe.', rows: fermentation, kind: 'long' },
   { key: 'ratios', name: 'Ratios', href: '/ratios/', blurb: 'The proportions behind the classics, with a calculator.', rows: ratioRows, kind: 'short' },

@@ -1,0 +1,31 @@
+---
+// Every meal guide, grouped by region, with the same filter as the other indexes.
+import Page from '../../components/Page.astro';
+import Index from '../../components/Index.astro';
+import { meals, mealHref } from '../../data/foundations';
+import '../../styles/index.css';
+
+const names = [...new Set(meals.map((m) => m.region))];
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+const groups = names.map((name) => ({
+  key: slug(name),
+  name,
+  entries: meals
+    .filter((m) => m.region === name)
+    .map((m) => ({ href: mealHref(m), name: m.name, summary: m.summary, text: [m.name, m.summary, ...(m.aliases ?? []), ...m.parts.map((p) => p.name)].join(' ') })),
+}));
+---
+
+<Page
+  title="Meals"
+  description="How a typical meal is put together around the world, from a Japanese one soup, three dishes to an Indian thali and Italian courses: the parts, what goes in each and how they balance."
+  current="meals"
+  image="/og-meals.png"
+  imageAlt="Meals, from Cooking reference by Kyle Pace: how a typical meal is put together around the world."
+>
+  <div class="page">
+    <h1 class="title">Meals</h1>
+    <p class="section-lead">How a typical meal is put together in each cuisine: the parts, what goes in each, and how they balance, linked to the techniques and sauces that make them.</p>
+    <Index list="meals" label="Find a meal" groups={groups} />
+  </div>
+</Page>

@@ -8,7 +8,7 @@
 // The entries live in ratios-*.ts and blends-*.ts. This file gathers them and refuses to build
 // if one is put together wrong (a link to a page that doesn't exist, a swap table with a
 // missing cell), so a typo fails here and not on the live page.
-import { RATIO_GROUPS, BLEND_REGIONS, GUIDE_SECTIONS, B, T, C, ratioHref, type Ratio, type Blend, type Foundation, type Guide } from './types';
+import { RATIO_GROUPS, BLEND_REGIONS, GUIDE_SECTIONS, METHOD_GROUPS, B, T, C, M, ratioHref, type Ratio, type Blend, type Foundation, type Guide, type Meal } from './types';
 import { doughs } from './ratios-doughs';
 import { sauces } from './ratios-sauces';
 import { pantry } from './ratios-pantry';
@@ -19,19 +19,27 @@ import { west } from './blends-west';
 import { coffee } from './ratios-coffee';
 import { techniques, coffeeGuides } from './guides-techniques';
 import { fermentationGuides } from './guides-fermentation';
+import { methods } from './guides-methods';
+import { methods2 } from './guides-methods-2';
+import { meals as mealList } from './meals';
 
 export * from './types';
 
 const byGroup = <T, K extends string>(items: T[], groups: readonly { key: K }[], key: (item: T) => K) =>
   groups.flatMap((g) => items.filter((item) => key(item) === g.key));
 
+/** The cooking methods, in the order of their groups on the Techniques index. */
+const byMethodGroup = (gs: Guide[]) => METHOD_GROUPS.flatMap((k) => gs.filter((g) => g.group === k));
 /** Every ratio, coffee included. Coffee ratios live in the Coffee section (ratioHref). */
 export const ratios: Ratio[] = byGroup([...doughs, ...sauces, ...pantry, ...sweets, ...coffee], RATIO_GROUPS, (r) => r.group);
 /** The ratios on the Ratios index: everything but coffee. */
 export const cookingRatios = ratios.filter((r) => r.group !== 'coffee');
 export const coffeeRatios = ratios.filter((r) => r.group === 'coffee');
 /** Techniques and coffee guides. Guide pages live at /<section>/<slug>/. */
-export const guides: Guide[] = [...techniques, ...coffeeGuides, ...fermentationGuides];
+export const guides: Guide[] = [...techniques, ...byMethodGroup([...methods, ...methods2]), ...coffeeGuides, ...fermentationGuides];
+/** How a typical meal is put together, one cuisine at a time. Pages at /meals/<slug>/. */
+export const meals: Meal[] = mealList;
+export const mealHref = (m: Pick<Meal, 'slug'>) => M + m.slug + '/';
 export const guideHref = (g: Pick<Guide, 'section' | 'slug'>) => GUIDE_SECTIONS.find((s) => s.key === g.section)!.path + g.slug + '/';
 export const blends: Blend[] = byGroup([...asia, ...middleEastAfrica, ...west], BLEND_REGIONS, (b) => b.region);
 export const foundations: Foundation[] = [...ratios, ...blends];
@@ -39,8 +47,8 @@ export { GUIDE_SECTIONS };
 
 // ---------- Checks, run whenever the site builds ----------
 const problems: string[] = [];
-const pages = new Set([...ratios.map(ratioHref), ...blends.map((b) => B + b.slug + '/'), ...guides.map(guideHref)]);
-if (pages.size !== foundations.length + guides.length) problems.push('two entries share a slug');
+const pages = new Set([...ratios.map(ratioHref), ...blends.map((b) => B + b.slug + '/'), ...guides.map(guideHref), ...meals.map(mealHref)]);
+if (pages.size !== foundations.length + guides.length + meals.length) problems.push('two entries share a slug');
 
 for (const r of ratios) {
   const say = (what: string) => problems.push(`ratio ${r.slug}: ${what}`);
@@ -65,8 +73,20 @@ for (const b of blends) {
 }
 for (const g of guides) {
   const say = (what: string) => problems.push(`guide ${g.slug}: ${what}`);
-  if (!g.steps.length || !g.cues.length || !g.resources.length) say('needs steps, cues and at least one resource');
+  if (!g.steps.length || !g.cues.length) say('needs steps and cues');
+  if (!g.resources.length && !g.sources?.length) say('needs at least one resource or source');
+  for (const s of g.sources ?? []) {
+    if (!s.url.startsWith('https://en.wikipedia.org/wiki/')) say(`source "${s.title}" should be an English Wikipedia article`);
+    if (s.wikidata && !/^Q\d+$/.test(s.wikidata)) say(`source "${s.title}" has a malformed Wikidata id (${s.wikidata})`);
+  }
   for (const x of g.related) if (!pages.has(x.href)) say(`related link to a page that doesn't exist (${x.href})`);
   for (const r of g.resources) if (!/^https:\/\//.test(r.url)) say(`resource "${r.title}" needs a full https link`);
 }
+for (const m of meals) {
+  const say = (what: string) => problems.push(`meal ${m.slug}: ${what}`);
+  if (!m.parts.length || !m.sources.length) say('needs parts and at least one source');
+  for (const x of [...m.related.map((r) => r.href), ...m.parts.flatMap((p) => (p.links ?? []).map((l) => l.href))]) if (!pages.has(x)) say(`link to a page that doesn't exist (${x})`);
+  for (const s of m.sources) if (s.wikidata && !/^Q\d+$/.test(s.wikidata)) say(`source "${s.title}" has a malformed Wikidata id`);
+}
+if (byMethodGroup([...methods, ...methods2]).length !== methods.length + methods2.length) problems.push('a cooking method has a group that is not in METHOD_GROUPS');
 if (problems.length) throw new Error('foundations.ts:\n  ' + problems.join('\n  '));

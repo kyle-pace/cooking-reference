@@ -1,0 +1,15 @@
+---
+// One meal: how a typical meal is put together in one cuisine.
+import Page from '../../components/Page.astro';
+import MealArticle from '../../components/MealArticle.astro';
+import { meals, type Meal } from '../../data/foundations';
+
+export function getStaticPaths() {
+  return meals.map((m) => ({ params: { slug: m.slug }, props: { m } }));
+}
+const { m } = Astro.props as { m: Meal };
+---
+
+<Page title={m.name} description={m.summary} current="meals">
+  <MealArticle m={m} />
+</Page>

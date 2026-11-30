@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Share card for cooking.kylepace.net/meals/ (public/og-meals.png). Render with
+   npm run og (share-card skill). Dark mode of the reference's palette (src/styles/theme.css),
+   with the proportion bars as the one bold element: here, one meal's parts. */
+@font-face{font-family:A;src:url("../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2")}
+@font-face{font-family:A;font-weight:700;src:url("../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff2")}
+:root{--bg:#1d1714;--ink:#f1e6df;--muted:#b8a49b;--rule:#332924;--beet:#f2593c;--wash:#5a2c22}
+html,body{margin:0}
+body{width:1200px;height:630px;background:var(--bg);color:var(--ink);font-family:A;overflow:hidden}
+.card{box-sizing:border-box;width:1200px;height:630px;padding:72px;display:flex;flex-direction:column;justify-content:space-between}
+.site{font-size:30px;color:var(--muted)}
+h1{margin:0;font-size:92px;line-height:1.02;letter-spacing:-0.02em;font-weight:700}
+.sub{margin:22px 0 0;max-width:980px;font-size:34px;line-height:1.3;color:var(--muted)}
+.rows{display:grid;gap:14px;margin-top:8px}
+.row{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:24px;font-size:30px;font-weight:700}
+.bar{height:22px;background:var(--wash)}.bar i{display:block;height:100%;background:var(--beet)}
+</style></head><body>
+<div class="card">
+  <div class="site">cooking.kylepace.net/meals</div>
+  <div>
+    <h1>Meals</h1>
+    <p class="sub">One soup and three dishes, a thali, mezze, Italian courses: how a typical meal is put together around the world.</p>
+  </div>
+  <div class="rows" aria-hidden="true">
+    <div class="row"><span>Rice</span><div class="bar"><i style="width:84%"></i></div></div>
+    <div class="row"><span>Soup</span><div class="bar"><i style="width:46%"></i></div></div>
+  </div>
+</div>
+</body></html>

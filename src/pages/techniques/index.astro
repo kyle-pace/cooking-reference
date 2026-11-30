@@ -13,18 +13,20 @@ const groups = names.map((name) => ({
   name,
   entries: list
     .filter((g) => g.group === name)
-    .map((g) => ({ href: `/techniques/${g.slug}/`, name: g.name, summary: g.summary, text: [g.name, g.summary, ...g.gear].join(' ') })),
+    .map((g) => ({ href: `/techniques/${g.slug}/`, name: g.name, summary: g.summary, text: [g.name, g.summary, ...(g.aliases ?? []), ...g.gear].join(' ') })),
 }));
 ---
 
 <Page
   title="Techniques"
-  description="How to do the basics well, from sharpening a knife to dicing an onion: the steps, how you know it’s right, and the best places to learn each one."
+  description="How to do the basics well, from dicing an onion to braising, searing, stir-frying and tempering spices: the steps, how you know it’s right, and where the facts come from."
+  image="/og-techniques.png"
+  imageAlt="Techniques, from Cooking reference by Kyle Pace: knife work and the cooking methods, step by step."
   current="techniques"
 >
   <div class="page">
     <h1 class="title">Techniques</h1>
-    <p class="section-lead">How to do the basics well. Each one has the steps, how you know it’s right, the usual mistakes, and the best videos and guides to learn it from.</p>
+    <p class="section-lead">How to do the basics well, from knife work to the ways heat, water and fat cook food. Each one has the steps, how you know it’s right, the usual mistakes, and where to learn more.</p>
     <Index list="techniques" label="Find a technique" groups={groups} />
   </div>
 </Page>
