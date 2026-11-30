@@ -7,7 +7,7 @@ import ids from './../data/findish-ingredients.json';
 const known = new Set(ids as string[]);
 
 /** finDish's page for an ingredient, at its "Goes well with" section. */
-export const findishPairs = (id: string) => `https://findish.now/with/${id}/#pairs`;
+export const findishPairs = (id: string) => `https://recipeaha.com/with/${id}/#pairs`;
 
 /** The ingredients that have a finDish page, once each, in the order given. */
 export function onFindish(ingredients: ({ name: string; id?: string } | undefined)[]): { name: string; id: string }[] {

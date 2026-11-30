@@ -187,7 +187,7 @@ export interface Meal {
   /** How the parts balance each other, and how it's eaten. */
   balance: string[];
   related: { name: string; note: string; href: string }[];
-  /** Findish's cuisine page for recipes: findish.now/cuisine/<slug>/. */
+  /** Findish's cuisine page for recipes: recipeaha.com/cuisine/<slug>/. */
   findish?: { label: string; cuisine: string };
   sources: Source[];
   aliases?: string[];

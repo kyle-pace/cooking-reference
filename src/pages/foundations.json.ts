@@ -49,7 +49,7 @@ export const GET: APIRoute = () => {
       ingredients: [],
       related: rel(m.related),
       sources: src(m.sources),
-      ...(m.findish ? { recipes: `https://findish.now/cuisine/${m.findish.cuisine}/` } : {}),
+      ...(m.findish ? { recipes: `https://recipeaha.com/cuisine/${m.findish.cuisine}/` } : {}),
       url: abs(mealHref(m)),
     })),
     ...ratios.map((r) => ({

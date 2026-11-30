@@ -1,5 +1,5 @@
 // Writes src/data/findish-ingredients.json: the ingredient ids that have a page on finDish
-// (findish.now/with/<id>/, where "Goes well with" lives since pairings moved there on
+// (recipeaha.com/with/<id>/, where "Goes well with" lives since pairings moved there on
 // 2026-11-29). Ratio and blend pages link an ingredient there only when it's on this list,
 // so no link leads to a missing page.
 //
