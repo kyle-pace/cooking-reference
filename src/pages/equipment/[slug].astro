@@ -1,0 +1,28 @@
+---
+// One piece of equipment: what to look for, what to skip, and where to learn more.
+import Page from '../../components/Page.astro';
+import GearArticle from '../../components/GearArticle.astro';
+import { equipment, type Gear } from '../../data/equipment';
+import { guides, guideHref } from '../../data/foundations';
+
+// A related link must point at a page that exists.
+const pages = new Set(guides.map(guideHref));
+for (const g of equipment) {
+  for (const r of g.related) if (!pages.has(r.href)) throw new Error(`Equipment "${g.slug}": related link ${r.href} isn't a page.`);
+}
+
+export function getStaticPaths() {
+  return equipment.map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+const { g } = Astro.props as { g: Gear };
+---
+
+<Page
+  title={g.name}
+  description={g.summary}
+  image="/og-equipment.png"
+  imageAlt="Equipment, from Cooking reference by Kyle Pace: the gear worth buying and what to look for."
+  current="equipment"
+>
+  <GearArticle g={g} />
+</Page>

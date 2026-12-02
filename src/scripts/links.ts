@@ -5,13 +5,14 @@ import { track } from '../lib/track';
 
 const page = document.querySelector<HTMLElement>('[data-foundation]');
 const foundation = page?.dataset.foundation || '';
-// ratio, blend, technique, coffee, fermentation, meal or learn
+// ratio, blend, technique, coffee, fermentation, meal, equipment or learn
 const kind = page?.dataset.kind || (location.pathname.startsWith('/learn/') ? 'learn' : location.pathname.includes('/blends/') ? 'blend' : 'ratio');
 
-// Seeing a technique or a meal page counts once per visit; page views alone can't say which
-// technique group or region was read.
+// Seeing a technique, meal or equipment page counts once per visit; page views alone can't say which
+// technique group, region or piece of gear was read.
 if (kind === 'technique' && page?.dataset.group) track('Viewed Technique', { foundation, technique_group: page.dataset.group });
 if (kind === 'meal') track('Viewed Meal', { foundation, region: page?.dataset.region || '' });
+if (kind === 'equipment') track('Viewed Equipment', { foundation, equipment_group: page?.dataset.group || '' });
 
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-out-link], a[data-resource], a[data-source]');

@@ -1,0 +1,90 @@
+---
+// One piece of equipment. The reading column has what it is, what to look for, what to skip and
+// how to look after it; the side column has the short version, for glancing at while you shop.
+// Then where to learn it from (the pick first), related pages and sources. Shares the detail
+// layout (foundation.css) and the guide styles (guide.css) with the technique pages.
+import Resources from './Resources.astro';
+import Sources from './Sources.astro';
+import type { Gear } from '../data/equipment';
+import '../styles/foundation.css';
+import '../styles/guide.css';
+
+interface Props {
+  g: Gear;
+}
+const { g } = Astro.props;
+const watch = g.resources.find((r) => r.kind === 'Video');
+---
+
+<article class="detail guide gear" data-foundation={g.slug} data-kind="equipment" data-group={g.group}>
+  <h1 class="title">{g.name}</h1>
+  <div class="intro">
+    <p class="lead">{g.summary}</p>
+    {g.about.map((t) => <p>{t}</p>)}
+    {
+      watch && (
+        <div class="do">
+          <p class="watch">
+            Rather watch? <a href={watch.url} data-resource="video" rel="noopener">{watch.title}</a>, by {watch.by}
+          </p>
+        </div>
+      )
+    }
+  </div>
+
+  <aside class="side" aria-label="At a glance">
+    <section aria-labelledby="short-h">
+      <h2 id="short-h">The short version</h2>
+      <ul class="ticks">{g.short.map((x) => <li>{x}</li>)}</ul>
+    </section>
+  </aside>
+
+  <div class="reading">
+    <section aria-labelledby="look-h">
+      <h2 id="look-h">What to look for</h2>
+      <ol class="method look-for">{g.lookFor.map((s) => <li><strong>{s.lead}</strong> {s.text}</li>)}</ol>
+    </section>
+
+    {
+      g.skip.length > 0 && (
+        <section aria-labelledby="skip-h">
+          <h2 id="skip-h">What to skip</h2>
+          <dl class="mistakes">
+            {g.skip.map((m) => (
+              <div>
+                <dt>{m.what}</dt>
+                <dd>{m.why}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
+
+    {
+      g.care && g.care.length > 0 && (
+        <section aria-labelledby="care-h">
+          <h2 id="care-h">Looking after it</h2>
+          {g.care.map((t) => <p>{t}</p>)}
+        </section>
+      )
+    }
+
+    <Resources resources={g.resources} page={g.slug} />
+
+    {
+      g.related.length > 0 && (
+        <section aria-labelledby="related-h">
+          <h2 id="related-h">What to cook with it</h2>
+          <ul class="ruled">{g.related.map((x) => <li><h3><a href={x.href}>{x.name}</a></h3><p>{x.note}</p></li>)}</ul>
+        </section>
+      )
+    }
+
+    {g.sources && g.sources.length > 0 && <Sources sources={g.sources} />}
+  </div>
+</article>
+
+<script>
+  import '../scripts/links';
+</script>

@@ -7,6 +7,7 @@ import { cookingRatios, coffeeRatios, blends, guides, meals, BLEND_REGIONS, rati
 import { findishPairs } from '../lib/findish';
 import { figures, said } from '../lib/ratio';
 import { creators } from '../data/creators';
+import { equipment, gearHref } from '../data/equipment';
 import '../styles/index.css';
 import '../styles/home.css';
 
@@ -36,6 +37,7 @@ const fermentation: Row[] = guides
   .map((g) => ({ href: guideHref(g), name: g.name, note: g.summary, text: [g.name, g.summary, 'fermentation', g.group].join(' ') }));
 const mealRows: Row[] = meals.map((m) => ({ href: mealHref(m), name: m.name, note: m.summary, text: [m.name, m.summary, m.region, ...(m.aliases ?? [])].join(' ') }));
 const ratioRows: Row[] = cookingRatios.map((r) => ({ href: ratioHref(r), name: r.name, ...fig(r), text: [r.name, r.summary, ...r.parts.map((p) => p.name)].join(' ') }));
+const gearRows: Row[] = equipment.map((g) => ({ href: gearHref(g), name: g.name, note: g.summary, text: [g.name, g.summary, g.group, ...(g.aliases ?? [])].join(' ') }));
 const blendRows: Row[] = blends.map((b) => ({ href: `/blends/${b.slug}/`, name: b.name, note: region(b.region), text: [b.name, b.summary, region(b.region), ...b.amounts.map((a) => a.ingredient.name)].join(' ') }));
 
 const shelves = [
@@ -45,6 +47,7 @@ const shelves = [
   { key: 'fermentation', name: 'Fermentation', href: '/fermentation/', blurb: 'Salt, vegetables and time: how ferments work and how to keep them safe.', rows: fermentation, kind: 'long' },
   { key: 'ratios', name: 'Ratios', href: '/ratios/', blurb: 'The proportions behind the classics, with a calculator.', rows: ratioRows, kind: 'short' },
   { key: 'blends', name: 'Blends and sauces', href: '/blends/', blurb: 'Spice blends, pastes and sauces from around the world.', rows: blendRows, kind: 'short' },
+  { key: 'equipment', name: 'Equipment', href: '/equipment/', blurb: 'The gear worth buying, and what to look for when you do.', rows: gearRows, kind: 'long' },
 ];
 // Who and what this site is, for search engines. The Person @id is shared with kylepace.net
 // and kylepace.dev, so all three read as one person's sites.
