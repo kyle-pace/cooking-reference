@@ -1,0 +1,50 @@
+---
+// Courses I recommend: the structured courses in src/data/courses.ts, part of Learn from. Kyle
+// picks every course on this page; see the note in courses.ts. Clicks out are counted by
+// links.ts as "Opened Resource" with resource_kind "course".
+import Page from '../../components/Page.astro';
+import { courses } from '../../data/courses';
+import '../../styles/learn.css';
+
+const checked = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Page
+  title="Courses I recommend: cooking courses for home cooks"
+  description="Structured cooking courses worth paying for, picked by Kyle Pace: what each teaches, how it works and who runs it, starting with Rouxbe."
+  current="learn"
+  image="/og-courses.png"
+  imageAlt="Courses I recommend, from Cooking reference by Kyle Pace: cooking courses for home cooks."
+>
+  <div class="page learn courses-page">
+    <h1 class="title">Courses I recommend</h1>
+    <p class="section-lead">
+      Most of what’s in <a href="/learn/">Learn from</a> is free. These are the courses worth paying for, when you want the basics in order and someone checking your work. Where I’ve taken one myself, it says so.
+    </p>
+
+    <ol class="courses">
+      {
+        courses.map((c) => (
+          <li id={c.id}>
+            <h2>
+              <a href={c.url} data-resource="course" rel="noopener">{c.name}</a>
+            </h2>
+            <p class="who">
+              {c.by}.
+              {c.taken && <strong class="taken"> I took this one.</strong>}
+              {c.local && <strong class="local"> In Seattle.</strong>}
+            </p>
+            <p>{c.teaches}</p>
+            <p class="why">{c.why}</p>
+            <p class="format">{c.format} Checked {checked(c.checked)}.</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Page>
+
+<script>
+  import '../../scripts/links';
+</script>

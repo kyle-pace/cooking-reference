@@ -8,7 +8,7 @@ How to cook well without a recipe, for home cooks, at [cooking.kylepace.net](htt
 - **Fermentation**: how vegetable ferments work and how to keep them safe, starting with sauerkraut. Salt amounts and safety signs are checked against tested sources, which each page links.
 - **Ratios**: the proportions behind the classics, from bread dough to vinaigrette, each with a calculator that works by weight or by volume.
 - **Blends and sauces**: spice blends, herb mixes, pastes and sauces from around the world, with amounts, a method and what to use them on.
-- **Learn from**: the cooks, bakers and baristas who teach these things best, by topic, each linking to their own work.
+- **Learn from**: the cooks, bakers and baristas who teach these things best, by topic, each linking to their own work, and **Courses I recommend** (`/learn/courses/`): the structured courses Kyle picks, starting with Rouxbe.
 - What an ingredient goes well with lives on [finDish](https://findish.now/), on each ingredient's page (moved there 2026-11-29); ratio and blend pages link to it.
 
 It started as a lab in November 2026 at kylepace.dev/cooking-reference/ and became its own site at cooking.kylepace.net on 2026-11-29.
@@ -24,7 +24,7 @@ npm run og       # re-render the share cards from design/og*.html
 npm run findish-pages # refresh which ingredients have a finDish page (needs ../recipe-search, built)
 ```
 
-Adding a ratio is an entry in one of the `src/data/ratios-*.ts` files (coffee in `ratios-coffee.ts`), a blend or sauce in one of the `blends-*.ts` files, a knife or prep technique or coffee skill in `guides-techniques.ts`, a cooking method in `guides-methods.ts` or `guides-methods-2.ts` (facts from Wikipedia, cited in `sources`), a meal in `meals.ts`, a ferment in `guides-fermentation.ts` (check its numbers against a tested source first), and a teacher in `creators.ts`; its page, index line and links are built from that. `src/data/types.ts` says what an entry holds, and the build fails if one is put together wrong.
+Adding a ratio is an entry in one of the `src/data/ratios-*.ts` files (coffee in `ratios-coffee.ts`), a blend or sauce in one of the `blends-*.ts` files, a knife or prep technique or coffee skill in `guides-techniques.ts`, a cooking method in `guides-methods.ts` or `guides-methods-2.ts` (facts from Wikipedia, cited in `sources`), a meal in `meals.ts`, a ferment in `guides-fermentation.ts` (check its numbers against a tested source first), a teacher in `creators.ts`, and a course in `courses.ts` (only ones Kyle picks); its page, index line and links are built from that. `src/data/types.ts` says what an entry holds, and the build fails if one is put together wrong.
 
 ## foundations.json
 
