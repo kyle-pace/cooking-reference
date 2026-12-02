@@ -162,6 +162,16 @@ phone                          wide
 - Resource links are ruled rows with the creator's name in plain text, not cards with icons;
   the kind (video, article, class) is a word in the row, not a colored badge.
 
+## Equipment (2026-12-02)
+
+Kyle asked for equipment recommendations, starting with The Woks of Life's wok-buying video. An
+equipment page uses the guide page's shape, so nothing new to learn: the summary and "Rather
+watch?" up top, "The short version" in the sticky side column (what to buy, in a few words
+each, for glancing at while shopping), then what to look for as a numbered list with bold
+leads, what to skip in the mistakes style (problem, then why), looking after it, "Learn it
+from" with the pick first, what to cook with it, and Sources. No cards, no product photos, no
+shop buttons. The share card's one bold element is the wok's profile drawn as a tomato curve.
+
 ## The home-cook pass (2026-11-29, afternoon)
 
 Kyle asked for a pass outside the earlier constraints, for the home cook, with more trusted creators.

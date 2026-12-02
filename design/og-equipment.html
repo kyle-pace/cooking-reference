@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Share card for cooking.kylepace.net/equipment/ and each equipment page (public/og-equipment.png).
+   Render with npm run og (share-card skill). Dark mode of the reference's palette
+   (src/styles/theme.css): the wok's profile in tomato is the one bold element. */
+@font-face{font-family:A;src:url("../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2")}
+@font-face{font-family:A;font-weight:700;src:url("../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff2")}
+:root{--bg:#1d1714;--ink:#f1e6df;--muted:#b8a49b;--rule:#332924;--tomato:#f2593c;--wash:#5a2c22}
+html,body{margin:0}
+body{width:1200px;height:630px;background:var(--bg);color:var(--ink);font-family:A;overflow:hidden}
+.card{box-sizing:border-box;width:1200px;height:630px;padding:72px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.site{font-size:30px;color:var(--muted)}
+h1{margin:0;font-size:92px;line-height:1.02;letter-spacing:-0.02em;font-weight:700}
+.sub{margin:22px 0 0;max-width:640px;font-size:34px;line-height:1.3;color:var(--muted)}
+svg{position:absolute;right:72px;bottom:96px}
+</style></head><body>
+<div class="card">
+  <div class="site">cooking.kylepace.net/equipment</div>
+  <div>
+    <h1>Equipment</h1>
+    <p class="sub">The gear worth buying, and what to look for when you do. Starting with the wok.</p>
+  </div>
+  <div></div>
+  <svg width="400" height="190" viewBox="0 0 400 190" aria-hidden="true">
+    <path d="M30 40 Q200 230 370 40" fill="none" stroke="var(--tomato)" stroke-width="16" stroke-linecap="round"/>
+    <line x1="20" y1="40" x2="380" y2="40" stroke="var(--wash)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M370 40 L 396 28" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+  </svg>
+</div>
+</body></html>

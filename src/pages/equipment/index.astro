@@ -1,0 +1,31 @@
+---
+// Every piece of equipment Kyle recommends, grouped (Pans...), with the same filter as the other
+// indexes. Only gear he has picked is listed (src/data/equipment.ts).
+import Page from '../../components/Page.astro';
+import Index from '../../components/Index.astro';
+import { equipment, EQUIPMENT_GROUPS, gearHref } from '../../data/equipment';
+import '../../styles/index.css';
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+const groups = EQUIPMENT_GROUPS.map((name) => ({
+  key: slug(name),
+  name,
+  entries: equipment
+    .filter((g) => g.group === name)
+    .map((g) => ({ href: gearHref(g), name: g.name, summary: g.summary, text: [g.name, g.summary, ...(g.aliases ?? []), ...g.short].join(' ') })),
+})).filter((g) => g.entries.length > 0);
+---
+
+<Page
+  title="Equipment"
+  description="The kitchen gear worth buying and what to look for when you do, starting with the wok: material, size, shape, handles and lids, with the best guides to learn from."
+  image="/og-equipment.png"
+  imageAlt="Equipment, from Cooking reference by Kyle Pace: the gear worth buying and what to look for."
+  current="equipment"
+>
+  <div class="page">
+    <h1 class="title">Equipment</h1>
+    <p class="section-lead">The gear worth buying, and what to look for when you do. Each piece has the choices that matter, what to skip, and the best guide to watch before you shop.</p>
+    <Index list="equipment" label="Find a piece of equipment" groups={groups} />
+  </div>
+</Page>
