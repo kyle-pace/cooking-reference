@@ -10,7 +10,9 @@ How to cook well without a recipe, for home cooks, at [cooking.kylepace.net](htt
 - **Blends and sauces**: spice blends, herb mixes, pastes and sauces from around the world, with amounts, a method and what to use them on.
 - **Equipment**: the gear Kyle recommends and what to look for when you buy it, starting with the wok (material, size, bottom, build, thickness, handles, lid, spatula), each with the best guide to watch first. Only gear he picks is listed; no shop links.
 - **Learn from**: the cooks, bakers and baristas who teach these things best, by topic, each linking to their own work, and **Courses I recommend** (`/learn/courses/`): the structured courses Kyle picks, starting with Rouxbe.
-- What an ingredient goes well with lives on [finDish](https://findish.now/), on each ingredient's page (moved there 2026-11-29); ratio and blend pages link to it.
+- What an ingredient goes well with lives on [Recipe Aha (finDish)](https://recipeaha.com/), on each ingredient's page (moved there 2026-11-29); ratio and blend pages link to it.
+
+- **For AI assistants**: an MCP server at `https://cooking.kylepace.net/mcp` answers from the same entries (see "The MCP server" below), with an Add to Claude button on the [About page](https://cooking.kylepace.net/about/#assistants).
 
 It started as a lab in November 2026 at kylepace.dev/cooking-reference/ and became its own site at cooking.kylepace.net on 2026-11-29.
 
@@ -22,10 +24,39 @@ npm run dev      # local site at localhost:4321/
 npm run build    # must pass before pushing
 npm run check    # accessibility, sideways scrolling, JavaScript weight, screenshots
 npm run og       # re-render the share cards from design/og*.html
+npm test         # the MCP server's answers, against the real data
+npm run preview  # build, then serve the site and /mcp with Wrangler at localhost:8787
+npm run try-mcp  # with preview running: call every MCP tool with the official client
 npm run findish-pages # refresh which ingredients have a finDish page (needs ../recipe-search, built)
 ```
 
 Adding a ratio is an entry in one of the `src/data/ratios-*.ts` files (coffee in `ratios-coffee.ts`), a blend or sauce in one of the `blends-*.ts` files, a knife or prep technique or coffee skill in `guides-techniques.ts`, a cooking method in `guides-methods.ts` or `guides-methods-2.ts` (facts from Wikipedia, cited in `sources`), a meal in `meals.ts`, a ferment in `guides-fermentation.ts` (check its numbers against a tested source first), a teacher in `creators.ts`, a course in `courses.ts` (only ones Kyle picks), and a piece of equipment in `equipment.ts` (only gear Kyle picks); its page, index line and links are built from that. `src/data/types.ts` says what an entry holds, and the build fails if one is put together wrong.
+
+## The MCP server
+
+`https://cooking.kylepace.net/mcp` lets an AI assistant (Claude, ChatGPT, anything that speaks MCP over Streamable HTTP) look things up here. Live since 2026-12-05. Read-only, no sign-in, no analytics, and nothing about the person asking is kept or logged. It follows Kyle's two other servers: Recipe Aha's `src/pages/mcp.ts` and Seattle Grocery Deals' `mcp/`.
+
+| Tool | What it answers |
+| --- | --- |
+| `search` | Everything, by name, other names, ingredients and what it's about. Each result says which tool gives the whole entry. |
+| `list_contents` | Every entry by section, as the contents page lists them. |
+| `get_technique` | A technique, cooking method, coffee skill or ferment: steps, how you know it's right, why it works, common mistakes, the video to watch first and the guides to learn it from. Ferments add `safety`: the tested sources and when to throw a batch out. |
+| `get_ratio` | A ratio, with the calculator's arithmetic: give an amount and unit of one part, plus a strength or named setting for the adjustable part, and every part is worked out. Weight ratios take g, oz, lb; volume ratios ml, tsp, tbsp, cup; the other kind is refused with a reason, since it would need each part's density. Coffee ratios too. |
+| `get_blend` | A blend, paste or sauce: amounts, method, how it varies, make or buy, what to use it for. |
+| `how_a_meal_is_built` | How a typical meal is put together in one cuisine ("japanese", "Korea", "thali"). |
+| `get_equipment` | What to look for in a piece of gear Kyle recommends. |
+| `who_to_learn_from` | The Learn from teachers by topic or Seattle, and the courses Kyle recommends. |
+
+Every answer about an entry has its page `url` and `sources`. Wikipedia sources come with the same licence line the pages show (CC BY-SA 4.0 for Wikipedia, CC0 for Wikidata), and entries without outside sources say so in `sources_note`. "Learn it from" links are credited to who made them. Ferments are passed on word for word and the server's instructions tell the assistant to repeat salt amounts, temperatures and discard signs exactly, naming the tested source. What goes with what isn't here: answers link each ingredient's Recipe Aha page (`goes_with`, only for ingredients that have one, the same rule as the pages) or point to Recipe Aha's ingredient list.
+
+How it fits together:
+
+- `src/mcp/reference.ts`: the answers, as plain functions over `src/data/` (the same entries the pages are built from, so an answer can't drift from its page) and `src/lib/ratio.ts` (the calculator's own arithmetic). No network, no MCP. Tests: `src/mcp/reference.test.mjs` (`npm test`).
+- `src/pages/mcp.ts`: the endpoint (`prerender = false`, the only part of the site that runs on the server). It describes the tools and hands requests to `createMcpHandler` from Cloudflare's Agents SDK (`agents`) with MCP SDK v2 (`@modelcontextprotocol/server`) and `zod`; stateless, a fresh server per request. `nodejs_compat` in `wrangler.jsonc` is for it. A browser opening the address is sent to `/about/#assistants`. Bump `VERSION` there when tools, arguments or answers change.
+- `src/lib/assistants.ts`: the address, the hosts it answers on and the Add to Claude link. If the server moves, change it there.
+- `scripts/try-mcp.mjs`: connects with the official client and checks every tool (`npm run try-mcp -- https://cooking.kylepace.net/mcp` after a deploy).
+
+It's on the same Worker and Custom Domain as the site, so it deploys with `main` and needed no DNS change.
 
 ## foundations.json
 

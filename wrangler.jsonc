@@ -4,6 +4,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cooking-reference",
   "compatibility_date": "2026-11-01",
+  // Node built-ins for the MCP endpoint (src/pages/mcp.ts); its SDK uses them.
+  "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
   // The site, at cooking.kylepace.net since 2026-11-29. (Until then that address was Kyle's
   // private cooking-fundamentals site, now at cook.kylepace.net.) The old kylepace.dev
