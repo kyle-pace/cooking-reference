@@ -3,6 +3,7 @@
 // skill (.agents/skills/about-page/SKILL.md). Numbers come from the data at build time.
 import Page from '../components/Page.astro';
 import { ratios, blends, guides } from '../data/foundations';
+import { ADD_TO_CLAUDE, MCP_ADDRESS } from '../lib/assistants';
 const steps = [
   {
     name: 'Write each guide, ratio and blend',
@@ -25,6 +26,20 @@ const steps = [
       'The calculator on a ratio page, the ticked-off steps, Cook mode and the filters on the lists all run in your browser. Nothing you type is sent anywhere.',
     ],
   },
+  {
+    name: 'Answer AI assistants from the same pages',
+    where: 'Cloudflare, the server this site runs on',
+    body: [
+      'An AI assistant connected to the <a href="#assistants">MCP server</a> asks it for a technique, a ratio or a meal, and gets the same entries these pages are built from, with each page’s link and sources. It only reads; it keeps nothing and isn’t counted in analytics.',
+    ],
+  },
+];
+const asks = [
+  'How do I braise short ribs, and how do I know they’re done?',
+  'I have 600 g of flour. How much butter and water for pie dough?',
+  'How is a Korean meal put together?',
+  'How much salt for 2 liters of brine for pickles?',
+  'Who should I learn knife skills from?',
 ];
 ---
 
@@ -121,12 +136,41 @@ const steps = [
       </p>
     </section>
 
+    <section aria-labelledby="assistants">
+      <h2 id="assistants">Ask your AI assistant</h2>
+      <p>
+        Connect Claude or another AI assistant to Cooking reference and it can look things up here while you cook: a technique’s steps and
+        how you know it’s right, a ratio worked out for what you have, how a meal is built in a cuisine, a blend’s amounts, or who to learn
+        from. It answers from these pages, links each one, and credits the sources they credit.
+      </p>
+      <p class="add"><a class="add-button" href={ADD_TO_CLAUDE} data-add-to-claude>Add to Claude</a></p>
+      <p>
+        That opens Claude with the name and address filled in; nothing is added until you say so there. If it doesn’t open the dialog, in
+        Claude go to Customize, then Connectors, then Add custom connector, and paste the address. Any other assistant that can connect to
+        a remote MCP server (MCP is the common way to give an assistant new tools) takes the same address:
+      </p>
+      <p class="address">
+        <code>{MCP_ADDRESS}</code>
+        <button type="button" class="copy-button" data-copy={MCP_ADDRESS}>Copy address</button>
+        <span role="status" data-copy-status></span>
+      </p>
+      <p>Things to ask:</p>
+      <ul class="asks">
+        {asks.map((a) => <li>{a}</li>)}
+      </ul>
+      <p>
+        It’s free, with no account, and it can only read. It keeps nothing about you or what you ask. What an ingredient goes well with
+        isn’t here: your assistant is pointed to <a href="https://recipeaha.com/">Recipe Aha</a>, which also has{' '}
+        <a href="https://recipeaha.com/assistants/">its own server for recipes</a>.
+      </p>
+    </section>
+
     <section aria-labelledby="privacy-title">
       <h2 id="privacy-title">Privacy</h2>
       <p>
         Analytics works the same as on kylepace.dev, where Kyle keeps the rest of what he builds: anonymous, no cookies, and you can turn it off (<a
           href="https://kylepace.dev/privacy/">privacy</a
-        >). Events say which outside guide you open by its site, never anything you type. The pages don’t load anything from other sites.
+        >). Events say which outside guide you open by its site, never anything you type. The pages don’t load anything from other sites. The MCP server for AI assistants keeps no record of what it’s asked.
       </p>
     </section>
 
@@ -139,3 +183,55 @@ const steps = [
     </section>
   </article>
 </Page>
+
+<script>
+  import '../scripts/assistants';
+</script>
+
+<style>
+  .add {
+    margin-block: var(--space-4);
+  }
+
+  .add-button,
+  .copy-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .add-button {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .copy-button {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .address {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .address code {
+    overflow-wrap: anywhere;
+  }
+
+  .asks {
+    padding-left: 1.25rem;
+  }
+
+  .asks li {
+    margin-block: var(--space-2);
+  }
+</style>

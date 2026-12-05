@@ -11,15 +11,21 @@
     "astro": "astro",
     "check": "node .agents/skills/page-check/check.mjs",
     "og": "node scripts/og.mjs",
-    "findish-pages": "node scripts/findish-pages.mjs ../recipe-search"
+    "findish-pages": "node scripts/findish-pages.mjs ../recipe-search",
+    "try-mcp": "node scripts/try-mcp.mjs",
+    "test": "node --test src/mcp/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.6",
     "@astrojs/sitemap": "^3.7.6",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "agents": "^0.33.0",
     "astro": "^7.4.7",
-    "kp-design": "github:kyle-pace/kp-design#a2ffe1b98771638ffbe3cfd208496e7e104e6d9a"
+    "kp-design": "github:kyle-pace/kp-design#a2ffe1b98771638ffbe3cfd208496e7e104e6d9a",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
     "axe-core": "^4.14.0",
     "playwright": "^1.65.1",
     "wrangler": "^4.158.0"
