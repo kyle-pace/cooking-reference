@@ -29,6 +29,23 @@ if (form) {
   const MAX = 12;
 
   form.hidden = false;
+
+  // "What is this?" opens the one-paragraph note as a native modal dialog (Esc and the button
+  // close it; a click on the dimmed page closes it too).
+  const what = form.querySelector<HTMLButtonElement>('[data-what]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-what-dialog]');
+  if (what && dialog) {
+    what.addEventListener('click', () => {
+      dialog.showModal();
+      track('Opened Home Note', { opened_from: 'home' });
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) dialog.close();
+    });
+  }
   let pool: ReturnType<typeof prepare>[] | null = null;
   let loading: Promise<void> | null = null;
   let timer = 0;
