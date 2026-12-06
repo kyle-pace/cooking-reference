@@ -3,6 +3,7 @@
 // with the same filter as the other indexes. A continent shows the cuisines with something here;
 // the rest fold under a line. A cuisine the reference has something about shows its count
 // in the strong color, so the ones with pages worth reading stand out.
+import { cleanDesc } from '../../data/intros';
 import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
 import { cuisines, cuisinesWithContent, contentOf, cuisineHref } from '../../data/cuisines';
@@ -17,7 +18,7 @@ const row = (c: Cuisine) => {
     href: cuisineHref(c),
     name: c.name,
     // Only a cuisine with something here gets its line of description; the rest are names, so the list stays short.
-    summary: n && c.desc ? c.desc.charAt(0).toUpperCase() + c.desc.slice(1) : '',
+    summary: n ? cleanDesc(c.desc) : '',
     text: [c.name, c.desc ?? '', ...c.region, ...c.parents].join(' '),
   };
 };

@@ -1,0 +1,27 @@
+---
+// The opening of the thing's Wikipedia article (src/data/intros.json, npm run intros), shown as
+// a quotation with its credit and licence. It is Wikipedia's text under CC BY-SA 4.0, kept apart
+// from the reference's own words (Kyle, 2026-12-06: the one-line descriptions were too thin).
+import { introFor } from '../data/intros';
+
+interface Props {
+  title: string;
+  url: string;
+}
+const { title, url } = Astro.props;
+const text = introFor(title);
+---
+
+{
+  text && (
+    <figure class="wiki-intro">
+      <blockquote cite={url}>
+        <p>{text}</p>
+      </blockquote>
+      <figcaption>
+        The opening of Wikipedia’s article <a href={url} data-source="wikipedia" rel="noopener">{title}</a>. Text under{' '}
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">CC BY-SA 4.0</a>.
+      </figcaption>
+    </figure>
+  )
+}

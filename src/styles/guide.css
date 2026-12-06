@@ -198,3 +198,24 @@
 .cuisine .note {
   color: var(--ink-muted);
 }
+
+/* The opening of the Wikipedia article on cuisine and ingredient pages: a quotation, set apart
+   from the reference's own words by a rule on its left and its credit underneath. */
+.wiki-intro {
+  margin: 1.25rem 0 0;
+  max-width: 68ch;
+}
+.wiki-intro blockquote {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--line);
+}
+.wiki-intro blockquote p {
+  margin: 0;
+}
+.wiki-intro figcaption {
+  margin-top: 0.5rem;
+  padding-left: calc(1rem + 3px);
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}

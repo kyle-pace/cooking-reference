@@ -8,6 +8,7 @@
 // on an ingredient's page is gathered here
 // from the entries that name it: blends by their amounts, ratios by their parts and extras,
 // techniques by their `ingredients`. Wikipedia's text is never copied in.
+import { cleanDesc } from './intros';
 import facts from './ingredient-facts.json';
 import { blends, guides, ratios, guideHref, ratioHref } from './foundations';
 import { B, wp, type Blend, type Guide, type Ingredient, type Ratio, type Source } from './types';
@@ -79,7 +80,7 @@ const bySlug = new Map(ingredients.map((p) => [p.id, p]));
 export const ingredientHref = (p: Pick<IngredientPage, 'id'>) => `/ingredients/${p.id}/`;
 export const ingredientById = (id: string) => bySlug.get(id);
 export const ingredientSource = (p: IngredientPage): Source => wp(p.fact.title, p.fact.qid);
-export const ingredientDesc = (p: IngredientPage) => (p.fact.desc ? cap(p.fact.desc) : '');
+export const ingredientDesc = (p: IngredientPage) => cleanDesc(p.fact.desc);
 /** The explorer's page for it on Recipe Aha, and its place on the globe. */
 export const explorerHref = (p: IngredientPage) => (p.fact.explorer ? `https://recipeaha.com/explore/ingredient/${p.fact.explorer}/` : undefined);
 export const globeHref = (p: IngredientPage) => (p.fact.explorer ? `https://recipeaha.com/explore/globe/#ingredient-${p.fact.explorer}` : undefined);
