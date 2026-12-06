@@ -1,0 +1,92 @@
+---
+// One ingredient: where the reference uses it (techniques, ratios, blends and sauces, by what
+// each entry calls it), the cuisines whose dishes on the globe use it, what goes with it on
+// Recipe Aha, and its Wikipedia article. Nothing is written about it that its entries or the
+// globe's data don't already say.
+import Sources from './Sources.astro';
+import { cuisineHref } from '../data/cuisines';
+import { ingredientSources, usedIn, type IngredientPage, type Use } from '../data/ingredients';
+import '../styles/foundation.css';
+import '../styles/guide.css';
+
+interface Props {
+  i: IngredientPage;
+}
+const { i } = Astro.props;
+const lower = i.name.toLowerCase();
+const KINDS: { kind: Use['kind']; heading: string }[] = [
+  { kind: 'technique', heading: 'Techniques' },
+  { kind: 'ratio', heading: 'Ratios' },
+  { kind: 'blend', heading: 'Blends and sauces' },
+];
+const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} or ${xs.at(-1)}` : xs[0]);
+const sources = ingredientSources(i);
+---
+
+<article class="detail guide ingredient" data-foundation={i.id} data-kind="ingredient" data-group={i.aisle}>
+  <h1 class="title">{i.name}</h1>
+  <div class="intro">
+    <p class="lead">{usedIn(i)}</p>
+    {i.calledHere.length > 0 && <p>Called {list(i.calledHere)} in some of them.</p>}
+  </div>
+
+  <aside class="side" aria-label="Elsewhere">
+    <section aria-labelledby="aisle-h">
+      <h2 id="aisle-h">Aisle</h2>
+      <p>{i.aisle}</p>
+    </section>
+    {(i.pairs || i.explore) && (
+      <section aria-labelledby="elsewhere-h">
+        <h2 id="elsewhere-h">On Recipe Aha</h2>
+        <ul class="ticks">
+          {i.pairs && <li><a href={i.pairs} data-out-link="pairings">What goes with {lower}</a></li>}
+          {i.explore && <li><a href={i.explore} data-out-link="ingredient">{i.name} on the globe</a></li>}
+        </ul>
+      </section>
+    )}
+  </aside>
+
+  <div class="reading">
+    {KINDS.map(({ kind, heading }) => {
+      const uses = i.uses.filter((u) => u.kind === kind);
+      return (
+        uses.length > 0 && (
+          <section aria-labelledby={`${kind}-h`}>
+            <h2 id={`${kind}-h`}>{heading}</h2>
+            <ul class="ruled">
+              {uses.map((u) => (
+                <li>
+                  <h3><a href={u.href}>{u.name}</a></h3>
+                  <p>{u.summary}{u.as.toLowerCase() !== lower && <> <span class="as">As {u.as.toLowerCase()}.</span></>}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      );
+    })}
+
+    {i.cuisines.length > 0 && (
+      <section aria-labelledby="cuisines-h">
+        <h2 id="cuisines-h">Cuisines that cook with it</h2>
+        {i.dishes && (
+          <p class="note">
+            On the world cuisine globe, {lower} is in {i.dishes} {i.dishes === 1 ? 'dish' : 'dishes'} from {i.cuisineCount} {i.cuisineCount === 1 ? 'cuisine' : 'cuisines'}. These have the most, counted from the dishes Wikipedia has articles for.
+          </p>
+        )}
+        <ul class="pairs">
+          {i.cuisines.map(({ cuisine, dishes }) => (
+            <li><a href={cuisineHref(cuisine)}>{cuisine.name}</a> <span>{dishes} {dishes === 1 ? 'dish' : 'dishes'}</span></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {sources.length > 0 && <Sources sources={sources} role="what" />}
+    {i.articleOf && <p class="note">The article is about {i.articleOf.toLowerCase()}, and covers {lower} as part of it.</p>}
+  </div>
+</article>
+
+<script>
+  import '../scripts/links';
+</script>

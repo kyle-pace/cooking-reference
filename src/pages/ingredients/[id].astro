@@ -1,0 +1,18 @@
+---
+// One ingredient the reference names in two or more entries (src/data/ingredients.ts).
+import Page from '../../components/Page.astro';
+import IngredientArticle from '../../components/IngredientArticle.astro';
+import { ingredients, usedIn, type IngredientPage } from '../../data/ingredients';
+import { ingredientData } from '../../lib/structured-data';
+
+export function getStaticPaths() {
+  return ingredients.map((i) => ({ params: { id: i.id }, props: { i } }));
+}
+const { i } = Astro.props as { i: IngredientPage };
+const where = i.uses.slice(0, 3).map((u) => u.name);
+const description = `${i.name} in the reference: ${usedIn(i).replace(/^In /, 'in ').replace(/\.$/, '')}, among them ${where.join(', ')}${i.cuisines.length ? ', and the cuisines that cook with it' : ''}.`;
+---
+
+<Page title={i.name} description={description} current="ingredients" image="/og-ingredients.png" imageAlt="Ingredients, from Cooking reference by Kyle Pace: where each ingredient turns up in the reference." structuredData={ingredientData(i)}>
+  <IngredientArticle i={i} />
+</Page>

@@ -1,0 +1,34 @@
+---
+// Every ingredient the reference names in two or more entries, by aisle, with the same filter as
+// the other indexes (src/data/ingredients.ts).
+import Page from '../../components/Page.astro';
+import Index from '../../components/Index.astro';
+import { aisles, ingredientHref, usedIn, MIN_USES } from '../../data/ingredients';
+import '../../styles/index.css';
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+const groups = aisles.map((a) => ({
+  key: slug(a.name),
+  name: a.name,
+  entries: a.items.map((i) => ({
+    href: ingredientHref(i),
+    name: i.name,
+    summary: usedIn(i),
+    text: [i.name, ...i.calledHere, ...i.uses.map((u) => u.name)].join(' '),
+  })),
+}));
+---
+
+<Page
+  title="Ingredients"
+  description="Every ingredient the reference uses more than once, by aisle: the techniques, ratios and blends it turns up in, the cuisines that cook with it and what goes with it."
+  image="/og-ingredients.png"
+  imageAlt="Ingredients, from Cooking reference by Kyle Pace: where each ingredient turns up in the reference."
+  current="ingredients"
+>
+  <div class="page">
+    <h1 class="title">Ingredients</h1>
+    <p class="section-lead">Everything the reference uses in {MIN_USES} or more places, by aisle. Each page gathers the techniques, ratios and blends it turns up in, and the cuisines that cook with it.</p>
+    <Index list="ingredients" label="Find an ingredient" groups={groups} />
+  </div>
+</Page>

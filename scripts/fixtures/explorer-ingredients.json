@@ -1,0 +1,494 @@
+{
+ "ingredient/garlic": {
+  "t": "ingredient",
+  "r": "ingredient/garlic",
+  "n": "Garlic",
+  "c": "#c9b8dd",
+  "crumb": [
+   [
+    "Ingredients",
+    "ingredients"
+   ]
+  ],
+  "sub": "Ingredient in 65 dishes across 51 cuisines",
+  "src": "wikipedia",
+  "actions": [
+   {
+    "kind": "globe",
+    "hash": "ingredient-garlic"
+   },
+   {
+    "kind": "recipes",
+    "id": "garlic",
+    "url": "https://recipeaha.com/?with=garlic",
+    "label": "9,592 recipes with garlic"
+   },
+   {
+    "kind": "shelf",
+    "url": "/world-cuisine/ingredients/#ing-garlic",
+    "label": "Every ingredient"
+   },
+   {
+    "kind": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Garlic"
+   }
+  ],
+  "sections": [
+   {
+    "h": "Where it's cooked with",
+    "count": 51,
+    "groups": [
+     [
+      "Indonesian cuisine",
+      "cuisine/indonesian-cuisine",
+      [
+       [
+        "Arsik",
+        "dish/arsik"
+       ],
+       [
+        "Bubur pedas",
+        "dish/bubur-pedas"
+       ],
+       [
+        "Burgo (food)",
+        "dish/burgo-food"
+       ],
+       [
+        "Empal gentong",
+        "dish/empal-gentong"
+       ],
+       [
+        "Keumamah",
+        "dish/keumamah"
+       ],
+       [
+        "Konro",
+        "dish/konro"
+       ],
+       [
+        "Lawar (food)",
+        "dish/lawar-food"
+       ],
+       [
+        "Lotek (food)",
+        "dish/lotek-food"
+       ],
+       [
+        "Manuk napinadar",
+        "dish/manuk-napinadar"
+       ],
+       [
+        "Mie ayam",
+        "dish/mie-ayam"
+       ],
+       [
+        "Nasi goreng",
+        "dish/nasi-goreng"
+       ],
+       [
+        "Semur (Indonesian stew)",
+        "dish/semur-indonesian-stew"
+       ],
+       [
+        "Siomay",
+        "dish/siomay"
+       ]
+      ]
+     ],
+     [
+      "Georgian cuisine",
+      "cuisine/georgian-cuisine",
+      [
+       [
+        "Ajika",
+        "dish/ajika"
+       ],
+       [
+        "Chakapuli",
+        "dish/chakapuli"
+       ],
+       [
+        "Chashushuli",
+        "dish/chashushuli"
+       ],
+       [
+        "Kharcho",
+        "dish/kharcho"
+       ],
+       [
+        "Kuchmachi",
+        "dish/kuchmachi"
+       ],
+       [
+        "Nigvziani badrijani",
+        "dish/nigvziani-badrijani"
+       ],
+       [
+        "Pkhali",
+        "dish/pkhali"
+       ],
+       [
+        "Shkmeruli",
+        "dish/shkmeruli"
+       ]
+      ]
+     ],
+     [
+      "Bulgarian cuisine",
+      "cuisine/bulgarian-cuisine",
+      [
+       [
+        "İmam bayıldı",
+        "dish/imam-bay-ld"
+       ],
+       [
+        "Kyopolou",
+        "dish/kyopolou"
+       ],
+       [
+        "Lyutenitsa",
+        "dish/lyutenitsa"
+       ],
+       [
+        "Pindjur",
+        "dish/pindjur"
+       ],
+       [
+        "Tarator",
+        "dish/tarator"
+       ]
+      ]
+     ],
+     [
+      "Italian cuisine",
+      "cuisine/italian-cuisine",
+      [
+       [
+        "Agliata",
+        "dish/agliata"
+       ],
+       [
+        "Cioppino",
+        "dish/cioppino"
+       ],
+       [
+        "Marinara sauce",
+        "dish/marinara-sauce"
+       ],
+       [
+        "Spaghetti alla Nerano",
+        "dish/spaghetti-alla-nerano"
+       ]
+      ]
+     ],
+     [
+      "Spanish cuisine",
+      "cuisine/spanish-cuisine",
+      [
+       [
+        "Andrajos",
+        "dish/andrajos"
+       ],
+       [
+        "Gazpacho",
+        "dish/gazpacho"
+       ],
+       [
+        "Patatas a lo pobre",
+        "dish/patatas-a-lo-pobre"
+       ],
+       [
+        "Salmorejo",
+        "dish/salmorejo"
+       ]
+      ]
+     ],
+     [
+      "American cuisine",
+      "cuisine/american-cuisine",
+      [
+       [
+        "Cioppino",
+        "dish/cioppino"
+       ],
+       [
+        "Jibarito",
+        "dish/jibarito"
+       ],
+       [
+        "Ranch dressing",
+        "dish/ranch-dressing"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "h": "Often cooked with",
+    "links": [
+     [
+      "Chili pepper",
+      "ingredient/chili-pepper"
+     ],
+     [
+      "Onion",
+      "ingredient/onion"
+     ],
+     [
+      "Olive oil",
+      "ingredient/olive-oil"
+     ],
+     [
+      "Tomato",
+      "ingredient/tomato"
+     ],
+     [
+      "Ginger",
+      "ingredient/ginger"
+     ],
+     [
+      "Chicken",
+      "ingredient/chicken"
+     ],
+     [
+      "Lemongrass",
+      "ingredient/lemongrass"
+     ],
+     [
+      "Black pepper",
+      "ingredient/black-pepper"
+     ],
+     [
+      "Coriander",
+      "ingredient/coriander"
+     ],
+     [
+      "Galangal",
+      "ingredient/galangal"
+     ],
+     [
+      "Turmeric",
+      "ingredient/turmeric"
+     ],
+     [
+      "Eggplant",
+      "ingredient/eggplant"
+     ],
+     [
+      "Vinegar",
+      "ingredient/vinegar"
+     ],
+     [
+      "Beef",
+      "ingredient/beef"
+     ],
+     [
+      "Candlenut",
+      "ingredient/candlenut"
+     ],
+     [
+      "Sugar",
+      "ingredient/sugar"
+     ]
+    ]
+   }
+  ],
+  "img": {
+   "src": "/world-cuisine/img/3/39/Allium_sativum_Woodwill_1793.jpg",
+   "w": 500,
+   "h": 827,
+   "by": "Unknown author",
+   "lic": "Public domain",
+   "licUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Allium_sativum_Woodwill_1793.jpg"
+  }
+ },
+ "ingredient/fish-sauce": {
+  "t": "ingredient",
+  "r": "ingredient/fish-sauce",
+  "n": "Fish sauce",
+  "c": "#c9b8dd",
+  "crumb": [
+   [
+    "Ingredients",
+    "ingredients"
+   ]
+  ],
+  "sub": "Ingredient in 8 dishes across 5 cuisines",
+  "src": "wikipedia",
+  "actions": [
+   {
+    "kind": "globe",
+    "hash": "ingredient-fish-sauce"
+   },
+   {
+    "kind": "recipes",
+    "id": "fish-sauce",
+    "url": "https://recipeaha.com/?with=fish-sauce",
+    "label": "1,386 recipes with fish sauce"
+   },
+   {
+    "kind": "shelf",
+    "url": "/world-cuisine/ingredients/#ing-fish-sauce",
+    "label": "More from Southeast Asia"
+   },
+   {
+    "kind": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Fish_sauce"
+   }
+  ],
+  "sections": [
+   {
+    "h": "Where it's cooked with",
+    "count": 5,
+    "groups": [
+     [
+      "Thai cuisine",
+      "cuisine/thai-cuisine",
+      [
+       [
+        "Drunken noodles",
+        "dish/drunken-noodles"
+       ],
+       [
+        "Green curry",
+        "dish/green-curry"
+       ],
+       [
+        "Pad thai",
+        "dish/pad-thai"
+       ],
+       [
+        "Rad naa",
+        "dish/rad-naa"
+       ],
+       [
+        "Tom yum",
+        "dish/tom-yum"
+       ]
+      ]
+     ],
+     [
+      "Cambodian Chinese cuisine",
+      "cuisine/cambodian-chinese-cuisine",
+      [
+       [
+        "Lort cha",
+        "dish/lort-cha"
+       ]
+      ]
+     ],
+     [
+      "Cambodian cuisine",
+      "cuisine/cambodian-cuisine",
+      [
+       [
+        "Kampot pepper crab",
+        "dish/kampot-pepper-crab"
+       ]
+      ]
+     ],
+     [
+      "Lao cuisine",
+      "cuisine/lao-cuisine",
+      [
+       [
+        "Drunken noodles",
+        "dish/drunken-noodles"
+       ]
+      ]
+     ],
+     [
+      "Vietnamese cuisine",
+      "cuisine/vietnamese-cuisine",
+      [
+       [
+        "Shaking beef",
+        "dish/shaking-beef"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "h": "Often cooked with",
+    "links": [
+     [
+      "Garlic",
+      "ingredient/garlic"
+     ],
+     [
+      "Chili pepper",
+      "ingredient/chili-pepper"
+     ],
+     [
+      "Soy sauce",
+      "ingredient/soy-sauce"
+     ],
+     [
+      "Tofu",
+      "ingredient/tofu"
+     ],
+     [
+      "Palm sugar",
+      "ingredient/palm-sugar"
+     ],
+     [
+      "Chicken",
+      "ingredient/chicken"
+     ],
+     [
+      "Oyster sauce",
+      "ingredient/oyster-sauce"
+     ],
+     [
+      "Peppercorn",
+      "ingredient/peppercorn"
+     ],
+     [
+      "Shahe fen",
+      "ingredient/shahe-fen"
+     ],
+     [
+      "Shrimp",
+      "ingredient/shrimp"
+     ],
+     [
+      "Kaffir lime",
+      "ingredient/kaffir-lime"
+     ],
+     [
+      "Bean sprouts",
+      "ingredient/bean-sprouts"
+     ],
+     [
+      "Lime (fruit)",
+      "ingredient/lime-fruit"
+     ],
+     [
+      "Beef",
+      "ingredient/beef"
+     ],
+     [
+      "Broth",
+      "ingredient/broth"
+     ],
+     [
+      "Baby corn",
+      "ingredient/baby-corn"
+     ]
+    ]
+   }
+  ],
+  "img": {
+   "src": "/world-cuisine/img/thumb/b/b0/Sauce_de_poisson.jpg/500px-Sauce_de_poisson.jpg",
+   "w": 500,
+   "h": 472,
+   "by": "Assassas77",
+   "lic": "CC BY-SA 4.0",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sauce_de_poisson.jpg"
+  }
+ }
+}

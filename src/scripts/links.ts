@@ -5,7 +5,7 @@ import { track } from '../lib/track';
 
 const page = document.querySelector<HTMLElement>('[data-foundation]');
 const foundation = page?.dataset.foundation || '';
-// ratio, blend, technique, coffee, fermentation, meal, equipment or learn
+// ratio, blend, technique, coffee, fermentation, meal, cuisine, ingredient, equipment or learn
 const kind = page?.dataset.kind || (location.pathname.startsWith('/learn/') ? 'learn' : location.pathname.includes('/blends/') ? 'blend' : 'ratio');
 
 // Seeing a technique, meal or equipment page counts once per visit; page views alone can't say which
@@ -13,6 +13,7 @@ const kind = page?.dataset.kind || (location.pathname.startsWith('/learn/') ? 'l
 if (kind === 'technique' && page?.dataset.group) track('Viewed Technique', { foundation, technique_group: page.dataset.group });
 if (kind === 'meal') track('Viewed Meal', { foundation, region: page?.dataset.region || '' });
 if (kind === 'cuisine') track('Viewed Cuisine', { foundation, region: page?.dataset.region || '' });
+if (kind === 'ingredient') track('Viewed Ingredient', { foundation, aisle: page?.dataset.group || '' });
 if (kind === 'equipment') track('Viewed Equipment', { foundation, equipment_group: page?.dataset.group || '' });
 
 document.addEventListener('click', (e) => {

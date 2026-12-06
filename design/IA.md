@@ -20,7 +20,7 @@ How the reference is arranged, decided with Kyle on 2026-12-06 ("lets do it"), a
 | Blends and sauces | | Unchanged |
 | Equipment | | Unchanged |
 | Learn from | Teachers and courses | Unchanged |
-| Ingredients | New in step 3: a page per ingredient the reference names in two or more entries, with what it is (Wikipedia and Wikidata), the techniques, ratios and blends that use it, and what it goes well with on Recipe Aha | Not started |
+| Ingredients | A page per ingredient the reference names in two or more entries (103), by aisle: the techniques, ratios and blends that use it, the cuisines whose dishes on the globe use it, what it goes well with on Recipe Aha, and its Wikipedia article | Done 2026-12-06. Wikidata items wait for a fetch from the Mac mini or an Action (the explorer has none for ingredients, and Wikidata is blocked from the cloud session). The Obsidian vault's ingredient index was not reachable, so its list and shape are still to compare. Not yet in the home search, `foundations.json` or the MCP server (step 4). |
 
 Section indexes keep their filter box; the home page is the only place that searches everything. The home search box is 60rem wide at most, wider than the reading measure (Kyle, 2026-12-06: 44rem read as too narrow).
 
@@ -34,5 +34,5 @@ Kyle (2026-12-06) thinks the globe probably belongs here in the end, since it is
 
 1. Home and header (done).
 2. Cuisines (done).
-3. Ingredients: Kyle also wants an ingredient index like the one in his Obsidian vault; read it for the list and the shape (the vault is not reachable from a cloud session; see the Confluence page).
+3. Ingredients (done 2026-12-06, see the table): Kyle also wants an ingredient index like the one in his Obsidian vault; read it for the list and the shape (the vault is not reachable from a cloud session; see the Confluence page).
 4. `foundations.json`, the MCP server and Henwood learn the two new kinds (`get_cuisine`, `get_ingredient`).
