@@ -20,7 +20,7 @@ const groups = byLetter(rows, (r) => r.name).map(({ letter, items }) => ({ key: 
 >
   <div class="page">
     <h1 class="title">Dishes</h1>
-    <p class="section-lead">Dishes from the world’s <a href="/cuisines/">cuisines</a>, with where each is from, what goes in it and where to learn to cook it. Type a cuisine to see its dishes.</p>
+    <p class="section-lead">Dishes from the world’s <a href="/cuisines/">cuisines</a>, with where each is from, what goes in it and where to learn to cook it. Type a cuisine to see its dishes. Know them already? Test yourself in <a href="/play/">two daily games</a>.</p>
     <Index list="dishes" label="Find a dish" groups={groups} dense />
   </div>
 </Page>

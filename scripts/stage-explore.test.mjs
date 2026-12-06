@@ -8,7 +8,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, exist
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rewrite, stage, RULES } from './stage-explore.mjs';
+import { rewrite, stage, RULES, LEFT_OUT } from './stage-explore.mjs';
 import { countPages, FILES, DATA } from './sync-explore.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -25,7 +25,7 @@ test('the real copy stages with nothing pointing at its old home or a host not a
   const out = join(mkdtempSync(join(tmpdir(), 'globe-')), 'app');
   const seen = stage(vendor, out);
   for (const [from] of RULES) assert.ok(seen.get(from) > 0, `rule matched nothing: ${from}`);
-  for (const f of FILES) {
+  for (const f of FILES.filter((f) => !LEFT_OUT.includes(f))) {
     const text = readFileSync(join(out, f), 'utf8');
     assert.ok(!text.includes('/world-cuisine/'), `${f} still says /world-cuisine/`);
     assert.ok(!text.includes('covers.openlibrary.org'), `${f} still loads covers from Open Library`);
@@ -36,6 +36,8 @@ test('the real copy stages with nothing pointing at its old home or a host not a
   // The libraries are copied untouched, and the note about where the copy came from stays behind
   assert.ok(existsSync(join(out, 'vendor/globe.gl.min.js')));
   assert.ok(!existsSync(join(out, 'SOURCE.json')));
+  // Dish drop is the reference's own game now (/play/dish-drop/), so the prototype isn't served
+  assert.ok(!existsSync(join(out, 'drop.html')));
 });
 
 test('a copy the rules no longer fit fails out loud', () => {
