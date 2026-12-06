@@ -1,0 +1,24 @@
+---
+// A photo with its credit: who took it, its licence and the file on Wikimedia Commons, as the
+// licences ask. The image comes from Recipe Aha's image route (Kyle's own site, see
+// src/data/images.ts), lazy, sized as stored, and sent without a referrer. If the route no longer
+// has the file, the figure goes away rather than showing a broken image.
+import { photoSrc, type Photo } from '../data/images';
+
+interface Props {
+  photo: Photo;
+  /** What the page is about, for the alt text when the photo has no note of its own. */
+  name: string;
+  class?: string;
+}
+const { photo: p, name, class: cls } = Astro.props;
+const lic = /^cc0/i.test(p.lic) ? 'CC0' : /^(pd|public domain)/i.test(p.lic) ? 'Public domain' : p.lic;
+const alt = `Photo of ${p.of ?? name}`;
+---
+
+<figure class:list={['photo', cls]}>
+  <img src={photoSrc(p)} width={p.w} height={p.h} loading="lazy" decoding="async" referrerpolicy="no-referrer" alt={alt} onerror="this.closest('figure').hidden=true" />
+  <figcaption>
+    {p.of && <>Pictured: {p.of}. </>}Photo: {p.by}, {p.licUrl ? <a href={p.licUrl} rel="license noopener">{lic}</a> : lic}, via <a href={p.page} data-source="commons" rel="noopener">Wikimedia Commons</a>
+  </figcaption>
+</figure>

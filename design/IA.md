@@ -15,7 +15,7 @@ How the reference is arranged, decided with Kyle on 2026-12-06 ("lets do it"), a
 | Tab | Holds | Status |
 | --- | --- | --- |
 | Techniques | Knife work, prep, the cooking methods, **Coffee** and **Fermentation** as the last two groups | Done 2026-12-06. `/coffee/` and `/fermentation/` stay as shorter indexes; their pages keep their paths. |
-| Cuisines | 592 cuisines seeded from the globe's data (Kyle, 2026-12-06: "all sourced"), each with its Wikipedia article and Wikidata item, family, meal guide, techniques, blends, ratio versions, globe and recipe links. The meal guides keep `/meals/` and light this tab. | Done 2026-12-06. Still to write: a paragraph per cuisine in our own words; a cuisine with nothing here is `noindex` until then. |
+| Cuisines | 592 cuisines seeded from the globe's data (Kyle, 2026-12-06: "all sourced"), each with its Wikipedia article and Wikidata item, family, meal guide, techniques, blends, ratio versions, globe and recipe links. The meal guides keep `/meals/` and light this tab. | Done 2026-12-06; photos with credits from the globe's Commons set the same evening (Kyle: "these pages are full without imagery"). Still to write: a paragraph per cuisine in our own words; a cuisine with nothing here is `noindex` until then. |
 | Ratios | The proportions, with the calculator | Unchanged |
 | Blends and sauces | | Unchanged |
 | Equipment | | Unchanged |

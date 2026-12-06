@@ -3,6 +3,8 @@
 import Page from '../../components/Page.astro';
 import Further from '../../components/Further.astro';
 import Sources from '../../components/Sources.astro';
+import Photo from '../../components/Photo.astro';
+import { photoFor } from '../../data/images';
 import { blendData } from '../../lib/structured-data';
 import { blends, type Blend } from '../../data/foundations';
 import { onFindish } from '../../lib/findish';
@@ -13,6 +15,7 @@ export function getStaticPaths() {
 }
 const { b } = Astro.props as { b: Blend };
 // The name as it reads mid-sentence: without its aside, and lower case unless it starts with a place.
+const photo = photoFor(b.sources);
 const plain = b.name.replace(/, .*| \(.*/, '');
 const lower = /^(Chinese|Thai|Sichuan|Chesapeake|Cajun)/.test(plain) ? plain : plain.charAt(0).toLowerCase() + plain.slice(1);
 // The blend itself first, when finDish has a page for it, then what's in it.
@@ -34,6 +37,7 @@ const AMOUNTS_NOTE = { dry: 'Whole spices unless it says ground.', herbs: '', pa
       <h2 id="what-h" class="sr">What it is</h2>
       <p class="summary">{b.summary}</p>
       {b.about.map((t) => <p>{t}</p>)}
+      {photo && <Photo photo={photo} name={b.name} />}
       <p>More about <a href={b.cuisine.href}>{b.cuisine.name} cooking</a>.</p>
     </section>
 

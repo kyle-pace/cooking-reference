@@ -366,3 +366,36 @@
 .resources .res-kind {
   font-weight: 700;
 }
+
+/* ---------- A photo with its credit ----------
+   From Wikimedia Commons by way of Recipe Aha's image route (src/data/images.ts). Full width of
+   its column, never taller than it is wide by much, the credit small and muted under it. */
+.photo {
+  margin: 0 0 var(--space-6);
+  max-width: 32rem;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 24rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--bg-raised, var(--line));
+}
+
+.photo figcaption {
+  margin-top: var(--space-1);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+
+.detail .side .photo {
+  max-width: none;
+}
+
+/* Under a ratio's bar, before the reading starts. */
+.intro-photo {
+  margin-top: var(--space-6);
+}

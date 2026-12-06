@@ -1,0 +1,42 @@
+// Photos for the pages: freely licensed Wikimedia Commons files the world cuisine explorer
+// picked and credited, kept in Recipe Aha's image bucket (recipeaha.com/explore/img/...), so the
+// pages load them from Kyle's own site and never from Wikimedia directly. `npm run images`
+// writes src/data/images.json from the explorer's data (scripts/images.mjs): cuisines by slug,
+// dishes and ingredients by Wikidata id. Every photo carries its author, licence and file page,
+// shown under it by Photo.astro as the licences ask.
+import data from './images.json';
+import type { Source } from './types';
+
+export interface Photo {
+  /** The path under the image route: "thumb/1/11/Rijsttafel.jpg/500px-Rijsttafel.jpg". */
+  path: string;
+  w: number;
+  h: number;
+  /** The author as Commons credits them. */
+  by: string;
+  /** "CC BY-SA 4.0", "CC0", "Public domain". */
+  lic: string;
+  licUrl?: string;
+  /** The file's page on Commons. */
+  page: string;
+  /** What's pictured, when the explorer noted it ("rijsttafel"). */
+  of?: string;
+}
+
+/** Recipe Aha's image route: the explorer's photos, fetched from Wikimedia once and kept. */
+export const IMAGE_HOST = 'https://recipeaha.com/explore/img/';
+export const photoSrc = (p: Photo) => IMAGE_HOST + p.path;
+
+const cuisinePhotos = data.cuisines as Record<string, Photo>;
+const itemPhotos = data.items as Record<string, Photo>;
+
+export const cuisinePhoto = (slug: string): Photo | undefined => cuisinePhotos[slug];
+
+/**
+ * A photo for a ratio or blend: the one for its first source's Wikidata item, so the picture
+ * is of the thing the page is about (pizza on the pizza dough page), never a loosely related one.
+ */
+export const photoFor = (sources?: Source[]): Photo | undefined => {
+  const q = sources?.[0]?.wikidata;
+  return q ? itemPhotos[q] : undefined;
+};

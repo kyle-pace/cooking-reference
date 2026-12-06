@@ -1,8 +1,10 @@
 ---
 // One cuisine: what it is (Wikidata's line, CC0), where it sits among the others, then what the
-// reference holds about it: the meal guide, techniques, blends and sauces, ratio versions, and
+// reference holds about it: a photo from the globe's set when it has one (Photo.astro), the meal guide, techniques, blends and sauces, ratio versions, and
 // where its recipes are. The side column is the family: its region, parents and children.
 import Sources from './Sources.astro';
+import Photo from './Photo.astro';
+import { cuisinePhoto } from '../data/images';
 import { cuisineHref, cuisineById, contentOf, cuisineSource, globeHref, guideHref, mealHref, ratioHref, B, type Cuisine } from '../data/cuisines';
 import '../styles/foundation.css';
 import '../styles/guide.css';
@@ -26,6 +28,7 @@ const KINDS: Record<string, string> = {
 // The region line reads from the continent down, leaving out the cuisine itself.
 const where = c.region.filter((r) => r !== c.id);
 const desc = c.desc ? c.desc.charAt(0).toUpperCase() + c.desc.slice(1) : '';
+const photo = cuisinePhoto(c.slug);
 const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '');
 ---
 
@@ -40,6 +43,7 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
   </div>
 
   <aside class="side" aria-label="Family">
+    {photo && <Photo photo={photo} name={c.name} />}
     {parents.length > 0 && (
       <section aria-labelledby="parents-h">
         <h2 id="parents-h">Part of</h2>
