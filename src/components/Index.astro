@@ -1,24 +1,14 @@
 ---
-import IndexRow from './IndexRow.astro';
 // The index of a section: a filter, links to jump to each group, then every group as a ruled
 // list. Used by the Ratios page and the Blends and sauces page. Without JavaScript the filter
 // stays hidden and the page is a plain grouped list.
-export interface Entry {
-  href: string;
-  name: string;
-  summary: string;
-  /** Shown at the end of the row in the strong color: a ratio's figures. */
-  figure?: string;
-  /** What that figure says, for screen readers. */
-  figureSaid?: string;
-  /** Everything the filter should match: the name, the summary, the ingredients. */
-  text: string;
-}
+import IndexRow, { type Entry } from './IndexRow.astro';
 interface Props {
   /** Which list it is, sent with "Changed List Filter": ratios, blends, techniques or coffee. */
   list: string;
   label: string;
   /** A group with its own index page (Coffee, Fermentation) links its heading there. */
+  /** `more` folds a group's long tail under one line (the regional cuisines); the filter opens it. */
   groups: { key: string; name: string; href?: string; entries: Entry[]; more?: Entry[]; moreLabel?: string }[];
   /** Many short entries (the cuisines): names run in narrow columns, and an entry with no summary takes one line. */
   dense?: boolean;
@@ -45,9 +35,12 @@ const long = groups.length > 4;
     groups.map((g) => (
       <section class="group" aria-labelledby={`${g.key}-h`} id={g.key} data-group>
         <h2 id={`${g.key}-h`}>{g.href ? <a href={g.href}>{g.name}</a> : g.name}</h2>
-        <ul class:list={['ruled entries', { dense }]}>
-          {g.entries.map((e) => <IndexRow e={e} />)}
-        </ul>
+        {g.entries.length > 0 && (
+          // With a folded tail, the leading rows are the ones worth reading: full rows, not dense names.
+          <ul class:list={['ruled entries', { dense: dense && !g.more?.length }]}>
+            {g.entries.map((e) => <IndexRow e={e} />)}
+          </ul>
+        )}
         {g.more && g.more.length > 0 && (
           <details class="more" data-more>
             <summary>{g.moreLabel ?? `${g.more.length} more`}</summary>

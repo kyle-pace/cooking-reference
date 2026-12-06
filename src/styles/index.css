@@ -134,6 +134,12 @@
   .entries > li {
     align-content: start;
   }
+
+  /* The folded tail and the way back sit under the rows, not beside the heading. */
+  .group > .more,
+  .group > .back {
+    grid-column: 2;
+  }
 }
 
 /* A dense index (Cuisines): names in narrow columns; an entry with something here keeps its
@@ -168,8 +174,8 @@
 
 .more > summary {
   cursor: pointer;
-  color: var(--ink-muted);
   padding-block: var(--space-2);
+  color: var(--ink-muted);
 }
 
 .more > summary:hover {
