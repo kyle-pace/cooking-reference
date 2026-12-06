@@ -11,13 +11,14 @@
 }
 
 /* The box reads as a search box from across the room: a raised, bordered field with a
-   magnifier in it and the button on the inside edge, the way Recipe Aha's box is built. */
+   magnifier in it and the button on the inside edge, the way Recipe Aha's box is built. Wider
+   than the reading measure on purpose (Kyle, 2026-12-06: 44rem read as too narrow). */
 .box {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  max-width: 44rem;
-  min-height: 3.5rem;
+  max-width: 60rem;
+  min-height: 4rem;
   padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
   background: var(--bg-raised);
   border: 1.5px solid var(--ink-muted);
@@ -38,7 +39,7 @@
 .box input {
   flex: 1 1 8rem;
   min-width: 0;
-  min-height: 2.75rem;
+  min-height: 3rem;
   padding: 0;
   background: transparent;
   border: 0;
@@ -70,7 +71,7 @@
 
 .box button {
   flex: 0 0 auto;
-  min-height: 2.75rem;
+  min-height: 3rem;
   padding: var(--space-1) var(--space-3);
   background: var(--accent);
   color: var(--bg);

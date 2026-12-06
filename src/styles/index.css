@@ -160,3 +160,27 @@
   margin: 0;
   line-height: 1.6;
 }
+
+/* The folded tail of a group (regional, diaspora and peoples' cuisines): one line to open it. */
+.more {
+  margin-top: var(--space-3);
+}
+
+.more > summary {
+  cursor: pointer;
+  color: var(--ink-muted);
+  padding-block: var(--space-2);
+}
+
+.more > summary:hover {
+  color: var(--ink);
+}
+
+.more > summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.more[open] > summary {
+  margin-bottom: var(--space-2);
+}
