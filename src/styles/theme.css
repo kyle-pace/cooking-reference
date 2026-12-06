@@ -1,19 +1,19 @@
 /*
-  Cooking reference's look: finDish's "Tomato and basil" palette (2026-11-29, Kyle's call to
-  move the two sites toward one shared look). A warm cream page, or a warm charcoal in dark
-  mode, brown-black ink, tomato for links, focus, the current section, ratio figures and bars.
-  Values match kyle-pace/recipe-search src/styles/theme.css, where every pair was checked for
-  AA. Keep them in step until they move into kp-design. The plan is in design/PLAN.md.
+  Cooking reference's look: "Flour and bay" (2026-12-06, after Kyle found the tomato palette and
+  the bar mark hard on the eyes). A soft off-white page, or a near-black in dark mode, neutral
+  ink, and one quiet accent, a deep bay-leaf green, for links, focus, ratio figures and the
+  solid part of a bar. The header and the current section are ink only. Every pair was checked
+  for AA (see design/PLAN.md, "Flour and bay").
 */
 :root {
-  --bg: light-dark(#fbf5ec, #1d1714); /* Cream */
-  --bg-raised: light-dark(#fffdf9, #251e1a); /* Raised */
-  --ink: light-dark(#2a1712, #f1e6df);
-  --ink-muted: light-dark(#6e5249, #b8a49b); /* Muted */
-  --line: light-dark(#efe2d6, #332924); /* Line */
-  --accent: light-dark(#c23b22, #f2593c); /* Tomato: bars, figures, the current section */
-  --accent-ink: light-dark(#b8341c, #f2593c); /* Tomato for links and focus */
-  --beet-wash: light-dark(#f3c9bc, #5a2c22); /* The pale part of a bar (finDish's creator ring) */
+  --bg: light-dark(#f6f3ec, #191b19); /* Flour */
+  --bg-raised: light-dark(#fffefb, #222522); /* Raised */
+  --ink: light-dark(#232420, #ebe8e1); /* Cast iron */
+  --ink-muted: light-dark(#5c5b55, #aeaba3); /* Muted */
+  --line: light-dark(#e2ded5, #2d302d); /* Line */
+  --accent: light-dark(#2f5b44, #9fc5a7); /* Bay: bars, figures */
+  --accent-ink: light-dark(#2a523d, #a9cdb0); /* Bay for links and focus */
+  --beet-wash: light-dark(#d3dfd3, #2d3b31); /* Sage: the pale part of a bar */
   --radius: 0.5rem;
   --radius-sm: 0.25rem;
 }
@@ -53,58 +53,29 @@ a:hover {
   padding-bottom: var(--space-12);
 }
 
-/* The header: mark and wordmark, the five sections, and Kyle's name at the far end. On a phone
-   the sections wrap onto their own line under the wordmark. */
+/* The header: the wordmark, then the sections as plain words in ink, the current one with an
+   ink rule under it. Nothing else: no mark, no name, no link off the site. On a wide screen the
+   sections sit on the same line as the wordmark, pushed to the end; on a phone they wrap onto
+   their own line under it. */
 .cr-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-8);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-8);
   padding-block: var(--space-4) 0;
   margin-bottom: var(--space-8);
   border-bottom: 1px solid var(--line);
 }
 
 .mark {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 2.75rem;
+  display: inline-block;
+  padding-block: var(--space-2);
   color: var(--ink);
   font-weight: 700;
   font-size: var(--step-1);
   letter-spacing: -0.01em;
   text-decoration: none;
-}
-
-/* The proportion bar in miniature, as the mark. */
-.mark-bar {
-  display: inline-flex;
-  gap: 2px;
-  height: 1.1em;
-}
-
-.mark-bar span {
-  display: block;
-  background: var(--beet-wash);
-  border: 1px solid var(--accent);
-}
-
-.mark-bar span:nth-child(1) {
-  width: 0.7em;
-  background: var(--accent);
-}
-
-.mark-bar span:nth-child(2) {
-  width: 0.4em;
-}
-
-.mark-bar span:nth-child(3) {
-  width: 0.15em;
-}
-
-.cr-head nav {
-  flex: 1 1 auto;
 }
 
 .cr-nav {
@@ -119,32 +90,26 @@ a:hover {
 .cr-nav a {
   display: inline-block;
   padding-block: var(--space-3);
-  color: var(--ink);
-  font-weight: 600;
+  color: var(--ink-muted);
+  font-weight: 500;
   text-decoration: none;
   border-bottom: 2px solid transparent;
 }
 
 .cr-nav a:hover {
+  color: var(--ink);
   border-bottom-color: var(--line);
 }
 
 .cr-nav a[aria-current] {
-  border-bottom-color: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--ink);
 }
 
-.by {
-  color: var(--ink-muted);
-  font-size: var(--step--1);
-}
-
-@media (max-width: 47.99rem) {
+@media (max-width: 63.99rem) {
   .cr-head nav {
     flex-basis: 100%;
-    order: 3;
-  }
-  .by {
-    margin-left: auto;
   }
 }
 

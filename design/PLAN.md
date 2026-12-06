@@ -188,3 +188,60 @@ directory pages (Base44, Meetup: a filter row over a list of people).
 - **Guide pages for use at the stove:** level and time up front, a Cook mode button (ink fill,
   ink when on), a "Rather watch?" link, and steps that tick off: big numbers, the whole step
   is the tap target, a ticked step fades to the muted ink (not struck through, so it can still be re-read).
+
+## Flour and bay (2026-12-06): calmer, and its own site
+
+Kyle, looking at the live site: the colors and the little bar logo were hard on the eyes, the
+header shouldn't send people to kylepace.net, and the site should stand more on its own.
+
+References on Mobbin: Julienne's web app (a wordmark, then plain section links in one row, ink
+on near-white, a near-black dark mode, the only color in one small button), Tripadvisor's
+article pages (a quiet second row of section words under the brand, the current one underlined
+in ink), Substack's reader (nothing in the header but the wordmark; the reading carries the
+page). None of the calm reading sites uses a saturated accent, and none in dark mode.
+
+### What changed
+
+- **Palette.** Tomato is gone. The page is a soft off-white ("flour") or a near-black, the ink
+  is a neutral near-black, and the one accent is a deep bay-leaf green, kept for links, focus,
+  the ratio figures and the solid part of a bar. Low chroma in both modes, so nothing glows.
+  finDish keeps its tomato; the two sites no longer share values (Kyle's call wins over the
+  2026-11-29 note above).
+- **Header.** The wordmark in ink, then the sections as plain words. Ink only: the current
+  section is marked by weight and an ink rule, not by color. No mark, and no name or link off
+  the site. On a wide screen the sections sit at the end of the wordmark's line; on a phone they
+  wrap under it. The footer keeps "Made by Kyle Pace" and About, Privacy and Accessibility.
+- **The bars** (still the one bold element) are bay with a sage wash, so a ratio page still
+  reads as a chart, in a color that sits still.
+- **Share cards and favicon** take the same values. The favicon is a new file (favicon-v2.svg)
+  so search engines don't keep showing the old one.
+
+| Name | Light | Dark | Use |
+| --- | --- | --- | --- |
+| Flour (page) | #F6F3EC | #191B19 | Background |
+| Raised | #FFFEFB | #222522 | Inputs |
+| Cast iron (ink) | #232420 | #EBE8E1 | Text, buttons, the current section |
+| Muted | #5C5B55 | #AEABA3 | Secondary text, section links at rest |
+| Bay | #2F5B44 (links #2A523D) | #9FC5A7 (links #A9CDB0) | Links, focus, ratio figures, the solid part of a bar |
+| Sage wash | #D3DFD3 | #2D3B31 | The pale part of a bar |
+| Line | #E2DED5 | #2D302D | Dividers |
+
+Checked: ink on page 14:1 both modes; muted 6.2:1 light, 7.6:1 dark; links 8:1 light, 9.9:1
+dark; bay against sage (the two parts of a bar) 5.7:1 and 6.2:1; white on bay (filled buttons)
+7.8:1.
+
+```
+phone                          wide
++----------------------+       +---------------------------------------------+
+| Cooking reference    |       | Cooking reference    Techniques Meals Coffee|
+| Techniques Meals     |       |              Fermentation Ratios Blends ... |
+| Coffee Fermentation  |       |---------------------------------------------|
+| Ratios Blends ...    |       | Béchamel and roux                           |
+|----------------------|       | 8 : 1 : 1  [====bay=====|sage|sage]         |
++----------------------+       +---------------------------------------------+
+```
+
+### Checked against the generated defaults
+
+- Still no hero, no pills, no cards. The header is two kinds of plain text.
+- One accent, spent on the bars and links; the header has none.
