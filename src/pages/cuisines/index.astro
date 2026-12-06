@@ -1,0 +1,48 @@
+---
+// Every cuisine, grouped by continent (then ways of eating, religious and historical cooking),
+// with the same filter as the other indexes. A cuisine the reference has something about shows
+// its count in the strong color, so the ones with pages worth reading stand out in a long list.
+import Page from '../../components/Page.astro';
+import Index from '../../components/Index.astro';
+import { cuisines, cuisinesWithContent, contentOf, cuisineHref } from '../../data/cuisines';
+import '../../styles/index.css';
+
+const GROUPS = ['Asia', 'Europe', 'Africa', 'The Americas', 'Oceania', 'Ways of eating', 'Religious cooking', 'Historical cooking'];
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+const groups = GROUPS.map((name) => ({
+  key: slug(name),
+  name,
+  entries: cuisines
+    .filter((c) => c.group === name)
+    .map((c) => {
+      const n = contentOf(c).count;
+      return {
+        href: cuisineHref(c),
+        name: c.name,
+        // Only a cuisine with something here gets its line of description; the rest are names, so the list stays short.
+        summary: n && c.desc ? c.desc.charAt(0).toUpperCase() + c.desc.slice(1) : '',
+        ...(n ? { figure: `${n} here`, figureSaid: `${n} ${n === 1 ? 'entry' : 'entries'} in the reference` } : {}),
+        text: [c.name, c.desc ?? '', ...c.region, ...c.parents].join(' '),
+      };
+    }),
+})).filter((g) => g.entries.length > 0);
+const starts = cuisinesWithContent.slice().sort((a, b) => contentOf(b).count - contentOf(a).count).slice(0, 8);
+---
+
+<Page
+  title="Cuisines"
+  description="The world's cuisines, from national kitchens to regional and diaspora cooking, each tied to its Wikipedia article and Wikidata item, with what the reference holds about it: how a meal is built, its techniques, blends and ratios."
+  current="cuisines"
+  image="/og-cuisines.png"
+  imageAlt="Cuisines, from Cooking reference by Kyle Pace: the world's cuisines and what the reference holds about each."
+>
+  <div class="page">
+    <h1 class="title">Cuisines</h1>
+    <p class="section-lead">
+      {cuisines.length} cuisines, each tied to its Wikipedia article and Wikidata item, with what the reference holds about it: how a meal is put together, its techniques, blends and sauces, and ratio versions.
+      Start with {starts.map((c, i) => <><a href={cuisineHref(c)}>{c.name.replace(/ cuisine$/, '')}</a>{i < starts.length - 2 ? ', ' : i === starts.length - 2 ? ' or ' : ''}</>)}.
+      The <a href="/meals/">meal guides</a> are also listed on their own.
+    </p>
+    <Index list="cuisines" label="Find a cuisine" groups={groups} dense />
+  </div>
+</Page>

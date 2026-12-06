@@ -19,8 +19,10 @@ interface Props {
   label: string;
   /** A group with its own index page (Coffee, Fermentation) links its heading there. */
   groups: { key: string; name: string; href?: string; entries: Entry[] }[];
+  /** Many short entries (the cuisines): names run in narrow columns, and an entry with no summary takes one line. */
+  dense?: boolean;
 }
-const { list, label, groups } = Astro.props;
+const { list, label, groups, dense = false } = Astro.props;
 const total = groups.reduce((n, g) => n + g.entries.length, 0);
 // A long index (Techniques has ten groups) gets a way back to the group links after each group,
 // so a phone reader doesn't scroll the whole page to reach the next group.
@@ -42,7 +44,7 @@ const long = groups.length > 4;
     groups.map((g) => (
       <section class="group" aria-labelledby={`${g.key}-h`} id={g.key} data-group>
         <h2 id={`${g.key}-h`}>{g.href ? <a href={g.href}>{g.name}</a> : g.name}</h2>
-        <ul class="ruled entries">
+        <ul class:list={['ruled entries', { dense }]}>
           {g.entries.map((e) => (
             <li data-text={e.text.toLowerCase()}>
               <h3>
@@ -50,7 +52,7 @@ const long = groups.length > 4;
               </h3>
               {e.figure && <span class="figure num" aria-hidden={e.figureSaid ? 'true' : undefined}>{e.figure}</span>}
               {e.figureSaid && <span class="sr">{e.figureSaid}.</span>}
-              <p>{e.summary}</p>
+              {e.summary && <p>{e.summary}</p>}
             </li>
           ))}
         </ul>

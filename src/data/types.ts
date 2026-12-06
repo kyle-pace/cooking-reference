@@ -11,7 +11,7 @@ export interface Ingredient {
 export interface Swap {
   /** Column heading: a style, like "Japanese-style". */
   style: string;
-  /** World cuisine page for that style's cuisine. */
+  /** The cuisine's page here, for that style. */
   cuisine?: { name: string; href: string };
   /** One value per row in the ratio's `swapRows`. */
   values: string[];
@@ -236,9 +236,10 @@ export interface Blend {
 
 export type Foundation = Ratio | Blend;
 
-// World cuisine is the Explore section of Findish now; its old kylepace.dev address forwards.
-export const WC = 'https://kylepace.dev/world-cuisine/cuisine/';
-/** A World cuisine link: wc('French', 'french-cuisine'). */
+// A cuisine's own page here (since 2026-12-06; before that, World cuisine on kylepace.dev). The
+// slug is the explorer's, checked against src/data/cuisines.json at build time (cuisines.ts).
+export const WC = '/cuisines/';
+/** A cuisine link: wc('French', 'french-cuisine'). */
 export const wc = (name: string, slug: string) => ({ name, href: `${WC}${slug}/` });
 export const R = '/ratios/';
 export const B = '/blends/';

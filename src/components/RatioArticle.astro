@@ -149,10 +149,10 @@ const percent = r.show === 'percent';
       {
         cuisines.length > 0 && (
           <p class="cuisines">
-            More about {cuisines.length === 1 ? 'this cuisine' : 'these cuisines'} on World cuisine:{' '}
+            More about {cuisines.length === 1 ? 'this cuisine' : 'these cuisines'}:{' '}
             {cuisines.map((s, i, all) => (
               <>
-                <a href={s.cuisine!.href} data-out-link="world-cuisine">{s.cuisine!.name}</a>{i < all.length - 2 ? ', ' : i === all.length - 2 ? ' and ' : '.'}
+                <a href={s.cuisine!.href}>{s.cuisine!.name}</a>{i < all.length - 2 ? ', ' : i === all.length - 2 ? ' and ' : '.'}
               </>
             ))}
           </p>

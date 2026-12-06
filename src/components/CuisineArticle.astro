@@ -1,0 +1,109 @@
+---
+// One cuisine: what it is (Wikidata's line, CC0), where it sits among the others, then what the
+// reference holds about it: the meal guide, techniques, blends and sauces, ratio versions, and
+// where its recipes are. The side column is the family: its region, parents and children.
+import Sources from './Sources.astro';
+import { cuisineHref, cuisineById, contentOf, cuisineSource, globeHref, guideHref, mealHref, ratioHref, B, type Cuisine } from '../data/cuisines';
+import '../styles/foundation.css';
+import '../styles/guide.css';
+
+interface Props {
+  c: Cuisine;
+}
+const { c } = Astro.props;
+const x = contentOf(c);
+const parents = c.parents.map(cuisineById).filter(Boolean) as Cuisine[];
+const children = c.children.map(cuisineById).filter(Boolean) as Cuisine[];
+const KINDS: Record<string, string> = {
+  national: 'A national cuisine',
+  regional: 'A regional cuisine',
+  peoples: 'The cooking of a people',
+  diaspora: 'A diaspora cuisine',
+  historical: 'A historical cuisine',
+  religious: 'Religious cooking',
+  style: 'A way of eating',
+};
+// The region line reads from the continent down, leaving out the cuisine itself.
+const where = c.region.filter((r) => r !== c.id);
+const desc = c.desc ? c.desc.charAt(0).toUpperCase() + c.desc.slice(1) : '';
+const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '');
+---
+
+<article class="detail guide cuisine" data-foundation={c.slug} data-kind="cuisine" data-region={c.group}>
+  <h1 class="title">{c.name}</h1>
+  <div class="intro">
+    {desc && <p class="lead">{desc}.</p>}
+    <p>
+      {KINDS[c.kind] ?? 'A cuisine'}{where.length > 0 && <>, in {where.join(', ')}</>}.
+      {x.count === 0 && ' The reference has nothing tied to it yet; the links here go to its article, the globe and recipes.'}
+    </p>
+  </div>
+
+  <aside class="side" aria-label="Family">
+    {parents.length > 0 && (
+      <section aria-labelledby="parents-h">
+        <h2 id="parents-h">Part of</h2>
+        <p class="family">{parents.map((p, i) => <><a href={cuisineHref(p)}>{p.name}</a>{i < parents.length - 1 ? ', ' : ''}</>)}</p>
+      </section>
+    )}
+    {children.length > 0 && (
+      <section aria-labelledby="children-h">
+        <h2 id="children-h">Within it</h2>
+        <p class="family">{children.map((p, i) => <><a href={cuisineHref(p)}>{p.name}</a>{i < children.length - 1 ? ', ' : ''}</>)}</p>
+      </section>
+    )}
+    <section aria-labelledby="elsewhere-h">
+      <h2 id="elsewhere-h">Elsewhere</h2>
+      <ul class="ticks">
+        <li><a href={globeHref(c)} data-out-link="globe">On the globe</a></li>
+        {x.recipes && <li><a href={x.recipes} data-out-link="findish">Recipes on Recipe Aha</a></li>}
+      </ul>
+    </section>
+  </aside>
+
+  <div class="reading">
+    {x.meal && (
+      <section aria-labelledby="meal-h">
+        <h2 id="meal-h">How a meal is put together</h2>
+        <p>{x.meal.summary}</p>
+        <p>
+          On the table: {x.meal.parts.map((p) => p.name.toLowerCase()).join(', ')}.{' '}
+          <a href={mealHref(x.meal)}>The whole meal guide</a>.
+        </p>
+      </section>
+    )}
+
+    {x.guides.length > 0 && (
+      <section aria-labelledby="techniques-h">
+        <h2 id="techniques-h">Techniques</h2>
+        <ul class="ruled">
+          {x.guides.map((g) => <li><h3><a href={guideHref(g)}>{g.name}</a></h3><p>{g.summary}</p></li>)}
+        </ul>
+      </section>
+    )}
+
+    {x.blends.length > 0 && (
+      <section aria-labelledby="blends-h">
+        <h2 id="blends-h">Blends and sauces</h2>
+        <ul class="ruled">
+          {x.blends.map((b) => <li><h3><a href={B + b.slug + '/'}>{b.name}</a></h3><p>{b.summary}</p></li>)}
+        </ul>
+      </section>
+    )}
+
+    {x.ratios.length > 0 && (
+      <section aria-labelledby="ratios-h">
+        <h2 id="ratios-h">Ratios with a {plain} version</h2>
+        <ul class="ruled">
+          {x.ratios.map(({ ratio, style }) => <li><h3><a href={ratioHref(ratio)}>{ratio.name}</a></h3><p>{style}: see the swaps on its page.</p></li>)}
+        </ul>
+      </section>
+    )}
+
+    <Sources sources={[cuisineSource(c)]} role="about" />
+  </div>
+</article>
+
+<script>
+  import '../scripts/links';
+</script>
