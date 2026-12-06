@@ -53,6 +53,17 @@
   opacity: 1;
 }
 
+/* On a phone the row is about 20 characters wide beside the button, so the placeholder is
+   short ("Technique, dish or ratio") and the text a step smaller, so it never cuts off. */
+@media (max-width: 30rem) {
+  .box input {
+    font-size: var(--step-0);
+  }
+  .box button {
+    padding-inline: var(--space-2);
+  }
+}
+
 .box input:focus-visible {
   outline: none;
 }
