@@ -2,6 +2,8 @@
 // One blend, paste or sauce: what it is, amounts, method, how it varies, make or buy, and uses.
 import Page from '../../components/Page.astro';
 import Further from '../../components/Further.astro';
+import Sources from '../../components/Sources.astro';
+import { blendData } from '../../lib/structured-data';
 import { blends, type Blend } from '../../data/foundations';
 import { onFindish } from '../../lib/findish';
 import '../../styles/foundation.css';
@@ -23,6 +25,7 @@ const AMOUNTS_NOTE = { dry: 'Whole spices unless it says ground.', herbs: '', pa
   title={`${b.name}: how to make it`}
   description={b.summary}
   current="blends"
+  structuredData={blendData(b)}
 >
   <article class="page foundation" data-foundation={b.slug} data-kind="blend">
     <h1 class="title">{b.name}</h1>
@@ -71,6 +74,8 @@ const AMOUNTS_NOTE = { dry: 'Whole spices unless it says ground.', herbs: '', pa
       <h2 id="uses-h">Ways to use it</h2>
       <ul class="uses">{b.uses.map((t) => <li>{t}</li>)}</ul>
     </section>
+
+    {b.sources && b.sources.length > 0 && <Sources sources={b.sources} role="background" />}
 
     <Further
       foundation={b.slug}

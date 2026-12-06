@@ -3,6 +3,7 @@
 import Page from '../../components/Page.astro';
 import MealArticle from '../../components/MealArticle.astro';
 import { meals, type Meal } from '../../data/foundations';
+import { mealData } from '../../lib/structured-data';
 
 export function getStaticPaths() {
   return meals.map((m) => ({ params: { slug: m.slug }, props: { m } }));
@@ -10,6 +11,6 @@ export function getStaticPaths() {
 const { m } = Astro.props as { m: Meal };
 ---
 
-<Page title={m.name} description={m.summary} current="meals">
+<Page title={m.name} description={m.summary} current="meals" structuredData={mealData(m)}>
   <MealArticle m={m} />
 </Page>

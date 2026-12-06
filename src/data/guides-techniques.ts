@@ -2,7 +2,7 @@
 // kitchen knowledge; the people who teach it best are credited and linked in `resources`,
 // never copied. As Kyle practices a technique in his cooking year, its page here gets his
 // settled version.
-import { T, C, R, type Guide } from './types';
+import { T, C, R, wp, type Guide } from './types';
 
 export const techniques: Guide[] = [
   {
@@ -95,6 +95,7 @@ export const techniques: Guide[] = [
         note: 'In person in Ballard, for anyone in Seattle who wants someone to check their angle.',
       },
     ],
+    sources: [wp('Knife sharpening', 'Q5671453'), wp('Sharpening stone', 'Q507559'), wp('Kitchen knife', 'Q599312')],
     related: [
       { name: 'Honing a knife', note: 'The quick weekly upkeep that makes sharpening rarer.', href: `${T}honing-a-knife/` },
       { name: 'Holding a knife', note: 'The grip that lets a sharp knife do the work.', href: `${T}holding-a-knife/` },
@@ -156,6 +157,7 @@ export const techniques: Guide[] = [
         note: 'Grips, honing and care for the knife you use most, in one place.',
       },
     ],
+    sources: [wp('Honing steel', 'Q520049'), wp('Knife sharpening', 'Q5671453')],
     related: [
       { name: 'Sharpening a knife on a whetstone', note: 'For when honing stops helping.', href: `${T}sharpening-a-knife/` },
     ],
@@ -225,6 +227,7 @@ export const techniques: Guide[] = [
         note: 'Free videos from one of the best teachers of basic technique there has ever been.',
       },
     ],
+    sources: [wp("Chef's knife", 'Q23752'), wp('Kitchen knife', 'Q599312')],
     related: [
       { name: 'Dicing an onion', note: 'The best place to practice both grips.', href: `${T}dicing-an-onion/` },
       { name: 'Sharpening a knife on a whetstone', note: 'The grips only work with a sharp knife.', href: `${T}sharpening-a-knife/` },
@@ -287,6 +290,7 @@ export const techniques: Guide[] = [
         note: 'A test kitchen director’s no-fuss version, including when to skip the horizontal cut.',
       },
     ],
+    sources: [wp('Dicing', 'Q5272569'), wp('Onion', 'Q23485')],
     related: [
       { name: 'Holding a knife', note: 'The grips this cut depends on.', href: `${T}holding-a-knife/` },
       { name: 'Mincing garlic', note: 'The other half of most aromatic bases.', href: `${T}mincing-garlic/` },
@@ -346,6 +350,7 @@ export const techniques: Guide[] = [
         note: 'From a food scientist, with notes on the green sprout and how cut size changes flavor.',
       },
     ],
+    sources: [wp('Mincing', 'Q17126748'), wp('Garlic', 'Q23400')],
     related: [
       { name: 'Dicing an onion', note: 'Garlic’s usual partner.', href: `${T}dicing-an-onion/` },
       { name: 'Vinaigrette', note: 'Where a garlic paste disappears into the dressing.', href: `${R}vinaigrette/` },
@@ -412,6 +417,7 @@ export const coffeeGuides: Guide[] = [
         note: 'A short tutorial on texture and temperature for home machines.',
       },
     ],
+    sources: [wp('Microfoam', 'Q11145813'), wp('Latte art', 'Q1030069')],
     related: [
       { name: 'Espresso', note: 'The shot the milk goes into.', href: `${C}espresso/` },
     ],

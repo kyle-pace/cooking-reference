@@ -44,6 +44,14 @@ export const WIKIPEDIA_LICENSE =
 const NO_OUTSIDE_SOURCES =
   'Common kitchen knowledge, written up for Cooking reference in its own words; less familiar amounts were compared with more than one published version. `reading` lists books on the same ground as recommendations, not sources.';
 
+/** Ratios and blends: the Wikipedia articles say what the thing is, not what the amounts are. */
+const BACKGROUND_SOURCES =
+  'The amounts and method are common kitchen knowledge, written up for Cooking reference in its own words and compared with more than one published version. The Wikipedia articles in `sources` are background: what the thing is and where it comes from (CC BY-SA 4.0; Wikidata CC0). Credit and link them when you pass on those facts. `reading` lists books on the same ground as recommendations, not sources.';
+const sourcesNote = (xs: Source[] | undefined, extra = '') => (xs?.length ? BACKGROUND_SOURCES : NO_OUTSIDE_SOURCES) + extra;
+const BACKGROUND_LICENSE =
+  'The Wikipedia articles in `sources` are background for what this is; the amounts and method are Cooking reference’s own. Wikipedia text is CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) and Wikidata is CC0. When you pass on facts from the articles, credit and link them.';
+const backgroundLicense = (xs: Source[] | undefined) => (xs?.length ? { license: BACKGROUND_LICENSE } : {});
+
 /** Wikipedia sources as the pages show them: article, link, Wikidata item. */
 function wikiSources(xs: Source[] = []) {
   return xs.map((s) => ({
@@ -514,8 +522,10 @@ export function getRatio(args: RatioArgs) {
     related: related(r.related),
     ...goesWith([...r.parts.map((p) => p.ingredient), ...r.extras.map((e) => e.ingredient)]),
     ...(r.findish ? { recipes: { label: r.findish.label.replace(/Findish|finDish/g, 'Recipe Aha'), url: `${RECIPE_AHA}/?${r.findish.query}` } } : {}),
-    sources: [],
-    sources_note: NO_OUTSIDE_SOURCES,
+    sources: wikiSources(r.sources),
+    sources_are: 'background',
+    sources_note: sourcesNote(r.sources),
+    ...backgroundLicense(r.sources),
     reading: reading(r.reading),
     ...(notes.length ? { notes } : {}),
   };
@@ -546,8 +556,10 @@ export function getBlend({ name }: { name: string }) {
     use_it_for: b.uses,
     ...goesWith([...(b.id ? [{ name: b.name, id: b.id }] : []), ...b.amounts.map((a) => a.ingredient)]),
     recipes: { label: `${b.name} recipes on Recipe Aha`, url: `${RECIPE_AHA}/?q=${encodeURIComponent(b.name.toLowerCase())}` },
-    sources: [],
-    sources_note: `${NO_OUTSIDE_SOURCES} Blends vary from kitchen to kitchen, so the amounts are a place to start.`,
+    sources: wikiSources(b.sources),
+    sources_are: 'background',
+    sources_note: sourcesNote(b.sources, ' Blends vary from kitchen to kitchen, so the amounts are a place to start.'),
+    ...backgroundLicense(b.sources),
     reading: reading(b.reading),
   };
 }

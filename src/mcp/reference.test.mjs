@@ -38,6 +38,16 @@ test('every entry answers with its page url and its sources', () => {
   }
 });
 
+test('every ratio and blend names a background source, and says that is what it is', () => {
+  for (const e of [...all('ratios'), ...all('blends')]) {
+    const a = e.url.includes('/blends/') ? R.getBlend({ name: e.slug }) : R.getRatio({ name: e.slug });
+    assert.ok(a.sources.length > 0, `${a.name} has no background source`);
+    assert.equal(a.sources_are, 'background', `${a.name} should mark its sources as background`);
+    assert.match(a.sources_note, /background/, `${a.name} should say the amounts are its own`);
+    for (const s of a.sources) assert.match(s.wikidata ?? '', /^Q\d+$/, `${a.name}: source "${s.title}" needs a Wikidata id`);
+  }
+});
+
 test('the slug from list_contents always gets the entry it names', () => {
   for (const e of all('techniques')) assert.equal(R.getTechnique({ name: e.slug }).slug, e.slug);
   for (const e of all('ratios')) assert.equal(R.getRatio({ name: e.slug }).slug, e.slug);

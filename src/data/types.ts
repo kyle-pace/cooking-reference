@@ -88,6 +88,12 @@ export interface Ratio {
   reading: { title: string; author: string }[];
   /** The best outside places to learn it: videos, articles, classes. */
   resources?: Resource[];
+  /**
+   * Background sources: the Wikipedia article (and Wikidata item) for what this is. The amounts
+   * are the reference's own, so these say what the thing is, not what the numbers are. Set in
+   * src/data/sources.ts, not here.
+   */
+  sources?: Source[];
 }
 
 /** An outside place to learn something, credited to who made it. Linked, never embedded. */
@@ -224,6 +230,8 @@ export interface Blend {
   /** The blend's own id in KitchenCatalog, for "what goes with it" and Findish. */
   id?: string;
   reading: { title: string; author: string }[];
+  /** Background sources for what the blend is (see Ratio.sources). Set in src/data/sources.ts. */
+  sources?: Source[];
 }
 
 export type Foundation = Ratio | Blend;

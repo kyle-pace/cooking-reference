@@ -3,6 +3,7 @@
 import Page from '../../components/Page.astro';
 import RatioArticle from '../../components/RatioArticle.astro';
 import { cookingRatios, type Ratio } from '../../data/foundations';
+import { ratioData } from '../../lib/structured-data';
 
 export function getStaticPaths() {
   return cookingRatios.map((r) => ({ params: { slug: r.slug }, props: { r } }));
@@ -10,6 +11,6 @@ export function getStaticPaths() {
 const { r } = Astro.props as { r: Ratio };
 ---
 
-<Page title={`${r.name} ratio`} description={r.summary} current="ratios">
+<Page title={`${r.name} ratio`} description={r.summary} current="ratios" structuredData={ratioData(r)}>
   <RatioArticle r={r} />
 </Page>

@@ -3,6 +3,7 @@
 import Page from '../../components/Page.astro';
 import GuideArticle from '../../components/GuideArticle.astro';
 import { guides, type Guide } from '../../data/foundations';
+import { guideData } from '../../lib/structured-data';
 
 export function getStaticPaths() {
   return guides.filter((g) => g.section === 'techniques').map((g) => ({ params: { slug: g.slug }, props: { g } }));
@@ -10,6 +11,6 @@ export function getStaticPaths() {
 const { g } = Astro.props as { g: Guide };
 ---
 
-<Page title={g.name} description={g.summary} current="techniques">
+<Page title={g.name} description={g.summary} current="techniques" structuredData={guideData(g)}>
   <GuideArticle g={g} />
 </Page>

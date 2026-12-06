@@ -4,6 +4,7 @@
 // number of parts, by volume or by weight; the arithmetic is in src/lib/ratio.ts.
 import Further from './Further.astro';
 import Resources from './Resources.astro';
+import Sources from './Sources.astro';
 import { ratios, type Ratio } from '../data/foundations';
 import { UNITS, toBase, fraction } from '../lib/amounts';
 import { perText, said, work, type Calc } from '../lib/ratio';
@@ -167,6 +168,8 @@ const percent = r.show === 'percent';
         {r.related.map((x) => <li><h3>{x.href ? <a href={x.href}>{x.name}</a> : x.name}</h3><p>{x.note}</p></li>)}
       </ul>
     </section>
+
+    {r.sources && r.sources.length > 0 && <Sources sources={r.sources} role="background" />}
 
     <Further foundation={r.slug} ingredients={onFindish([...r.parts.map((p) => p.ingredient), ...r.extras.map((e) => e.ingredient)])} findish={r.findish} reading={r.reading} />
   </div>

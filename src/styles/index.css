@@ -48,6 +48,21 @@
   scroll-margin-top: var(--space-4);
 }
 
+/* The way back up on a long index; hidden while the filter has narrowed the list to one group. */
+.back {
+  margin: var(--space-3) 0 0;
+}
+
+.back a {
+  display: inline-block;
+  padding-block: var(--space-2);
+  color: var(--ink-muted);
+}
+
+[data-jump] {
+  scroll-margin-top: var(--space-4);
+}
+
 .group > h2 {
   margin: 0 0 var(--space-3);
   font-size: var(--step-1);

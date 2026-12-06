@@ -34,6 +34,7 @@ export const GET: APIRoute = () => {
       ingredients: ing(g.ingredients ?? []),
       related: rel(g.related),
       sources: src(g.sources),
+      sources_are: g.sources?.length ? 'facts' : 'none',
       url: abs(guideHref(g)),
     })),
     ...meals.map((m) => ({
@@ -49,6 +50,7 @@ export const GET: APIRoute = () => {
       ingredients: [],
       related: rel(m.related),
       sources: src(m.sources),
+      sources_are: 'facts',
       ...(m.findish ? { recipes: `https://recipeaha.com/cuisine/${m.findish.cuisine}/` } : {}),
       url: abs(mealHref(m)),
     })),
@@ -69,7 +71,8 @@ export const GET: APIRoute = () => {
       why: r.why,
       ingredients: ing([...r.parts.map((p) => p.ingredient ?? { name: p.name }), ...r.extras.map((e) => e.ingredient)]),
       related: rel(r.related),
-      sources: [],
+      sources: src(r.sources),
+      sources_are: 'background',
       url: abs(ratioHref(r)),
     })),
     ...blends.map((b) => ({
@@ -87,7 +90,8 @@ export const GET: APIRoute = () => {
       uses: b.uses,
       ingredients: ing(b.amounts.map((a) => a.ingredient)),
       related: [],
-      sources: [],
+      sources: src(b.sources),
+      sources_are: 'background',
       url: abs(B + b.slug + '/'),
     })),
   ];
@@ -96,7 +100,7 @@ export const GET: APIRoute = () => {
     site: SITE,
     built: new Date().toISOString().slice(0, 10),
     license:
-      'Wording, choices and structure are Cooking reference’s own. Facts on technique and meal entries come from the English Wikipedia articles listed in each entry’s sources (CC BY-SA 4.0) and their Wikidata items (CC0); credit and link them when showing these facts. Ratios and blends are common kitchen knowledge, written up here.',
+      'Wording, choices and structure are Cooking reference’s own. Where sources_are is "facts" (cooking methods, meals), the facts come from the English Wikipedia articles in the entry’s sources (CC BY-SA 4.0) and their Wikidata items (CC0); credit and link them when showing these facts. Where sources_are is "background" (ratios, blends), the sources say what the thing is; the amounts and method are common kitchen knowledge written up here, compared across published versions. Knife and prep guides with sources_are "none" draw on the outside guides each page links.',
     counts: entries.reduce<Record<string, number>>((n, e) => ((n[e.kind] = (n[e.kind] ?? 0) + 1), n), {}),
     entries,
   };

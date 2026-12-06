@@ -21,6 +21,9 @@ interface Props {
 }
 const { list, label, groups } = Astro.props;
 const total = groups.reduce((n, g) => n + g.entries.length, 0);
+// A long index (Techniques has ten groups) gets a way back to the group links after each group,
+// so a phone reader doesn't scroll the whole page to reach the next group.
+const long = groups.length > 4;
 ---
 
 <div class="index" data-index={list}>
@@ -29,7 +32,7 @@ const total = groups.reduce((n, g) => n + g.entries.length, 0);
     <input id="filter" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" />
     <p class="count" role="status" data-count data-total={total}></p>
   </div>
-  <nav aria-label="Groups" data-jump>
+  <nav aria-label="Groups" data-jump id="groups">
     <ul class="jump">
       {groups.map((g) => <li><a href={`#${g.key}`}>{g.name}</a></li>)}
     </ul>
@@ -50,6 +53,7 @@ const total = groups.reduce((n, g) => n + g.entries.length, 0);
             </li>
           ))}
         </ul>
+        {long && <p class="back" data-back><a href="#groups">Back to the groups</a></p>}
       </section>
     ))
   }

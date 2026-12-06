@@ -7,14 +7,22 @@ import type { Source } from '../data/types';
 
 interface Props {
   sources: Source[];
+  /**
+   * What the sources back. 'facts' (the default): the page's facts come from these articles.
+   * 'background': the articles say what the thing is; the amounts are the reference's own.
+   */
+  role?: 'facts' | 'background';
 }
-const { sources } = Astro.props;
+const { sources, role = 'facts' } = Astro.props;
+const one = sources.length === 1;
 ---
 
 <section class="sources" aria-labelledby="sources-h">
   <h2 id="sources-h">Sources</h2>
   <p>
-    The facts on this page come from {sources.length === 1 ? 'this Wikipedia article' : 'these Wikipedia articles'}, written up here in our own words.
+    {role === 'facts'
+      ? `The facts on this page come from ${one ? 'this Wikipedia article' : 'these Wikipedia articles'}, written up here in our own words.`
+      : `What it is and where it comes from: ${one ? 'this Wikipedia article' : 'these Wikipedia articles'}, written up here in our own words. The amounts and method are the reference’s own, common kitchen knowledge compared across published versions.`}
   </p>
   <ul class="ruled">
     {
