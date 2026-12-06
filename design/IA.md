@@ -20,7 +20,7 @@ How the reference is arranged, decided with Kyle on 2026-12-06 ("lets do it"), a
 | Blends and sauces | | Unchanged |
 | Equipment | | Unchanged |
 | Learn from | Teachers and courses | Unchanged |
-| Ingredients | New in step 3: a page per ingredient the reference names in two or more entries, with what it is (Wikipedia and Wikidata), the techniques, ratios and blends that use it, and what it goes well with on Recipe Aha | Not started |
+| Ingredients | A page per ingredient the reference names (150), keyed by KitchenCatalog id so it is the same item across Kyle's kitchen apps, with the catalog's names, what it is (Wikipedia and Wikidata), its photo, the techniques, ratios and blends that use it, and its recipes, pairings and globe spot on Recipe Aha | Done 2026-12-06 (Kyle: "also missing an ingredient index so far"). Every named ingredient has a page, not only those in two or more entries: the one-entry pages are short but true, and the count sorts them. The Obsidian index is still to compare from a laptop session. |
 
 Section indexes keep their filter box; the home page is the only place that searches everything.
 
@@ -34,5 +34,5 @@ Kyle (2026-12-06) thinks the globe probably belongs here in the end, since it is
 
 1. Home and header (done).
 2. Cuisines (done).
-3. Ingredients: Kyle also wants an ingredient index like the one in his Obsidian vault; read it for the list and the shape (the vault is not reachable from a cloud session; see the Confluence page).
+3. Ingredients (done 2026-12-06, from the entries' own ingredient ids and KitchenCatalog). Kyle also wants to compare it with the ingredient index in his Obsidian vault; read it from a laptop session for anything the list or the shape is missing (the vault is not reachable from a cloud session; see the Confluence page).
 4. `foundations.json`, the MCP server and Henwood learn the two new kinds (`get_cuisine`, `get_ingredient`).

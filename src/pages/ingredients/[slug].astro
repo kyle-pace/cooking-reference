@@ -1,0 +1,18 @@
+---
+// One ingredient the reference names, by its KitchenCatalog id.
+import Page from '../../components/Page.astro';
+import IngredientArticle from '../../components/IngredientArticle.astro';
+import { ingredients, ingredientDesc, type IngredientPage } from '../../data/ingredients';
+import { ingredientData } from '../../lib/structured-data';
+
+export function getStaticPaths() {
+  return ingredients.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props as { p: IngredientPage };
+const used = [p.blends.length && 'blends and sauces', p.ratios.length && 'ratios', p.guides.length && 'techniques'].filter(Boolean).join(', ');
+const description = `${p.name} in the reference: ${ingredientDesc(p) ? ingredientDesc(p).toLowerCase() + '; ' : ''}the ${used} that use it, what goes with it and where its recipes are.`;
+---
+
+<Page title={p.name} description={description} current="ingredients" image="/og-ingredients.png" imageAlt="Ingredients, from Cooking reference by Kyle Pace: every ingredient the reference names and what uses it." structuredData={ingredientData(p)}>
+  <IngredientArticle p={p} />
+</Page>

@@ -15,7 +15,8 @@
     "try-mcp": "node scripts/try-mcp.mjs",
     "test": "node --test src/mcp/*.test.mjs scripts/*.test.mjs",
     "cuisines": "node scripts/cuisines.mjs",
-    "images": "node scripts/images.mjs"
+    "images": "node scripts/images.mjs",
+    "ingredients": "node scripts/ingredients.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.6",

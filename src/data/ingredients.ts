@@ -1,0 +1,97 @@
+// The Ingredients section (step 3 of design/IA.md, added 2026-12-06 at Kyle's request: "we
+// should have an ingredient index"): one page per ingredient the reference names, by its
+// KitchenCatalog id, so the ids match Recipe Aha, Grocery Deals and Henwood. The facts come from
+// src/data/ingredient-facts.json, written by `npm run ingredients` (scripts/ingredients.mjs):
+// the catalog's own name, other names and store section (kyle-pace/kitchen-catalog is the source
+// of truth for what an ingredient is called), the English Wikipedia article, the Wikidata item
+// and its one-line description (CC0), and the explorer's credited Commons photo. Everything else
+// on an ingredient's page is gathered here
+// from the entries that name it: blends by their amounts, ratios by their parts and extras,
+// techniques by their `ingredients`. Wikipedia's text is never copied in.
+import facts from './ingredient-facts.json';
+import { blends, guides, ratios, guideHref, ratioHref } from './foundations';
+import { B, wp, type Blend, type Guide, type Ingredient, type Ratio, type Source } from './types';
+import type { Photo } from './images';
+
+interface Fact {
+  /** The catalog's name, other names and store section. */
+  name: string;
+  aliases: string[];
+  section: string;
+  /** 'catalog' when the catalog's own reviewed Wikidata id gave the article, 'explorer' when World cuisine's link did. */
+  linked_by: 'catalog' | 'explorer';
+  title: string;
+  url: string;
+  qid: string;
+  desc?: string;
+  photo?: Photo;
+  /** The explorer's slug, when it has a page (and a place on the globe) for it. */
+  explorer?: string;
+}
+const FACTS = facts as Record<string, Fact>;
+
+export interface IngredientPage {
+  id: string;
+  name: string;
+  fact: Fact;
+  blends: Blend[];
+  ratios: Ratio[];
+  guides: Guide[];
+  /** The catalog's other names for it ("cumin seeds", "jeera"), besides its own. */
+  alsoCalled: string[];
+  /** The names the entries here use for it that aren't the catalog's. */
+  saidAs: string[];
+  count: number;
+}
+
+const plain = (s: string) => s.replace(/, .*| \(.*/, '');
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function gather(): IngredientPage[] {
+  const byId = new Map<string, IngredientPage>();
+  const page = (g: Ingredient | undefined) => {
+    if (!g?.id) return;
+    const fact = FACTS[g.id];
+    if (!fact) return;
+    let p = byId.get(g.id);
+    if (!p) {
+      const name = cap(fact.name);
+      const alsoCalled = fact.aliases.map((a) => a.toLowerCase()).filter((a, i, all) => a !== name.toLowerCase() && all.indexOf(a) === i);
+      byId.set(g.id, (p = { id: g.id, name, fact, blends: [], ratios: [], guides: [], alsoCalled, saidAs: [], count: 0 }));
+    }
+    const said = plain(g.name).toLowerCase();
+    if (said !== p.name.toLowerCase() && !p.alsoCalled.includes(said) && !p.saidAs.includes(said)) p.saidAs.push(said);
+    return p;
+  };
+  for (const b of blends) for (const a of b.amounts) { const p = page(a.ingredient); if (p && !p.blends.includes(b)) p.blends.push(b); }
+  for (const r of ratios) {
+    for (const part of r.parts) { const p = page(part.ingredient); if (p && !p.ratios.includes(r)) p.ratios.push(r); }
+    for (const x of r.extras ?? []) { const p = page(x.ingredient); if (p && !p.ratios.includes(r)) p.ratios.push(r); }
+  }
+  for (const g of guides) for (const i of g.ingredients ?? []) { const p = page(i); if (p && !p.guides.includes(g)) p.guides.push(g); }
+  const out = [...byId.values()];
+  for (const p of out) p.count = p.blends.length + p.ratios.length + p.guides.length;
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export const ingredients: IngredientPage[] = gather();
+const bySlug = new Map(ingredients.map((p) => [p.id, p]));
+export const ingredientHref = (p: Pick<IngredientPage, 'id'>) => `/ingredients/${p.id}/`;
+export const ingredientById = (id: string) => bySlug.get(id);
+export const ingredientSource = (p: IngredientPage): Source => wp(p.fact.title, p.fact.qid);
+export const ingredientDesc = (p: IngredientPage) => (p.fact.desc ? cap(p.fact.desc) : '');
+/** The explorer's page for it on Recipe Aha, and its place on the globe. */
+export const explorerHref = (p: IngredientPage) => (p.fact.explorer ? `https://recipeaha.com/explore/ingredient/${p.fact.explorer}/` : undefined);
+export const globeHref = (p: IngredientPage) => (p.fact.explorer ? `https://recipeaha.com/explore/globe/#ingredient-${p.fact.explorer}` : undefined);
+export const recipesHref = (p: IngredientPage) => `https://recipeaha.com/?with=${encodeURIComponent(p.id)}`;
+export { B, guideHref, ratioHref };
+
+/** Ingredient ids the reference names that have no facts yet: listed by the build so the map in scripts/ingredient-titles.json can grow. */
+export function unresolvedIngredientIds(): string[] {
+  const ids = new Set<string>();
+  const take = (g?: Ingredient) => { if (g?.id && !FACTS[g.id]) ids.add(g.id); };
+  for (const b of blends) for (const a of b.amounts) take(a.ingredient);
+  for (const r of ratios) { for (const part of r.parts) take(part.ingredient); for (const x of r.extras ?? []) take(x.ingredient); }
+  for (const g of guides) for (const i of g.ingredients ?? []) take(i);
+  return [...ids].sort();
+}

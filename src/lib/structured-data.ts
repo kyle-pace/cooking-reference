@@ -10,6 +10,7 @@ import type { Blend, Guide, Meal, Ratio, Source } from '../data/types';
 import { guideHref, mealHref, ratioHref, B } from '../data/foundations';
 import type { Gear } from '../data/equipment';
 import { cuisineSource, type Cuisine } from '../data/cuisines';
+import { ingredientSource, ingredientDesc, type IngredientPage } from '../data/ingredients';
 
 const SITE = 'https://cooking.kylepace.net';
 const KYLE = { '@id': 'https://kylepace.net/#kyle' };
@@ -84,4 +85,12 @@ export const cuisineData = (c: Cuisine) => ({
   '@type': 'Article',
   ...about(c.name, [cuisineSource(c)]),
   ...image(cuisinePhoto(c.slug)),
+});
+
+/** An ingredient page: an Article about the thing, with its photo when it has one. */
+export const ingredientData = (p: IngredientPage) => ({
+  ...base(`/ingredients/${p.id}/`, p.name, ingredientDesc(p) ? `${p.name}: ${ingredientDesc(p)}.` : p.name),
+  '@type': 'Article',
+  ...about(p.name, [ingredientSource(p)]),
+  ...image(p.fact.photo),
 });

@@ -13,6 +13,7 @@ const kind = page?.dataset.kind || (location.pathname.startsWith('/learn/') ? 'l
 if (kind === 'technique' && page?.dataset.group) track('Viewed Technique', { foundation, technique_group: page.dataset.group });
 if (kind === 'meal') track('Viewed Meal', { foundation, region: page?.dataset.region || '' });
 if (kind === 'cuisine') track('Viewed Cuisine', { foundation, region: page?.dataset.region || '' });
+if (kind === 'ingredient') track('Viewed Ingredient', { foundation });
 if (kind === 'equipment') track('Viewed Equipment', { foundation, equipment_group: page?.dataset.group || '' });
 
 document.addEventListener('click', (e) => {
@@ -30,5 +31,6 @@ document.addEventListener('click', (e) => {
   if (to === 'pairings') track('Opened Pairings', { foundation, opened_from: kind, ingredient_id: a.pathname.split('/')[2] || '' });
   else if (to === 'findish') track('Opened Findish Link', { foundation, opened_from: kind });
   else if (to === 'globe') track('Opened Globe', { foundation, opened_from: kind });
+  else if (to === 'explorer') track('Opened Explore Page', { foundation, opened_from: kind });
   else if (to === 'world-cuisine') track('Opened World Cuisine', { foundation, opened_from: kind, cuisine: a.textContent?.trim() || '' });
 });
