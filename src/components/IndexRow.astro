@@ -1,0 +1,25 @@
+---
+// One row of a section index: the entry's name, an optional figure (said in full for screen
+// readers) and its summary. data-text is what the filter matches.
+export interface Entry {
+  href: string;
+  name: string;
+  summary: string;
+  /** Shown at the end of the row in the strong color: a ratio's figures. */
+  figure?: string;
+  /** What that figure says, for screen readers. */
+  figureSaid?: string;
+  /** Everything the filter should match: the name, the summary, the ingredients. */
+  text: string;
+}
+const { e } = Astro.props as { e: Entry };
+---
+
+<li data-text={e.text.toLowerCase()}>
+  <h3>
+    <a href={e.href}>{e.name}</a>
+  </h3>
+  {e.figure && <span class="figure num" aria-hidden={e.figureSaid ? 'true' : undefined}>{e.figure}</span>}
+  {e.figureSaid && <span class="sr">{e.figureSaid}.</span>}
+  {e.summary && <p>{e.summary}</p>}
+</li>

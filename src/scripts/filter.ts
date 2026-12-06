@@ -29,6 +29,8 @@ if (index && find) {
       g.el.hidden = !any;
     }
     if (jump) jump.hidden = words.length > 0;
+    // A folded tail (the regional cuisines) opens while filtering, so a match in it is seen, and closes after.
+    for (const more of index!.querySelectorAll<HTMLDetailsElement>('[data-more]')) more.open = words.length > 0;
     for (const back of index!.querySelectorAll<HTMLElement>('[data-back]')) back.hidden = words.length > 0;
     // The contents page shows a few of each long section until you search; then everything can match.
     index!.classList.toggle('filtering', words.length > 0);

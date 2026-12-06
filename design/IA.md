@@ -22,7 +22,7 @@ How the reference is arranged, decided with Kyle on 2026-12-06 ("lets do it"), a
 | Learn from | Teachers and courses | Unchanged |
 | Ingredients | New in step 3: a page per ingredient the reference names in two or more entries, with what it is (Wikipedia and Wikidata), the techniques, ratios and blends that use it, and what it goes well with on Recipe Aha | Not started |
 
-Section indexes keep their filter box; the home page is the only place that searches everything.
+Section indexes keep their filter box; the home page is the only place that searches everything. The home search box is 60rem wide at most, wider than the reading measure (Kyle, 2026-12-06: 44rem read as too narrow).
 
 ## The world cuisine globe stays on Recipe Aha, for now
 
