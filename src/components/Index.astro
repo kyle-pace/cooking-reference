@@ -17,7 +17,8 @@ interface Props {
   /** Which list it is, sent with "Changed List Filter": ratios, blends, techniques or coffee. */
   list: string;
   label: string;
-  groups: { key: string; name: string; entries: Entry[] }[];
+  /** A group with its own index page (Coffee, Fermentation) links its heading there. */
+  groups: { key: string; name: string; href?: string; entries: Entry[] }[];
 }
 const { list, label, groups } = Astro.props;
 const total = groups.reduce((n, g) => n + g.entries.length, 0);
@@ -40,7 +41,7 @@ const long = groups.length > 4;
   {
     groups.map((g) => (
       <section class="group" aria-labelledby={`${g.key}-h`} id={g.key} data-group>
-        <h2 id={`${g.key}-h`}>{g.name}</h2>
+        <h2 id={`${g.key}-h`}>{g.href ? <a href={g.href}>{g.name}</a> : g.name}</h2>
         <ul class="ruled entries">
           {g.entries.map((e) => (
             <li data-text={e.text.toLowerCase()}>

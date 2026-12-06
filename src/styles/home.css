@@ -1,114 +1,143 @@
-/* The contents page: each section is a shelf, its name in the margin under a rule, its entries
-   in columns. Techniques and Coffee rows carry a summary; Ratios carry their figures; Blends
-   carry their region. */
+/* The home page: one big question and the box that answers it, then a short start path and the
+   contents, one line per section. The search box is the page's bold element: large, ruled on
+   the bottom like a line in a notebook, with the Search button sitting on the same rule. */
+.home .title {
+  max-width: 24ch;
+  margin-bottom: var(--space-6);
+}
+
+.ask {
+  margin: 0 0 var(--space-8);
+}
+
+.ask label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.ask-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-3);
+  max-width: 44rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.ask-row input {
+  flex: 1 1 10rem;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: var(--space-2) 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: var(--step-2);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.ask-row input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.8;
+}
+
+.ask-row input:focus-visible {
+  outline: none;
+}
+
+.ask-row:focus-within {
+  border-bottom-color: var(--accent);
+  box-shadow: 0 2px 0 0 var(--accent);
+}
+
+.ask-row button {
+  flex: 0 0 auto;
+  align-self: center;
+  min-height: 2.75rem;
+  padding: var(--space-1) var(--space-3);
+  background: var(--accent);
+  color: var(--bg);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ask-row button:hover {
+  background: var(--accent-ink);
+}
+
+.asks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-3) 0 0;
+  color: var(--ink-muted);
+}
+
+.asks button {
+  min-height: 2.75rem;
+  padding: var(--space-1) 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+/* Matches: a ruled list, the kind of thing in the muted color after the name. */
+.results {
+  margin: 0 0 var(--space-12);
+}
+
+.results .status {
+  margin: 0 0 var(--space-3);
+  color: var(--ink-muted);
+}
+
+.hits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+  max-width: 44rem;
+}
+
+.hits li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.hits a {
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.hits .kind {
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+.hits .note {
+  flex: 1 1 100%;
+  color: var(--ink-muted);
+}
+
 .home-lead {
   max-width: 44rem;
   margin: 0 0 var(--space-8);
   font-size: var(--step-1);
   line-height: 1.45;
-}
-
-.shelf {
-  margin-bottom: var(--space-12);
-  scroll-margin-top: var(--space-4);
-  border-top: 1px solid var(--ink);
-}
-
-.shelf-head h2 {
-  margin: var(--space-3) 0 var(--space-1);
-  font-size: var(--step-2);
-  line-height: 1.15;
-}
-
-.shelf-head h2 a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.shelf-head h2 a:hover {
-  text-decoration: underline;
-}
-
-.shelf-head p {
-  margin: 0 0 var(--space-2);
-  color: var(--ink-muted);
-  max-width: 24rem;
-}
-
-.shelf-head .shelf-all {
-  margin-bottom: var(--space-4);
-}
-
-.shelf-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  column-gap: var(--space-8);
-}
-
-.shelf-list.long {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-}
-
-.shelf-list > li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 var(--space-3);
-  padding-block: var(--space-2);
-  border-bottom: 1px solid var(--line);
-}
-
-.shelf-list.long > li {
-  padding-block: var(--space-3);
-}
-
-.shelf-list a {
-  font-weight: 600;
-}
-
-.shelf-list.long a {
-  font-size: var(--step-0);
-  font-weight: 700;
-}
-
-.shelf-list .figure {
-  color: var(--accent);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.shelf-list .note {
-  flex: 1 1 100%;
-  color: var(--ink-muted);
-}
-
-.shelf-list.short .note {
-  font-size: var(--step--1);
-}
-
-.pair-start p {
-  margin: var(--space-3) 0 0;
-  font-size: var(--step-1);
-  max-width: var(--measure);
-}
-
-@media (min-width: 56rem) {
-  .shelf {
-    display: grid;
-    grid-template-columns: 14rem 1fr;
-    gap: 0 var(--space-8);
-    align-items: start;
-  }
-  .shelf-list {
-    border-top: 0;
-  }
-  .pair-start p {
-    margin-top: var(--space-4);
-  }
 }
 
 /* "Start here": a short numbered path for someone new. */
@@ -118,7 +147,8 @@
   border-top: 1px solid var(--ink);
 }
 
-.start-path h2 {
+.start-path h2,
+.contents h2 {
   margin: 0 0 var(--space-3);
   font-size: var(--step-1);
 }
@@ -159,7 +189,54 @@
   font-size: var(--step--1);
 }
 
-/* Long sections show their first nine on the contents page; a search shows every match. */
-.home:not(.filtering) .shelf-list .more {
-  display: none;
+/* Contents: one ruled line per section, its count in the strong color, what it holds under it. */
+.contents {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--ink);
+}
+
+.contents ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 44rem;
+}
+
+.contents li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-3);
+  align-items: baseline;
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.contents li a {
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.contents .n {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.contents .what {
+  grid-column: 1 / -1;
+  color: var(--ink-muted);
+}
+
+.contents .aside {
+  max-width: 44rem;
+  margin: var(--space-4) 0 0;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 56rem) {
+  .contents li {
+    grid-template-columns: 14rem auto minmax(0, 1fr);
+  }
+  .contents .what {
+    grid-column: 3;
+  }
 }
