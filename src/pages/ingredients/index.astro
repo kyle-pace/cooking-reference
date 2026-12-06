@@ -16,8 +16,6 @@ const groups = letters.map((l) => ({
       href: ingredientHref(p),
       name: p.name,
       summary: ingredientDesc(p),
-      figure: `${p.count} here`,
-      figureSaid: `${p.count} ${p.count === 1 ? 'entry' : 'entries'} in the reference`,
       text: [p.name, ...p.alsoCalled, ...p.saidAs, ingredientDesc(p)].join(' '),
     })),
 }));

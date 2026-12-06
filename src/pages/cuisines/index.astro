@@ -18,7 +18,6 @@ const row = (c: Cuisine) => {
     name: c.name,
     // Only a cuisine with something here gets its line of description; the rest are names, so the list stays short.
     summary: n && c.desc ? c.desc.charAt(0).toUpperCase() + c.desc.slice(1) : '',
-    ...(n ? { figure: `${n} here`, figureSaid: `${n} ${n === 1 ? 'entry' : 'entries'} in the reference` } : {}),
     text: [c.name, c.desc ?? '', ...c.region, ...c.parents].join(' '),
   };
 };

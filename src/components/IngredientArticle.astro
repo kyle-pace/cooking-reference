@@ -26,7 +26,7 @@ const lower = p.name.charAt(0).toLowerCase() + p.name.slice(1);
     {desc && <p class="lead">{desc}.</p>}
     {p.alsoCalled.length > 0 && <p>Also called {p.alsoCalled.join(', ')}.</p>}
     <p>
-      Named in {p.count} {p.count === 1 ? 'entry' : 'entries'} here{p.saidAs.length > 0 && <>, as {p.saidAs.join(', ')}</>}.
+      Used in {p.count} {p.count === 1 ? 'entry' : 'entries'} in the reference{p.saidAs.length > 0 && <>, as {p.saidAs.join(', ')}</>}.
     </p>
   </div>
 
