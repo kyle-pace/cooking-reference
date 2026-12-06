@@ -10,7 +10,7 @@ import { photoFor } from '../data/images';
 import { ratios, type Ratio } from '../data/foundations';
 import { UNITS, toBase, fraction } from '../lib/amounts';
 import { perText, said, work, type Calc } from '../lib/ratio';
-import { onFindish } from '../lib/findish';
+import { withPairs } from '../lib/findish';
 import '../styles/foundation.css';
 
 interface Props { r: Ratio }
@@ -175,7 +175,7 @@ const percent = r.show === 'percent';
 
     {r.sources && r.sources.length > 0 && <Sources sources={r.sources} role="background" />}
 
-    <Further foundation={r.slug} ingredients={onFindish([...r.parts.map((p) => p.ingredient), ...r.extras.map((e) => e.ingredient)])} findish={r.findish} reading={r.reading} />
+    <Further foundation={r.slug} ingredients={withPairs([...r.parts.map((p) => p.ingredient), ...r.extras.map((e) => e.ingredient)])} findish={r.findish} reading={r.reading} />
   </div>
 </article>
 

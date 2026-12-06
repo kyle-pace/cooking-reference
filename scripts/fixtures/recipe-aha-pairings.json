@@ -1,0 +1,190 @@
+{
+ "tofu": [
+  {
+   "id": "soy-sauce",
+   "name": "Soy Sauce",
+   "together": 513,
+   "band": "strong"
+  },
+  {
+   "id": "green-onion",
+   "name": "Green Onion",
+   "together": 429,
+   "band": "strong"
+  },
+  {
+   "id": "dried-shiitake",
+   "name": "Dried Shiitake",
+   "together": 68,
+   "band": "strong"
+  },
+  {
+   "id": "enoki",
+   "name": "Enoki",
+   "together": 31,
+   "band": "good"
+  },
+  {
+   "id": "vegetarian-oyster-sauce",
+   "name": "Vegetarian Oyster Sauce",
+   "together": 26,
+   "band": "good"
+  },
+  {
+   "id": "wood-ear",
+   "name": "Wood ear mushrooms",
+   "together": 41,
+   "band": "good"
+  },
+  {
+   "id": "sesame-oil",
+   "name": "Sesame Oil",
+   "together": 250,
+   "band": "good"
+  },
+  {
+   "id": "napa-cabbage",
+   "name": "Napa Cabbage",
+   "together": 51,
+   "band": "good"
+  }
+ ],
+ "cumin": [
+  {
+   "id": "coriander-seed",
+   "name": "Coriander Seed",
+   "together": 1072,
+   "band": "strong"
+  },
+  {
+   "id": "turmeric",
+   "name": "Turmeric",
+   "together": 1239,
+   "band": "strong"
+  },
+  {
+   "id": "chili-powder",
+   "name": "Chili powder",
+   "together": 1144,
+   "band": "strong"
+  },
+  {
+   "id": "garam-masala",
+   "name": "Garam Masala",
+   "together": 521,
+   "band": "strong"
+  },
+  {
+   "id": "cilantro",
+   "name": "Cilantro",
+   "together": 1418,
+   "band": "strong"
+  },
+  {
+   "id": "asafetida",
+   "name": "Asafetida",
+   "together": 502,
+   "band": "strong"
+  },
+  {
+   "id": "curry-leaves",
+   "name": "Curry leaves",
+   "together": 597,
+   "band": "strong"
+  },
+  {
+   "id": "mustard-seeds",
+   "name": "Mustard Seeds",
+   "together": 427,
+   "band": "strong"
+  }
+ ],
+ "basil": [
+  {
+   "id": "parmesan",
+   "name": "Parmesan",
+   "together": 553,
+   "band": "strong"
+  },
+  {
+   "id": "dried-pasta",
+   "name": "Dried Pasta",
+   "together": 391,
+   "band": "strong"
+  },
+  {
+   "id": "olive-oil",
+   "name": "Olive Oil",
+   "together": 1145,
+   "band": "strong"
+  },
+  {
+   "id": "crushed-red-pepper-flakes",
+   "name": "Crushed Red Pepper Flakes",
+   "together": 380,
+   "band": "strong"
+  },
+  {
+   "id": "sun-dried-tomatoes",
+   "name": "Sun-Dried Tomatoes",
+   "together": 107,
+   "band": "strong"
+  },
+  {
+   "id": "balsamic-vinegar",
+   "name": "Balsamic Vinegar",
+   "together": 162,
+   "band": "strong"
+  },
+  {
+   "id": "dried-oregano",
+   "name": "Dried Oregano",
+   "together": 339,
+   "band": "strong"
+  },
+  {
+   "id": "heirloom-tomatoes",
+   "name": "Heirloom Tomatoes",
+   "together": 45,
+   "band": "good"
+  }
+ ],
+ "agar": [
+  {
+   "id": "pandan-leaves",
+   "name": "Pandan leaves",
+   "together": 18,
+   "band": "strong"
+  },
+  {
+   "id": "red-bean-paste",
+   "name": "Red Bean Paste",
+   "together": 10,
+   "band": "strong"
+  },
+  {
+   "id": "soy-milk",
+   "name": "Soy milk",
+   "together": 6,
+   "band": "strong"
+  },
+  {
+   "id": "coconut-milk",
+   "name": "Coconut Milk",
+   "together": 19,
+   "band": "good"
+  },
+  {
+   "id": "matcha",
+   "name": "Matcha",
+   "together": 5,
+   "band": "good"
+  },
+  {
+   "id": "jackfruit",
+   "name": "Jackfruit",
+   "together": 3,
+   "band": "good"
+  }
+ ]
+}

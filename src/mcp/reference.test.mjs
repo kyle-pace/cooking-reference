@@ -109,12 +109,12 @@ function ratios_by_measure(m) {
   for (const e of all('ratios')) if (R.getRatio({ name: e.slug }).measured_by === m) return e.slug;
 }
 
-test('blends and ratios point to Recipe Aha for what goes with what', () => {
+test('blends and ratios point to what goes with their ingredients', () => {
   const b = R.getBlend({ name: 'garam masala' });
   assert.ok(b.amounts.length && b.method.length);
-  assert.ok(b.goes_with.length ? b.goes_with.every((g) => g.url.startsWith('https://recipeaha.com/with/')) : /recipeaha\.com/.test(b.goes_with_note));
+  assert.ok(b.goes_with.length ? b.goes_with.every((g) => /^https:\/\/(cooking\.kylepace\.net\/ingredients\/[^/]+\/#pairs|recipeaha\.com\/with\/)/.test(g.url)) : /cooking\.kylepace\.net/.test(b.goes_with_note));
   const anyLinked = all('ratios').some((e) => R.getRatio({ name: e.slug }).goes_with.length);
-  assert.ok(anyLinked, 'some ratio links an ingredient on Recipe Aha');
+  assert.ok(anyLinked, 'some ratio links what goes with an ingredient');
 });
 
 test('how a meal is built, by cuisine name, country or meal name', () => {

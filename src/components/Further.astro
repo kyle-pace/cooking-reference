@@ -1,8 +1,9 @@
 ---
 // "Learn it from" (outside resources, when a page has them), then "Go further": what the
-// ingredients on the page go well with (their finDish pages), recipes on finDish, and books.
+// ingredients on the page go well with (their ingredient page here when it has a "Goes well
+// with" list, else Recipe Aha's page), recipes on Recipe Aha, and books.
 import Resources from './Resources.astro';
-import { findishPairs } from '../lib/findish';
+import { pairsHref } from '../lib/findish';
 import type { Resource } from '../data/types';
 
 interface Props {
@@ -25,11 +26,11 @@ const any = ingredients.length > 0 || !!findish || reading.length > 0;
     {
       ingredients.length > 0 && (
         <li>
-          <h3>What goes with them, on finDish</h3>
+          <h3>What goes with them</h3>
           <p>
             {ingredients.map((g, i) => (
               <>
-                <a href={findishPairs(g.id)} data-out-link="pairings">{g.name}</a>
+                <a href={pairsHref(g.id)} data-out-link="pairings">{g.name}</a>
                 {i < ingredients.length - 2 ? ', ' : i === ingredients.length - 2 ? ' or ' : ''}
               </>
             ))}

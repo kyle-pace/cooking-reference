@@ -4,7 +4,7 @@
 // cues. Then where to learn it from, and related pages.
 import Resources from './Resources.astro';
 import Sources from './Sources.astro';
-import { onFindish, findishPairs } from '../lib/findish';
+import { withPairs, pairsHref } from '../lib/findish';
 import type { Guide } from '../data/types';
 import '../styles/foundation.css';
 import '../styles/guide.css';
@@ -15,8 +15,8 @@ interface Props {
 const { g } = Astro.props;
 // The first video among the resources, offered up top for people who'd rather watch first.
 const watch = g.resources.find((r) => r.kind === 'Video');
-// The ingredients it's most often done with, linked to what goes with them on finDish where it has a page.
-const goes = onFindish(g.ingredients ?? []);
+// The ingredients it's most often done with, linked to what goes with them (here, or on Recipe Aha).
+const goes = withPairs(g.ingredients ?? []);
 ---
 
 <article class="detail guide" data-foundation={g.slug} data-kind={g.section === 'techniques' ? 'technique' : g.section} data-group={g.group}>
@@ -105,7 +105,7 @@ const goes = onFindish(g.ingredients ?? []);
               <p>
                 {goes.map((x, i) => (
                   <>
-                    <a href={findishPairs(x.id)} data-out-link="pairings">{x.name}</a>
+                    <a href={pairsHref(x.id)} data-out-link="pairings">{x.name}</a>
                     {i < goes.length - 2 ? ', ' : i === goes.length - 2 ? ' or ' : ''}
                   </>
                 ))}

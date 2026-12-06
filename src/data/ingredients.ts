@@ -10,6 +10,7 @@
 // techniques by their `ingredients`. Wikipedia's text is never copied in.
 import { cleanDesc } from './intros';
 import facts from './ingredient-facts.json';
+import pairing from './pairings.json';
 import { blends, guides, ratios, guideHref, ratioHref } from './foundations';
 import { B, wp, type Blend, type Guide, type Ingredient, type Ratio, type Source } from './types';
 import type { Photo } from './images';
@@ -86,6 +87,31 @@ export const explorerHref = (p: IngredientPage) => (p.fact.explorer ? `/globe/ap
 export const globeHref = (p: IngredientPage) => (p.fact.explorer ? `/globe/#ingredient-${p.fact.explorer}` : undefined);
 export const recipesHref = (p: IngredientPage) => `https://recipeaha.com/?with=${encodeURIComponent(p.id)}`;
 export { B, guideHref, ratioHref };
+
+// What goes with what (Kyle, 2026-12-06: it belongs here, still counted from Recipe Aha's
+// recipes). src/data/pairings.json is written by npm run pairings (scripts/pairings.mjs) from
+// Recipe Aha's index with its own scoring; only ingredients with three or more partners are in it.
+type Pair = { id: string; name: string; together: number; band: 'strong' | 'good' };
+const PAIRS = (pairing as { recipes: number; pairs: Record<string, Pair[]> }).pairs;
+/** How many Recipe Aha recipes the pairings were counted from. */
+export const pairingRecipes = (pairing as { recipes: number }).recipes;
+export const PAIR_BANDS = { strong: 'Goes very well', good: 'Goes well' } as const;
+/** What an ingredient goes well with, best first: each partner's page here when it has one,
+ *  and a Recipe Aha search for recipes with both. */
+export function pairsFor(p: Pick<IngredientPage, 'id'>) {
+  return (PAIRS[p.id] || []).map((x) => {
+    const page = bySlug.get(x.id);
+    return {
+      id: x.id,
+      name: page ? page.name : plain(x.name),
+      href: page ? ingredientHref(page) : undefined,
+      band: PAIR_BANDS[x.band],
+      both: `https://recipeaha.com/?with=${encodeURIComponent(p.id)},${encodeURIComponent(x.id)}`,
+    };
+  });
+}
+/** Whether an ingredient's page here has a "Goes well with" list. */
+export const hasPairs = (id: string) => bySlug.has(id) && (PAIRS[id]?.length ?? 0) > 0;
 
 /** Ingredient ids the reference names that have no facts yet: listed by the build so the map in scripts/ingredient-titles.json can grow. */
 export function unresolvedIngredientIds(): string[] {
