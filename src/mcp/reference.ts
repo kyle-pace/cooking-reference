@@ -574,6 +574,7 @@ function gearOut(e: Gear) {
     summary: e.summary,
     about: e.about,
     the_short_version: e.short,
+    ...(e.use?.length ? { how_to_use_it: e.use.map((x) => `${x.lead} ${x.text}`) } : {}),
     what_to_look_for: e.lookFor.map((x) => `${x.lead} ${x.text}`),
     what_to_skip: e.skip.map((x) => ({ what: x.what, why: x.why })),
     ...(e.care?.length ? { looking_after_it: e.care } : {}),

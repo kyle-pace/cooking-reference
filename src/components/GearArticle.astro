@@ -1,5 +1,5 @@
 ---
-// One piece of equipment. The reading column has what it is, what to look for, what to skip and
+// One piece of equipment. The reading column has what it is, how to use it, what to look for, what to skip and
 // how to look after it; the side column has the short version, for glancing at while you shop.
 // Then where to learn it from (the pick first), related pages and sources. Shares the detail
 // layout (foundation.css) and the guide styles (guide.css) with the technique pages.
@@ -40,6 +40,15 @@ const watch = g.resources.find((r) => r.kind === 'Video');
   </aside>
 
   <div class="reading">
+    {
+      g.use && g.use.length > 0 && (
+        <section aria-labelledby="use-h">
+          <h2 id="use-h">How to use it</h2>
+          <ol class="method">{g.use.map((s) => <li><strong>{s.lead}</strong> {s.text}</li>)}</ol>
+        </section>
+      )
+    }
+
     <section aria-labelledby="look-h">
       <h2 id="look-h">What to look for</h2>
       <ol class="method look-for">{g.lookFor.map((s) => <li><strong>{s.lead}</strong> {s.text}</li>)}</ol>

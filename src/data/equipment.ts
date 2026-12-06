@@ -4,6 +4,8 @@
 // guides and from Wikipedia (cited under Sources), and points to the best outside video or
 // guide under "Learn it from". No shop links and no brand picks unless Kyle names them.
 import { wp, type Resource, type Source } from './types';
+import { guides, ratios, guideHref, ratioHref } from './foundations';
+import { basics } from './equipment-basics';
 
 /** One piece of gear: what to look for, what to skip, how to look after it, where to learn more. */
 export interface Gear {
@@ -17,6 +19,8 @@ export interface Gear {
   about: string[];
   /** The short version, for the side column: what to buy in a few words each. */
   short: string[];
+  /** How to use it, step by step: a short bold lead and the rest of the sentence. */
+  use?: { lead: string; text: string }[];
   /** What to look for, one choice at a time: a short bold lead and the rest of the sentence. */
   lookFor: { lead: string; text: string }[];
   /** What to pass on, and why. */
@@ -30,7 +34,7 @@ export interface Gear {
   aliases?: string[];
 }
 
-export const EQUIPMENT_GROUPS = ['Pans'] as const;
+export const EQUIPMENT_GROUPS = ['Knives and boards', 'Pans and pots', 'For the oven', 'Measuring'] as const;
 
 const T = '/techniques/';
 
@@ -39,7 +43,7 @@ export const equipment: Gear[] = [
     kind: 'gear',
     slug: 'wok',
     name: 'Wok',
-    group: 'Pans',
+    group: 'Pans and pots',
     aliases: ['carbon steel wok', 'pao wok', 'wok spatula', 'wok lid'],
     summary: 'A carbon steel wok about 14 inches across, with a lid, and a bottom that matches your stove.',
     about: [
@@ -99,12 +103,19 @@ export const equipment: Gear[] = [
   },
 ];
 
+// The everyday basics (2026-12-06), placed so each group reads in a sensible order.
+// The wok sits after the Dutch oven, then the oven and measuring gear.
+equipment.splice(0, 0, ...basics.slice(0, 5));
+equipment.push(...basics.slice(5));
+
 export const gearHref = (g: Gear) => `/equipment/${g.slug}/`;
 
 // Fail the build if an entry is put together wrong: a group that isn't listed, nothing to learn
-// from, or a related link to a technique page that doesn't exist.
+// from, or a related link to a technique, coffee or ratio page that doesn't exist.
+const pages = new Set([...guides.map(guideHref), ...ratios.map(ratioHref)]);
 for (const g of equipment) {
   if (!(EQUIPMENT_GROUPS as readonly string[]).includes(g.group)) throw new Error(`Equipment "${g.slug}": group "${g.group}" isn't in EQUIPMENT_GROUPS.`);
   if (!g.resources.length) throw new Error(`Equipment "${g.slug}" needs at least one resource.`);
   if (!g.lookFor.length || !g.short.length) throw new Error(`Equipment "${g.slug}" needs what to look for and the short version.`);
+  for (const r of g.related) if (!pages.has(r.href)) throw new Error(`Equipment "${g.slug}": related link ${r.href} isn't a page here.`);
 }
