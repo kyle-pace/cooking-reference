@@ -4,6 +4,8 @@
 // goes with it on Recipe Aha (counted from its recipes), its recipes and its place on the globe.
 import Sources from './Sources.astro';
 import Photo from './Photo.astro';
+import WikiIntro from './WikiIntro.astro';
+import { introFor } from '../data/intros';
 import { onFindish, findishPairs } from '../lib/findish';
 import { ingredientSource, ingredientDesc, explorerHref, globeHref, recipesHref, guideHref, ratioHref, B, type IngredientPage } from '../data/ingredients';
 import '../styles/foundation.css';
@@ -23,10 +25,11 @@ const lower = p.name.charAt(0).toLowerCase() + p.name.slice(1);
 <article class="detail guide ingredient" data-foundation={p.id} data-kind="ingredient">
   <h1 class="title">{p.name}</h1>
   <div class="intro">
-    {desc && <p class="lead">{desc}.</p>}
+    {desc && !introFor(p.fact.title) && <p class="lead">{desc}.</p>}
+    <WikiIntro title={p.fact.title} url={p.fact.url} />
     {p.alsoCalled.length > 0 && <p>Also called {p.alsoCalled.join(', ')}.</p>}
     <p>
-      Named in {p.count} {p.count === 1 ? 'entry' : 'entries'} here{p.saidAs.length > 0 && <>, as {p.saidAs.join(', ')}</>}.
+      Used in {p.count} {p.count === 1 ? 'entry' : 'entries'} in the reference{p.saidAs.length > 0 && <>, as {p.saidAs.join(', ')}</>}.
     </p>
   </div>
 

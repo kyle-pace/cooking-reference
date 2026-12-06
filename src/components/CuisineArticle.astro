@@ -6,6 +6,8 @@
 // from. The side column is the family: its region, parents and children.
 import Sources from './Sources.astro';
 import Photo from './Photo.astro';
+import WikiIntro from './WikiIntro.astro';
+import { cleanDesc, introFor } from '../data/intros';
 import { cuisinePhoto } from '../data/images';
 import { cuisineHref, cuisineById, contentOf, moreOf, cuisineSource, globeHref, guideHref, mealHref, ratioHref, B, type Cuisine } from '../data/cuisines';
 import '../styles/foundation.css';
@@ -31,7 +33,7 @@ const KINDS: Record<string, string> = {
 };
 // The region line reads from the continent down, leaving out the cuisine itself.
 const where = c.region.filter((r) => r !== c.id);
-const desc = c.desc ? c.desc.charAt(0).toUpperCase() + c.desc.slice(1) : '';
+const desc = cleanDesc(c.desc);
 const photo = cuisinePhoto(c.slug);
 const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '');
 ---
@@ -39,7 +41,8 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
 <article class="detail guide cuisine" data-foundation={c.slug} data-kind="cuisine" data-region={c.group}>
   <h1 class="title">{c.name}</h1>
   <div class="intro">
-    {desc && <p class="lead">{desc}.</p>}
+    {desc && !introFor(c.id) && <p class="lead">{desc}.</p>}
+    <WikiIntro title={c.id} url={c.url} />
     <p>
       {KINDS[c.kind] ?? 'A cuisine'}{where.length > 0 && <>, in {where.join(', ')}</>}.
       {x.count === 0 && !more.dishes && !learn && ' The reference has nothing tied to it yet; the links here go to its article and the globe.'}

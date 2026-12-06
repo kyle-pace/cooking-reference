@@ -17,7 +17,8 @@
     "cuisines": "node scripts/cuisines.mjs",
     "images": "node scripts/images.mjs",
     "cuisine-more": "node scripts/cuisine-more.mjs",
-    "ingredients": "node scripts/ingredients.mjs"
+    "ingredients": "node scripts/ingredients.mjs",
+    "intros": "node scripts/intros.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.6",
