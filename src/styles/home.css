@@ -7,6 +7,7 @@
 }
 
 .ask {
+  max-width: 60rem;
   margin: 0 0 var(--space-8);
 }
 
@@ -154,11 +155,56 @@
   color: var(--ink-muted);
 }
 
-.home-lead {
-  max-width: 44rem;
-  margin: 0 0 var(--space-8);
-  font-size: var(--step-1);
-  line-height: 1.45;
+/* "What is this?": the quiet last item on the Try line, in ink rather than the accent so it
+   reads as a note, not an example ask. It opens the dialog below. */
+.asks .what {
+  margin-left: auto;
+  color: var(--ink-muted);
+}
+
+/* The one paragraph about the site, in a native dialog: a raised sheet with the page's own
+   radius, over a dimmed page. No motion. */
+.what-dialog {
+  width: min(36rem, calc(100% - 2 * var(--space-4)));
+  margin: auto;
+  padding: var(--space-6);
+  background: var(--bg-raised);
+  color: var(--ink);
+  border: 1.5px solid var(--ink-muted);
+  border-radius: 0.6rem;
+}
+
+.what-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.what-dialog h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--step-2);
+}
+
+.what-dialog p {
+  margin: 0 0 var(--space-3);
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
+.what-dialog button {
+  min-height: 2.75rem;
+  margin-top: var(--space-2);
+  padding: var(--space-1) var(--space-4);
+  background: var(--accent-ink);
+  color: var(--bg);
+  border: 0;
+  border-radius: 0.4rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.what-dialog button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
 }
 
 /* "Start here": a short numbered path for someone new. */

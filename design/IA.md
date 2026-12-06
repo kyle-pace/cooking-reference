@@ -8,6 +8,7 @@ How the reference is arranged, decided with Kyle on 2026-12-06 ("lets do it"), a
 - Under the box, example asks in the words someone would type. Each fills the box.
 - Matches are a ruled list: name, what kind of thing it is, its one-line summary. Enter opens the first one.
 - Below: the "Start here" path for someone new, and the contents as one line per section with its count. Without JavaScript the box stays hidden and the page is that contents list.
+- The one paragraph about the site (how many entries, what they are, that every fact says where it comes from) is not on the page: it sits in a native dialog behind a quiet "What is this?" button at the end of the Try line (Kyle, 2026-12-07: the line under the box had to go; "that sort of thing should be in an inviting modal"). Esc, the Got it button, a click on the dimmed page or a link inside close it. Event: "Opened Home Note" (`opened_from: home`).
 - Events: "Searched Reference" (`result_count`, `matched_all`; sent once typing stops, never the text) and "Opened Search Result" (`kind`, `position`, `result_count`).
 
 ## Header: six tabs, then seven

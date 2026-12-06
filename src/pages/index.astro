@@ -3,7 +3,9 @@
 // a search box that ranks the whole reference (src/scripts/home-search.ts, the same matching
 // the MCP server uses). Under it, a short path for someone new and the contents: one line per
 // section with its count. Without JavaScript the search box stays hidden and the page is that
-// contents list. The sections themselves carry the detail (design/IA.md).
+// contents list. The one-paragraph "what this is" lives in a dialog behind a "What is this?"
+// button under the box (Kyle, 2026-12-07: the line under the box had to go; that sort of thing
+// belongs in an inviting modal). The sections themselves carry the detail (design/IA.md).
 import Page from '../components/Page.astro';
 import { cookingRatios, coffeeRatios, blends, guides, meals, guideHref } from '../data/foundations';
 import { creators } from '../data/creators';
@@ -70,8 +72,18 @@ const structuredData = {
       <p class="asks">
         <span>Try</span>
         {ASKS.map((a) => <button type="button" data-ask={a}>{a}</button>)}
+        <button type="button" class="what" data-what aria-haspopup="dialog" aria-controls="what-dialog">What is this?</button>
       </p>
     </form>
+
+    <dialog id="what-dialog" class="what-dialog" data-what-dialog aria-labelledby="what-h">
+      <form method="dialog">
+        <h2 id="what-h">What this is</h2>
+        <p>{total} short entries on cooking well without a recipe: the techniques and the ratios behind the classics, how meals are built around the world, the ingredients, blends and sauces to make, and the gear and teachers worth your time. Every fact says where it comes from.</p>
+        <p>Type what you want to do and the box finds it. New to cooking? The <a href="#start-h">Start here</a> path below is five short pages in order. More on the <a href="/about/">About page</a>.</p>
+        <button type="submit" autofocus>Got it</button>
+      </form>
+    </dialog>
 
     <section class="results" data-results aria-labelledby="results-h" hidden>
       <h2 id="results-h" class="sr">Matches</h2>
@@ -80,8 +92,6 @@ const structuredData = {
     </section>
 
     <div data-contents>
-      <p class="home-lead">{total} short entries on cooking well without a recipe: the techniques and the ratios behind the classics, how meals are built around the world, blends and sauces to make, and the gear and teachers worth your time. Every fact says where it comes from.</p>
-
       <section class="start-path" aria-labelledby="start-h">
         <h2 id="start-h">New to cooking? Start here</h2>
         <ol>
