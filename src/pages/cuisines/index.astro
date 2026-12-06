@@ -8,6 +8,7 @@ import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
 import { cuisines, cuisinesWithContent, contentOf, cuisineHref } from '../../data/cuisines';
 import '../../styles/index.css';
+import '../../styles/globe.css';
 
 const GROUPS = ['Asia', 'Europe', 'Africa', 'The Americas', 'Oceania', 'Ways of eating', 'Religious cooking', 'Historical cooking'];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
@@ -51,12 +52,72 @@ const starts = cuisinesWithContent.slice().sort((a, b) => contentOf(b).count - c
   imageAlt="Cuisines, from Cooking reference by Kyle Pace: the world's cuisines and what the reference holds about each."
 >
   <div class="page">
-    <h1 class="title">Cuisines</h1>
-    <p class="section-lead">
-      {cuisines.length} cuisines, each tied to its Wikipedia article and Wikidata item, with what the reference holds about it: how a meal is put together, its techniques, blends and sauces, and ratio versions.
-      Start with {starts.map((c, i) => <><a href={cuisineHref(c)}>{c.name.replace(/ cuisine$/, '')}</a>{i < starts.length - 2 ? ', ' : i === starts.length - 2 ? ' or ' : ''}</>)}.
-      The <a href="/meals/">meal guides</a> are also listed on their own, and every cuisine is on <a href="/globe/">the globe</a>.
-    </p>
-    <Index list="cuisines" label="Find a cuisine" groups={groups} dense />
+    <div class="view-head">
+      <h1 class="title">Cuisines</h1>
+      {/* List or globe (Kyle, 2026-12-06: make the globe far easier to find). Shown by the
+          script; without JavaScript the lead's link to /globe/ is the way there. */}
+      <div class="view-switch" role="group" aria-label="Show the cuisines as" data-view-switch hidden>
+        <button type="button" data-view="list" aria-pressed="true">List</button>
+        <button type="button" data-view="globe" aria-pressed="false">Globe</button>
+      </div>
+    </div>
+    <div data-view-panel="list">
+      <p class="section-lead">
+        {cuisines.length} cuisines, each tied to its Wikipedia article and Wikidata item, with what the reference holds about it: how a meal is put together, its techniques, blends and sauces, and ratio versions.
+        Start with {starts.map((c, i) => <><a href={cuisineHref(c)}>{c.name.replace(/ cuisine$/, '')}</a>{i < starts.length - 2 ? ', ' : i === starts.length - 2 ? ' or ' : ''}</>)}.
+        The <a href="/meals/">meal guides</a> are also listed on their own, and every cuisine is on <a href="/globe/">the globe</a>.
+      </p>
+      <Index list="cuisines" label="Find a cuisine" groups={groups} dense />
+    </div>
+    <div data-view-panel="globe" hidden>
+      <p class="section-lead">Every cuisine on a map. Search a dish or an ingredient, or pick a country to see what’s cooked there.</p>
+      <p class="globe-actions">
+        <a class="globe-full" href="/globe/app/" data-fullscreen>Open the globe full screen</a>
+        <a href="/globe/">About the globe and its sources</a>
+      </p>
+      <div class="globe-frame">
+        <iframe data-src="/globe/app/?embed" title="An interactive globe of the world’s cuisines" allow="fullscreen"></iframe>
+      </div>
+    </div>
+    {/* A ?view=globe link shows the globe from the first paint, so nothing jumps */}
+    <script is:inline>
+      if (new URLSearchParams(location.search).get('view') === 'globe')
+        document.querySelectorAll('[data-view-panel]').forEach((p) => (p.hidden = p.dataset.viewPanel !== 'globe'));
+    </script>
   </div>
 </Page>
+
+<script>
+  import { track } from '../../lib/track';
+  // List or globe. The choice rides in the address (?view=globe), so a link can open the
+  // globe and Back goes to the list. The globe's frame only loads the first time it's shown.
+  const box = document.querySelector<HTMLElement>('[data-view-switch]');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-view-switch] button')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-view-panel]')];
+  const frame = document.querySelector<HTMLIFrameElement>('[data-view-panel="globe"] iframe');
+  const viewFromUrl = () => (new URLSearchParams(location.search).get('view') === 'globe' ? 'globe' : 'list');
+  function show(view: string) {
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.view === view));
+    for (const p of panels) p.hidden = p.dataset.viewPanel !== view;
+    if (view === 'globe' && frame?.dataset.src && !frame.src) frame.src = frame.dataset.src;
+  }
+  if (box) {
+    box.hidden = false;
+    show(viewFromUrl());
+    for (const b of buttons)
+      b.addEventListener('click', () => {
+        const view = b.dataset.view!;
+        if (view === viewFromUrl()) return;
+        const url = new URL(location.href);
+        if (view === 'globe') url.searchParams.set('view', 'globe');
+        else url.searchParams.delete('view');
+        history.pushState(null, '', url);
+        show(view);
+        if (view === 'globe') track('Opened Globe', { opened_from: 'cuisines' });
+      });
+    addEventListener('popstate', () => show(viewFromUrl()));
+  }
+  document.querySelector<HTMLAnchorElement>('[data-fullscreen]')?.addEventListener('click', () => {
+    track('Opened Full Screen Globe', { opened_from: 'cuisines' });
+  });
+</script>
