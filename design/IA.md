@@ -15,14 +15,14 @@ How the reference is arranged, decided with Kyle on 2026-12-06 ("lets do it"), a
 | Tab | Holds | Status |
 | --- | --- | --- |
 | Techniques | Knife work, prep, the cooking methods, **Coffee** and **Fermentation** as the last two groups | Done 2026-12-06. `/coffee/` and `/fermentation/` stay as shorter indexes; their pages keep their paths. |
-| Cuisines | 592 cuisines seeded from the globe's data (Kyle, 2026-12-06: "all sourced"), each with its Wikipedia article and Wikidata item, family, meal guide, techniques, blends, ratio versions, globe and recipe links. The meal guides keep `/meals/` and light this tab. | Done 2026-12-06; photos with credits from the globe's Commons set the same evening (Kyle: "these pages are full without imagery"). The index folds the regional tail under each continent since the same evening (Kyle: too dense). Still to write: a paragraph per cuisine in our own words; a cuisine with nothing here is `noindex` until then, and Kyle notes most pages are thin (a line of description and links). |
+| Cuisines | 592 cuisines seeded from the globe's data (Kyle, 2026-12-06: "all sourced"), each with its Wikipedia article and Wikidata item, family, meal guide, techniques, blends, ratio versions, globe and recipe links. The meal guides keep `/meals/` and light this tab. | Done 2026-12-06; photos with credits from the globe's Commons set the same evening (Kyle: "these pages are full without imagery"). The index leads each continent with the cuisines that have something here and folds the rest since the same evening (Kyle: too dense), and 426 pages gained their dishes, key ingredients, recipe sites and cookbooks from the globe's data (Kyle: most were thin, with no linked sites). Still to write: a paragraph per cuisine in our own words; a cuisine with nothing of the reference's own is `noindex` until then. |
 | Ratios | The proportions, with the calculator | Unchanged |
 | Blends and sauces | | Unchanged |
 | Equipment | | Unchanged |
 | Learn from | Teachers and courses | Unchanged |
 | Ingredients | A page per ingredient the reference names (150), keyed by KitchenCatalog id so it is the same item across Kyle's kitchen apps, with the catalog's names, what it is (Wikipedia and Wikidata), its photo, the techniques, ratios and blends that use it, and its recipes, pairings and globe spot on Recipe Aha | Done 2026-12-06 (Kyle: "also missing an ingredient index so far"). Every named ingredient has a page, not only those in two or more entries: the one-entry pages are short but true, and the count sorts them. The Obsidian index is still to compare from a laptop session. |
 
-Section indexes keep their filter box; the home page is the only place that searches everything.
+Section indexes keep their filter box; the home page is the only place that searches everything. The home search box is 60rem wide at most, wider than the reading measure (Kyle, 2026-12-06: 44rem read as too narrow).
 
 ## The world cuisine globe stays on Recipe Aha, for now
 
