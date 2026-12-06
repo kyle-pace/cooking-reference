@@ -58,3 +58,54 @@
 .globe-notes p {
   max-width: var(--measure);
 }
+
+/* The Cuisines page: its title and a List / Globe switch on one line, the switch dropping
+   under the title when there isn't room. Two joined buttons with an ink edge; the one showing
+   is filled with ink. Square-ish, never a pill. */
+.view-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  margin-block-end: var(--space-3);
+}
+
+.view-head .title {
+  margin-block-end: 0;
+}
+
+.view-switch {
+  display: inline-flex;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.view-switch[hidden] {
+  display: none;
+}
+
+.view-switch button {
+  min-height: 44px;
+  min-width: 5.5rem;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.view-switch button + button {
+  border-inline-start: 2px solid var(--ink);
+}
+
+.view-switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.view-switch button[aria-pressed='false']:hover {
+  text-decoration: underline;
+}
