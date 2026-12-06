@@ -1,13 +1,13 @@
 ---
 // One ingredient: what it is (Wikidata's line, CC0), the catalog's other names for it, its photo when the explorer has one, then
-// where the reference uses it: blends and sauces, ratios, techniques. The side column has what
-// goes with it on Recipe Aha (counted from its recipes), its recipes and its place on the globe.
+// what it goes well with (counted from Recipe Aha's recipes, src/data/pairings.json), then where
+// the reference uses it: blends and sauces, ratios, techniques. The side column has its recipes
+// on Recipe Aha and its place on the globe.
 import Sources from './Sources.astro';
 import Photo from './Photo.astro';
 import WikiIntro from './WikiIntro.astro';
 import { introFor } from '../data/intros';
-import { onFindish, findishPairs } from '../lib/findish';
-import { ingredientSource, ingredientDesc, explorerHref, globeHref, recipesHref, guideHref, ratioHref, B, type IngredientPage } from '../data/ingredients';
+import { ingredientSource, ingredientDesc, explorerHref, globeHref, recipesHref, guideHref, ratioHref, pairsFor, pairingRecipes, B, type IngredientPage } from '../data/ingredients';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -16,7 +16,7 @@ interface Props {
 }
 const { p } = Astro.props;
 const desc = ingredientDesc(p);
-const pairs = onFindish([{ name: p.name, id: p.id }])[0];
+const pairs = pairsFor(p);
 const explorer = explorerHref(p);
 const globe = globeHref(p);
 const lower = p.name.charAt(0).toLowerCase() + p.name.slice(1);
@@ -36,10 +36,9 @@ const lower = p.name.charAt(0).toLowerCase() + p.name.slice(1);
   <aside class="side" aria-label="Elsewhere">
     {p.fact.photo && <Photo photo={p.fact.photo} name={p.name} />}
     <section aria-labelledby="elsewhere-h">
-      <h2 id="elsewhere-h">On Recipe Aha</h2>
+      <h2 id="elsewhere-h">Recipes and the globe</h2>
       <ul class="ticks">
-        {pairs && <li><a href={findishPairs(p.id)} data-out-link="pairings">What goes with {lower}</a></li>}
-        <li><a href={recipesHref(p)} data-out-link="findish">Recipes with {lower}</a></li>
+        <li><a href={recipesHref(p)} data-out-link="findish">Recipes with {lower}, on Recipe Aha</a></li>
         {explorer && <li><a href={explorer} data-out-link="explorer">Where it’s cooked with, around the world</a></li>}
         {globe && <li><a href={globe} data-out-link="globe">On the globe</a></li>}
       </ul>
@@ -47,6 +46,21 @@ const lower = p.name.charAt(0).toLowerCase() + p.name.slice(1);
   </aside>
 
   <div class="reading">
+    {pairs.length > 0 && (
+      <section aria-labelledby="pairs-h" id="pairs">
+        <h2 id="pairs-h">Goes well with</h2>
+        <p>What turns up with {lower} far more often than chance, in {pairingRecipes.toLocaleString('en-US')} recipes on Recipe Aha. Strongest first.</p>
+        <ul class="pairs">
+          {pairs.map((x) => (
+            <li>
+              {x.href ? <a href={x.href}>{x.name}</a> : <strong>{x.name}</strong>}
+              <span>{x.band}. <a class="both" href={x.both} data-out-link="pairings">Recipes with both</a></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     {p.blends.length > 0 && (
       <section aria-labelledby="blends-h">
         <h2 id="blends-h">Blends and sauces with it</h2>

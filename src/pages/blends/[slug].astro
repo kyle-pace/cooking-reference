@@ -7,7 +7,7 @@ import Photo from '../../components/Photo.astro';
 import { photoFor } from '../../data/images';
 import { blendData } from '../../lib/structured-data';
 import { blends, type Blend } from '../../data/foundations';
-import { onFindish } from '../../lib/findish';
+import { withPairs } from '../../lib/findish';
 import '../../styles/foundation.css';
 
 export function getStaticPaths() {
@@ -19,7 +19,7 @@ const photo = photoFor(b.sources);
 const plain = b.name.replace(/, .*| \(.*/, '');
 const lower = /^(Chinese|Thai|Sichuan|Chesapeake|Cajun)/.test(plain) ? plain : plain.charAt(0).toLowerCase() + plain.slice(1);
 // The blend itself first, when finDish has a page for it, then what's in it.
-const goesWith = onFindish([{ name: lower, id: b.id }, ...b.amounts.map((a) => a.ingredient)]);
+const goesWith = withPairs([{ name: lower, id: b.id }, ...b.amounts.map((a) => a.ingredient)]);
 // What the amounts are of, when the list doesn't say.
 const AMOUNTS_NOTE = { dry: 'Whole spices unless it says ground.', herbs: '', paste: '', sauce: '' };
 ---

@@ -19,6 +19,7 @@
     "cuisine-more": "node scripts/cuisine-more.mjs",
     "ingredients": "node scripts/ingredients.mjs",
     "intros": "node scripts/intros.mjs",
+    "pairings": "node scripts/pairings.mjs",
     "sync-explore": "node scripts/sync-explore.mjs"
   },
   "dependencies": {

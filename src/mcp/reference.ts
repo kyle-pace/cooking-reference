@@ -4,8 +4,9 @@
 //
 // Every answer about an entry carries its page `url` and its `sources`. Facts on cooking methods
 // and meal guides come from English Wikipedia (CC BY-SA 4.0), so those answers also carry the
-// licence line the pages show. What an ingredient goes with lives on Recipe Aha (finDish), so
-// answers point there (`goes_with`) instead of repeating it.
+// licence line the pages show. What an ingredient goes with is on its ingredient page here
+// (counted from Recipe Aha's recipes), or on Recipe Aha for an ingredient without one, so answers
+// point there (`goes_with`) instead of repeating it.
 import {
   ratios,
   blends,
@@ -28,7 +29,7 @@ import {
 import { creators, creatorFor, TOPICS } from '../data/creators';
 import { courses } from '../data/courses';
 import { equipment, type Gear } from '../data/equipment';
-import { onFindish, findishPairs } from '../lib/findish';
+import { withPairs, pairsHref } from '../lib/findish';
 import { work, said, figures, perText, type Calc } from '../lib/ratio';
 import { toBase, UNITS, type Unit } from '../lib/amounts';
 
@@ -71,12 +72,12 @@ function learnFrom(xs: Resource[] = []) {
   });
 }
 
-/** What goes with an ingredient lives on Recipe Aha: link each ingredient that has a page there. */
+/** What goes with an ingredient: its "Goes well with" list here, else its Recipe Aha page. */
 function goesWith(xs: (Ingredient | undefined)[]) {
-  const links = onFindish(xs).map((g) => ({ ingredient: g.name, url: findishPairs(g.id) }));
+  const links = withPairs(xs).map((g) => ({ ingredient: g.name, url: abs(pairsHref(g.id)) }));
   return {
     goes_with: links,
-    ...(links.length ? {} : { goes_with_note: 'None of these ingredients has its own page on Recipe Aha yet. For what an ingredient goes well with, look it up there: https://recipeaha.com/browse/#ingredients' }),
+    ...(links.length ? {} : { goes_with_note: 'None of these ingredients has a "Goes well with" list yet. The ingredient pages that do are listed at https://cooking.kylepace.net/ingredients/' }),
   };
 }
 

@@ -18,7 +18,7 @@ export const prerender = false;
 
 // Bump this when the tools, their arguments or their answers change, so assistants that
 // remember a server by version notice.
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 // Each answer goes out twice, as the spec asks: as text for assistants that only read text, and
@@ -52,7 +52,7 @@ function createServer() {
         'get_ratio gives a ratio and works out amounts the way the page’s calculator does (pass amount, unit and which part). get_blend gives a spice blend, paste or sauce. how_a_meal_is_built says how a typical meal is put together in one cuisine. get_equipment says how to use a piece of gear and what to look for when buying one. who_to_learn_from lists trusted teachers and courses. ' +
         'Every answer has the page `url`: always give it. Answers with Wikipedia `sources` carry a `license` line: credit and link those articles when you pass the facts on (CC BY-SA 4.0). Describe the outside videos and guides in `learn_it_from` by who made them and link them; don’t write out their content. ' +
         'Fermentation: repeat salt amounts, temperatures and signs to throw a batch out exactly as given, never rounded or loosened, and name the tested source in `safety.checked_against`. ' +
-        'What an ingredient goes well with is not here: it lives on Recipe Aha (finDish). Use the `goes_with` links, or https://recipeaha.com/browse/#ingredients. For recipes, use the `recipes` link or Recipe Aha’s own MCP server. ' +
+        'What an ingredient goes well with (counted from Recipe Aha’s recipes) is on its ingredient page here: use the `goes_with` links, or https://cooking.kylepace.net/ingredients/. For recipes, use the `recipes` link or Recipe Aha’s own MCP server. ' +
         'Only what’s listed here is covered: “not found” means not in this reference yet, not that it can’t be done.',
     },
   );
@@ -129,7 +129,7 @@ function createServer() {
     {
       title: 'A blend, paste or sauce',
       description:
-        'One spice blend, herb mix, paste or sauce to make yourself: what it is, its region and cuisine, the amounts, the method, how it varies, whether to make or buy it, what to use it for, and links to what its ingredients go with on Recipe Aha. ' +
+        'One spice blend, herb mix, paste or sauce to make yourself: what it is, its region and cuisine, the amounts, the method, how it varies, whether to make or buy it, what to use it for, and links to what its ingredients go with. ' +
         "'garam masala', 'za'atar', 'chimichurri', 'nuoc cham'.",
       inputSchema: z.object({ name: NAME.describe("The blend's name or slug.") }),
       outputSchema: ANY,
