@@ -1,0 +1,80 @@
+---
+// One ingredient: what it is (Wikidata's line, CC0), the catalog's other names for it, its photo when the explorer has one, then
+// where the reference uses it: blends and sauces, ratios, techniques. The side column has what
+// goes with it on Recipe Aha (counted from its recipes), its recipes and its place on the globe.
+import Sources from './Sources.astro';
+import Photo from './Photo.astro';
+import { onFindish, findishPairs } from '../lib/findish';
+import { ingredientSource, ingredientDesc, explorerHref, globeHref, recipesHref, guideHref, ratioHref, B, type IngredientPage } from '../data/ingredients';
+import '../styles/foundation.css';
+import '../styles/guide.css';
+
+interface Props {
+  p: IngredientPage;
+}
+const { p } = Astro.props;
+const desc = ingredientDesc(p);
+const pairs = onFindish([{ name: p.name, id: p.id }])[0];
+const explorer = explorerHref(p);
+const globe = globeHref(p);
+const lower = p.name.charAt(0).toLowerCase() + p.name.slice(1);
+---
+
+<article class="detail guide ingredient" data-foundation={p.id} data-kind="ingredient">
+  <h1 class="title">{p.name}</h1>
+  <div class="intro">
+    {desc && <p class="lead">{desc}.</p>}
+    {p.alsoCalled.length > 0 && <p>Also called {p.alsoCalled.join(', ')}.</p>}
+    <p>
+      Named in {p.count} {p.count === 1 ? 'entry' : 'entries'} here{p.saidAs.length > 0 && <>, as {p.saidAs.join(', ')}</>}.
+    </p>
+  </div>
+
+  <aside class="side" aria-label="Elsewhere">
+    {p.fact.photo && <Photo photo={p.fact.photo} name={p.name} />}
+    <section aria-labelledby="elsewhere-h">
+      <h2 id="elsewhere-h">On Recipe Aha</h2>
+      <ul class="ticks">
+        {pairs && <li><a href={findishPairs(p.id)} data-out-link="pairings">What goes with {lower}</a></li>}
+        <li><a href={recipesHref(p)} data-out-link="findish">Recipes with {lower}</a></li>
+        {explorer && <li><a href={explorer} data-out-link="explorer">Where it’s cooked with, around the world</a></li>}
+        {globe && <li><a href={globe} data-out-link="globe">On the globe</a></li>}
+      </ul>
+    </section>
+  </aside>
+
+  <div class="reading">
+    {p.blends.length > 0 && (
+      <section aria-labelledby="blends-h">
+        <h2 id="blends-h">Blends and sauces with it</h2>
+        <ul class="ruled">
+          {p.blends.map((b) => <li><h3><a href={B + b.slug + '/'}>{b.name}</a></h3><p>{b.summary}</p></li>)}
+        </ul>
+      </section>
+    )}
+
+    {p.ratios.length > 0 && (
+      <section aria-labelledby="ratios-h">
+        <h2 id="ratios-h">Ratios it goes in</h2>
+        <ul class="ruled">
+          {p.ratios.map((r) => <li><h3><a href={ratioHref(r)}>{r.name}</a></h3><p>{r.summary}</p></li>)}
+        </ul>
+      </section>
+    )}
+
+    {p.guides.length > 0 && (
+      <section aria-labelledby="techniques-h">
+        <h2 id="techniques-h">Techniques done with it</h2>
+        <ul class="ruled">
+          {p.guides.map((g) => <li><h3><a href={guideHref(g)}>{g.name}</a></h3><p>{g.summary}</p></li>)}
+        </ul>
+      </section>
+    )}
+
+    <Sources sources={[ingredientSource(p)]} role="about" />
+  </div>
+</article>
+
+<script>
+  import '../scripts/links';
+</script>

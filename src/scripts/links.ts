@@ -13,6 +13,7 @@ const kind = page?.dataset.kind || (location.pathname.startsWith('/learn/') ? 'l
 if (kind === 'technique' && page?.dataset.group) track('Viewed Technique', { foundation, technique_group: page.dataset.group });
 if (kind === 'meal') track('Viewed Meal', { foundation, region: page?.dataset.region || '' });
 if (kind === 'cuisine') track('Viewed Cuisine', { foundation, region: page?.dataset.region || '' });
+if (kind === 'ingredient') track('Viewed Ingredient', { foundation });
 if (kind === 'equipment') track('Viewed Equipment', { foundation, equipment_group: page?.dataset.group || '' });
 
 document.addEventListener('click', (e) => {
@@ -31,5 +32,6 @@ document.addEventListener('click', (e) => {
   else if (to === 'findish') track('Opened Findish Link', { foundation, opened_from: kind });
   else if (to === 'globe') track('Opened Globe', { foundation, opened_from: kind });
   else if (to === 'dish' || to === 'ingredient') track(to === 'dish' ? 'Opened Dish' : 'Opened Ingredient', { foundation, opened_from: kind, on_site: a.pathname.startsWith('/with/') ? 'recipe_aha_ingredient' : 'recipe_aha_explore' });
+  else if (to === 'explorer') track('Opened Explore Page', { foundation, opened_from: kind });
   else if (to === 'world-cuisine') track('Opened World Cuisine', { foundation, opened_from: kind, cuisine: a.textContent?.trim() || '' });
 });

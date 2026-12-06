@@ -1,0 +1,42 @@
+---
+// Every ingredient the reference names, A to Z, with how many entries use it, and the same
+// filter as the other indexes.
+import Page from '../../components/Page.astro';
+import Index from '../../components/Index.astro';
+import { ingredients, ingredientHref, ingredientDesc } from '../../data/ingredients';
+import '../../styles/index.css';
+
+const letters = [...new Set(ingredients.map((p) => p.name.charAt(0).toUpperCase()))];
+const groups = letters.map((l) => ({
+  key: l.toLowerCase(),
+  name: l,
+  entries: ingredients
+    .filter((p) => p.name.charAt(0).toUpperCase() === l)
+    .map((p) => ({
+      href: ingredientHref(p),
+      name: p.name,
+      summary: ingredientDesc(p),
+      figure: `${p.count} here`,
+      figureSaid: `${p.count} ${p.count === 1 ? 'entry' : 'entries'} in the reference`,
+      text: [p.name, ...p.alsoCalled, ...p.saidAs, ingredientDesc(p)].join(' '),
+    })),
+}));
+const starts = ingredients.slice().sort((a, b) => b.count - a.count).slice(0, 8);
+---
+
+<Page
+  title="Ingredients"
+  description="Every ingredient the reference names, tied to its Wikipedia article and Wikidata item, with the blends, ratios and techniques that use it, what goes with it and where its recipes are."
+  current="ingredients"
+  image="/og-ingredients.png"
+  imageAlt="Ingredients, from Cooking reference by Kyle Pace: every ingredient the reference names and what uses it."
+>
+  <div class="page">
+    <h1 class="title">Ingredients</h1>
+    <p class="section-lead">
+      {ingredients.length} ingredients the reference names, each the same item as in Kyle’s grocery catalog (so Recipe Aha, Grocery Deals and Henwood agree on it), tied to its Wikipedia article and Wikidata item, with the blends and sauces, ratios and techniques that use it, what goes with it on Recipe Aha and where its recipes are.
+      Most used: {starts.map((p, i) => <><a href={ingredientHref(p)}>{p.name.toLowerCase()}</a>{i < starts.length - 2 ? ', ' : i === starts.length - 2 ? ' and ' : ''}</>)}.
+    </p>
+    <Index list="ingredients" label="Find an ingredient" groups={groups} dense />
+  </div>
+</Page>
