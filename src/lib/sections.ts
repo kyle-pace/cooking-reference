@@ -11,5 +11,5 @@ export const SECTIONS = [
   { key: 'learn', name: 'Learn from', href: '/learn/' },
 ] as const;
 
-/** The tab a page lights up: coffee and fermentation pages sit under Techniques, meals under Cuisines. */
-export const tabFor = (current: string) => (current === 'coffee' || current === 'fermentation' ? 'techniques' : current === 'meals' ? 'cuisines' : current);
+/** The tab a page lights up: coffee and fermentation pages sit under Techniques, meals and dishes under Cuisines. */
+export const tabFor = (current: string) => (current === 'coffee' || current === 'fermentation' ? 'techniques' : current === 'meals' || current === 'dishes' ? 'cuisines' : current);

@@ -1,0 +1,112 @@
+---
+// The globe's lists for a dish or an ingredient, as sections of its page here: for an ingredient,
+// where it's cooked (cuisines and their dishes), what it's often cooked with, where it's grown
+// and where it's mentioned; for a dish, where it's from, what goes in it, where to cook it from
+// and more from its cuisine. Every name links to its page here; a cuisine with no page here is
+// plain text.
+import { plainName, refHref, type ExplorerPage } from '../data/explorer';
+
+interface Props {
+  p: ExplorerPage;
+  /** What the page calls it, lower case, for the headings. */
+  name: string;
+  /** Leave out "Often cooked with" (a page that already has "Goes well with" from recipes). */
+  noWith?: boolean;
+}
+const { p, name, noWith } = Astro.props;
+const fmt = new Intl.NumberFormat('en-US');
+const pct = (n: number) => (n / (p.grown?.world || 1)) * 100;
+const cuisineName = (n: string) => n.replace(/ cuisine$/i, '');
+---
+
+
+{p.from && (
+  <section aria-labelledby="from-h">
+    <h2 id="from-h">Where it’s from</h2>
+    <p class="family">
+      {p.from.map(([n, ref], i) => { const h = refHref(ref); return <>{h ? <a href={h}>{n}</a> : n}{i < p.from!.length - 1 ? ', ' : ''}</>; })}
+    </p>
+  </section>
+)}
+
+{p.ingredients && (
+  <section aria-labelledby="in-h">
+    <h2 id="in-h">What goes in it</h2>
+    <p class="family">
+      {p.ingredients.map(([n, ref], i) => <><a href={refHref(ref)}>{plainName(n).toLowerCase()}</a>{i < p.ingredients!.length - 1 ? ', ' : ''}</>)}
+    </p>
+  </section>
+)}
+
+{p.cook && (
+  <section aria-labelledby="cook-h">
+    <h2 id="cook-h">Cook it from</h2>
+    <ul class="ruled">
+      {p.cook.map((r) => (
+        <li>
+          <h3><a href={r.url} data-resource={r.shape}>{r.shape === 'book' ? <cite>{r.name}</cite> : r.name}</a></h3>
+          {r.note && <p>{r.note}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+{p.cooked && p.cooked.length > 0 && (
+  <section aria-labelledby="cooked-h">
+    <h2 id="cooked-h">Where it’s cooked</h2>
+    <p class="note">Dishes with {name} in them, by cuisine.</p>
+    <ul class="cooked">
+      {p.cooked.map(([c, ref, ds]) => {
+        const h = refHref(ref);
+        return (
+          <li>
+            <strong>{h ? <a href={h}>{cuisineName(c)}</a> : cuisineName(c)}</strong>{ds.length > 0 && ': '}
+            {ds.map(([n, r], i) => <><a href={refHref(r)}>{plainName(n)}</a>{i < ds.length - 1 ? ', ' : ''}</>)}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}
+
+{p.with && !noWith && (
+  <section aria-labelledby="with-h">
+    <h2 id="with-h">Often cooked with</h2>
+    <p class="family">
+      {p.with.map(([n, ref], i) => <><a href={refHref(ref)}>{plainName(n).toLowerCase()}</a>{i < p.with!.length - 1 ? ', ' : ''}</>)}
+    </p>
+  </section>
+)}
+
+{p.grown && (
+  <section aria-labelledby="grown-h">
+    <h2 id="grown-h">Where it’s grown</h2>
+    <p>The biggest growers of {p.grown.what ? p.grown.what.charAt(0).toLowerCase() + p.grown.what.slice(1) : name}, {p.grown.years}: {fmt.format(Math.round(p.grown.world))} tonnes a year worldwide.</p>
+    <ol class="grown">
+      {p.grown.top.map(([country, ref, t]) => {
+        const h = ref ? refHref(ref) : undefined;
+        return <li>{h ? <a href={h}>{country}</a> : country} <span>{pct(t) >= 1 ? Math.round(pct(t)) : '<1'}%</span></li>;
+      })}
+    </ol>
+    <p class="note">Figures from the UN’s food and agriculture statistics{p.grown.url && <>, <a href={p.grown.url} rel="noopener">FAOSTAT</a></>}.</p>
+  </section>
+)}
+
+{p.more && (
+  <section aria-labelledby="more-h">
+    <h2 id="more-h">{p.more.h.replace(/ cuisine$/i, ' cooking')}</h2>
+    <p class="family">
+      {p.more.links.map(([n, ref], i) => <><a href={refHref(ref)}>{plainName(n)}</a>{i < p.more!.links.length - 1 ? ', ' : ''}</>)}
+    </p>
+  </section>
+)}
+
+{p.mentioned && (
+  <section aria-labelledby="mentioned-h">
+    <h2 id="mentioned-h">Mentioned in</h2>
+    <p class="family">
+      {p.mentioned.map(([n, ref], i) => { const h = refHref(ref); return <>{h ? <a href={h}>{n}</a> : n}{i < p.mentioned!.length - 1 ? ', ' : ''}</>; })}
+    </p>
+  </section>
+)}

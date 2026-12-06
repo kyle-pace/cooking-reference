@@ -1,0 +1,1698 @@
+{
+ "cuisines": {
+  "american-cuisine": {
+   "page": "/cuisine/american/",
+   "count": 6670
+  },
+  "indian-cuisine": {
+   "page": "/cuisine/indian/",
+   "count": 3125
+  },
+  "chinese-cuisine": {
+   "page": "/cuisine/chinese/",
+   "count": 2699
+  },
+  "japanese-cuisine": {
+   "page": "/cuisine/japanese/",
+   "count": 2286
+  },
+  "filipino-cuisine": {
+   "page": "/cuisine/filipino/",
+   "count": 1891
+  },
+  "french-cuisine": {
+   "page": "/cuisine/french/",
+   "count": 1562
+  },
+  "greek-cuisine": {
+   "page": "/cuisine/greek/",
+   "count": 1249
+  },
+  "mexican-cuisine": {
+   "page": "/cuisine/mexican/",
+   "count": 1072
+  },
+  "colombian-cuisine": {
+   "page": "/cuisine/colombian/",
+   "count": 889
+  },
+  "vietnamese-cuisine": {
+   "page": "/cuisine/vietnamese/",
+   "count": 803
+  },
+  "italian-cuisine": {
+   "page": "/cuisine/italian/",
+   "count": 756
+  },
+  "south-indian-cuisine": {
+   "page": "/cuisine/south-indian/",
+   "count": 679
+  },
+  "thai-cuisine": {
+   "page": "/cuisine/thai/",
+   "count": 647
+  },
+  "korean-cuisine": {
+   "page": "/cuisine/korean/",
+   "count": 505
+  },
+  "armenian-cuisine": {
+   "page": "/cuisine/armenian/",
+   "count": 459
+  },
+  "indonesian-cuisine": {
+   "page": "/cuisine/indonesian/",
+   "count": 366
+  },
+  "north-indian-cuisine": {
+   "page": "/cuisine/north-indian/",
+   "count": 302
+  },
+  "moroccan-cuisine": {
+   "page": "/cuisine/moroccan/",
+   "count": 297
+  },
+  "jewish-cuisine": {
+   "page": "/cuisine/jewish/",
+   "count": 227
+  },
+  "somali-cuisine": {
+   "page": "/cuisine/somali/",
+   "count": 188
+  },
+  "british-cuisine": {
+   "page": "/cuisine/british/",
+   "count": 165
+  },
+  "turkish-cuisine": {
+   "page": "/cuisine/turkish/",
+   "count": 162
+  },
+  "palestinian-cuisine": {
+   "page": "/cuisine/palestinian/",
+   "count": 138
+  },
+  "cuisine-of-liguria": {
+   "page": "/cuisine/ligurian/",
+   "count": 133
+  },
+  "sri-lankan-cuisine": {
+   "page": "/cuisine/sri-lankan/",
+   "count": 123
+  },
+  "malaysian-cuisine": {
+   "page": "/cuisine/malaysian/",
+   "count": 118
+  },
+  "iranian-cuisine": {
+   "page": "/cuisine/persian/",
+   "count": 118
+  },
+  "american-chinese-cuisine": {
+   "page": "/cuisine/chinese-american/",
+   "count": 103
+  },
+  "lao-cuisine": {
+   "page": "/cuisine/lao/",
+   "count": 102
+  },
+  "afghan-cuisine": {
+   "page": "/cuisine/afghan/",
+   "count": 94
+  },
+  "assyrian-cuisine": {
+   "page": "/cuisine/assyrian/",
+   "count": 91
+  },
+  "iraqi-cuisine": {
+   "page": "/cuisine/iraqi/",
+   "count": 81
+  },
+  "russian-cuisine": {
+   "page": "/cuisine/russian/",
+   "count": 74
+  },
+  "uzbek-cuisine": {
+   "page": "/cuisine/uzbek/",
+   "count": 74
+  },
+  "australian-cuisine": {
+   "page": "/cuisine/australian/",
+   "count": 69
+  },
+  "indian-chinese-cuisine": {
+   "page": "/cuisine/indo-chinese/",
+   "count": 68
+  },
+  "lebanese-cuisine": {
+   "page": "/cuisine/lebanese/",
+   "count": 64
+  },
+  "south-african-cuisine": {
+   "page": "/cuisine/south-african/",
+   "count": 64
+  },
+  "spanish-cuisine": {
+   "page": "/cuisine/spanish/",
+   "count": 62
+  },
+  "singaporean-cuisine": {
+   "page": "/cuisine/singaporean/",
+   "count": 53
+  },
+  "assamese-cuisine": {
+   "page": "/cuisine/assamese/",
+   "count": 51
+  },
+  "ghanaian-cuisine": {
+   "page": "/cuisine/ghanaian/",
+   "count": 48
+  },
+  "egyptian-cuisine": {
+   "page": "/cuisine/egyptian/",
+   "count": 43
+  },
+  "andhra-cuisine": {
+   "page": "/cuisine/andhra/",
+   "count": 41
+  },
+  "puerto-rican-cuisine": {
+   "page": "/cuisine/puerto-rican/",
+   "count": 37
+  },
+  "taiwan-cuisine": {
+   "page": "/cuisine/taiwanese/",
+   "count": 36
+  },
+  "sudanese-cuisine": {
+   "page": "/cuisine/sudanese/",
+   "count": 28
+  },
+  "german-cuisine": {
+   "page": "/cuisine/german/",
+   "count": 26
+  },
+  "italian-american-cuisine": {
+   "page": "/cuisine/italian-american/",
+   "count": 22
+  },
+  "portuguese-cuisine": {
+   "page": "/cuisine/portuguese/",
+   "count": 21
+  },
+  "cape-verdean-cuisine": {
+   "page": "/cuisine/cape-verdean/",
+   "count": 20
+  },
+  "cuisine-of-the-southern-united-states": {
+   "page": "/cuisine/southern/",
+   "count": 19
+  },
+  "cuisine-of-saint-helena": {
+   "page": "/cuisine/saint-helenian/",
+   "count": 19
+  },
+  "cuban-cuisine": {
+   "page": "/cuisine/cuban/",
+   "count": 18
+  },
+  "latin-american-cuisine": {
+   "page": "/cuisine/latin-american/",
+   "count": 18
+  },
+  "cantonese-cuisine": {
+   "page": "/cuisine/cantonese/",
+   "count": 17
+  },
+  "cuisine-of-hawaii": {
+   "page": "/cuisine/hawaiian/",
+   "count": 17
+  },
+  "peranakan-cuisine": {
+   "page": "/cuisine/nyonya/",
+   "count": 16
+  },
+  "tex-mex-cuisine": {
+   "page": "/cuisine/tex-mex/",
+   "count": 14
+  },
+  "brazilian-cuisine": {
+   "page": "/cuisine/brazilian/",
+   "count": 13
+  },
+  "irish-cuisine": {
+   "page": "/cuisine/irish/",
+   "count": 13
+  },
+  "argentine-cuisine": {
+   "page": "/cuisine/argentinian/",
+   "count": 12
+  },
+  "swedish-cuisine": {
+   "page": "/cuisine/swedish/",
+   "count": 10
+  },
+  "austrian-cuisine": {
+   "page": "/cuisine/austrian/",
+   "count": 9
+  },
+  "cajun-cuisine": {
+   "page": "/cuisine/cajun/",
+   "count": 9
+  },
+  "chettinad-cuisine": {
+   "page": "/cuisine/chettinad/",
+   "count": 9
+  },
+  "swiss-cuisine": {
+   "page": "/cuisine/swiss/",
+   "count": 8
+  },
+  "canadian-cuisine": {
+   "page": "/cuisine/canadian/",
+   "count": 8
+  },
+  "nigerian-cuisine": {
+   "page": "/cuisine/nigerian/",
+   "count": 8
+  },
+  "cuisine-of-the-southwestern-united-states": {
+   "page": "/cuisine/south-western/",
+   "count": 6
+  },
+  "polish-cuisine": {
+   "page": "/cuisine/polish/",
+   "count": 6
+  },
+  "algerian-cuisine": {
+   "page": "/cuisine/algerian/",
+   "count": 6
+  },
+  "jamaican-cuisine": {
+   "page": "/cuisine/jamaican/",
+   "count": 6
+  },
+  "peruvian-cuisine": {
+   "page": "/cuisine/peruvian/",
+   "count": 5
+  },
+  "norwegian-cuisine": {
+   "page": "/cuisine/norwegian/",
+   "count": 5
+  },
+  "jordanian-cuisine": {
+   "page": "/cuisine/jordanian/",
+   "count": 5
+  }
+ },
+ "dishes": {
+  "kasha": {
+   "name": "Kasha",
+   "count": 8
+  },
+  "bibim-guksu": {
+   "name": "Bibim-guksu",
+   "count": 6
+  },
+  "oden": {
+   "name": "Oden",
+   "count": 7
+  },
+  "arepa": {
+   "name": "Arepa",
+   "count": 50
+  },
+  "sausage-roll": {
+   "name": "Sausage roll",
+   "count": 8
+  },
+  "meringue": {
+   "name": "Meringue",
+   "count": 70
+  },
+  "pad-see-ew": {
+   "name": "Pad see ew",
+   "count": 9
+  },
+  "soto-ayam": {
+   "name": "Soto ayam",
+   "count": 4
+  },
+  "basque-cheesecake": {
+   "name": "Basque cheesecake",
+   "count": 20
+  },
+  "biscotti": {
+   "name": "Biscotti",
+   "count": 25
+  },
+  "blanquette-de-veau": {
+   "name": "Blanquette de veau",
+   "count": 3
+  },
+  "cabbage-roll": {
+   "name": "Cabbage roll",
+   "count": 33
+  },
+  "donut-hole": {
+   "name": "Donut hole",
+   "count": 4
+  },
+  "taco": {
+   "name": "Taco",
+   "count": 256
+  },
+  "asado": {
+   "name": "Asado",
+   "count": 20
+  },
+  "sata-food": {
+   "name": "Sata",
+   "count": 3
+  },
+  "tetrazzini": {
+   "name": "Tetrazzini",
+   "count": 3
+  },
+  "pico-de-gallo": {
+   "name": "Pico de gallo",
+   "count": 11
+  },
+  "thali": {
+   "name": "Thali",
+   "count": 5
+  },
+  "christmas-pudding": {
+   "name": "Christmas pudding",
+   "count": 4
+  },
+  "naan": {
+   "name": "Naan",
+   "count": 40
+  },
+  "fricassee": {
+   "name": "Fricassee",
+   "count": 7
+  },
+  "sweet-and-sour-pork": {
+   "name": "Sweet and sour pork",
+   "count": 19
+  },
+  "tsukemono": {
+   "name": "Tsukemono",
+   "count": 3
+  },
+  "cabbage-soup": {
+   "name": "Cabbage soup",
+   "count": 17
+  },
+  "quesadilla": {
+   "name": "Quesadilla",
+   "count": 63
+  },
+  "reuben-sandwich": {
+   "name": "Reuben sandwich",
+   "count": 6
+  },
+  "sauerkraut": {
+   "name": "Sauerkraut",
+   "count": 13
+  },
+  "bobotie": {
+   "name": "Bobotie",
+   "count": 6
+  },
+  "clotted-cream": {
+   "name": "Clotted cream",
+   "count": 5
+  },
+  "kvass": {
+   "name": "Kvass",
+   "count": 3
+  },
+  "nimono": {
+   "name": "Nimono",
+   "count": 7
+  },
+  "potato-salad": {
+   "name": "Potato salad",
+   "count": 81
+  },
+  "swedish-meatballs": {
+   "name": "Swedish meatballs",
+   "count": 10
+  },
+  "cha-trung": {
+   "name": "Chả trứng",
+   "count": 3
+  },
+  "goulash": {
+   "name": "Goulash",
+   "count": 7
+  },
+  "parker-house-roll": {
+   "name": "Parker House roll",
+   "count": 5
+  },
+  "pancake": {
+   "name": "Pancake",
+   "count": 322
+  },
+  "chahan-dish": {
+   "name": "Chahan",
+   "count": 5
+  },
+  "nachos": {
+   "name": "Nachos",
+   "count": 41
+  },
+  "omelette": {
+   "name": "Omelette",
+   "count": 110
+  },
+  "qatayef": {
+   "name": "Qatayef",
+   "count": 4
+  },
+  "fritter": {
+   "name": "Fritter",
+   "count": 145
+  },
+  "hummus": {
+   "name": "Hummus",
+   "count": 85
+  },
+  "jamon": {
+   "name": "Jamón",
+   "count": 6
+  },
+  "balado-food": {
+   "name": "Balado",
+   "count": 4
+  },
+  "hamburger": {
+   "name": "Hamburger",
+   "count": 30
+  },
+  "tonkatsu": {
+   "name": "Tonkatsu",
+   "count": 19
+  },
+  "hot-dry-noodles": {
+   "name": "Hot dry noodles",
+   "count": 3
+  },
+  "poached-egg": {
+   "name": "Poached egg",
+   "count": 20
+  },
+  "tea-egg": {
+   "name": "Tea egg",
+   "count": 6
+  },
+  "patatas-bravas": {
+   "name": "Patatas bravas",
+   "count": 3
+  },
+  "hayashi-rice": {
+   "name": "Hayashi rice",
+   "count": 6
+  },
+  "churro": {
+   "name": "Churro",
+   "count": 20
+  },
+  "fish-and-chips": {
+   "name": "Fish and chips",
+   "count": 3
+  },
+  "french-onion-soup": {
+   "name": "French onion soup",
+   "count": 20
+  },
+  "sashimi": {
+   "name": "Sashimi",
+   "count": 17
+  },
+  "youtiao": {
+   "name": "Youtiao",
+   "count": 5
+  },
+  "ciabatta": {
+   "name": "Ciabatta",
+   "count": 8
+  },
+  "marinara-sauce": {
+   "name": "Marinara sauce",
+   "count": 12
+  },
+  "banana-bread": {
+   "name": "Banana bread",
+   "count": 127
+  },
+  "pilaf": {
+   "name": "Pilaf",
+   "count": 81
+  },
+  "custard": {
+   "name": "Custard",
+   "count": 88
+  },
+  "dahi-vada": {
+   "name": "Dahi vada",
+   "count": 3
+  },
+  "corn-fritter": {
+   "name": "Corn fritter",
+   "count": 23
+  },
+  "blini": {
+   "name": "Blini",
+   "count": 6
+  },
+  "lap-cheong": {
+   "name": "Lap cheong",
+   "count": 3
+  },
+  "pandebono": {
+   "name": "Pandebono",
+   "count": 3
+  },
+  "shepherd-s-pie": {
+   "name": "Shepherd's pie",
+   "count": 15
+  },
+  "green-goddess-dressing": {
+   "name": "Green goddess dressing",
+   "count": 4
+  },
+  "flake-fish": {
+   "name": "Flake",
+   "count": 27
+  },
+  "hot-cross-bun": {
+   "name": "Hot cross bun",
+   "count": 14
+  },
+  "soba": {
+   "name": "Sobá",
+   "count": 51
+  },
+  "cannelloni": {
+   "name": "Cannelloni",
+   "count": 4
+  },
+  "com": {
+   "name": "Cốm",
+   "count": 14
+  },
+  "grits": {
+   "name": "Grits",
+   "count": 14
+  },
+  "profiterole": {
+   "name": "Profiterole",
+   "count": 10
+  },
+  "bisque-food": {
+   "name": "Bisque",
+   "count": 6
+  },
+  "wakame": {
+   "name": "Wakame",
+   "count": 6
+  },
+  "kugel": {
+   "name": "Kugel",
+   "count": 8
+  },
+  "fry-sauce": {
+   "name": "Fry sauce",
+   "count": 9
+  },
+  "pincho": {
+   "name": "Pincho",
+   "count": 3
+  },
+  "vegetable-soup": {
+   "name": "Vegetable soup",
+   "count": 45
+  },
+  "chicken-katsu": {
+   "name": "Chicken katsu",
+   "count": 20
+  },
+  "macaroni-and-cheese": {
+   "name": "Macaroni and cheese",
+   "count": 14
+  },
+  "apple-bread": {
+   "name": "Apple bread",
+   "count": 3
+  },
+  "raclette": {
+   "name": "Raclette",
+   "count": 4
+  },
+  "cheesesteak": {
+   "name": "Cheesesteak",
+   "count": 11
+  },
+  "chicharron": {
+   "name": "Chicharrón",
+   "count": 8
+  },
+  "gribenes": {
+   "name": "Gribenes",
+   "count": 3
+  },
+  "canape": {
+   "name": "Canapé",
+   "count": 4
+  },
+  "baba-ghanoush": {
+   "name": "Baba ghanoush",
+   "count": 5
+  },
+  "white-sauce-virginia": {
+   "name": "White sauce",
+   "count": 8
+  },
+  "beef-stroganoff": {
+   "name": "Beef Stroganoff",
+   "count": 11
+  },
+  "chimichanga": {
+   "name": "Chimichanga",
+   "count": 3
+  },
+  "tagliatelle": {
+   "name": "Tagliatelle",
+   "count": 8
+  },
+  "masala-chai": {
+   "name": "Masala chai",
+   "count": 3
+  },
+  "pepes": {
+   "name": "Pepes",
+   "count": 22
+  },
+  "bunuelo": {
+   "name": "Buñuelo",
+   "count": 7
+  },
+  "cha-siu-bao": {
+   "name": "Cha siu bao",
+   "count": 3
+  },
+  "icebox-cake": {
+   "name": "Icebox cake",
+   "count": 8
+  },
+  "crudites": {
+   "name": "Crudités",
+   "count": 4
+  },
+  "pineapple-cake": {
+   "name": "Pineapple cake",
+   "count": 4
+  },
+  "bap-rice-dish": {
+   "name": "Bap",
+   "count": 20
+  },
+  "gochujang": {
+   "name": "Gochujang",
+   "count": 27
+  },
+  "kalitsounia": {
+   "name": "Kalitsounia",
+   "count": 4
+  },
+  "oyakodon": {
+   "name": "Oyakodon",
+   "count": 9
+  },
+  "turnip-cake": {
+   "name": "Turnip cake",
+   "count": 8
+  },
+  "sambal": {
+   "name": "Sambal",
+   "count": 53
+  },
+  "angel-food-cake": {
+   "name": "Angel food cake",
+   "count": 6
+  },
+  "spaghetti": {
+   "name": "Spaghetti",
+   "count": 169
+  },
+  "tom-yum": {
+   "name": "Tom yum",
+   "count": 28
+  },
+  "chicken-francese": {
+   "name": "Chicken Francese",
+   "count": 5
+  },
+  "carpaccio": {
+   "name": "Carpaccio",
+   "count": 10
+  },
+  "challah": {
+   "name": "Challah",
+   "count": 41
+  },
+  "fasolada": {
+   "name": "Fasolada",
+   "count": 4
+  },
+  "pumpkin-pie": {
+   "name": "Pumpkin pie",
+   "count": 49
+  },
+  "tandoori-chicken": {
+   "name": "Tandoori chicken",
+   "count": 8
+  },
+  "barbecue-sauce": {
+   "name": "Barbecue sauce",
+   "count": 23
+  },
+  "huevos-rancheros": {
+   "name": "Huevos rancheros",
+   "count": 11
+  },
+  "miso": {
+   "name": "Miso",
+   "count": 228
+  },
+  "avgolemono": {
+   "name": "Avgolemono",
+   "count": 14
+  },
+  "tandoori-roti": {
+   "name": "Tandoori roti",
+   "count": 4
+  },
+  "hollandaise-sauce": {
+   "name": "Hollandaise sauce",
+   "count": 5
+  },
+  "musakhan": {
+   "name": "Musakhan",
+   "count": 8
+  },
+  "chow-chow-food": {
+   "name": "Chow-chow",
+   "count": 8
+  },
+  "pizza": {
+   "name": "Pizza",
+   "count": 316
+  },
+  "san-choy-bow": {
+   "name": "San Choy Bow",
+   "count": 4
+  },
+  "tarte-tatin": {
+   "name": "Tarte Tatin",
+   "count": 23
+  },
+  "crab-cake": {
+   "name": "Crab cake",
+   "count": 16
+  },
+  "peppermint-bark": {
+   "name": "Peppermint bark",
+   "count": 9
+  },
+  "taiwanese-fried-chicken": {
+   "name": "Taiwanese fried chicken",
+   "count": 3
+  },
+  "hash-stew": {
+   "name": "Hash",
+   "count": 38
+  },
+  "laksa": {
+   "name": "Laksa",
+   "count": 9
+  },
+  "ranch-dressing": {
+   "name": "Ranch dressing",
+   "count": 11
+  },
+  "tea-sandwich": {
+   "name": "Tea sandwich",
+   "count": 6
+  },
+  "baingan-bharta": {
+   "name": "Baingan bharta",
+   "count": 4
+  },
+  "hot-pot": {
+   "name": "Hot pot",
+   "count": 47
+  },
+  "sorrel-soup": {
+   "name": "Sorrel soup",
+   "count": 4
+  },
+  "gulai": {
+   "name": "Gulai",
+   "count": 10
+  },
+  "shaking-beef": {
+   "name": "Shaking beef",
+   "count": 8
+  },
+  "chorba": {
+   "name": "Chorba",
+   "count": 3
+  },
+  "bouillabaisse": {
+   "name": "Bouillabaisse",
+   "count": 3
+  },
+  "hasselback-potatoes": {
+   "name": "Hasselback potatoes",
+   "count": 12
+  },
+  "onigiri": {
+   "name": "Onigiri",
+   "count": 33
+  },
+  "gondi-food": {
+   "name": "Gondi",
+   "count": 3
+  },
+  "brigadeiro": {
+   "name": "Brigadeiro",
+   "count": 5
+  },
+  "hot-dog": {
+   "name": "Hot dog",
+   "count": 24
+  },
+  "nasi-goreng": {
+   "name": "Nasi goreng",
+   "count": 7
+  },
+  "amba-condiment": {
+   "name": "Amba",
+   "count": 3
+  },
+  "mille-feuille": {
+   "name": "Mille-feuille",
+   "count": 9
+  },
+  "lox": {
+   "name": "Lox",
+   "count": 5
+  },
+  "stuffed-peppers": {
+   "name": "Stuffed peppers",
+   "count": 33
+  },
+  "fettuccine-alfredo": {
+   "name": "Fettuccine Alfredo",
+   "count": 15
+  },
+  "ambrosia-fruit-salad": {
+   "name": "Ambrosia",
+   "count": 3
+  },
+  "masala-dosa": {
+   "name": "Masala dosa",
+   "count": 15
+  },
+  "semur-indonesian-stew": {
+   "name": "Semur",
+   "count": 4
+  },
+  "koji-food": {
+   "name": "Kōji",
+   "count": 6
+  },
+  "ayam-goreng": {
+   "name": "Ayam goreng",
+   "count": 8
+  },
+  "doubanjiang": {
+   "name": "Doubanjiang",
+   "count": 5
+  },
+  "olivier-salad": {
+   "name": "Olivier salad",
+   "count": 3
+  },
+  "adobo-filipino-dish": {
+   "name": "Adobo",
+   "count": 98
+  },
+  "hamburg-steak": {
+   "name": "Hamburg steak",
+   "count": 4
+  },
+  "nikujaga": {
+   "name": "Nikujaga",
+   "count": 9
+  },
+  "butter-cake": {
+   "name": "Butter cake",
+   "count": 25
+  },
+  "char-siu": {
+   "name": "Char siu",
+   "count": 53
+  },
+  "hamburger-helper": {
+   "name": "Hamburger Helper",
+   "count": 7
+  },
+  "maqluba": {
+   "name": "Maqluba",
+   "count": 6
+  },
+  "crumble": {
+   "name": "Crumble",
+   "count": 69
+  },
+  "ratatouille": {
+   "name": "Ratatouille",
+   "count": 17
+  },
+  "cendol": {
+   "name": "Cendol",
+   "count": 3
+  },
+  "bakwan": {
+   "name": "Bakwan",
+   "count": 5
+  },
+  "borscht": {
+   "name": "Borscht",
+   "count": 15
+  },
+  "carbonara": {
+   "name": "Carbonara",
+   "count": 45
+  },
+  "kulfi": {
+   "name": "Kulfi",
+   "count": 18
+  },
+  "chitranna": {
+   "name": "Chitranna",
+   "count": 4
+  },
+  "menchi-katsu": {
+   "name": "Menchi-katsu",
+   "count": 5
+  },
+  "spanakorizo": {
+   "name": "Spanakorizo",
+   "count": 4
+  },
+  "tahu-goreng": {
+   "name": "Tahu goreng",
+   "count": 7
+  },
+  "pasta-alla-norma": {
+   "name": "Pasta alla Norma",
+   "count": 3
+  },
+  "gefilte-fish": {
+   "name": "Gefilte fish",
+   "count": 6
+  },
+  "beef-and-broccoli": {
+   "name": "Beef and broccoli",
+   "count": 18
+  },
+  "soldiers-food": {
+   "name": "Soldiers",
+   "count": 4
+  },
+  "gazpacho": {
+   "name": "Gazpacho",
+   "count": 14
+  },
+  "kue": {
+   "name": "Kue",
+   "count": 5
+  },
+  "chinese-restaurant": {
+   "name": "Chinese restaurant",
+   "count": 97
+  },
+  "doria-food": {
+   "name": "Doria",
+   "count": 4
+  },
+  "hainanese-chicken-rice": {
+   "name": "Hainanese chicken rice",
+   "count": 12
+  },
+  "momo-food": {
+   "name": "Momo",
+   "count": 15
+  },
+  "ramen": {
+   "name": "Ramen",
+   "count": 155
+  },
+  "ma-amoul": {
+   "name": "Ma'amoul",
+   "count": 8
+  },
+  "doner-kebab": {
+   "name": "Doner kebab",
+   "count": 6
+  },
+  "scotch-egg": {
+   "name": "Scotch egg",
+   "count": 3
+  },
+  "shawarma": {
+   "name": "Shawarma",
+   "count": 55
+  },
+  "yassa-food": {
+   "name": "Yassa",
+   "count": 3
+  },
+  "mohinga": {
+   "name": "Mohinga",
+   "count": 3
+  },
+  "mozzarella-sticks": {
+   "name": "Mozzarella sticks",
+   "count": 3
+  },
+  "mole-sauce": {
+   "name": "Mole",
+   "count": 12
+  },
+  "harira": {
+   "name": "Harira",
+   "count": 8
+  },
+  "doenjang": {
+   "name": "Doenjang",
+   "count": 14
+  },
+  "arancini": {
+   "name": "Arancini",
+   "count": 6
+  },
+  "chiffon-cake": {
+   "name": "Chiffon cake",
+   "count": 12
+  },
+  "chess-pie": {
+   "name": "Chess pie",
+   "count": 6
+  },
+  "panini-sandwich": {
+   "name": "Panini",
+   "count": 10
+  },
+  "vodka-sauce": {
+   "name": "Vodka sauce",
+   "count": 4
+  },
+  "greek-salad": {
+   "name": "Greek salad",
+   "count": 12
+  },
+  "risotto": {
+   "name": "Risotto",
+   "count": 68
+  },
+  "nuoc-cham": {
+   "name": "Nước chấm",
+   "count": 7
+  },
+  "banana-pudding": {
+   "name": "Banana pudding",
+   "count": 5
+  },
+  "gado-gado": {
+   "name": "Gado-gado",
+   "count": 3
+  },
+  "quiche": {
+   "name": "Quiche",
+   "count": 62
+  },
+  "cacio-e-pepe": {
+   "name": "Cacio e pepe",
+   "count": 21
+  },
+  "fafda": {
+   "name": "Fafda",
+   "count": 3
+  },
+  "thepla": {
+   "name": "Thepla",
+   "count": 4
+  },
+  "pulled-pork": {
+   "name": "Pulled pork",
+   "count": 34
+  },
+  "tempeh": {
+   "name": "Tempeh",
+   "count": 25
+  },
+  "brisket-jewish-dish": {
+   "name": "Brisket",
+   "count": 29
+  },
+  "idli": {
+   "name": "Idli",
+   "count": 140
+  },
+  "saltimbocca": {
+   "name": "Saltimbocca",
+   "count": 6
+  },
+  "khao-soi": {
+   "name": "Khao soi",
+   "count": 9
+  },
+  "chicken-nugget": {
+   "name": "Chicken nugget",
+   "count": 17
+  },
+  "tofu": {
+   "name": "Tofu",
+   "count": 443
+  },
+  "frijoles-negros": {
+   "name": "Frijoles negros",
+   "count": 3
+  },
+  "red-beans-and-rice": {
+   "name": "Red beans and rice",
+   "count": 4
+  },
+  "spaghetti-and-meatballs": {
+   "name": "Spaghetti and meatballs",
+   "count": 7
+  },
+  "tortang-talong": {
+   "name": "Tortang talong",
+   "count": 6
+  },
+  "concha": {
+   "name": "Concha",
+   "count": 5
+  },
+  "pelmeni": {
+   "name": "Pelmeni",
+   "count": 4
+  },
+  "baba-cake": {
+   "name": "Baba",
+   "count": 16
+  },
+  "bagel": {
+   "name": "Bagel",
+   "count": 46
+  },
+  "brioche": {
+   "name": "Brioche",
+   "count": 43
+  },
+  "tortilla-soup": {
+   "name": "Tortilla soup",
+   "count": 17
+  },
+  "chowder": {
+   "name": "Chowder",
+   "count": 32
+  },
+  "donburi": {
+   "name": "Donburi",
+   "count": 22
+  },
+  "karas-food": {
+   "name": "Karas",
+   "count": 28
+  },
+  "okroshka": {
+   "name": "Okroshka",
+   "count": 4
+  },
+  "steak-and-eggs": {
+   "name": "Steak and eggs",
+   "count": 3
+  },
+  "chikuwa": {
+   "name": "Chikuwa",
+   "count": 3
+  },
+  "peking-duck": {
+   "name": "Peking duck",
+   "count": 3
+  },
+  "couscous": {
+   "name": "Couscous",
+   "count": 59
+  },
+  "sushi-bake": {
+   "name": "Sushi bake",
+   "count": 4
+  },
+  "stuffed-mushrooms": {
+   "name": "Stuffed mushrooms",
+   "count": 18
+  },
+  "pav-bhaji": {
+   "name": "Pav bhaji",
+   "count": 13
+  },
+  "satay": {
+   "name": "Satay",
+   "count": 38
+  },
+  "daube": {
+   "name": "Daube",
+   "count": 4
+  },
+  "banh-trang": {
+   "name": "Bánh tráng",
+   "count": 5
+  },
+  "kibbeh": {
+   "name": "Kibbeh",
+   "count": 17
+  },
+  "chili-con-carne": {
+   "name": "Chili con carne",
+   "count": 6
+  },
+  "fried-okra": {
+   "name": "Fried okra",
+   "count": 5
+  },
+  "takoyaki": {
+   "name": "Takoyaki",
+   "count": 9
+  },
+  "champorado": {
+   "name": "Champorado",
+   "count": 4
+  },
+  "cobbler-food": {
+   "name": "Cobbler",
+   "count": 58
+  },
+  "kung-pao-chicken": {
+   "name": "Kung Pao chicken",
+   "count": 16
+  },
+  "lasagna": {
+   "name": "Lasagna",
+   "count": 122
+  },
+  "pad-thai": {
+   "name": "Pad thai",
+   "count": 29
+  },
+  "teppanyaki": {
+   "name": "Teppanyaki",
+   "count": 3
+  },
+  "century-egg": {
+   "name": "Century egg",
+   "count": 10
+  },
+  "udon": {
+   "name": "Udon",
+   "count": 99
+  },
+  "frittata": {
+   "name": "Frittata",
+   "count": 43
+  },
+  "lavash": {
+   "name": "Lavash",
+   "count": 6
+  },
+  "bibimbap": {
+   "name": "Bibimbap",
+   "count": 18
+  },
+  "falooda": {
+   "name": "Falooda",
+   "count": 7
+  },
+  "pindang": {
+   "name": "Pindang",
+   "count": 3
+  },
+  "gumbo": {
+   "name": "Gumbo",
+   "count": 9
+  },
+  "paella": {
+   "name": "Paella",
+   "count": 20
+  },
+  "suan-la-fen": {
+   "name": "Suan la fen",
+   "count": 3
+  },
+  "chao-tom": {
+   "name": "Chạo tôm",
+   "count": 4
+  },
+  "tteokbokki": {
+   "name": "Tteokbokki",
+   "count": 16
+  },
+  "curry-bread": {
+   "name": "Curry bread",
+   "count": 4
+  },
+  "rabri": {
+   "name": "Rabri",
+   "count": 4
+  },
+  "vada-pav": {
+   "name": "Vada pav",
+   "count": 7
+  },
+  "pastilla": {
+   "name": "Pastilla",
+   "count": 6
+  },
+  "sushi": {
+   "name": "Sushi",
+   "count": 75
+  },
+  "mince-pie": {
+   "name": "Mince pie",
+   "count": 7
+  },
+  "gremolata": {
+   "name": "Gremolata",
+   "count": 3
+  },
+  "stuffed-tomatoes": {
+   "name": "Stuffed tomatoes",
+   "count": 7
+  },
+  "chicken-and-broccoli": {
+   "name": "Chicken and broccoli",
+   "count": 19
+  },
+  "dal-makhani": {
+   "name": "Dal makhani",
+   "count": 5
+  },
+  "demi-glace": {
+   "name": "Demi-glace",
+   "count": 3
+  },
+  "tamale": {
+   "name": "Tamale",
+   "count": 29
+  },
+  "italian-wedding-soup": {
+   "name": "Italian wedding soup",
+   "count": 4
+  },
+  "bollo": {
+   "name": "Bollo",
+   "count": 3
+  },
+  "taiwanese-beef-noodle-soup": {
+   "name": "Taiwanese beef noodle soup",
+   "count": 3
+  },
+  "candy": {
+   "name": "Candy",
+   "count": 45
+  },
+  "dhokla": {
+   "name": "Dhokla",
+   "count": 10
+  },
+  "japanese-cheesecake": {
+   "name": "Japanese cheesecake",
+   "count": 7
+  },
+  "migas": {
+   "name": "Migas",
+   "count": 4
+  },
+  "shchi": {
+   "name": "Shchi",
+   "count": 3
+  },
+  "antipasto": {
+   "name": "Antipasto",
+   "count": 7
+  },
+  "crepes-suzette": {
+   "name": "Crêpes Suzette",
+   "count": 4
+  },
+  "rendang": {
+   "name": "Rendang",
+   "count": 15
+  },
+  "hotteok": {
+   "name": "Hotteok",
+   "count": 3
+  },
+  "coconut-candy": {
+   "name": "Coconut candy",
+   "count": 6
+  },
+  "dutch-baby-pancake": {
+   "name": "Dutch baby pancake",
+   "count": 7
+  },
+  "roti": {
+   "name": "Roti",
+   "count": 61
+  },
+  "embutido": {
+   "name": "Embutido",
+   "count": 10
+  },
+  "rice-noodle-roll": {
+   "name": "Rice noodle roll",
+   "count": 4
+  },
+  "stromboli-food": {
+   "name": "Stromboli",
+   "count": 5
+  },
+  "aloo-paratha": {
+   "name": "Aloo paratha",
+   "count": 6
+  },
+  "caesar-salad": {
+   "name": "Caesar salad",
+   "count": 30
+  },
+  "drunken-noodles": {
+   "name": "Drunken noodles",
+   "count": 11
+  },
+  "chicken-kiev": {
+   "name": "Chicken Kiev",
+   "count": 3
+  },
+  "green-curry": {
+   "name": "Green curry",
+   "count": 21
+  },
+  "chutney": {
+   "name": "Chutney",
+   "count": 229
+  },
+  "cobb-salad": {
+   "name": "Cobb salad",
+   "count": 9
+  },
+  "kachumber": {
+   "name": "Kachumber",
+   "count": 3
+  },
+  "tzatziki": {
+   "name": "Tzatziki",
+   "count": 39
+  },
+  "guacamole": {
+   "name": "Guacamole",
+   "count": 80
+  },
+  "isaw": {
+   "name": "Isaw",
+   "count": 5
+  },
+  "pavlova": {
+   "name": "Pavlova",
+   "count": 20
+  },
+  "pate": {
+   "name": "Pâté",
+   "count": 26
+  },
+  "sarson-ka-saag": {
+   "name": "Sarson ka saag",
+   "count": 3
+  },
+  "tempura": {
+   "name": "Tempura",
+   "count": 54
+  },
+  "panna-cotta": {
+   "name": "Panna cotta",
+   "count": 20
+  },
+  "stollen": {
+   "name": "Stollen",
+   "count": 4
+  },
+  "strudel": {
+   "name": "Strudel",
+   "count": 20
+  },
+  "banh-bao": {
+   "name": "Bánh bao",
+   "count": 3
+  },
+  "jiaozi": {
+   "name": "Jiaozi",
+   "count": 3
+  },
+  "garlic-bread": {
+   "name": "Garlic bread",
+   "count": 36
+  },
+  "mojo-sauce": {
+   "name": "Mojo",
+   "count": 10
+  },
+  "pie": {
+   "name": "Pie",
+   "count": 657
+  },
+  "manchurian-dish": {
+   "name": "Manchurian",
+   "count": 26
+  },
+  "clam-chowder": {
+   "name": "Clam chowder",
+   "count": 10
+  },
+  "english-muffin": {
+   "name": "English muffin",
+   "count": 15
+  },
+  "liangfen": {
+   "name": "Liangfen",
+   "count": 3
+  },
+  "buffalo-wing": {
+   "name": "Buffalo wing",
+   "count": 5
+  },
+  "crostata": {
+   "name": "Crostata",
+   "count": 4
+  },
+  "malva-pudding": {
+   "name": "Malva pudding",
+   "count": 6
+  },
+  "pecorino": {
+   "name": "Pecorino",
+   "count": 4
+  },
+  "miso-soup": {
+   "name": "Miso soup",
+   "count": 40
+  },
+  "parmigiana": {
+   "name": "Parmigiana",
+   "count": 6
+  },
+  "ayran": {
+   "name": "Ayran",
+   "count": 3
+  },
+  "caramel-apple": {
+   "name": "Caramel apple",
+   "count": 30
+  },
+  "mors-drink": {
+   "name": "Mors",
+   "count": 13
+  },
+  "cream-stew": {
+   "name": "Cream stew",
+   "count": 5
+  },
+  "mapo-tofu": {
+   "name": "Mapo tofu",
+   "count": 28
+  },
+  "butter-chicken": {
+   "name": "Butter chicken",
+   "count": 51
+  },
+  "izakaya": {
+   "name": "Izakaya",
+   "count": 4
+  },
+  "butter-mochi": {
+   "name": "Butter mochi",
+   "count": 5
+  },
+  "pozole": {
+   "name": "Pozole",
+   "count": 4
+  },
+  "tapas": {
+   "name": "Tapas",
+   "count": 6
+  },
+  "thai-fried-rice": {
+   "name": "Thai fried rice",
+   "count": 4
+  },
+  "jjamppong": {
+   "name": "Jjamppong",
+   "count": 5
+  },
+  "thai-curry": {
+   "name": "Thai curry",
+   "count": 3
+  },
+  "tiramisu": {
+   "name": "Tiramisu",
+   "count": 48
+  },
+  "potato-pancake": {
+   "name": "Potato pancake",
+   "count": 15
+  },
+  "rica-rica": {
+   "name": "Rica-rica",
+   "count": 3
+  }
+ }
+}

@@ -2,12 +2,15 @@
 // One ingredient: what it is (Wikidata's line, CC0), the catalog's other names for it, its photo when the explorer has one, then
 // what it goes well with (counted from Recipe Aha's recipes, src/data/pairings.json), then where
 // the reference uses it: blends and sauces, ratios, techniques. The side column has its recipes
-// on Recipe Aha and its place on the globe.
+// and its place on the globe; after the reference's own entries come the globe's lists for it
+// (where it's cooked, what with, where it's grown: ExplorerSections.astro).
 import Sources from './Sources.astro';
 import Photo from './Photo.astro';
 import WikiIntro from './WikiIntro.astro';
 import { introFor } from '../data/intros';
-import { ingredientSource, ingredientDesc, explorerHref, globeHref, recipesHref, guideHref, ratioHref, pairsFor, pairingRecipes, B, type IngredientPage } from '../data/ingredients';
+import ExplorerSections from './ExplorerSections.astro';
+import { explorerFor } from '../data/explorer';
+import { ingredientSource, ingredientDesc, globeHref, recipesHref, guideHref, ratioHref, pairsFor, pairingRecipes, B, type IngredientPage } from '../data/ingredients';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -17,7 +20,8 @@ interface Props {
 const { p } = Astro.props;
 const desc = ingredientDesc(p);
 const pairs = pairsFor(p);
-const explorer = explorerHref(p);
+const more = explorerFor(p);
+const photo = p.fact.photo ?? more?.photo;
 const globe = globeHref(p);
 const lower = p.name.charAt(0).toLowerCase() + p.name.slice(1);
 ---
@@ -31,12 +35,11 @@ const lower = p.name.charAt(0).toLowerCase() + p.name.slice(1);
   </div>
 
   <aside class="side" aria-label="Elsewhere">
-    {p.fact.photo && <Photo photo={p.fact.photo} name={p.name} />}
+    {photo && <Photo photo={photo} name={p.name} />}
     <section aria-labelledby="elsewhere-h">
       <h2 id="elsewhere-h">Cook with it</h2>
       <ul class="ticks">
         <li><a href={recipesHref(p)} data-out-link="findish">Find recipes with {lower}</a></li>
-        {explorer && <li><a href={explorer} data-out-link="explorer">Where in the world it’s cooked</a></li>}
         {globe && <li><a href={globe} data-out-link="globe">See it on the globe</a></li>}
       </ul>
     </section>
@@ -84,6 +87,8 @@ const lower = p.name.charAt(0).toLowerCase() + p.name.slice(1);
         </ul>
       </section>
     )}
+
+    {more && <ExplorerSections p={more} name={lower} noWith={pairs.length > 0} />}
 
     <Sources sources={[ingredientSource(p)]} role="about" />
   </div>

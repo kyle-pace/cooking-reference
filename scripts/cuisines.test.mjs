@@ -1,7 +1,7 @@
 // The cuisine seed against a saved sample of the explorer's file and a broken one.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { seedCuisines, recipeAhaCuisines, slug } from './cuisines-lib.mjs';
+import { seedCuisines, slug } from './cuisines-lib.mjs';
 
 const thai = {
   id: 'Thai cuisine',
@@ -42,11 +42,3 @@ test('slugs match the explorer: accents dropped, punctuation to dashes', () => {
   assert.equal(slug('Ichijū-sansai'), 'ichiju-sansai');
 });
 
-test('Recipe Aha pages come from the cuisine keys of merged.json', () => {
-  const merged = Object.fromEntries([...Array(30)].map((_, i) => [`cuisine/c${i}-cuisine`, `/cuisine/c${i}/#about`]));
-  merged['ingredient/tofu'] = '/with/tofu/#about';
-  const pages = recipeAhaCuisines(merged);
-  assert.equal(pages['c1-cuisine'], '/cuisine/c1/');
-  assert.equal(pages['tofu'], undefined);
-  assert.throws(() => recipeAhaCuisines({ 'cuisine/one': '/cuisine/one/' }), /too few/);
-});
