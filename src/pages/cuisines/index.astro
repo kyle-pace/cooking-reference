@@ -1,7 +1,8 @@
 ---
 // Every cuisine, grouped by continent (then ways of eating, religious and historical cooking),
-// with the same filter as the other indexes. A cuisine the reference has something about shows
-// its count in the strong color, so the ones with pages worth reading stand out in a long list.
+// with the same filter as the other indexes. A continent shows its national cuisines; the regional
+// and diaspora ones fold under a line. A cuisine the reference has something about shows its count
+// in the strong color, so the ones with pages worth reading stand out.
 import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
 import { cuisines, cuisinesWithContent, contentOf, cuisineHref } from '../../data/cuisines';
@@ -9,23 +10,28 @@ import '../../styles/index.css';
 
 const GROUPS = ['Asia', 'Europe', 'Africa', 'The Americas', 'Oceania', 'Ways of eating', 'Religious cooking', 'Historical cooking'];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
-const groups = GROUPS.map((name) => ({
-  key: slug(name),
-  name,
-  entries: cuisines
-    .filter((c) => c.group === name)
-    .map((c) => {
-      const n = contentOf(c).count;
-      return {
-        href: cuisineHref(c),
-        name: c.name,
-        // Only a cuisine with something here gets its line of description; the rest are names, so the list stays short.
-        summary: n && c.desc ? c.desc.charAt(0).toUpperCase() + c.desc.slice(1) : '',
-        ...(n ? { figure: `${n} here`, figureSaid: `${n} ${n === 1 ? 'entry' : 'entries'} in the reference` } : {}),
-        text: [c.name, c.desc ?? '', ...c.region, ...c.parents].join(' '),
-      };
-    }),
-})).filter((g) => g.entries.length > 0);
+const row = (c: (typeof cuisines)[number]) => {
+  const n = contentOf(c).count;
+  return {
+    href: cuisineHref(c),
+    name: c.name,
+    // Only a cuisine with something here gets its line of description; the rest are names, so the list stays short.
+    summary: n && c.desc ? c.desc.charAt(0).toUpperCase() + c.desc.slice(1) : '',
+    ...(n ? { figure: `${n} here`, figureSaid: `${n} ${n === 1 ? 'entry' : 'entries'} in the reference` } : {}),
+    text: [c.name, c.desc ?? '', ...c.region, ...c.parents].join(' '),
+  };
+};
+// A continent lists its national cuisines and anything with content here; its regional, diaspora
+// and peoples' cuisines (the long tail, most with nothing here yet) fold under one line
+// (Kyle, 2026-12-06: the full list was too dense).
+const leads = (c: (typeof cuisines)[number]) => c.kind === 'national' || contentOf(c).count > 0;
+const groups = GROUPS.map((name) => {
+  const all = cuisines.filter((c) => c.group === name);
+  const continent = !['Ways of eating', 'Religious cooking', 'Historical cooking'].includes(name);
+  const entries = (continent ? all.filter(leads) : all).map(row);
+  const more = continent ? all.filter((c) => !leads(c)).map(row) : [];
+  return { key: slug(name), name, entries, more, moreLabel: `${more.length} more regional, diaspora and peoples’ cuisines in ${name === 'The Americas' ? 'the Americas' : name}` };
+}).filter((g) => g.entries.length > 0);
 const starts = cuisinesWithContent.slice().sort((a, b) => contentOf(b).count - contentOf(a).count).slice(0, 8);
 ---
 
