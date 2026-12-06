@@ -10,9 +10,9 @@ export function getStaticPaths() {
 }
 const { p } = Astro.props as { p: IngredientPage };
 const used = [p.blends.length && 'blends and sauces', p.ratios.length && 'ratios', p.guides.length && 'techniques'].filter(Boolean).join(', ');
-const description = `${p.name} in the reference: ${ingredientDesc(p) ? ingredientDesc(p).toLowerCase() + '; ' : ''}the ${used} that use it, what goes with it and where its recipes are.`;
+const description = `${p.name}: ${ingredientDesc(p) ? ingredientDesc(p).toLowerCase() + '; ' : ''}the ${used} that use it, what goes well with it and recipes to cook with it.`;
 ---
 
-<Page title={p.name} description={description} current="ingredients" image="/og-ingredients.png" imageAlt="Ingredients, from Cooking reference by Kyle Pace: every ingredient the reference names and what uses it." structuredData={ingredientData(p)}>
+<Page title={p.name} description={description} current="ingredients" image="/og-ingredients.png" imageAlt="Ingredients, from Cooking reference by Kyle Pace: what each ingredient goes well with and what uses it." structuredData={ingredientData(p)}>
   <IngredientArticle p={p} />
 </Page>

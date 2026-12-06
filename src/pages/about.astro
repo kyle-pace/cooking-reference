@@ -20,10 +20,10 @@ const steps = [
     ],
   },
   {
-    name: 'Copy in the world cuisine globe each week',
+    name: 'Refresh the world cuisine globe each week',
     where: 'GitHub Actions, on Mondays',
     body: [
-      'The <a href="/globe/">globe</a> is Kyle’s world cuisine explorer: the world’s cuisines from Wikipedia’s list, their dishes and ingredients from Wikidata, and where ingredients are grown from FAO. It rebuilds from those sources every Monday, and a few hours later a copy of it is brought in here, checked and published. The cuisine and ingredient pages take their dishes, photos and intros from the same copy.',
+      'The <a href="/globe/">globe</a> maps the world’s cuisines from Wikipedia’s list, their dishes and ingredients from Wikidata, and where ingredients are grown from FAO. It’s rebuilt from those sources every Monday, then checked and published here. The cuisine and ingredient pages take their dishes, photos and intros from the same data.',
     ],
   },
   {
@@ -65,13 +65,12 @@ const asks = [
       <p>
         <a href="/">Cooking reference</a> is about how to cook well without a recipe. It has these parts:
         <a href="/techniques/">techniques</a> (knife work and the cooking methods, step by step, plus <a href="/coffee/">coffee</a> by weight and <a href="/fermentation/">fermentation</a> with salt),
-        <a href="/cuisines/">cuisines</a> (the world’s cuisines, each tied to Wikipedia and Wikidata, most with a credited photo from Wikimedia Commons, with how a <a href="/meals/">typical meal</a> is put together in some, the techniques, blends and ratios of each, and its dishes, recipe sites and cookbooks from <a href="/globe/">the world cuisine globe</a>),
-        <a href="/ingredients/">ingredients</a> (every ingredient the reference names, the same item as in Kyle’s grocery catalog, tied to Wikipedia and Wikidata, with what it goes well with, what uses it here and links to its recipes on Recipe Aha),
+        <a href="/cuisines/">cuisines</a> (the world’s cuisines, with their dishes, how a <a href="/meals/">typical meal</a> is put together in some, the techniques, blends and ratios of each, recipe sites and cookbooks to learn from, and <a href="/globe/">a globe</a> to explore them on),
+        <a href="/ingredients/">ingredients</a> (what each one goes well with, what uses it here and recipes to cook with it),
         <a href="/ratios/">ratios</a> (the proportions behind the classics, with a calculator),
         <a href="/blends/">blends and sauces</a> to make yourself,
         <a href="/equipment/">equipment</a> (the gear worth buying, how to use it and what to look for),
-        and <a href="/learn/">learn from</a>, the teachers worth your time, with the <a href="/learn/courses/">courses Kyle recommends</a>. The recipes live on
-        <a href="https://recipeaha.com/">Recipe Aha</a>, Kyle’s recipe search, and what an ingredient goes well with is counted from them.
+        and <a href="/learn/">learn from</a>, the teachers worth your time, with the <a href="/learn/courses/">courses Kyle recommends</a>. What an ingredient goes well with is counted from tens of thousands of recipes by independent cooks.
       </p>
       <p>It’s for home cooks who already cook a little and want to understand why things work, so they can improvise.</p>
     </section>
@@ -92,7 +91,7 @@ const asks = [
         On a technique page, Cook mode makes the steps bigger and keeps your screen awake where your browser allows it, and you
         can tick steps off as you go. <a href="/learn/">Learn from</a> lists the people who teach these things best, by topic.
       </p>
-      <p>Each ingredient page, and each ratio and blend page, links to what its ingredients go well with and to recipes, both on Recipe Aha.</p>
+      <p>Each ingredient page shows what it goes well with and links to recipes that use it. Ratio, blend and technique pages link each of their ingredients to its page.</p>
       <p>
         An <a href="/equipment/">equipment</a> page says how to use it, what to look for and what to skip, with the short version beside it for
         when you shop, and the best guide to watch first. Only gear Kyle recommends is listed, and there are no shop links.
@@ -117,22 +116,20 @@ const asks = [
     <section aria-labelledby="data-title">
       <h2 id="data-title">Where the data comes from</h2>
       <p>
-        Ingredient ids, names and other names come from KitchenCatalog, the grocery list shared by Kyle’s kitchen apps, so an ingredient here is the same item on Recipe Aha, in Grocery Deals and in Henwood, and a link to Recipe Aha lands on the right
-        one. Each ingredient’s Wikipedia article and Wikidata item come from the catalog where a person has reviewed one in, and until then from World cuisine’s own link of its ingredient articles to the catalog. The techniques, coffee guides, ratios, blends and sauces are common
+        The techniques, coffee guides, ratios, blends and sauces are common
         cooking knowledge, written up here in our own words, with the people who teach each one best credited and linked. Blends vary from kitchen to kitchen, so treat the amounts as a
         place to start. Books that cover the same ground are listed on each page as further
         reading.
       </p>
       <p>
         The cooking methods (braising, searing, stir-frying, tempering spices and the rest) and the meal guides take their facts from
-        <a href="https://en.wikipedia.org/">Wikipedia</a>, and their identifiers from <a href="https://www.wikidata.org/">Wikidata</a>.
+        <a href="https://en.wikipedia.org/">Wikipedia</a>.
         Each page lists the articles it draws on under “Sources”, with links. The wording is ours: nothing is copied from the
         articles, and anything they don’t back up (a time, a temperature, a tip) is left out. Wikipedia’s text is shared under
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and Wikidata is public domain under
-        <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; thanks to the people who write and check them.
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; thanks to the people who write and check it.
         The ratios, blends and knife pages name a Wikipedia article too, as background for what the thing is and where it comes
-        from; their amounts and steps are the reference’s own. Every page also carries that link in its structured data, so a
-        search engine or an assistant can tell which thing on Wikidata a page is about.
+        from; their amounts and steps are the reference’s own. Short descriptions on the lists come from
+        <a href="https://www.wikidata.org/">Wikidata</a>, which is public domain.
       </p>
       <p>
         Cuisine and ingredient pages open with the first paragraph or so of their Wikipedia article, quoted word for word and
@@ -140,7 +137,7 @@ const asks = [
         Wikipedia’s text under CC BY-SA 4.0; everything around it is the reference’s own.
       </p>
       <p>
-        Everything here is also in one file, <a href="/foundations.json">foundations.json</a>, so kitchen apps can answer cooking
+        Everything here is also in one file, <a href="/foundations.json">foundations.json</a>, so apps can answer cooking
         questions from these pages instead of guessing.
       </p>
       <p>
@@ -174,17 +171,17 @@ const asks = [
       </ul>
       <p>
         It’s free, with no account, and it can only read. It keeps nothing about you or what you ask. For what an ingredient goes well with,
-        your assistant is pointed to its ingredient page here. For recipes, <a href="https://recipeaha.com/">Recipe Aha</a> has{' '}
-        <a href="https://recipeaha.com/assistants/">its own server</a>.
+        your assistant is pointed to its ingredient page here. For recipes, there’s{' '}
+        <a href="https://recipeaha.com/assistants/">a recipe search server</a> you can add the same way.
       </p>
     </section>
 
     <section aria-labelledby="privacy-title">
       <h2 id="privacy-title">Privacy</h2>
       <p>
-        Analytics works the same as on kylepace.dev, where Kyle keeps the rest of what he builds: anonymous, no cookies, and you can turn it off (<a
+        Analytics is anonymous, uses no cookies, and you can turn it off (<a
           href="https://kylepace.dev/privacy/">privacy</a
-        >). Events say which outside guide you open by its site, never anything you type. The pages don’t load anything from other sites, except the cookbook covers on the globe, which come from Recipe Aha, Kyle’s recipe search. The MCP server for AI assistants keeps no record of what it’s asked.
+        >). Events say which outside guide you open by its site, never anything you type. The pages don’t load anything from other sites, except the cookbook covers on the globe, which load from recipeaha.com. The MCP server for AI assistants keeps no record of what it’s asked.
       </p>
     </section>
 

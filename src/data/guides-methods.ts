@@ -65,7 +65,7 @@ export const methods: Guide[] = [
       { name: 'Deglazing', note: 'Lifts the browned bits into the liquid.', href: `${T}deglazing/` },
       { name: 'Stewing', note: 'The same idea with more liquid and smaller pieces.', href: `${T}stewing/` },
     ],
-    findish: { label: 'Braises on Findish', query: 'q=braised' },
+    findish: { label: 'Find braise recipes', query: 'q=braised' },
     sources: [wp('Braising', 'Q784148'), wp('Stew', 'Q2920963')],
   }),
   g({
@@ -109,7 +109,7 @@ export const methods: Guide[] = [
       { name: 'Cornstarch slurry', note: 'A quick thickener at the end.', href: `${R}cornstarch-slurry/` },
       { name: 'Stock', note: 'The best liquid to start with.', href: `${R}stock/` },
     ],
-    findish: { label: 'Stews on Findish', query: 'q=stew' },
+    findish: { label: 'Find stew recipes', query: 'q=stew' },
     sources: [wp('Stew', 'Q2920963')],
   }),
   g({
@@ -383,7 +383,7 @@ export const methods: Guide[] = [
       { name: 'Wet brine', note: 'For a juicier bird.', href: `${R}wet-brine/` },
       { name: 'Deglazing', note: 'Gravy from the roasting pan.', href: `${T}deglazing/` },
     ],
-    findish: { label: 'Roasts on Findish', query: 'q=roast' },
+    findish: { label: 'Find roast recipes', query: 'q=roast' },
     sources: [wp('Roasting', 'Q4865573')],
   }),
   g({
@@ -511,7 +511,7 @@ export const methods: Guide[] = [
       { name: 'Mincing garlic', note: 'Prep for the aromatics.', href: `${T}mincing-garlic/` },
       { name: 'Sautéing', note: 'The Western cousin.', href: `${T}sauteing/` },
     ],
-    findish: { label: 'Stir-fries on Findish', query: 'q=stir-fry' },
+    findish: { label: 'Find stir-fry recipes', query: 'q=stir-fry' },
     sources: [wp('Stir frying', 'Q8980672')],
   }),
   g({
@@ -753,7 +753,7 @@ export const methods: Guide[] = [
       { name: 'Sambar powder', note: 'For the sambar a tadka finishes.', href: `${B}sambar-powder/` },
       { name: 'Garam masala', note: 'The ground blend that often goes in later.', href: `${B}garam-masala/` },
     ],
-    findish: { label: 'Dal on Findish', query: 'q=dal' },
+    findish: { label: 'Find dal recipes', query: 'q=dal' },
     sources: [wp('Tempering (spices)', 'Q3222589')],
   }),
 

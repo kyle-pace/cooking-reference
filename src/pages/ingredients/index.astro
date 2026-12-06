@@ -24,15 +24,15 @@ const starts = ingredients.slice().sort((a, b) => b.count - a.count).slice(0, 8)
 
 <Page
   title="Ingredients"
-  description="Every ingredient the reference names, tied to its Wikipedia article and Wikidata item, with the blends, ratios and techniques that use it, what goes with it and where its recipes are."
+  description="Every ingredient used across the reference, with what it goes well with, the blends, ratios and techniques that use it, and recipes to cook with it."
   current="ingredients"
   image="/og-ingredients.png"
-  imageAlt="Ingredients, from Cooking reference by Kyle Pace: every ingredient the reference names and what uses it."
+  imageAlt="Ingredients, from Cooking reference by Kyle Pace: what each ingredient goes well with and what uses it."
 >
   <div class="page">
     <h1 class="title">Ingredients</h1>
     <p class="section-lead">
-      {ingredients.length} ingredients the reference names, each the same item as in Kyle’s grocery catalog (so Recipe Aha, Grocery Deals and Henwood agree on it), tied to its Wikipedia article and Wikidata item, with the blends and sauces, ratios and techniques that use it, what goes with it on Recipe Aha and where its recipes are.
+      Every ingredient used across these pages, with what it goes well with, the blends, ratios and techniques that use it, and recipes to cook with it.
       Most used: {starts.map((p, i) => <><a href={ingredientHref(p)}>{p.name.toLowerCase()}</a>{i < starts.length - 2 ? ', ' : i === starts.length - 2 ? ' and ' : ''}</>)}.
     </p>
     <Index list="ingredients" label="Find an ingredient" groups={groups} dense />

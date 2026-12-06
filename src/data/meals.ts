@@ -31,7 +31,7 @@ export const meals: Meal[] = [
       { name: 'Shichimi togarashi', note: 'For the soup.', href: `${B}shichimi-togarashi/` },
       { name: 'Nabemono', note: 'A winter meal around one pot instead.', href: `${T}nabemono/` },
     ],
-    findish: { label: 'Japanese recipes on Findish', cuisine: 'japanese' },
+    findish: { label: 'Find Japanese recipes', cuisine: 'japanese' },
     sources: [wp('Ichijū-sansai', 'Q24895127')],
   },
   {
@@ -61,7 +61,7 @@ export const meals: Meal[] = [
       'Banchan portions are small and meant to be finished; more comes out during the meal if needed. The more formal the meal, the more banchan.',
     ],
     related: [{ name: 'Ssamjang', note: 'The dipping paste for wraps.', href: `${B}ssamjang/` }],
-    findish: { label: 'Korean recipes on Findish', cuisine: 'korean' },
+    findish: { label: 'Find Korean recipes', cuisine: 'korean' },
     sources: [wp('Banchan', 'Q716245')],
   },
   {
@@ -89,7 +89,7 @@ export const meals: Meal[] = [
       { name: 'Congee', note: 'The rice porridge.', href: `${R}congee/` },
       { name: 'Hot pot', note: 'A meal cooked at the table.', href: `${T}hot-pot/` },
     ],
-    findish: { label: 'Chinese recipes on Findish', cuisine: 'chinese' },
+    findish: { label: 'Find Chinese recipes', cuisine: 'chinese' },
     sources: [wp('Chinese cuisine', 'Q10876842')],
   },
   {
@@ -119,7 +119,7 @@ export const meals: Meal[] = [
       { name: 'Panch phoron', note: 'The Bengali tempering blend.', href: `${B}panch-phoron/` },
       { name: 'Chaat masala', note: 'Sour and salty, for snacks and fruit.', href: `${B}chaat-masala/` },
     ],
-    findish: { label: 'Indian recipes on Findish', cuisine: 'indian' },
+    findish: { label: 'Find Indian recipes', cuisine: 'indian' },
     sources: [wp('Thali', 'Q1642148')],
   },
   {
@@ -145,7 +145,7 @@ export const meals: Meal[] = [
       { name: 'Dukkah', note: 'Bread, oil and a spiced nut mix.', href: `${B}dukkah/` },
       
     ],
-    findish: { label: 'Lebanese recipes on Findish', cuisine: 'lebanese' },
+    findish: { label: 'Find Lebanese recipes', cuisine: 'lebanese' },
     sources: [wp('Meze', 'Q818674')],
   },
   {
@@ -176,7 +176,7 @@ export const meals: Meal[] = [
       { name: 'Gremolata', note: 'To finish a braised secondo.', href: `${B}gremolata/` },
       { name: 'Pizza dough', note: 'Another kind of meal altogether.', href: `${R}pizza-dough/` },
     ],
-    findish: { label: 'Italian recipes on Findish', cuisine: 'italian' },
+    findish: { label: 'Find Italian recipes', cuisine: 'italian' },
     sources: [wp('Italian meal structure', 'Q6803516')],
   },
   {
@@ -203,7 +203,7 @@ export const meals: Meal[] = [
       { name: 'Fines herbes', note: 'The classic soft-herb mix.', href: `${B}fines-herbes/` },
       { name: 'Béchamel and roux', note: 'A French mother sauce.', href: `${R}bechamel/` },
     ],
-    findish: { label: 'French recipes on Findish', cuisine: 'french' },
+    findish: { label: 'Find French recipes', cuisine: 'french' },
     sources: [wp('French cuisine', 'Q6661')],
   },
   {
@@ -254,7 +254,7 @@ export const meals: Meal[] = [
       { name: 'Nước chấm', note: 'A Vietnamese cousin of Thai dipping sauces.', href: `${R}nuoc-cham/` },
       { name: 'Sambal oelek', note: 'Chili heat for the table.', href: `${B}sambal-oelek/` },
     ],
-    findish: { label: 'Thai recipes on Findish', cuisine: 'thai' },
+    findish: { label: 'Find Thai recipes', cuisine: 'thai' },
     sources: [wp('Thai cuisine', 'Q841984')],
   },
   {
@@ -276,7 +276,7 @@ export const meals: Meal[] = [
     ],
     balance: ['The meal is balanced by yin and yang: ingredients thought of as heating set against cooling ones, so the whole is good for the body.'],
     related: [{ name: 'Braising', note: 'Vietnamese braises often use fish sauce.', href: `${T}braising/` }],
-    findish: { label: 'Vietnamese recipes on Findish', cuisine: 'vietnamese' },
+    findish: { label: 'Find Vietnamese recipes', cuisine: 'vietnamese' },
     sources: [wp('Vietnamese cuisine', 'Q826059')],
   },
   {
@@ -300,7 +300,7 @@ export const meals: Meal[] = [
       { name: 'Deep frying', note: 'Fried food is dipped in vinegar.', href: `${T}deep-frying/` },
       { name: 'Pickling', note: 'Vinegar’s other job.', href: `${T}pickling/` },
     ],
-    findish: { label: 'Filipino recipes on Findish', cuisine: 'filipino' },
+    findish: { label: 'Find Filipino recipes', cuisine: 'filipino' },
     sources: [wp('Filipino cuisine', 'Q1520796')],
   },
 ];

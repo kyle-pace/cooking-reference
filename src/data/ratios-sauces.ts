@@ -40,7 +40,7 @@ export const sauces: Ratio[] = [
       { name: 'Quick pickles', note: 'The same acid, doing a different job.', href: `${R}quick-pickle/` },
       { name: 'Nước chấm', note: 'A dressing with no oil at all.', href: `${R}nuoc-cham/` },
     ],
-    findish: { label: 'Find salads and dressings on Findish', query: 'q=vinaigrette' },
+    findish: { label: 'Find salads and dressings', query: 'q=vinaigrette' },
     reading: [
       { title: 'Ratio', author: 'Michael Ruhlman' },
       { title: 'Salt, Fat, Acid, Heat', author: 'Samin Nosrat' },
@@ -85,7 +85,7 @@ export const sauces: Ratio[] = [
       { name: 'Vinaigrette', note: 'The loose version, held by mustard for a few minutes.', href: `${R}vinaigrette/` },
       { name: 'Toum', note: 'A garlic sauce that holds oil the same way, with no egg.', href: `${B}toum/` },
     ],
-    findish: { label: 'Find recipes with mayonnaise on Findish', query: 'with=mayonnaise' },
+    findish: { label: 'Find recipes with mayonnaise', query: 'with=mayonnaise' },
     reading: [
       { title: 'The Food Lab', author: 'J. Kenji López-Alt' },
       { title: 'On Food and Cooking', author: 'Harold McGee' },
@@ -137,7 +137,7 @@ export const sauces: Ratio[] = [
       { name: 'Cornstarch slurry', note: 'The other way to thicken: no fat, no cooking ahead, a clear gloss.', href: `${R}cornstarch-slurry/` },
       { name: 'Pan sauce', note: 'A quick sauce thickened by boiling down, not by flour.', href: `${R}pan-sauce/` },
     ],
-    findish: { label: 'Find recipes with béchamel on Findish', query: 'q=bechamel' },
+    findish: { label: 'Find recipes with béchamel', query: 'q=bechamel' },
     reading: [
       { title: 'Sauces', author: 'James Peterson' },
       { title: 'Mastering the Art of French Cooking', author: 'Julia Child, Louisette Bertholle and Simone Beck' },
@@ -181,7 +181,7 @@ export const sauces: Ratio[] = [
       { name: 'Teriyaki sauce', note: 'A pan sauce that’s boiled down to a glaze.', href: `${R}teriyaki/` },
       { name: 'Stock', note: 'A good stock makes this sauce. A salty one ruins it as it boils down.', href: `${R}stock/` },
     ],
-    findish: { label: 'Find pan sauce recipes on Findish', query: 'q=pan+sauce' },
+    findish: { label: 'Find pan sauce recipes', query: 'q=pan+sauce' },
     reading: [
       { title: 'The Food Lab', author: 'J. Kenji López-Alt' },
       { title: 'Sauces', author: 'James Peterson' },
@@ -231,7 +231,7 @@ export const sauces: Ratio[] = [
       { name: 'Béchamel and roux', note: 'Thickening with flour and fat instead.', href: `${R}bechamel/` },
       { name: 'Teriyaki sauce', note: 'Thickens by boiling down, though a little slurry speeds it up.', href: `${R}teriyaki/` },
     ],
-    findish: { label: 'Find stir-fry recipes on Findish', query: 'q=stir+fry' },
+    findish: { label: 'Find stir-fry recipes', query: 'q=stir+fry' },
     reading: [
       { title: 'The Wok', author: 'J. Kenji López-Alt' },
       { title: 'On Food and Cooking', author: 'Harold McGee' },
@@ -274,7 +274,7 @@ export const sauces: Ratio[] = [
       { name: 'Pan sauce', note: 'The same move with wine, stock and butter.', href: `${R}pan-sauce/` },
       { name: 'Ponzu', note: 'Soy sauce again, sharpened with citrus instead of sweetened.', href: `${B}ponzu/` },
     ],
-    findish: { label: 'Find teriyaki recipes on Findish', query: 'q=teriyaki' },
+    findish: { label: 'Find teriyaki recipes', query: 'q=teriyaki' },
     reading: [
       { title: 'Japanese Cooking: A Simple Art', author: 'Shizuo Tsuji' },
       { title: 'Japanese Home Cooking', author: 'Sonoko Sakai' },
@@ -323,7 +323,7 @@ export const sauces: Ratio[] = [
       { name: 'Vinaigrette', note: 'The Western answer to the same question, built on oil.', href: `${R}vinaigrette/` },
       { name: 'Quick pickles', note: 'The carrot and daikon that go alongside.', href: `${R}quick-pickle/` },
     ],
-    findish: { label: 'Find recipes with fish sauce on Findish', query: 'with=fish-sauce' },
+    findish: { label: 'Find recipes with fish sauce', query: 'with=fish-sauce' },
     reading: [
       { title: 'Into the Vietnamese Kitchen', author: 'Andrea Nguyen' },
       { title: 'Vietnamese Food Any Day', author: 'Andrea Nguyen' },

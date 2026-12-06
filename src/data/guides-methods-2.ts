@@ -48,7 +48,7 @@ export const methods2: Guide[] = [
       { name: 'Five-spice powder', note: 'An easy way to spice the pot.', href: `${B}five-spice/` },
       { name: 'Chinese family meal', note: 'Where a red-cooked dish sits.', href: `${M}chinese/` },
     ],
-    findish: { label: 'Red-braised dishes on Findish', query: 'q=red braised' },
+    findish: { label: 'Find red-braised recipes', query: 'q=red braised' },
     sources: [wp('Red cooking', 'Q2915733')],
   }),
   g({

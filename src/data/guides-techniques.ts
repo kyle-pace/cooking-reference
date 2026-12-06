@@ -295,7 +295,7 @@ export const techniques: Guide[] = [
       { name: 'Holding a knife', note: 'The grips this cut depends on.', href: `${T}holding-a-knife/` },
       { name: 'Mincing garlic', note: 'The other half of most aromatic bases.', href: `${T}mincing-garlic/` },
     ],
-    findish: { label: 'Find onion recipes on Findish', query: 'q=onion' },
+    findish: { label: 'Find onion recipes', query: 'q=onion' },
   },
   {
     kind: 'guide',
@@ -355,7 +355,7 @@ export const techniques: Guide[] = [
       { name: 'Dicing an onion', note: 'Garlic’s usual partner.', href: `${T}dicing-an-onion/` },
       { name: 'Vinaigrette', note: 'Where a garlic paste disappears into the dressing.', href: `${R}vinaigrette/` },
     ],
-    findish: { label: 'Find garlic recipes on Findish', query: 'q=garlic' },
+    findish: { label: 'Find garlic recipes', query: 'q=garlic' },
   },
 ];
 

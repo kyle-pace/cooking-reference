@@ -45,7 +45,7 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
     <WikiIntro title={c.id} url={c.url} />
     <p>
       {KINDS[c.kind] ?? 'A cuisine'}{where.length > 0 && <>, in {where.join(', ')}</>}.
-      {x.count === 0 && !more.dishes && !learn && ' The reference has nothing tied to it yet; the links here go to its article and the globe.'}
+      {x.count === 0 && !more.dishes && !learn && ' There’s nothing more about it here yet. See it on the globe, or read its Wikipedia article below.'}
     </p>
   </div>
 
@@ -64,10 +64,10 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
       </section>
     )}
     <section aria-labelledby="elsewhere-h">
-      <h2 id="elsewhere-h">Elsewhere</h2>
+      <h2 id="elsewhere-h">Explore more</h2>
       <ul class="ticks">
-        <li><a href={globeHref(c)} data-out-link="globe">On the globe</a></li>
-        {x.recipes && <li><a href={x.recipes} data-out-link="findish">Recipes on Recipe Aha</a></li>}
+        <li><a href={globeHref(c)} data-out-link="globe">See it on the globe</a></li>
+        {x.recipes && <li><a href={x.recipes} data-out-link="findish">Find recipes</a></li>}
       </ul>
     </section>
   </aside>
@@ -96,7 +96,7 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
             {more.ingredients.map((i, n) => <><a href={i.href} data-out-link="ingredient">{i.name.toLowerCase()}</a>{n < more.ingredients!.length - 2 ? ', ' : n === more.ingredients!.length - 2 ? ' and ' : '.'}</>)}
           </p>
         )}
-        <p class="note">Each opens on Recipe Aha, with its photo and recipes where there are some.</p>
+        <p class="note">Each opens with a photo, and recipes where there are some.</p>
       </section>
     )}
 

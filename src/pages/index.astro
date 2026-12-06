@@ -18,8 +18,8 @@ import '../styles/home.css';
 const count = (section: string) => guides.filter((g) => g.section === section).length;
 const sections = [
   { name: 'Techniques', href: '/techniques/', n: count('techniques') + count('coffee') + count('fermentation') + coffeeRatios.length, what: 'How to do the basics well, from knife work to braising, plus coffee by weight and fermenting with salt.' },
-  { name: 'Cuisines', href: '/cuisines/', n: cuisines.length, what: `The world's cuisines, each tied to Wikipedia and Wikidata, with how a meal is put together in ${meals.length} of them and the techniques, blends and ratios of each.` },
-  { name: 'Ingredients', href: '/ingredients/', n: ingredients.length, what: 'Every ingredient the reference names, with what uses it here, and what goes with it and where its recipes are on Recipe Aha.' },
+  { name: 'Cuisines', href: '/cuisines/', n: cuisines.length, what: `The world's cuisines: their dishes, how a meal is put together, and the techniques, blends and ratios behind them.` },
+  { name: 'Ingredients', href: '/ingredients/', n: ingredients.length, what: 'What each ingredient goes well with, what uses it here, and recipes to cook with it.' },
   { name: 'Ratios', href: '/ratios/', n: cookingRatios.length, what: 'The proportions behind the classics, each with a calculator for any amount.' },
   { name: 'Blends and sauces', href: '/blends/', n: blends.length, what: 'Spice blends, pastes and sauces from around the world, with amounts and method.' },
   { name: 'Equipment', href: '/equipment/', n: equipment.length, what: 'The gear worth buying, and what to look for when you do.' },
@@ -115,7 +115,7 @@ const structuredData = {
             </li>
           ))}
         </ul>
-        <p class="aside">The recipes themselves are on <a href="https://recipeaha.com/" data-out-link="findish">Recipe Aha</a>; each ingredient page here links to its recipes there.</p>
+        <p class="aside">Looking for something to make tonight? <a href="https://recipeaha.com/" data-out-link="findish">Find recipes</a>, or start from an ingredient.</p>
       </section>
     </div>
   </div>
