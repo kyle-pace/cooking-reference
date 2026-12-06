@@ -1,11 +1,13 @@
 ---
 // One cuisine: what it is (Wikidata's line, CC0), where it sits among the others, then what the
 // reference holds about it: a photo from the globe's set when it has one (Photo.astro), the meal guide, techniques, blends and sauces, ratio versions, and
-// where its recipes are. The side column is the family: its region, parents and children.
+// where its recipes are. Then what the globe's data adds (moreOf, Kyle's own explorer on Recipe
+// Aha): its dishes, the ingredients they lean on, and the recipe sites and cookbooks to learn it
+// from. The side column is the family: its region, parents and children.
 import Sources from './Sources.astro';
 import Photo from './Photo.astro';
 import { cuisinePhoto } from '../data/images';
-import { cuisineHref, cuisineById, contentOf, cuisineSource, globeHref, guideHref, mealHref, ratioHref, B, type Cuisine } from '../data/cuisines';
+import { cuisineHref, cuisineById, contentOf, moreOf, cuisineSource, globeHref, guideHref, mealHref, ratioHref, B, type Cuisine } from '../data/cuisines';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -14,6 +16,8 @@ interface Props {
 }
 const { c } = Astro.props;
 const x = contentOf(c);
+const more = moreOf(c);
+const learn = (more.sites?.length ?? 0) + (more.books?.length ?? 0);
 const parents = c.parents.map(cuisineById).filter(Boolean) as Cuisine[];
 const children = c.children.map(cuisineById).filter(Boolean) as Cuisine[];
 const KINDS: Record<string, string> = {
@@ -38,7 +42,7 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
     {desc && <p class="lead">{desc}.</p>}
     <p>
       {KINDS[c.kind] ?? 'A cuisine'}{where.length > 0 && <>, in {where.join(', ')}</>}.
-      {x.count === 0 && ' The reference has nothing tied to it yet; the links here go to its article, the globe and recipes.'}
+      {x.count === 0 && !more.dishes && !learn && ' The reference has nothing tied to it yet; the links here go to its article and the globe.'}
     </p>
   </div>
 
@@ -77,6 +81,37 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
       </section>
     )}
 
+    {more.dishes && (
+      <section aria-labelledby="dishes-h">
+        <h2 id="dishes-h">Dishes</h2>
+        <ul class="pairs">
+          {more.dishes.map((d) => <li><a href={d.href} data-out-link="dish">{d.name}</a> {d.line && <span>{d.line}</span>}</li>)}
+        </ul>
+        {more.ingredients && (
+          <p>
+            <strong>What they lean on:</strong>{' '}
+            {more.ingredients.map((i, n) => <><a href={i.href} data-out-link="ingredient">{i.name.toLowerCase()}</a>{n < more.ingredients!.length - 2 ? ', ' : n === more.ingredients!.length - 2 ? ' and ' : '.'}</>)}
+          </p>
+        )}
+        <p class="note">Each opens on Recipe Aha, with its photo and recipes where there are some.</p>
+      </section>
+    )}
+
+    {learn > 0 && (
+      <section aria-labelledby="learn-h">
+        <h2 id="learn-h">Learn to cook it</h2>
+        <ul class="ruled">
+          {more.sites?.map((s) => <li><h3><a href={s.url} data-resource="site">{s.name}</a></h3>{s.note && <p>{s.note}</p>}</li>)}
+          {more.books?.map((b) => (
+            <li>
+              <h3>{b.url ? <a href={b.url} data-resource="book"><cite>{b.name}</cite></a> : <cite>{b.name}</cite>}</h3>
+              <p>{b.by && <>By {b.by}. </>}{b.note}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     {x.guides.length > 0 && (
       <section aria-labelledby="techniques-h">
         <h2 id="techniques-h">Techniques</h2>
@@ -98,8 +133,9 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
     {x.ratios.length > 0 && (
       <section aria-labelledby="ratios-h">
         <h2 id="ratios-h">Ratios with a {plain} version</h2>
-        <ul class="ruled">
-          {x.ratios.map(({ ratio, style }) => <li><h3><a href={ratioHref(ratio)}>{ratio.name}</a></h3><p>{style}: see the swaps on its page.</p></li>)}
+        <p class="note">Each page has the swaps for it.</p>
+        <ul class="pairs">
+          {x.ratios.map(({ ratio, style }) => <li><a href={ratioHref(ratio)}>{ratio.name}</a> <span>{style}</span></li>)}
         </ul>
       </section>
     )}
