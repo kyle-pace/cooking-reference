@@ -1,0 +1,74 @@
+---
+// The globe (/globe/): the world cuisine explorer's globe, framed in the reference's own header.
+// It moved here from Recipe Aha (recipeaha.com/explore/globe/) on 2026-12-06, Kyle's call: it is
+// more reference than recipe search, so it sits beside the cuisine pages and lights the
+// Cuisines tab. The globe itself is the explorer's index.html, staged at /globe/app/
+// (scripts/stage-explore.mjs); a #cuisine link on this page (/globe/#thai-cuisine) is passed
+// through to it. Its JavaScript (about 2 MB of globe.gl and the data it loads) only loads inside
+// the frame; this page's own script is a few lines.
+import Page from '../../components/Page.astro';
+import cuisineData from '../../../vendor/explore/data/cuisines.json';
+import foodData from '../../../vendor/explore/data/food.json';
+import '../../styles/globe.css';
+
+const all: { kind: string; iso3: string }[] = (cuisineData as any).cuisines ?? [];
+const dishCount: number = ((foodData as any).dishes ?? []).length;
+const countries = new Set(all.filter((c) => c.kind === 'national').map((c) => c.iso3)).size;
+const round = (n: number) => Math.floor(n / 10) * 10;
+---
+
+<Page
+  title="The globe: the world's cuisines and dishes on a map"
+  description={`More than ${round(all.length)} of the world's cuisines and ${round(dishCount).toLocaleString('en-US')} dishes on one globe. See where a dish is from, what goes in it and where an ingredient is cooked with.`}
+  current="cuisines"
+  image="/og-globe.png"
+  imageAlt="The globe, from Cooking reference by Kyle Pace: the world's cuisines and dishes on a map."
+>
+  <div class="page globe">
+    <h1 class="title">The globe</h1>
+    <p class="section-lead">
+      {round(all.length)}+ cuisines from {countries} countries and territories, their regional cooking and {dishCount.toLocaleString('en-US')} dishes.
+      Search an ingredient to see where it’s cooked with, or pick a dish to see where it’s from and what goes in it.
+    </p>
+
+    <p class="globe-actions">
+      <a class="globe-full" href="/globe/app/" data-fullscreen>Open the globe full screen</a>
+      <a href="/globe/app/web.html#/">Every cuisine, dish and ingredient as pages</a>
+    </p>
+    <div class="globe-frame">
+      <iframe data-src="/globe/app/?embed" title="An interactive globe of the world’s cuisines" allow="fullscreen"></iframe>
+      <noscript><p>The globe needs JavaScript. The <a href="/cuisines/">cuisine pages</a> don’t.</p></noscript>
+    </div>
+
+    <div class="globe-notes">
+      <p>
+        Wikipedia is the source. The cuisines come from its <a href="https://en.wikipedia.org/wiki/List_of_cuisines">List of cuisines</a>, places and
+        countries from Wikidata, and each intro from its own article (CC BY-SA), refreshed weekly. Dishes and their ingredients come from Wikidata and
+        Wikipedia’s infoboxes, and where ingredients are grown from <a href="https://www.fao.org/faostat/en/#data/QCL">FAO’s FAOSTAT</a> (CC BY 4.0).
+        Photos are from Wikimedia Commons, credited where they’re shown.
+      </p>
+      <p>
+        Recipe sites and cookbooks are Kyle’s picks; anything marked “suggested” hasn’t been reviewed yet. Covers from Open Library. Country shapes from{' '}
+        <a href="https://www.naturalearthdata.com">Natural Earth</a>, globe by <a href="https://globe.gl">globe.gl</a>. The{' '}
+        <a href="/cuisines/">cuisine pages</a> hold what the reference itself says about each one.
+      </p>
+    </div>
+  </div>
+</Page>
+
+<script>
+  import { track } from '../../lib/track';
+  // Load the globe, passing through a #cuisine link (/globe/#thai-cuisine)
+  const frame = document.querySelector<HTMLIFrameElement>('.globe-frame iframe');
+  if (frame?.dataset.src) frame.src = frame.dataset.src + location.hash;
+  addEventListener('hashchange', () => {
+    const win = frame?.contentWindow;
+    if (win && win.location.hash !== location.hash) win.location.hash = location.hash;
+  });
+  // Does anyone take the full-screen view? (The link keeps the place picked in the frame.)
+  document.querySelector<HTMLAnchorElement>('[data-fullscreen]')?.addEventListener('click', (e) => {
+    const a = e.currentTarget as HTMLAnchorElement;
+    if (location.hash) a.href = '/globe/app/' + location.hash;
+    track('Opened Full Screen Globe', { opened_from: 'globe' });
+  });
+</script>

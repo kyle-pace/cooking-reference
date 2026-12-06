@@ -10,5 +10,9 @@
   // The site, at cooking.kylepace.net since 2026-11-29. (Until then that address was Kyle's
   // private cooking-fundamentals site, now at cook.kylepace.net.) The old kylepace.dev
   // addresses were dropped with no redirects: there was no audience to keep.
-  "routes": [{ "pattern": "cooking.kylepace.net", "custom_domain": true }]
+  "routes": [{ "pattern": "cooking.kylepace.net", "custom_domain": true }],
+  // The globe's photos (src/pages/globe/img/[...path].ts): each listed Wikimedia photo is fetched
+  // once and kept here. The same bucket World cuisine filled on kylepace.dev and Recipe Aha's
+  // Explore used, so nothing is fetched twice. Free tier; only listed photos are stored.
+  "r2_buckets": [{ "binding": "CUISINE_IMAGES", "bucket_name": "kylepace-cuisine-images" }]
 }

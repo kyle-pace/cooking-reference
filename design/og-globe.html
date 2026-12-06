@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Share card for cooking.kylepace.net/globe/ (public/og-globe.png). Render with
+   npm run og (share-card skill). Dark mode of the reference's palette (src/styles/theme.css),
+   with the proportion bars as the one bold element: here, how many cuisines the globe has in three parts of the world. */
+@font-face{font-family:A;src:url("../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2")}
+@font-face{font-family:A;font-weight:700;src:url("../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff2")}
+:root{--bg:#191b19;--ink:#ebe8e1;--muted:#aeaba3;--rule:#2d302d;--beet:#9fc5a7;--wash:#2d3b31}
+html,body{margin:0}
+body{width:1200px;height:630px;background:var(--bg);color:var(--ink);font-family:A;overflow:hidden}
+.card{box-sizing:border-box;width:1200px;height:630px;padding:72px;display:flex;flex-direction:column;justify-content:space-between}
+.site{font-size:30px;color:var(--muted)}
+h1{margin:0;font-size:92px;line-height:1.02;letter-spacing:-0.02em;font-weight:700}
+.sub{margin:22px 0 0;max-width:980px;font-size:34px;line-height:1.3;color:var(--muted)}
+.rows{display:grid;gap:14px;margin-top:8px}
+.row{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:24px;font-size:30px;font-weight:700}
+.bar{height:22px;background:var(--wash)}.bar i{display:block;height:100%;background:var(--beet)}
+</style></head><body>
+<div class="card">
+  <div class="site">cooking.kylepace.net/globe</div>
+  <div>
+    <h1>The globe</h1>
+    <p class="sub">The world’s cuisines and dishes on a map: where a dish is from, what goes in it, and where an ingredient is cooked with.</p>
+  </div>
+  <div class="rows" aria-hidden="true">
+    <div class="row"><span>Asia</span><div class="bar"><i style="width:100%"></i></div></div>
+    <div class="row"><span>Europe</span><div class="bar"><i style="width:59%"></i></div></div>
+    <div class="row"><span>The Americas</span><div class="bar"><i style="width:52%"></i></div></div>
+  </div>
+</div>
+</body></html>

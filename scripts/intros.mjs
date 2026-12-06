@@ -1,13 +1,13 @@
 // Refresh src/data/intros.json: the opening of each cuisine's and ingredient's Wikipedia article,
-// from the intros the world cuisine explorer keeps in a Recipe Aha clone (see intros-lib.mjs).
-// Usage: npm run intros [path to a recipe-aha clone]. Run it after npm run cuisines or
+// from the intros the world cuisine explorer keeps (this repo's copy in vendor/explore/, or a
+// Recipe Aha clone's; see intros-lib.mjs). Usage: npm run intros [path to a clone]. Run it after npm run cuisines or
 // npm run ingredients. Refuses a thin result.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { collectIntros } from './intros-lib.mjs';
 
 const given = process.argv[2];
-const roots = (given ? [given] : ['../recipe-aha', '../kyle-pace/recipe-aha']).map((p) => resolve(p));
+const roots = (given ? [given] : ['.', '../recipe-aha', '../kyle-pace/recipe-aha']).map((p) => resolve(p));
 const root = roots.find((p) => existsSync(join(p, 'vendor/explore/data/summaries.json')));
 if (!root) {
   console.error(`No Recipe Aha clone with the explorer's intros found. Looked at:\n  ${roots.join('\n  ')}`);

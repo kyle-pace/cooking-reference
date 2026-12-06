@@ -1,11 +1,11 @@
 // What a cuisine page shows beyond the reference's own entries, from the world cuisine
-// explorer's data (Kyle's own, on Recipe Aha): the recipe sites and cookbooks it lists for the
+// explorer's data (Kyle's own, the globe at /globe/): the recipe sites and cookbooks it lists for the
 // cuisine (with its own one-line notes), the dishes it links to the cuisine, and the
 // ingredients most used across them. Nothing here is Wikipedia's wording: dish lines come from
 // the explorer's links ("A Korean dish made with gochujang, rice and egg."), never its intros.
 //
 // Pure functions, so they can be tested without the files. scripts/cuisine-more.mjs reads the
-// explorer's copy in a Recipe Aha clone and writes src/data/cuisine-more.json.
+// explorer's copy (vendor/explore/ here) and writes src/data/cuisine-more.json.
 
 const RA = 'https://recipeaha.com';
 
@@ -55,13 +55,13 @@ export function booksOf(item, log = () => {}) {
   return out;
 }
 
-/** The explorer's slug for a page ref: "dish/ema-datshi" to its address on Recipe Aha. */
-export const exploreHref = (ref) => `${RA}/explore/${ref}/`;
+/** An explorer page ref ("dish/ema-datshi") to its address here, which sends it on to our own page for it or the globe's page browser (src/pages/globe/[type]/[slug].ts). */
+export const exploreHref = (ref) => `/globe/${ref}/`;
 
 /**
  * A cuisine's key ingredients ("Most used across its dishes"), each linked to Recipe Aha's page
  * for it when there is one (`/with/<id>/`, which has its recipes and what it goes with), else
- * the explorer's page. `catalog` maps the explorer's names to KitchenCatalog ids; `pages` is the
+ * its page on the globe here. `catalog` maps the explorer's names to KitchenCatalog ids; `pages` is the
  * set of ids Recipe Aha has a page for.
  */
 export function ingredientsOf(item, { catalog = {}, pages = new Set(), max = 12 } = {}) {

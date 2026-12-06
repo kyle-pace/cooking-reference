@@ -1,0 +1,5 @@
+# The globe's full-screen app, page browser and data (public/globe/app/, staged by
+# scripts/stage-explore.mjs): kept out of search engines, since they are an app and its data
+# files. /globe/ is the page meant to be found.
+/globe/app/*
+  X-Robots-Tag: noindex
