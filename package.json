@@ -5,8 +5,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/stage-explore.mjs && astro dev",
+    "build": "node scripts/stage-explore.mjs && astro build",
     "preview": "npm run build && wrangler dev",
     "astro": "astro",
     "check": "node .agents/skills/page-check/check.mjs --sample 12",
@@ -18,7 +18,8 @@
     "images": "node scripts/images.mjs",
     "cuisine-more": "node scripts/cuisine-more.mjs",
     "ingredients": "node scripts/ingredients.mjs",
-    "intros": "node scripts/intros.mjs"
+    "intros": "node scripts/intros.mjs",
+    "sync-explore": "node scripts/sync-explore.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.6",

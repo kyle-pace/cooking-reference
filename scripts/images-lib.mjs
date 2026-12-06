@@ -1,6 +1,6 @@
 // Photos for the reference's pages, from the world cuisine explorer's set: freely licensed
-// Wikimedia Commons files it already picked, sized, credited and keeps in Recipe Aha's image
-// bucket (served at recipeaha.com/explore/img/...). Nothing here fetches from Wikimedia: the
+// Wikimedia Commons files it already picked, sized, credited and keeps in the globe's image
+// bucket (served at /globe/img/... here). Nothing here fetches from Wikimedia: the
 // explorer did that once, with its credit (author, licence, file page) kept beside each photo.
 //
 // Pure functions, so they can be tested without the files. scripts/images.mjs reads the

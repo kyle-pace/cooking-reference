@@ -55,7 +55,7 @@ const starts = cuisinesWithContent.slice().sort((a, b) => contentOf(b).count - c
     <p class="section-lead">
       {cuisines.length} cuisines, each tied to its Wikipedia article and Wikidata item, with what the reference holds about it: how a meal is put together, its techniques, blends and sauces, and ratio versions.
       Start with {starts.map((c, i) => <><a href={cuisineHref(c)}>{c.name.replace(/ cuisine$/, '')}</a>{i < starts.length - 2 ? ', ' : i === starts.length - 2 ? ' or ' : ''}</>)}.
-      The <a href="/meals/">meal guides</a> are also listed on their own.
+      The <a href="/meals/">meal guides</a> are also listed on their own, and every cuisine is on <a href="/globe/">the globe</a>.
     </p>
     <Index list="cuisines" label="Find a cuisine" groups={groups} dense />
   </div>

@@ -1,6 +1,6 @@
 // Photos for the pages: freely licensed Wikimedia Commons files the world cuisine explorer
-// picked and credited, kept in Recipe Aha's image bucket (recipeaha.com/explore/img/...), so the
-// pages load them from Kyle's own site and never from Wikimedia directly. `npm run images`
+// picked and credited, kept in the globe's image bucket and served at /globe/img/... (since
+// 2026-12-06; Recipe Aha's route before), so pages never load them from Wikimedia directly. `npm run images`
 // writes src/data/images.json from the explorer's data (scripts/images.mjs): cuisines by slug,
 // dishes and ingredients by Wikidata id. Every photo carries its author, licence and file page,
 // shown under it by Photo.astro as the licences ask.
@@ -23,8 +23,8 @@ export interface Photo {
   of?: string;
 }
 
-/** Recipe Aha's image route: the explorer's photos, fetched from Wikimedia once and kept. */
-export const IMAGE_HOST = 'https://recipeaha.com/explore/img/';
+/** The globe's image route (src/pages/globe/img/): the explorer's photos, fetched from Wikimedia once and kept. */
+export const IMAGE_HOST = '/globe/img/';
 export const photoSrc = (p: Photo) => IMAGE_HOST + p.path;
 
 const cuisinePhotos = data.cuisines as Record<string, Photo>;

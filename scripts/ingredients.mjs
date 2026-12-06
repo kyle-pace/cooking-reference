@@ -10,7 +10,7 @@ import { resolve, join } from 'node:path';
 import { titlesFor, byTitle, byQid, sparqlFor, sparqlForQids, fromCatalog, buildFacts } from './ingredients-lib.mjs';
 
 const [given, givenCatalog] = process.argv.slice(2);
-const roots = given ? [resolve(given, 'vendor/explore'), resolve(given)] : ['../recipe-aha/vendor/explore', '../kyle-pace/recipe-aha/vendor/explore', '../world-cuisines'].map((p) => resolve(p));
+const roots = given ? [resolve(given, 'vendor/explore'), resolve(given)] : ['vendor/explore', '../recipe-aha/vendor/explore', '../kyle-pace/recipe-aha/vendor/explore', '../world-cuisines'].map((p) => resolve(p));
 const root = roots.find((p) => existsSync(join(p, 'data/catalog_links.json')) && existsSync(join(p, 'data/web/items')));
 if (!root) {
   console.error(`No explorer data found. Looked at:\n  ${roots.join('\n  ')}`);
@@ -21,6 +21,8 @@ const catalogs = [
   resolve('../kitchen-catalog/Sources/KitchenCatalog/Resources/catalog.json'),
   resolve('../kyle-pace/kitchen-catalog/Sources/KitchenCatalog/Resources/catalog.json'),
   resolve(root, '../kitchen-catalog/catalog.json'),
+  resolve('../recipe-aha/vendor/kitchen-catalog/catalog.json'),
+  resolve('../kyle-pace/recipe-aha/vendor/kitchen-catalog/catalog.json'),
 ];
 const catalogFile = catalogs.find((p) => existsSync(p));
 if (!catalogFile) {
