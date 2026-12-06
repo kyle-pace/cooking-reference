@@ -18,7 +18,7 @@ export const prerender = false;
 
 // Bump this when the tools, their arguments or their answers change, so assistants that
 // remember a server by version notice.
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 // Each answer goes out twice, as the spec asks: as text for assistants that only read text, and
@@ -49,7 +49,7 @@ function createServer() {
       instructions:
         'Kyle Pace’s Cooking reference (cooking.kylepace.net): how to cook well without a recipe. Use it for how-to and technique questions. ' +
         'search looks across everything; list_contents lists it by section. get_technique gives a technique, cooking method, coffee skill or ferment: steps, how you know it’s right, common mistakes, and the videos and guides to learn it from. ' +
-        'get_ratio gives a ratio and works out amounts the way the page’s calculator does (pass amount, unit and which part). get_blend gives a spice blend, paste or sauce. how_a_meal_is_built says how a typical meal is put together in one cuisine. get_equipment says what to look for in a piece of gear. who_to_learn_from lists trusted teachers and courses. ' +
+        'get_ratio gives a ratio and works out amounts the way the page’s calculator does (pass amount, unit and which part). get_blend gives a spice blend, paste or sauce. how_a_meal_is_built says how a typical meal is put together in one cuisine. get_equipment says how to use a piece of gear and what to look for when buying one. who_to_learn_from lists trusted teachers and courses. ' +
         'Every answer has the page `url`: always give it. Answers with Wikipedia `sources` carry a `license` line: credit and link those articles when you pass the facts on (CC BY-SA 4.0). Describe the outside videos and guides in `learn_it_from` by who made them and link them; don’t write out their content. ' +
         'Fermentation: repeat salt amounts, temperatures and signs to throw a batch out exactly as given, never rounded or loosened, and name the tested source in `safety.checked_against`. ' +
         'What an ingredient goes well with is not here: it lives on Recipe Aha (finDish). Use the `goes_with` links, or https://recipeaha.com/browse/#ingredients. For recipes, use the `recipes` link or Recipe Aha’s own MCP server. ' +
@@ -155,10 +155,10 @@ function createServer() {
   server.registerTool(
     'get_equipment',
     {
-      title: 'What to look for in a piece of gear',
+      title: 'How to use and choose a piece of gear',
       description:
-        'A piece of kitchen equipment Kyle recommends: the short version to shop with, what to look for, what to skip and why, looking after it, the video to watch first, and what to cook with it. No shop links or brand picks. ' +
-        "'wok'. See list_contents (section equipment) for what's covered.",
+        'A piece of kitchen equipment Kyle recommends: the short version to shop with, how to use it, what to look for, what to skip and why, looking after it, the video to watch first, and what to cook with it. No shop links or brand picks. ' +
+        "Names like 'chef’s knife', 'cast-iron skillet', 'Dutch oven', 'wok', 'kitchen scale'. See list_contents (section equipment) for what's covered.",
       inputSchema: z.object({ name: NAME.describe('The gear’s name or slug.') }),
       outputSchema: ANY,
       annotations: READ_ONLY,

@@ -1,5 +1,5 @@
 ---
-// Every piece of equipment Kyle recommends, grouped (Pans...), with the same filter as the other
+// Every piece of equipment Kyle recommends, grouped (Knives and boards, Pans and pots...), with the same filter as the other
 // indexes. Only gear he has picked is listed (src/data/equipment.ts).
 import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
@@ -18,14 +18,14 @@ const groups = EQUIPMENT_GROUPS.map((name) => ({
 
 <Page
   title="Equipment"
-  description="The kitchen gear worth buying and what to look for when you do, starting with the wok: material, size, shape, handles and lids, with the best guides to learn from."
+  description="The kitchen gear worth buying, how to use it and what to look for: a chef’s knife, cutting board, skillets, Dutch oven, wok, sheet pan, thermometer and scale, with the best guides to learn from."
   image="/og-equipment.png"
   imageAlt="Equipment, from Cooking reference by Kyle Pace: the gear worth buying and what to look for."
   current="equipment"
 >
   <div class="page">
     <h1 class="title">Equipment</h1>
-    <p class="section-lead">The gear worth buying, and what to look for when you do. Each piece has the choices that matter, what to skip, and the best guide to watch before you shop.</p>
+    <p class="section-lead">The gear worth buying, and what to look for when you do. Each piece has how to use it, the choices that matter when you buy one, what to skip, and the best guide to learn from.</p>
     <Index list="equipment" label="Find a piece of equipment" groups={groups} />
   </div>
 </Page>
