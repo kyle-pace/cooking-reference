@@ -28,19 +28,16 @@ const lower = p.name.charAt(0).toLowerCase() + p.name.slice(1);
     {desc && !introFor(p.fact.title) && <p class="lead">{desc}.</p>}
     <WikiIntro title={p.fact.title} url={p.fact.url} />
     {p.alsoCalled.length > 0 && <p>Also called {p.alsoCalled.join(', ')}.</p>}
-    <p>
-      Used in {p.count} {p.count === 1 ? 'entry' : 'entries'} in the reference{p.saidAs.length > 0 && <>, as {p.saidAs.join(', ')}</>}.
-    </p>
   </div>
 
   <aside class="side" aria-label="Elsewhere">
     {p.fact.photo && <Photo photo={p.fact.photo} name={p.name} />}
     <section aria-labelledby="elsewhere-h">
-      <h2 id="elsewhere-h">Recipes and the globe</h2>
+      <h2 id="elsewhere-h">Cook with it</h2>
       <ul class="ticks">
-        <li><a href={recipesHref(p)} data-out-link="findish">Recipes with {lower}, on Recipe Aha</a></li>
-        {explorer && <li><a href={explorer} data-out-link="explorer">Where it’s cooked with, around the world</a></li>}
-        {globe && <li><a href={globe} data-out-link="globe">On the globe</a></li>}
+        <li><a href={recipesHref(p)} data-out-link="findish">Find recipes with {lower}</a></li>
+        {explorer && <li><a href={explorer} data-out-link="explorer">Where in the world it’s cooked</a></li>}
+        {globe && <li><a href={globe} data-out-link="globe">See it on the globe</a></li>}
       </ul>
     </section>
   </aside>
@@ -49,7 +46,7 @@ const lower = p.name.charAt(0).toLowerCase() + p.name.slice(1);
     {pairs.length > 0 && (
       <section aria-labelledby="pairs-h" id="pairs">
         <h2 id="pairs-h">Goes well with</h2>
-        <p>What turns up with {lower} far more often than chance, in {pairingRecipes.toLocaleString('en-US')} recipes on Recipe Aha. Strongest first.</p>
+        <p>What shows up with {lower} far more often than chance, across {pairingRecipes.toLocaleString('en-US')} recipes. Strongest first.</p>
         <ul class="pairs">
           {pairs.map((x) => (
             <li>

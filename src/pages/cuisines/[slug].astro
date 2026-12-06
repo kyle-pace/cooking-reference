@@ -12,10 +12,10 @@ export function getStaticPaths() {
 const { c } = Astro.props as { c: Cuisine };
 const x = contentOf(c);
 const description = x.count
-  ? `${c.name} in the reference: ${[x.meal && 'how a meal is put together', x.guides.length && 'its techniques', x.blends.length && 'blends and sauces', x.ratios.length && 'ratio versions'].filter(Boolean).join(', ')}, with its Wikipedia article and Wikidata item.`
-  : `${c.name}: where it sits among the world's cuisines, with its Wikipedia article, its place on the globe and where to find recipes.`;
+  ? `${c.name}: ${[x.meal && 'how a meal is put together', x.guides.length && 'its techniques', x.blends.length && 'blends and sauces', x.ratios.length && 'ratio versions'].filter(Boolean).join(', ')}.`
+  : `${c.name}: where it sits among the world's cuisines, with its place on the globe and recipes to cook.`;
 ---
 
-<Page title={c.name} description={description} current="cuisines" image="/og-cuisines.png" imageAlt="Cuisines, from Cooking reference by Kyle Pace: the world's cuisines and what the reference holds about each." structuredData={cuisineData(c)} noindex={x.count === 0}>
+<Page title={c.name} description={description} current="cuisines" image="/og-cuisines.png" imageAlt="Cuisines, from Cooking reference by Kyle Pace: the world's cuisines, their dishes, meals and techniques." structuredData={cuisineData(c)} noindex={x.count === 0}>
   <CuisineArticle c={c} />
 </Page>

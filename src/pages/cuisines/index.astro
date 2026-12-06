@@ -38,7 +38,7 @@ const groups = GROUPS.map((name) => {
     name,
     entries: (continent ? all.filter(leads) : all).map(row),
     more,
-    moreLabel: `${more.length} more cuisines in ${where}, with sources and links`,
+    moreLabel: `${more.length} more cuisines in ${where}`,
   };
 }).filter((g) => g.entries.length + g.more.length > 0);
 const starts = cuisinesWithContent.slice().sort((a, b) => contentOf(b).count - contentOf(a).count).slice(0, 8);
@@ -46,10 +46,10 @@ const starts = cuisinesWithContent.slice().sort((a, b) => contentOf(b).count - c
 
 <Page
   title="Cuisines"
-  description="The world's cuisines, from national kitchens to regional and diaspora cooking, each tied to its Wikipedia article and Wikidata item, with what the reference holds about it: how a meal is built, its techniques, blends and ratios."
+  description="The world's cuisines, from national kitchens to regional and diaspora cooking: their dishes, how a meal is put together, and the techniques, blends and ratios behind them."
   current="cuisines"
   image="/og-cuisines.png"
-  imageAlt="Cuisines, from Cooking reference by Kyle Pace: the world's cuisines and what the reference holds about each."
+  imageAlt="Cuisines, from Cooking reference by Kyle Pace: the world's cuisines, their dishes, meals and techniques."
 >
   <div class="page">
     <div class="view-head">
@@ -63,7 +63,7 @@ const starts = cuisinesWithContent.slice().sort((a, b) => contentOf(b).count - c
     </div>
     <div data-view-panel="list">
       <p class="section-lead">
-        {cuisines.length} cuisines, each tied to its Wikipedia article and Wikidata item, with what the reference holds about it: how a meal is put together, its techniques, blends and sauces, and ratio versions.
+        The world’s cuisines, with their dishes, how a meal is put together, and the techniques, blends and sauces, and ratios behind them.
         Start with {starts.map((c, i) => <><a href={cuisineHref(c)}>{c.name.replace(/ cuisine$/, '')}</a>{i < starts.length - 2 ? ', ' : i === starts.length - 2 ? ' or ' : ''}</>)}.
         The <a href="/meals/">meal guides</a> are also listed on their own, and every cuisine is on <a href="/globe/">the globe</a>.
       </p>

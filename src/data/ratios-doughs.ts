@@ -56,7 +56,7 @@ export const doughs: Ratio[] = [
       { name: 'Pizza dough', note: 'The same four ingredients with less yeast and a longer rest.', href: `${R}pizza-dough/` },
       { name: 'Wet brine', note: 'Another place where salt is counted as a percentage.', href: `${R}wet-brine/` },
     ],
-    findish: { label: 'Find bread recipes on Findish', query: 'q=bread' },
+    findish: { label: 'Find bread recipes', query: 'q=bread' },
     reading: [
       { title: 'Flour Water Salt Yeast', author: 'Ken Forkish' },
       { title: 'The Bread Baker’s Apprentice', author: 'Peter Reinhart' },
@@ -109,7 +109,7 @@ export const doughs: Ratio[] = [
       { name: 'Bread dough', note: 'The same idea with more yeast and a shorter wait.', href: `${R}bread-dough/` },
       { name: 'Fresh egg pasta', note: 'Flour again, held together with egg instead of water.', href: `${R}fresh-pasta/` },
     ],
-    findish: { label: 'Find pizza recipes on Findish', query: 'q=pizza' },
+    findish: { label: 'Find pizza recipes', query: 'q=pizza' },
     reading: [
       { title: 'The Elements of Pizza', author: 'Ken Forkish' },
       { title: 'The Pizza Bible', author: 'Tony Gemignani' },
@@ -151,7 +151,7 @@ export const doughs: Ratio[] = [
       { name: 'Pizza dough', note: 'A wetter dough, raised with yeast.', href: `${R}pizza-dough/` },
       { name: 'Béchamel', note: 'The white sauce that goes between the sheets of a lasagne.', href: `${R}bechamel/` },
     ],
-    findish: { label: 'Find fresh pasta recipes on Findish', query: 'q=fresh+pasta' },
+    findish: { label: 'Find fresh pasta recipes', query: 'q=fresh+pasta' },
     reading: [
       { title: 'Essentials of Classic Italian Cooking', author: 'Marcella Hazan' },
       { title: 'Mastering Pasta', author: 'Marc Vetri' },
@@ -194,7 +194,7 @@ export const doughs: Ratio[] = [
       { name: 'Shortbread', note: 'Flour and butter with sugar in place of water.', href: `${R}shortbread/` },
       { name: 'Baked custard', note: 'What fills a quiche or a custard pie.', href: `${R}custard/` },
     ],
-    findish: { label: 'Find pie recipes on Findish', query: 'q=pie' },
+    findish: { label: 'Find pie recipes', query: 'q=pie' },
     reading: [
       { title: 'Ratio', author: 'Michael Ruhlman' },
       { title: 'The Pie and Pastry Bible', author: 'Rose Levy Beranbaum' },
@@ -239,7 +239,7 @@ export const doughs: Ratio[] = [
       { name: 'Pie dough', note: 'More butter, less liquid, no baking powder.', href: `${R}pie-dough/` },
       { name: 'Muffins', note: 'The same leavening in a pourable batter.', href: `${R}muffins/` },
     ],
-    findish: { label: 'Find biscuit and scone recipes on Findish', query: 'q=biscuits' },
+    findish: { label: 'Find biscuit and scone recipes', query: 'q=biscuits' },
     reading: [
       { title: 'Southern Biscuits', author: 'Nathalie Dupree and Cynthia Graubart' },
       { title: 'Ratio', author: 'Michael Ruhlman' },
@@ -285,7 +285,7 @@ export const doughs: Ratio[] = [
       { name: 'Crêpes', note: 'A thin batter with no leavening.', href: `${R}crepes/` },
       { name: 'Muffins', note: 'Nearly the same batter, baked.', href: `${R}muffins/` },
     ],
-    findish: { label: 'Find pancake recipes on Findish', query: 'q=pancakes' },
+    findish: { label: 'Find pancake recipes', query: 'q=pancakes' },
     reading: [
       { title: 'The Food Lab', author: 'J. Kenji López-Alt' },
       { title: 'Ratio', author: 'Michael Ruhlman' },
@@ -330,7 +330,7 @@ export const doughs: Ratio[] = [
       { name: 'Pancakes', note: 'Less milk, plus baking powder.', href: `${R}pancakes/` },
       { name: 'Baked custard', note: 'Egg and milk again, without the flour.', href: `${R}custard/` },
     ],
-    findish: { label: 'Find crêpe recipes on Findish', query: 'q=crepes' },
+    findish: { label: 'Find crêpe recipes', query: 'q=crepes' },
     reading: [{ title: 'Mastering the Art of French Cooking', author: 'Julia Child, Louisette Bertholle and Simone Beck' }],
   },
   {
@@ -373,7 +373,7 @@ export const doughs: Ratio[] = [
       { name: 'Pancakes', note: 'A thinner version of the same batter, cooked in a pan.', href: `${R}pancakes/` },
       { name: 'Pound cake', note: 'Equal parts, and the air is beaten in instead of leavened in.', href: `${R}pound-cake/` },
     ],
-    findish: { label: 'Find muffin recipes on Findish', query: 'q=muffins' },
+    findish: { label: 'Find muffin recipes', query: 'q=muffins' },
     reading: [
       { title: 'Ratio', author: 'Michael Ruhlman' },
       { title: 'BraveTart', author: 'Stella Parks' },
@@ -420,7 +420,7 @@ export const doughs: Ratio[] = [
       { name: 'Muffins and quick breads', note: 'Less butter and sugar, with milk to loosen it.', href: `${R}muffins/` },
       { name: 'Shortbread', note: 'Butter, sugar and flour with no egg.', href: `${R}shortbread/` },
     ],
-    findish: { label: 'Find pound cake recipes on Findish', query: 'q=pound+cake' },
+    findish: { label: 'Find pound cake recipes', query: 'q=pound+cake' },
     reading: [
       { title: 'The Cake Bible', author: 'Rose Levy Beranbaum' },
       { title: 'Ratio', author: 'Michael Ruhlman' },
@@ -462,7 +462,7 @@ export const doughs: Ratio[] = [
       { name: 'Pie dough', note: 'The same flour and butter, bound with water instead of sugar.', href: `${R}pie-dough/` },
       { name: 'Pound cake', note: 'Add eggs and the cookie becomes a cake.', href: `${R}pound-cake/` },
     ],
-    findish: { label: 'Find shortbread recipes on Findish', query: 'q=shortbread' },
+    findish: { label: 'Find shortbread recipes', query: 'q=shortbread' },
     reading: [
       { title: 'Ratio', author: 'Michael Ruhlman' },
       { title: 'Dorie’s Cookies', author: 'Dorie Greenspan' },

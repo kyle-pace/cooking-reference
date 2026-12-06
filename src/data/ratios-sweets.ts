@@ -47,7 +47,7 @@ export const sweets: Ratio[] = [
       { name: 'Pie dough', note: 'The crust under a quiche.', href: `${R}pie-dough/` },
       { name: 'Dashi', note: 'The liquid in a savory Japanese custard.', href: `${R}dashi/` },
     ],
-    findish: { label: 'Find custard recipes on Findish', query: 'q=custard' },
+    findish: { label: 'Find custard recipes', query: 'q=custard' },
     reading: [
       { title: 'Ratio', author: 'Michael Ruhlman' },
       { title: 'On Food and Cooking', author: 'Harold McGee' },
@@ -89,7 +89,7 @@ export const sweets: Ratio[] = [
       { name: 'Baked custard', note: 'Whole eggs, no stirring, set firm in the oven.', href: `${R}custard/` },
       { name: 'Ganache', note: 'The other sauce every dessert cook knows.', href: `${R}ganache/` },
     ],
-    findish: { label: 'Find ice cream and custard recipes on Findish', query: 'q=ice+cream' },
+    findish: { label: 'Find ice cream and custard recipes', query: 'q=ice+cream' },
     reading: [
       { title: 'BraveTart', author: 'Stella Parks' },
       { title: 'Ratio', author: 'Michael Ruhlman' },
@@ -138,7 +138,7 @@ export const sweets: Ratio[] = [
       { name: 'Crème anglaise', note: 'A pouring sauce built on yolks instead.', href: `${R}creme-anglaise/` },
       { name: 'Simple syrup', note: 'For soaking the cake the ganache goes on.', href: `${R}simple-syrup/` },
     ],
-    findish: { label: 'Find recipes with chocolate on Findish', query: 'with=chocolate' },
+    findish: { label: 'Find recipes with chocolate', query: 'with=chocolate' },
     reading: [
       { title: 'Chocolates and Confections', author: 'Peter Greweling' },
       { title: 'BraveTart', author: 'Stella Parks' },
@@ -185,7 +185,7 @@ export const sweets: Ratio[] = [
       { name: 'Quick pickles', note: 'Sugar dissolved in vinegar and water instead.', href: `${R}quick-pickle/` },
       { name: 'Ganache', note: 'Two ingredients and one ratio, like this.', href: `${R}ganache/` },
     ],
-    findish: { label: 'Find drinks on Findish', query: 'q=lemonade' },
+    findish: { label: 'Find drinks', query: 'q=lemonade' },
     reading: [
       { title: 'Liquid Intelligence', author: 'Dave Arnold' },
       { title: 'The Bar Book', author: 'Jeffrey Morgenthaler' },

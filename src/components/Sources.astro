@@ -1,6 +1,6 @@
 ---
 // "Sources": where a page's facts come from. Each is an English Wikipedia article, credited and
-// linked as its licence (CC BY-SA 4.0) asks, with its Wikidata item (CC0) beside it. The page's
+// linked as its licence (CC BY-SA 4.0) asks. (Wikidata ids stay in the structured data, not on the page.) The page's
 // wording is our own; nothing from the articles is copied. Clicks are "Opened Source"
 // (src/scripts/links.ts).
 import type { Source } from '../data/types';
@@ -24,7 +24,7 @@ const one = sources.length === 1;
     {role === 'facts'
       ? `The facts on this page come from ${one ? 'this Wikipedia article' : 'these Wikipedia articles'}, written up here in our own words.`
       : role === 'about'
-        ? `What it is and where it sits: ${one ? 'this Wikipedia article' : 'these Wikipedia articles'}, whose opening is quoted at the top under its licence, and its Wikidata item, which gives the one-line description. The rest of the page is the reference’s own.`
+        ? `The opening of this page is quoted from ${one ? 'this Wikipedia article' : 'these Wikipedia articles'}. The rest is written for this reference.`
         : `What it is and where it comes from: ${one ? 'this Wikipedia article' : 'these Wikipedia articles'}, written up here in our own words. The amounts and method are the reference’s own, common kitchen knowledge compared across published versions.`}
   </p>
   <ul class="ruled">
@@ -33,17 +33,12 @@ const one = sources.length === 1;
         <li>
           <p>
             <a href={s.url} data-source="wikipedia" rel="noopener">{s.title}</a>, Wikipedia
-            {s.wikidata && (
-              <>
-                {' '}(Wikidata <a href={`https://www.wikidata.org/wiki/${s.wikidata}`} data-source="wikidata" rel="noopener">{s.wikidata}</a>)
-              </>
-            )}
           </p>
         </li>
       ))
     }
   </ul>
   <p class="license">
-    Wikipedia text is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">CC BY-SA 4.0</a>; Wikidata is <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0</a>.
+    Wikipedia text is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">CC BY-SA 4.0</a>.
   </p>
 </section>

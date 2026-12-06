@@ -48,7 +48,7 @@ export const pantry: Ratio[] = [
       { name: 'Salt for meat', note: 'The dry version: no water, better browning.', href: `${R}salt-for-meat/` },
       { name: 'Quick pickles', note: 'Salt water with vinegar, for vegetables.', href: `${R}quick-pickle/` },
     ],
-    findish: { label: 'Find brined recipes on Findish', query: 'q=brine' },
+    findish: { label: 'Find brined recipes', query: 'q=brine' },
     reading: [
       { title: 'The Food Lab', author: 'J. Kenji López-Alt' },
       { title: 'Salt, Fat, Acid, Heat', author: 'Samin Nosrat' },
@@ -98,7 +98,7 @@ export const pantry: Ratio[] = [
       { name: 'Gravlax cure', note: 'Ten times the salt, and it cures the fish instead of seasoning it.', href: `${R}gravlax-cure/` },
       { name: 'Meatballs and meatloaf', note: 'Salt mixed in, not rubbed on.', href: `${R}meatballs/` },
     ],
-    findish: { label: 'Find roast chicken recipes on Findish', query: 'q=roast+chicken' },
+    findish: { label: 'Find roast chicken recipes', query: 'q=roast+chicken' },
     reading: [
       { title: 'The Zuni Cafe Cookbook', author: 'Judy Rodgers' },
       { title: 'Salt, Fat, Acid, Heat', author: 'Samin Nosrat' },
@@ -141,7 +141,7 @@ export const pantry: Ratio[] = [
       { name: 'Salt for meat', note: 'The same salt question for whole cuts.', href: `${R}salt-for-meat/` },
       { name: 'Pan sauce', note: 'For the browned bits the meatballs leave behind.', href: `${R}pan-sauce/` },
     ],
-    findish: { label: 'Find meatball recipes on Findish', query: 'q=meatballs' },
+    findish: { label: 'Find meatball recipes', query: 'q=meatballs' },
     reading: [
       { title: 'The Food Lab', author: 'J. Kenji López-Alt' },
       { title: 'Essentials of Classic Italian Cooking', author: 'Marcella Hazan' },
@@ -185,7 +185,7 @@ export const pantry: Ratio[] = [
       { name: 'Salt for meat', note: 'A tenth of this much salt, to season instead of cure.', href: `${R}salt-for-meat/` },
       { name: 'Quick pickles', note: 'Something sharp to eat alongside.', href: `${R}quick-pickle/` },
     ],
-    findish: { label: 'Find recipes with salmon on Findish', query: 'with=salmon' },
+    findish: { label: 'Find recipes with salmon', query: 'with=salmon' },
     reading: [
       { title: 'The Nordic Cookbook', author: 'Magnus Nilsson' },
       { title: 'Charcuterie', author: 'Michael Ruhlman and Brian Polcyn' },
@@ -233,7 +233,7 @@ export const pantry: Ratio[] = [
       { name: 'Vinaigrette', note: 'The same acid with oil instead of water.', href: `${R}vinaigrette/` },
       { name: 'Wet brine', note: 'Salt water without the vinegar, for meat.', href: `${R}wet-brine/` },
     ],
-    findish: { label: 'Find pickle recipes on Findish', query: 'q=pickled' },
+    findish: { label: 'Find pickle recipes', query: 'q=pickled' },
     reading: [
       { title: 'The Joy of Pickling', author: 'Linda Ziedrich' },
       { title: 'Preserving the Japanese Way', author: 'Nancy Singleton Hachisu' },
@@ -284,7 +284,7 @@ export const pantry: Ratio[] = [
       { name: 'Sushi rice seasoning', note: 'What goes into short-grain rice after it’s cooked.', href: `${R}sushi-rice/` },
       { name: 'Congee', note: 'The same rice with five times the water.', href: `${R}congee/` },
     ],
-    findish: { label: 'Find rice recipes on Findish', query: 'q=rice' },
+    findish: { label: 'Find rice recipes', query: 'q=rice' },
     reading: [
       { title: 'Seductions of Rice', author: 'Jeffrey Alford and Naomi Duguid' },
       { title: 'The Rice Book', author: 'Sri Owen' },
@@ -327,7 +327,7 @@ export const pantry: Ratio[] = [
       { name: 'Quick pickles', note: 'The same sweet vinegar, poured over vegetables.', href: `${R}quick-pickle/` },
       { name: 'Furikake', note: 'For plain rice that isn’t becoming sushi.', href: `${B}furikake/` },
     ],
-    findish: { label: 'Find sushi recipes on Findish', query: 'q=sushi' },
+    findish: { label: 'Find sushi recipes', query: 'q=sushi' },
     reading: [
       { title: 'Japanese Cooking: A Simple Art', author: 'Shizuo Tsuji' },
       { title: 'Japanese Home Cooking', author: 'Sonoko Sakai' },
@@ -379,7 +379,7 @@ export const pantry: Ratio[] = [
       { name: 'Oats', note: 'A faster porridge with half the liquid.', href: `${R}oats/` },
       { name: 'Congee', note: 'Rice cooked the same patient way.', href: `${R}congee/` },
     ],
-    findish: { label: 'Find polenta and grits recipes on Findish', query: 'q=polenta' },
+    findish: { label: 'Find polenta and grits recipes', query: 'q=polenta' },
     reading: [
       { title: 'Essentials of Classic Italian Cooking', author: 'Marcella Hazan' },
       { title: 'Heritage', author: 'Sean Brock' },
@@ -427,7 +427,7 @@ export const pantry: Ratio[] = [
       { name: 'Polenta and grits', note: 'Corn in place of oats, with twice the liquid.', href: `${R}polenta/` },
       { name: 'Congee', note: 'Rice porridge.', href: `${R}congee/` },
     ],
-    findish: { label: 'Find recipes with oats on Findish', query: 'with=oats' },
+    findish: { label: 'Find recipes with oats', query: 'with=oats' },
     reading: [{ title: 'On Food and Cooking', author: 'Harold McGee' }],
   },
   {
@@ -473,7 +473,7 @@ export const pantry: Ratio[] = [
       { name: 'Rice and water', note: 'The same rice with just enough water.', href: `${R}rice/` },
       { name: 'Stock', note: 'A better liquid than water when the toppings are few.', href: `${R}stock/` },
     ],
-    findish: { label: 'Find congee recipes on Findish', query: 'q=congee' },
+    findish: { label: 'Find congee recipes', query: 'q=congee' },
     reading: [
       { title: 'The Wok', author: 'J. Kenji López-Alt' },
       { title: 'Every Grain of Rice', author: 'Fuchsia Dunlop' },
@@ -517,7 +517,7 @@ export const pantry: Ratio[] = [
       { name: 'Dashi', note: 'Japanese stock, made in 15 minutes from seaweed and dried fish.', href: `${R}dashi/` },
       { name: 'Pan sauce', note: 'Where a good stock shows.', href: `${R}pan-sauce/` },
     ],
-    findish: { label: 'Find soup recipes on Findish', query: 'q=soup' },
+    findish: { label: 'Find soup recipes', query: 'q=soup' },
     reading: [
       { title: 'The Food Lab', author: 'J. Kenji López-Alt' },
       { title: 'Ratio', author: 'Michael Ruhlman' },
@@ -560,7 +560,7 @@ export const pantry: Ratio[] = [
       { name: 'Ponzu', note: 'Uses the same kombu and bonito flakes.', href: `${B}ponzu/` },
       { name: 'Furikake', note: 'What to make with the spent flakes.', href: `${B}furikake/` },
     ],
-    findish: { label: 'Find recipes with dashi on Findish', query: 'q=dashi' },
+    findish: { label: 'Find recipes with dashi', query: 'q=dashi' },
     reading: [
       { title: 'Japanese Cooking: A Simple Art', author: 'Shizuo Tsuji' },
       { title: 'Japanese Home Cooking', author: 'Sonoko Sakai' },
