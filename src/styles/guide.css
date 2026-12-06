@@ -168,3 +168,33 @@
 .sources .license {
   color: var(--ink-muted);
 }
+
+/* Short pairs of a link and a few words (a cuisine's ratio versions and dishes): one line each,
+   in two columns when the reading column is wide enough, so a long list stays calm. */
+.pairs {
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+  columns: 2 18rem;
+  column-gap: var(--space-8);
+}
+
+.pairs li {
+  break-inside: avoid;
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.pairs a {
+  display: inline-block;
+  font-weight: 600;
+}
+
+.pairs span {
+  display: block;
+  color: var(--ink-muted);
+}
+
+.cuisine .note {
+  color: var(--ink-muted);
+}

@@ -132,3 +132,17 @@ export const cuisineSource = (c: Cuisine): Source => ({ title: c.id, url: c.url,
 export const globeHref = (c: Pick<Cuisine, 'slug'>) => `https://recipeaha.com/explore/globe/#${c.slug}`;
 
 export { guideHref, mealHref, ratioHref, B };
+
+// ---- What the globe adds ----
+// The recipe sites, cookbooks, dishes and key ingredients the world cuisine explorer lists for a
+// cuisine (Kyle's own data, on Recipe Aha), written by `npm run cuisine-more` into
+// cuisine-more.json. The notes are the explorer's own words; dish lines come from its links.
+import more from './cuisine-more.json';
+
+export interface CuisineMore {
+  sites?: { name: string; url: string; note: string; kind?: string }[];
+  books?: { name: string; by: string; url?: string; note: string }[];
+  dishes?: { name: string; href: string; line?: string; qid?: string }[];
+  ingredients?: { name: string; href: string }[];
+}
+export const moreOf = (c: Pick<Cuisine, 'slug'>): CuisineMore => (more as Record<string, CuisineMore>)[c.slug] ?? {};
