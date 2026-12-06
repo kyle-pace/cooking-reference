@@ -82,8 +82,8 @@ export const ingredientById = (id: string) => bySlug.get(id);
 export const ingredientSource = (p: IngredientPage): Source => wp(p.fact.title, p.fact.qid);
 export const ingredientDesc = (p: IngredientPage) => cleanDesc(p.fact.desc);
 /** The explorer's page for it on Recipe Aha, and its place on the globe. */
-export const explorerHref = (p: IngredientPage) => (p.fact.explorer ? `https://recipeaha.com/explore/ingredient/${p.fact.explorer}/` : undefined);
-export const globeHref = (p: IngredientPage) => (p.fact.explorer ? `https://recipeaha.com/explore/globe/#ingredient-${p.fact.explorer}` : undefined);
+export const explorerHref = (p: IngredientPage) => (p.fact.explorer ? `/globe/app/web.html#/ingredient/${p.fact.explorer}` : undefined);
+export const globeHref = (p: IngredientPage) => (p.fact.explorer ? `/globe/#ingredient-${p.fact.explorer}` : undefined);
 export const recipesHref = (p: IngredientPage) => `https://recipeaha.com/?with=${encodeURIComponent(p.id)}`;
 export { B, guideHref, ratioHref };
 

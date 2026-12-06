@@ -22,3 +22,6 @@ npm-debug.log*
 
 # benchmark dataset (npm run benchmark)
 .cache/
+
+# The globe, staged from vendor/explore/ before every build (scripts/stage-explore.mjs)
+public/globe/app/

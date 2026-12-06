@@ -1,5 +1,5 @@
 // Refresh src/data/cuisines.json (the seed for the Cuisines section) from the world cuisine
-// explorer's cuisine list, and src/data/recipeaha-cuisines.json (which cuisines have a page on
+// explorer's cuisine list (this repo's copy in vendor/explore/ by default), and src/data/recipeaha-cuisines.json (which cuisines have a page on
 // Recipe Aha) from recipeaha.com. Usage: npm run cuisines [path to a recipe-aha or
 // world-cuisines clone]. Refuses a thin list, so a bad sync can't empty the section.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { seedCuisines, recipeAhaCuisines } from './cuisines-lib.mjs';
 const given = process.argv[2];
 const candidates = given
   ? [resolve(given, 'vendor/explore/data/cuisines.json'), resolve(given, 'data/cuisines.json'), resolve(given)]
-  : ['../recipe-aha/vendor/explore/data/cuisines.json', '../kyle-pace/recipe-aha/vendor/explore/data/cuisines.json', '../world-cuisines/data/cuisines.json'].map((p) => resolve(p));
+  : ['vendor/explore/data/cuisines.json', '../recipe-aha/vendor/explore/data/cuisines.json', '../kyle-pace/recipe-aha/vendor/explore/data/cuisines.json', '../world-cuisines/data/cuisines.json'].map((p) => resolve(p));
 const file = candidates.find((p) => existsSync(p));
 if (!file) {
   console.error(`No cuisines.json found. Looked at:\n  ${candidates.join('\n  ')}`);

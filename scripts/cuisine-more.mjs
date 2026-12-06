@@ -1,8 +1,9 @@
 // Refresh src/data/cuisine-more.json: the recipe sites, cookbooks, dishes and key ingredients a
-// cuisine page shows, from the world cuisine explorer's copy in a Recipe Aha clone (see
-// cuisine-more-lib.mjs). Usage: npm run cuisine-more [path to a recipe-aha clone]. Dishes are
-// kept by Recipe Aha's own rules (scripts/featured-dishes.mjs there), so a sauce, a restaurant
-// or a "List of…" article isn't listed as a dish. Refuses a thin result.
+// cuisine page shows, from the world cuisine explorer's copy in this repo (vendor/explore/, since
+// the globe moved here on 2026-12-06; see cuisine-more-lib.mjs). Usage: npm run cuisine-more
+// [path to a recipe-aha clone]. Dishes are kept by Recipe Aha's own rules
+// (scripts/featured-dishes.mjs there, so the clone is still needed for them), so a sauce, a
+// restaurant or a "List of…" article isn't listed as a dish. Refuses a thin result.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -10,16 +11,22 @@ import { collectMore } from './cuisine-more-lib.mjs';
 
 const given = process.argv[2];
 const roots = (given ? [given] : ['../recipe-aha', '../kyle-pace/recipe-aha']).map((p) => resolve(p));
-const root = roots.find((p) => existsSync(join(p, 'vendor/explore/data/web/items')) && existsSync(join(p, 'scripts/featured-dishes.mjs')));
+const rules = roots.find((p) => existsSync(join(p, 'scripts/featured-dishes.mjs')));
+if (!rules) {
+  console.error(`No Recipe Aha clone (for its featured-dishes rules) found. Looked at:\n  ${roots.join('\n  ')}`);
+  process.exit(1);
+}
+// The explorer's data: this repo's own copy, or the clone's if this one has none
+const root = [resolve('.'), rules].find((p) => existsSync(join(p, 'vendor/explore/data/web/items')));
 if (!root) {
-  console.error(`No Recipe Aha clone with the explorer's data found. Looked at:\n  ${roots.join('\n  ')}`);
+  console.error(`No copy of the explorer's data found in this repo or ${rules}.`);
   process.exit(1);
 }
 const data = (f) => JSON.parse(readFileSync(join(root, 'vendor/explore/data', f), 'utf8'));
 const items = {};
 for (const f of readdirSync(join(root, 'vendor/explore/data/web/items'))) if (f.endsWith('.json')) Object.assign(items, data(join('web/items', f)));
 
-const { readDishes, reasonOut, lineFor } = await import(pathToFileURL(join(root, 'scripts/featured-dishes.mjs')).href);
+const { readDishes, reasonOut, lineFor } = await import(pathToFileURL(join(rules, 'scripts/featured-dishes.mjs')).href);
 const dishes = readDishes({ skeleton: data('web/skeleton.json'), app: data('web/app.json'), intros: data('food_summaries.json') });
 const qids = new Map(data('food.json').dishes.map((d) => [d.name, d.qid]));
 // A dish is listed unless Recipe Aha's rules say it isn't one. A missing photo or a thin page is

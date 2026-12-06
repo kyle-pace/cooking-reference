@@ -38,7 +38,7 @@ test('dishes keep only what Recipe Aha calls a dish, with lines first, and lose 
   const all = dishesOf(bhutan, { info: { 'dish/momo-food': { line: 'A Tibetan dish made with flour and meat.', qid: 'Q134092' } } });
   assert.deepEqual(all.map((d) => d.name), ['Momo', 'Ema datshi']);
   assert.equal(all[0].line, 'Made with flour and meat.');
-  assert.equal(all[0].href, 'https://recipeaha.com/explore/dish/momo-food/');
+  assert.equal(all[0].href, '/globe/dish/momo-food/');
   assert.deepEqual(dishesOf(bhutan, { isDish: (ref) => ref !== 'dish/momo-food' }).map((d) => d.name), ['Ema datshi']);
 });
 
@@ -53,7 +53,7 @@ test('key ingredients link to Recipe Aha’s page when it has one, else the expl
   const ings = ingredientsOf(items['cuisine/bhutanese-cuisine'], { catalog: { 'Chili pepper': { id: 'chili-peppers' } }, pages: new Set(['chili-peppers']) });
   assert.deepEqual(ings, [
     { name: 'Chili pepper', href: 'https://recipeaha.com/with/chili-peppers/' },
-    { name: 'Datshi', href: 'https://recipeaha.com/explore/ingredient/datshi/' },
+    { name: 'Datshi', href: '/globe/ingredient/datshi/' },
   ]);
 });
 

@@ -1,12 +1,13 @@
 // Refresh src/data/images.json: the photos the pages show, from the world cuisine explorer's
-// credited Wikimedia Commons set (see images-lib.mjs). Usage: npm run images [path to a
+// credited Wikimedia Commons set (this repo's copy in vendor/explore/ by default; see
+// images-lib.mjs). Usage: npm run images [path to a
 // recipe-aha clone]. Refuses a thin set, so a bad sync can't strip the photos.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { collectImages } from './images-lib.mjs';
 
 const given = process.argv[2];
-const roots = given ? [resolve(given, 'vendor/explore'), resolve(given)] : ['../recipe-aha/vendor/explore', '../kyle-pace/recipe-aha/vendor/explore', '../world-cuisines'].map((p) => resolve(p));
+const roots = given ? [resolve(given, 'vendor/explore'), resolve(given)] : ['vendor/explore', '../recipe-aha/vendor/explore', '../kyle-pace/recipe-aha/vendor/explore', '../world-cuisines'].map((p) => resolve(p));
 const root = roots.find((p) => existsSync(join(p, 'data/web/items')) && existsSync(join(p, 'data/food.json')));
 if (!root) {
   console.error(`No explorer data found. Looked at:\n  ${roots.join('\n  ')}`);

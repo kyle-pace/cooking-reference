@@ -1,0 +1,60 @@
+/* The globe page (/globe/): the title and lead as on any section, two links, then the explorer
+   in a frame as wide as the page. The globe keeps its own dark look inside the frame. */
+.globe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin: 0 0 var(--space-4);
+}
+
+/* The one strong control on the page: ink, square-ish, never a pill */
+.globe-full {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.globe-full:hover {
+  text-decoration: underline;
+}
+
+.globe-frame {
+  block-size: clamp(28rem, 78svh, 56rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0b0d10;
+}
+
+.globe-frame iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.globe-frame noscript p {
+  margin: 0;
+  padding: var(--space-6);
+  color: #ebe8e1;
+}
+
+.globe-frame noscript a {
+  color: #a9cdb0;
+}
+
+.globe-notes {
+  margin-block-start: var(--space-6);
+  color: var(--ink-muted);
+}
+
+.globe-notes p {
+  max-width: var(--measure);
+}

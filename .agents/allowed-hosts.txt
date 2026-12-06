@@ -3,8 +3,9 @@
 # styles, fonts and APIs, the date Kyle approved it. Empty means the lab only talks to
 # kylepace.dev.
 
-# Photos on cuisine, ratio and blend pages (added 2026-12-06): freely licensed Wikimedia Commons
-# files the world cuisine explorer picked, kept in Recipe Aha's image bucket (Kyle's own site)
-# and served at recipeaha.com/explore/img/..., each credited under the photo. Content images,
-# loaded lazily with no referrer; nothing else is loaded from there.
+# Cookbook covers on the globe (since 2026-12-06, when the globe moved here from Recipe Aha):
+# Recipe Aha's self-hosted copies at recipeaha.com/covers/<isbn>.webp (Kyle's own site), shown
+# beside the cookbooks the explorer lists. Content images; nothing else is loaded from there.
+# (The photos were served from recipeaha.com/explore/img/ until the same day; they now come
+# from this site's own /globe/img/ route.)
 recipeaha.com
