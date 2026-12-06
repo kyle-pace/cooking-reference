@@ -13,7 +13,8 @@
     "og": "node scripts/og.mjs",
     "findish-pages": "node scripts/findish-pages.mjs ../recipe-search",
     "try-mcp": "node scripts/try-mcp.mjs",
-    "test": "node --test src/mcp/*.test.mjs"
+    "test": "node --test src/mcp/*.test.mjs scripts/*.test.mjs",
+    "cuisines": "node scripts/cuisines.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.6",

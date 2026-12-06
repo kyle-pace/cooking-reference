@@ -9,12 +9,13 @@ import { cookingRatios, coffeeRatios, blends, guides, meals, guideHref } from '.
 import { creators } from '../data/creators';
 import { courses } from '../data/courses';
 import { equipment } from '../data/equipment';
+import { cuisines } from '../data/cuisines';
 import '../styles/home.css';
 
 const count = (section: string) => guides.filter((g) => g.section === section).length;
 const sections = [
   { name: 'Techniques', href: '/techniques/', n: count('techniques') + count('coffee') + count('fermentation') + coffeeRatios.length, what: 'How to do the basics well, from knife work to braising, plus coffee by weight and fermenting with salt.' },
-  { name: 'Meals', href: '/meals/', n: meals.length, what: 'How a typical meal is put together around the world, and what each part is.' },
+  { name: 'Cuisines', href: '/cuisines/', n: cuisines.length, what: `The world's cuisines, each tied to Wikipedia and Wikidata, with how a meal is put together in ${meals.length} of them and the techniques, blends and ratios of each.` },
   { name: 'Ratios', href: '/ratios/', n: cookingRatios.length, what: 'The proportions behind the classics, each with a calculator for any amount.' },
   { name: 'Blends and sauces', href: '/blends/', n: blends.length, what: 'Spice blends, pastes and sauces from around the world, with amounts and method.' },
   { name: 'Equipment', href: '/equipment/', n: equipment.length, what: 'The gear worth buying, and what to look for when you do.' },
@@ -23,7 +24,7 @@ const sections = [
 const total = sections.reduce((n, s) => n + s.n, 0);
 
 // Example asks, in the words someone would type. Each is a button that fills the box.
-const ASKS = ['how do I braise', '5% brine', 'garam masala', 'dicing an onion', 'pour over', 'what goes in a Japanese breakfast'];
+const ASKS = ['how do I braise', '5% brine', 'garam masala', 'dicing an onion', 'pour over', 'Sichuan'];
 
 // A first path through the techniques for someone new: the grips, then the cuts, then sharpening.
 const PATH = ['holding-a-knife', 'honing-a-knife', 'dicing-an-onion', 'mincing-garlic', 'sharpening-a-knife'];

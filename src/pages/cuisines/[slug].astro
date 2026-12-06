@@ -1,0 +1,21 @@
+---
+// One cuisine. A cuisine the reference has nothing about yet is still a page (its family, the
+// globe, its recipes, its article) but asks not to be indexed until it has something of its own.
+import Page from '../../components/Page.astro';
+import CuisineArticle from '../../components/CuisineArticle.astro';
+import { cuisines, contentOf, type Cuisine } from '../../data/cuisines';
+import { cuisineData } from '../../lib/structured-data';
+
+export function getStaticPaths() {
+  return cuisines.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Cuisine };
+const x = contentOf(c);
+const description = x.count
+  ? `${c.name} in the reference: ${[x.meal && 'how a meal is put together', x.guides.length && 'its techniques', x.blends.length && 'blends and sauces', x.ratios.length && 'ratio versions'].filter(Boolean).join(', ')}, with its Wikipedia article and Wikidata item.`
+  : `${c.name}: where it sits among the world's cuisines, with its Wikipedia article, its place on the globe and where to find recipes.`;
+---
+
+<Page title={c.name} description={description} current="cuisines" image="/og-cuisines.png" imageAlt="Cuisines, from Cooking reference by Kyle Pace: the world's cuisines and what the reference holds about each." structuredData={cuisineData(c)} noindex={x.count === 0}>
+  <CuisineArticle c={c} />
+</Page>

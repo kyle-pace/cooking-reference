@@ -135,3 +135,28 @@
     align-content: start;
   }
 }
+
+/* A dense index (Cuisines): names in narrow columns; an entry with something here keeps its
+   summary and count and spans the row, so it stands out from the plain names around it. */
+.entries.dense {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  gap: 0 var(--space-6);
+}
+
+.entries.dense > li {
+  padding-block: var(--space-2);
+}
+
+.entries.dense > li:has(p) {
+  grid-column: 1 / -1;
+}
+
+.entries.dense h3 {
+  font-size: var(--step-0);
+}
+
+.cuisine .family {
+  margin: 0;
+  line-height: 1.6;
+}

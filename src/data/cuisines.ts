@@ -1,0 +1,134 @@
+// The Cuisines section: one page per cuisine, seeded from the world cuisine explorer's list
+// (kyle-pace/world-cuisines, 592 cuisines with a Wikipedia article and a Wikidata item; see
+// scripts/cuisines.mjs and design/IA.md). The seed gives each cuisine its name, article,
+// Wikidata id, where it sits (continent, region, parents, children) and Wikidata's one-line
+// description (CC0). Everything else on a cuisine's page is gathered here from the rest of the
+// reference: its meal guide, the techniques, blends and ratio versions tied to it, and where
+// to find recipes on Recipe Aha. Wikipedia's own text is never copied in.
+import seed from './cuisines.json';
+import pages from './recipeaha-cuisines.json';
+import { blends, guides, meals, ratios, guideHref, mealHref, ratioHref } from './foundations';
+import { B, type Blend, type Guide, type Meal, type Ratio, type Source } from './types';
+
+export interface Cuisine {
+  /** The explorer's id: the Wikipedia article title ("Thai cuisine"). */
+  id: string;
+  slug: string;
+  name: string;
+  qid: string;
+  url: string;
+  /** national, regional, peoples, diaspora, historical, religious or style. */
+  kind: string;
+  /** The index group: a continent, or Ways of eating, Religious cooking, Historical cooking. */
+  group: string;
+  /** The region path from the continent down ("Asian cuisine", "East Asian cuisine", ...). */
+  region: string[];
+  parents: string[];
+  children: string[];
+  /** Wikidata's description (CC0): "culinary traditions of Siam". */
+  desc?: string;
+  iso3?: string;
+}
+
+export const cuisines: Cuisine[] = seed as Cuisine[];
+const byId = new Map(cuisines.map((c) => [c.id, c]));
+const bySlug = new Map(cuisines.map((c) => [c.slug, c]));
+export const cuisineHref = (c: Pick<Cuisine, 'slug'>) => `/cuisines/${c.slug}/`;
+export const cuisineBySlug = (slug: string) => bySlug.get(slug);
+export const cuisineById = (id: string) => byId.get(id);
+
+/** Which cuisine each meal guide describes, by meal slug and cuisine id. */
+const MEAL_CUISINES: Record<string, string> = {
+  japanese: 'Japanese cuisine',
+  korean: 'Korean cuisine',
+  chinese: 'Chinese cuisine',
+  thali: 'Indian cuisine',
+  mezze: 'Levantine cuisine',
+  italian: 'Italian cuisine',
+  french: 'French cuisine',
+  ethiopian: 'Ethiopian cuisine',
+  thai: 'Thai cuisine',
+  vietnamese: 'Vietnamese cuisine',
+  filipino: 'Filipino cuisine',
+};
+
+/** Techniques that belong to a cuisine, by guide slug. Only the clear cases; most techniques belong everywhere. */
+const GUIDE_CUISINES: Record<string, string[]> = {
+  'stir-frying': ['Chinese cuisine'],
+  velveting: ['Chinese cuisine'],
+  'red-cooking': ['Chinese cuisine'],
+  'white-cut-chicken': ['Cantonese cuisine', 'Chinese cuisine'],
+  'double-steaming': ['Cantonese cuisine', 'Chinese cuisine'],
+  'clay-pot-cooking': ['Chinese cuisine'],
+  // Sauerkraut has no tag: the seed has no plain German cuisine entry (only its regions).
+  'hot-pot': ['Chinese cuisine'],
+  'tempering-spices': ['Indian cuisine'],
+  bhuna: ['Indian cuisine'],
+  'dum-pukht': ['Indian cuisine'],
+  tandoor: ['Indian cuisine'],
+  tempura: ['Japanese cuisine'],
+  nabemono: ['Japanese cuisine'],
+  jeon: ['Korean cuisine'],
+  'en-papillote': ['French cuisine'],
+  confit: ['French cuisine'],
+  flambe: ['French cuisine'],
+  'clarified-butter-and-ghee': ['Indian cuisine', 'French cuisine'],
+  barbecue: ['Cuisine of the Southern United States'],
+};
+
+const slugOfHref = (href: string) => href.replace(/\/$/, '').split('/').pop() ?? '';
+
+/** What the reference holds about one cuisine. */
+export interface CuisineContent {
+  meal?: Meal;
+  guides: Guide[];
+  blends: Blend[];
+  /** A ratio with a version from this cuisine, and that version's name. */
+  ratios: { ratio: Ratio; style: string }[];
+  /** Recipe Aha's page for it, when it has one. */
+  recipes?: string;
+  /** Its entry count here, for the index. */
+  count: number;
+}
+
+const content = new Map<string, CuisineContent>();
+const get = (id: string) => {
+  let x = content.get(id);
+  if (!x) content.set(id, (x = { guides: [], blends: [], ratios: [], count: 0 }));
+  return x;
+};
+const must = (id: string, where: string) => {
+  if (!byId.has(id)) throw new Error(`${where} names a cuisine that isn't in cuisines.json: ${id}`);
+  return id;
+};
+const mustSlug = (slug: string, where: string) => {
+  const c = bySlug.get(slug);
+  if (!c) throw new Error(`${where} links a cuisine that isn't in cuisines.json: ${slug}`);
+  return c.id;
+};
+
+for (const m of meals) {
+  const id = MEAL_CUISINES[m.slug];
+  if (!id) throw new Error(`meal ${m.slug} has no cuisine in MEAL_CUISINES`);
+  get(must(id, `meal ${m.slug}`)).meal = m;
+}
+for (const g of guides) for (const id of GUIDE_CUISINES[g.slug] ?? []) get(must(id, `guide ${g.slug}`)).guides.push(g);
+for (const b of blends) get(mustSlug(slugOfHref(b.cuisine.href), `blend ${b.slug}`)).blends.push(b);
+for (const r of ratios) for (const s of r.swaps) if (s.cuisine) get(mustSlug(slugOfHref(s.cuisine.href), `ratio ${r.slug}`)).ratios.push({ ratio: r, style: s.style });
+for (const [slug, path] of Object.entries(pages as Record<string, string>)) {
+  const c = bySlug.get(slug);
+  if (c) get(c.id).recipes = `https://recipeaha.com${path}`;
+}
+for (const x of content.values()) x.count = (x.meal ? 1 : 0) + x.guides.length + x.blends.length + x.ratios.length;
+for (const id of Object.keys(GUIDE_CUISINES)) if (!guides.some((g) => g.slug === id)) throw new Error(`GUIDE_CUISINES names a guide that doesn't exist: ${id}`);
+
+export const contentOf = (c: Pick<Cuisine, 'id'>): CuisineContent => content.get(c.id) ?? { guides: [], blends: [], ratios: [], count: 0 };
+/** Cuisines the reference has something about, most first. */
+export const cuisinesWithContent = cuisines.filter((c) => contentOf(c).count > 0);
+
+/** The cuisine's Wikipedia article and Wikidata item, as a background source. */
+export const cuisineSource = (c: Cuisine): Source => ({ title: c.id, url: c.url, wikidata: c.qid });
+/** Where it sits on Recipe Aha's globe. */
+export const globeHref = (c: Pick<Cuisine, 'slug'>) => `https://recipeaha.com/explore/globe/#${c.slug}`;
+
+export { guideHref, mealHref, ratioHref, B };

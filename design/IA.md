@@ -15,7 +15,7 @@ How the reference is arranged, decided with Kyle on 2026-12-06 ("lets do it"), a
 | Tab | Holds | Status |
 | --- | --- | --- |
 | Techniques | Knife work, prep, the cooking methods, **Coffee** and **Fermentation** as the last two groups | Done 2026-12-06. `/coffee/` and `/fermentation/` stay as shorter indexes; their pages keep their paths. |
-| Meals | How a typical meal is built in a cuisine | Becomes **Cuisines** in step 2: a page per cuisine with its meal guide, techniques, blends and ratio variations, and links to Recipe Aha's cuisine page and the globe. |
+| Cuisines | 592 cuisines seeded from the globe's data (Kyle, 2026-12-06: "all sourced"), each with its Wikipedia article and Wikidata item, family, meal guide, techniques, blends, ratio versions, globe and recipe links. The meal guides keep `/meals/` and light this tab. | Done 2026-12-06. Still to write: a paragraph per cuisine in our own words; a cuisine with nothing here is `noindex` until then. |
 | Ratios | The proportions, with the calculator | Unchanged |
 | Blends and sauces | | Unchanged |
 | Equipment | | Unchanged |
@@ -24,13 +24,15 @@ How the reference is arranged, decided with Kyle on 2026-12-06 ("lets do it"), a
 
 Section indexes keep their filter box; the home page is the only place that searches everything.
 
-## The world cuisine globe stays on Recipe Aha
+## The world cuisine globe stays on Recipe Aha, for now
 
-Kyle asked (2026-12-06) whether the globe should move here with the cuisine pages. It stays at `recipeaha.com/explore/globe/` because it is a 16 MB vendored explorer (globe.gl, force-graph, data for about 670 cuisines), far over this site's 50 KB JavaScript budget, and it is wired to Recipe Aha's recipe links, its weekly sync of cuisine data, its R2 image bucket and the live Wikipedia host approved for that site. The cuisine pages here will link to it ("See it on the globe", `#<cuisine-slug>`) and to Recipe Aha's cuisine pages, and its cuisine list (with Wikidata ids) can seed the cuisines here.
+Kyle asked (2026-12-06) whether the globe should move here with the cuisine pages. It stays at `recipeaha.com/explore/globe/` because it is a 16 MB vendored explorer (globe.gl, force-graph, data for about 670 cuisines), far over this site's 50 KB JavaScript budget, and it is wired to Recipe Aha's recipe links, its weekly sync of cuisine data, its R2 image bucket and the live Wikipedia host approved for that site. The cuisine pages here will link to it ("See it on the globe", `#<cuisine-slug>`) and to Recipe Aha's cuisine pages, and its cuisine list (with Wikidata ids) seeds the cuisines here.
+
+Kyle (2026-12-06) thinks the globe probably belongs here in the end, since it is more reference than recipe search, and is open to waiting. Moving it would mean: a JavaScript budget line for `/cuisines/globe/` only (the explorer is about 16 MB with its libraries and data), the weekly sync workflow and the `vendor/explore/` copy moved or shared, the Wikimedia photos' R2 bucket and the live Wikipedia host approved for this site in `.agents/allowed-hosts.txt`, and the explorer's dish and ingredient pages given a home (they would become the Ingredients section's seed). Recipe Aha's cuisine pages would then link here for the globe. A separate step, after Ingredients.
 
 ## Order of work
 
 1. Home and header (done).
-2. Cuisines.
-3. Ingredients.
+2. Cuisines (done).
+3. Ingredients: Kyle also wants an ingredient index like the one in his Obsidian vault; read it for the list and the shape (the vault is not reachable from a cloud session; see the Confluence page).
 4. `foundations.json`, the MCP server and Henwood learn the two new kinds (`get_cuisine`, `get_ingredient`).
