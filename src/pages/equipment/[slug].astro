@@ -4,6 +4,7 @@ import Page from '../../components/Page.astro';
 import GearArticle from '../../components/GearArticle.astro';
 import { equipment, type Gear } from '../../data/equipment';
 import { guides, guideHref } from '../../data/foundations';
+import { gearData } from '../../lib/structured-data';
 
 // A related link must point at a page that exists.
 const pages = new Set(guides.map(guideHref));
@@ -23,6 +24,7 @@ const { g } = Astro.props as { g: Gear };
   image="/og-equipment.png"
   imageAlt="Equipment, from Cooking reference by Kyle Pace: the gear worth buying and what to look for."
   current="equipment"
+  structuredData={gearData(g)}
 >
   <GearArticle g={g} />
 </Page>

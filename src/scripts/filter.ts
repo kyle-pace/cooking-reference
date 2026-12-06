@@ -29,6 +29,7 @@ if (index && find) {
       g.el.hidden = !any;
     }
     if (jump) jump.hidden = words.length > 0;
+    for (const back of index!.querySelectorAll<HTMLElement>('[data-back]')) back.hidden = words.length > 0;
     // The contents page shows a few of each long section until you search; then everything can match.
     index!.classList.toggle('filtering', words.length > 0);
     none.hidden = shown > 0;

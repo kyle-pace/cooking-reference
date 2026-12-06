@@ -3,7 +3,7 @@
 // Home Food Preservation and university extension guides (Illinois, Oregon State), which are
 // linked in `resources`. Don't loosen a salt amount or a discard rule without a tested source.
 // Kyle's own ferment logs stay private, in kyle-pace/cooking-fundamentals' projects/ folder.
-import { F, R, T, type Guide } from './types';
+import { F, R, T, wp, type Guide } from './types';
 
 const nchfp = {
   title: 'Sauerkraut',
@@ -76,6 +76,7 @@ export const fermentationGuides: Guide[] = [
       },
       nchfp,
     ],
+    sources: [wp('Fermentation in food processing', 'Q6950796'), wp('Lactic acid fermentation', 'Q43017')],
     related: [
       { name: 'Sauerkraut', note: 'The first ferment to make: just cabbage and salt.', href: F + 'sauerkraut/' },
       { name: 'Quick pickles', note: 'Sour in an hour with vinegar, when you can’t wait weeks.', href: R + 'quick-pickle/' },
@@ -144,6 +145,7 @@ export const fermentationGuides: Guide[] = [
         note: 'Katz’s own method, with years of readers’ questions answered in the comments.',
       },
     ],
+    sources: [wp('Sauerkraut', 'Q154166'), wp('Lactic acid fermentation', 'Q43017')],
     related: [
       { name: 'Fermenting vegetables in salt', note: 'The rules behind every vegetable ferment.', href: F + 'fermenting-vegetables/' },
       { name: 'Holding a knife', note: 'A good grip makes fine shredding quick.', href: T + 'holding-a-knife/' },

@@ -2,7 +2,7 @@
 
 How to cook well without a recipe, for home cooks, at [cooking.kylepace.net](https://cooking.kylepace.net/). Its sections:
 
-- **Techniques**: knife work (sharpening, honing, the pinch grip and the claw, dicing an onion, mincing garlic) and the cooking methods: braising, stewing, searing, roasting, steaming, stir-frying, deep frying, deglazing, tempering spices, velveting, red cooking, dum pukht, tempura, sous vide, smoking, brining, pickling, kneading, hot pot and more (about 50). Each has the steps, how you know it's right and common mistakes. Knife pages link the best outside videos and guides; method pages take their facts from Wikipedia (CC BY-SA) and Wikidata (CC0), cited under Sources, in our own words.
+- **Techniques**: knife work (sharpening, honing, the pinch grip and the claw, dicing an onion, mincing garlic, julienne and brunoise, chiffonade), prep (mise en place, butterflying and spatchcocking, zesting citrus) and the cooking methods: braising, stewing, searing, roasting, steaming, stir-frying, deep frying, deglazing, tempering spices, velveting, red cooking, dum pukht, tempura, sous vide, smoking, brining, pickling, kneading, hot pot and more (about 50). Each has the steps, how you know it's right and common mistakes. Knife pages link the best outside videos and guides; method pages take their facts from Wikipedia (CC BY-SA) and Wikidata (CC0), cited under Sources, in our own words. Every other entry (knife and prep guides, ratios, blends) names its Wikipedia article and Wikidata item as background for what the thing is, and every entry page carries them in JSON-LD (`src/lib/structured-data.ts`).
 - **Meals**: how a typical meal is put together in a cuisine (a Japanese one soup, three dishes; a Korean table of rice, soup and banchan; an Indian thali; mezze; Italian and French courses; Thai, Vietnamese, Chinese, Filipino and Ethiopian meals), linked to the techniques, ratios and blends that make each part and to Findish's cuisine pages. Facts from Wikipedia, in our own words.
 - **Coffee**: pour over, French press and espresso by weight, each with a calculator, plus steaming milk for a latte.
 - **Fermentation**: how vegetable ferments work and how to keep them safe, starting with sauerkraut. Salt amounts and safety signs are checked against tested sources, which each page links.
@@ -30,7 +30,7 @@ npm run try-mcp  # with preview running: call every MCP tool with the official c
 npm run findish-pages # refresh which ingredients have a finDish page (needs ../recipe-search, built)
 ```
 
-Adding a ratio is an entry in one of the `src/data/ratios-*.ts` files (coffee in `ratios-coffee.ts`), a blend or sauce in one of the `blends-*.ts` files, a knife or prep technique or coffee skill in `guides-techniques.ts`, a cooking method in `guides-methods.ts` or `guides-methods-2.ts` (facts from Wikipedia, cited in `sources`), a meal in `meals.ts`, a ferment in `guides-fermentation.ts` (check its numbers against a tested source first), a teacher in `creators.ts`, a course in `courses.ts` (only ones Kyle picks), and a piece of equipment in `equipment.ts` (only gear Kyle picks); its page, index line and links are built from that. `src/data/types.ts` says what an entry holds, and the build fails if one is put together wrong.
+Adding a ratio is an entry in one of the `src/data/ratios-*.ts` files (coffee in `ratios-coffee.ts`) plus its background source in `sources.ts`, a blend or sauce in one of the `blends-*.ts` files (source in `sources.ts` too), a knife or prep technique or coffee skill in `guides-techniques.ts` or `guides-techniques-2.ts`, a cooking method in `guides-methods.ts` or `guides-methods-2.ts` (facts from Wikipedia, cited in `sources`), a meal in `meals.ts`, a ferment in `guides-fermentation.ts` (check its numbers against a tested source first), a teacher in `creators.ts`, a course in `courses.ts` (only ones Kyle picks), and a piece of equipment in `equipment.ts` (only gear Kyle picks); its page, index line and links are built from that. `src/data/types.ts` says what an entry holds, and the build fails if one is put together wrong.
 
 ## The MCP server
 
@@ -47,7 +47,7 @@ Adding a ratio is an entry in one of the `src/data/ratios-*.ts` files (coffee in
 | `get_equipment` | What to look for in a piece of gear Kyle recommends. |
 | `who_to_learn_from` | The Learn from teachers by topic or Seattle, and the courses Kyle recommends. |
 
-Every answer about an entry has its page `url` and `sources`. Wikipedia sources come with the same licence line the pages show (CC BY-SA 4.0 for Wikipedia, CC0 for Wikidata), and entries without outside sources say so in `sources_note`. "Learn it from" links are credited to who made them. Ferments are passed on word for word and the server's instructions tell the assistant to repeat salt amounts, temperatures and discard signs exactly, naming the tested source. What goes with what isn't here: answers link each ingredient's Recipe Aha page (`goes_with`, only for ingredients that have one, the same rule as the pages) or point to Recipe Aha's ingredient list.
+Every answer about an entry has its page `url`, `sources` and `sources_are`: `facts` when the facts come from the Wikipedia articles (cooking methods, meals, equipment), `background` when the articles only say what the thing is and the amounts are the reference's own (ratios, blends). Wikipedia sources come with a licence line (CC BY-SA 4.0 for Wikipedia, CC0 for Wikidata), worded for which of the two it is, and `sources_note` says where the amounts come from. "Learn it from" links are credited to who made them. Ferments are passed on word for word and the server's instructions tell the assistant to repeat salt amounts, temperatures and discard signs exactly, naming the tested source. What goes with what isn't here: answers link each ingredient's Recipe Aha page (`goes_with`, only for ingredients that have one, the same rule as the pages) or point to Recipe Aha's ingredient list.
 
 How it fits together:
 
@@ -86,6 +86,7 @@ Every technique, coffee and fermentation guide, meal guide, ratio and blend, in 
       "ingredients": [{ "name": "Beef chuck", "id": "beef-chuck" }],   // id is a KitchenCatalog id, left off when the catalog has none
       "related": [{ "name": "Searing", "url": "https://cooking.kylepace.net/techniques/searing/" }],
       "sources": [{ "title": "Braising", "url": "https://en.wikipedia.org/wiki/Braising", "wikidata": "Q784148" }],
+      "sources_are": "facts",   // facts: the facts come from the sources (methods, meals) | background: the sources say what it is, the amounts are ours (ratios, blends) | none
       "url": "https://cooking.kylepace.net/techniques/braising/"
     }
   ]

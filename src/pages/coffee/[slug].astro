@@ -5,6 +5,7 @@ import Page from '../../components/Page.astro';
 import RatioArticle from '../../components/RatioArticle.astro';
 import GuideArticle from '../../components/GuideArticle.astro';
 import { coffeeRatios, guides, type Ratio, type Guide } from '../../data/foundations';
+import { guideData, ratioData } from '../../lib/structured-data';
 
 export function getStaticPaths() {
   return [
@@ -16,6 +17,6 @@ const { entry } = Astro.props as { entry: Ratio | Guide };
 const title = entry.kind === 'ratio' ? `${entry.name}: coffee to water ratio` : entry.name;
 ---
 
-<Page title={title} description={entry.summary} current="coffee">
+<Page title={title} description={entry.summary} current="coffee" structuredData={entry.kind === 'ratio' ? ratioData(entry) : guideData(entry)}>
   {entry.kind === 'ratio' ? <RatioArticle r={entry} /> : <GuideArticle g={entry} />}
 </Page>
