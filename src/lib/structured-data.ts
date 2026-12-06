@@ -5,6 +5,7 @@
 //
 // Only what the page already shows goes in: no ratings, no made-up times, no author photos.
 // Page.astro turns the object into a <script type="application/ld+json">.
+import { cuisinePhoto, photoFor, photoSrc, type Photo } from '../data/images';
 import type { Blend, Guide, Meal, Ratio, Source } from '../data/types';
 import { guideHref, mealHref, ratioHref, B } from '../data/foundations';
 import type { Gear } from '../data/equipment';
@@ -21,6 +22,9 @@ const sameAs = (sources: Source[] = []) =>
 /** The thing a page is about, when it has a Wikipedia source to tie it to. */
 const about = (name: string, sources: Source[] = []) =>
   sources.length ? { about: { '@type': 'Thing', name, sameAs: sameAs(sources) } } : {};
+
+/** The page's photo, when it has one (src/data/images.ts). */
+const image = (p?: Photo) => (p ? { image: photoSrc(p) } : {});
 
 const base = (url: string, name: string, description: string) => ({
   '@context': 'https://schema.org',
@@ -46,6 +50,7 @@ export const ratioData = (r: Ratio) => ({
   ...base(ratioHref(r), `${r.name} ratio`, r.summary),
   '@type': 'Article',
   ...about(r.name, r.sources),
+  ...image(photoFor(r.sources)),
 });
 
 /** A blend or sauce as a HowTo: the amounts are its supplies, the method its steps. */
@@ -56,6 +61,7 @@ export const blendData = (b: Blend) => ({
   supply: b.amounts.map((a) => ({ '@type': 'HowToSupply', name: a.ingredient.name, requiredQuantity: a.amount })),
   step: b.method.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text })),
   ...about(b.name, b.sources),
+  ...image(photoFor(b.sources)),
 });
 
 /** A meal guide as an Article about the meal. */
@@ -77,4 +83,5 @@ export const cuisineData = (c: Cuisine) => ({
   ...base(`/cuisines/${c.slug}/`, c.name, c.desc ? `${c.name}: ${c.desc}.` : c.name),
   '@type': 'Article',
   ...about(c.name, [cuisineSource(c)]),
+  ...image(cuisinePhoto(c.slug)),
 });

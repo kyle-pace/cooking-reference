@@ -5,6 +5,8 @@
 import Further from './Further.astro';
 import Resources from './Resources.astro';
 import Sources from './Sources.astro';
+import Photo from './Photo.astro';
+import { photoFor } from '../data/images';
 import { ratios, type Ratio } from '../data/foundations';
 import { UNITS, toBase, fraction } from '../lib/amounts';
 import { perText, said, work, type Calc } from '../lib/ratio';
@@ -30,6 +32,7 @@ const startUnit = UNITS[r.measure].find((u) => u.value === r.start.unit)!;
 const first = work(calc, pers, toBase(r.start.amount, r.start.unit), r.start.of);
 const startOf = r.parts.find((p) => p.key === r.start.of)!;
 const cuisines = r.swaps.filter((s) => s.cuisine);
+const photo = photoFor(r.sources);
 const percent = r.show === 'percent';
 ---
 
@@ -58,6 +61,7 @@ const percent = r.show === 'percent';
         {r.parts.map((p) => <span class="part" data-part={p.key} style={`flex-grow:${p.per}`}><span>{p.name}</span></span>)}
       </div>
     </section>
+    {photo && <Photo photo={photo} name={r.name} class="intro-photo" />}
   </div>
   <aside class="side" aria-label="Amounts">
     <section class="calc" aria-labelledby="calc-h">
