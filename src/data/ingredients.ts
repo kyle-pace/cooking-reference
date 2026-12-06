@@ -82,9 +82,24 @@ export const ingredientHref = (p: Pick<IngredientPage, 'id'>) => `/ingredients/$
 export const ingredientById = (id: string) => bySlug.get(id);
 export const ingredientSource = (p: IngredientPage): Source => wp(p.fact.title, p.fact.qid);
 export const ingredientDesc = (p: IngredientPage) => cleanDesc(p.fact.desc);
-/** The explorer's page for it on Recipe Aha, and its place on the globe. */
-export const explorerHref = (p: IngredientPage) => (p.fact.explorer ? `/globe/app/web.html#/ingredient/${p.fact.explorer}` : undefined);
+/** Its place on the globe. */
 export const globeHref = (p: IngredientPage) => (p.fact.explorer ? `/globe/#ingredient-${p.fact.explorer}` : undefined);
+// The globe's ingredients (src/data/explorer.ts) and these pages are one list at /ingredients/:
+// a globe ingredient is shown on the page here that claims it (its catalog fact names it), or the
+// page here with the same id (the globe often has both "Carrot" and "Carrots"), and otherwise gets
+// a page of its own at /ingredients/<its slug>/. No fs and no big data here, so the Worker's
+// /globe/<type>/<slug>/ route can use it too.
+const claimed = new Map<string, IngredientPage>();
+for (const p of ingredients) if (p.fact.explorer && !claimed.has(p.fact.explorer)) claimed.set(p.fact.explorer, p);
+/** The catalog page that shows this globe ingredient, if one does. */
+export const pageForExplorer = (slug: string): IngredientPage | undefined => claimed.get(slug) ?? bySlug.get(slug);
+/** The globe ingredient a catalog page shows: the one it names, else the one with its own id. */
+export const explorerSlugOf = (p: IngredientPage): string => p.fact.explorer ?? p.id;
+/** Where a globe ingredient's page is here. */
+export const explorerIngredientHref = (slug: string) => {
+  const p = pageForExplorer(slug);
+  return p ? ingredientHref(p) : `/ingredients/${slug}/`;
+};
 export const recipesHref = (p: IngredientPage) => `https://recipeaha.com/?with=${encodeURIComponent(p.id)}`;
 export { B, guideHref, ratioHref };
 

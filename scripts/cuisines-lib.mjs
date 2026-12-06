@@ -78,14 +78,3 @@ export function seedCuisines(raw, { minimum = 300, log = console.warn } = {}) {
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** Recipe Aha's cuisine pages, from its /explore/merged.json: our slug -> its page path. */
-export function recipeAhaCuisines(merged) {
-  if (!merged || typeof merged !== 'object') throw new Error('merged.json is not an object');
-  const out = {};
-  for (const [key, path] of Object.entries(merged)) {
-    const m = /^cuisine\/(.+)$/.exec(key);
-    if (m && typeof path === 'string' && path.startsWith('/cuisine/')) out[m[1]] = path.replace(/#.*$/, '');
-  }
-  if (Object.keys(out).length < 30) throw new Error('merged.json lists too few cuisine pages to be the real thing');
-  return out;
-}

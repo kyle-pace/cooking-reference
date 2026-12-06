@@ -5,8 +5,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/stage-explore.mjs && astro dev",
-    "build": "node scripts/stage-explore.mjs && astro build",
+    "dev": "node scripts/stage-explore.mjs && node scripts/explorer-pages.mjs && astro dev",
+    "build": "node scripts/stage-explore.mjs && node scripts/explorer-pages.mjs && astro build",
     "preview": "npm run build && wrangler dev",
     "astro": "astro",
     "check": "node .agents/skills/page-check/check.mjs --sample 12",
@@ -19,6 +19,7 @@
     "cuisine-more": "node scripts/cuisine-more.mjs",
     "ingredients": "node scripts/ingredients.mjs",
     "intros": "node scripts/intros.mjs",
+    "recipe-links": "node scripts/recipe-links.mjs",
     "pairings": "node scripts/pairings.mjs",
     "sync-explore": "node scripts/sync-explore.mjs"
   },

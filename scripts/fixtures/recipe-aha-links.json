@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "cuisines": {
+  "cuisine/american-cuisine": {
+   "name": "American",
+   "page": "/cuisine/american/",
+   "count": 6670
+  },
+  "cuisine/indian-cuisine": {
+   "name": "Indian",
+   "page": "/cuisine/indian/",
+   "count": 3125
+  },
+  "cuisine/chinese-cuisine": {
+   "name": "Chinese",
+   "page": "/cuisine/chinese/",
+   "count": 2699
+  }
+ },
+ "dishes": {
+  "dish/kasha": {
+   "name": "Kasha",
+   "count": 8
+  },
+  "dish/bibim-guksu": {
+   "name": "Bibim-guksu",
+   "count": 6
+  },
+  "dish/oden": {
+   "name": "Oden",
+   "count": 7
+  }
+ }
+}

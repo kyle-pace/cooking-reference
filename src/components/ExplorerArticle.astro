@@ -1,0 +1,50 @@
+---
+// A dish, or an ingredient none of the reference's own entries use, from the globe's data: the
+// opening of its Wikipedia article (quoted), its photo, where to find recipes and its place on
+// the globe in the side column, then its lists (ExplorerSections.astro) and its source.
+import Photo from './Photo.astro';
+import ExplorerQuote from './ExplorerQuote.astro';
+import ExplorerSections from './ExplorerSections.astro';
+import Sources from './Sources.astro';
+import { dishRecipes, globeFor, ingredientRecipes, plainName, type ExplorerPage } from '../data/explorer';
+import '../styles/foundation.css';
+import '../styles/guide.css';
+
+interface Props {
+  p: ExplorerPage;
+}
+const { p } = Astro.props;
+const name = plainName(p.name);
+const lower = /^[A-Z][a-z]/.test(name) && p.kind === 'ingredient' ? name.toLowerCase() : name;
+const recipes = p.kind === 'dish' ? dishRecipes(p)?.href : ingredientRecipes(p);
+const globe = globeFor(p);
+---
+
+<article class="detail guide explorer" data-foundation={p.slug} data-kind={p.kind}>
+  <h1 class="title">{name}</h1>
+  <div class="intro">
+    {p.intro && p.wiki && <ExplorerQuote text={p.intro} title={p.wiki.title} url={p.wiki.url} />}
+  </div>
+
+  <aside class="side" aria-label="Elsewhere">
+    {p.photo && <Photo photo={p.photo} name={name} />}
+    {(recipes || globe) && (
+      <section aria-labelledby="elsewhere-h">
+        <h2 id="elsewhere-h">{p.kind === 'dish' ? 'Cook it' : 'Cook with it'}</h2>
+        <ul class="ticks">
+          {recipes && <li><a href={recipes} data-out-link="findish">{p.kind === 'dish' ? `Find recipes for ${lower}` : `Find recipes with ${lower}`}</a></li>}
+          {globe && <li><a href={globe} data-out-link="globe">See it on the globe</a></li>}
+        </ul>
+      </section>
+    )}
+  </aside>
+
+  <div class="reading">
+    <ExplorerSections p={p} name={lower} />
+    {p.wiki && <Sources sources={[{ title: p.wiki.title, url: p.wiki.url }]} role="about" />}
+  </div>
+</article>
+
+<script>
+  import '../scripts/links';
+</script>

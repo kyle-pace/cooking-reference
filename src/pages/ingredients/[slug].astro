@@ -1,18 +1,34 @@
 ---
-// One ingredient the reference names, by its KitchenCatalog id.
+// One ingredient: a catalog ingredient the reference names (by its KitchenCatalog id), or one of
+// the globe's ingredients with no catalog page to show it (by the globe's slug; src/data/explorer.ts).
 import Page from '../../components/Page.astro';
 import IngredientArticle from '../../components/IngredientArticle.astro';
+import ExplorerArticle from '../../components/ExplorerArticle.astro';
 import { ingredients, ingredientDesc, type IngredientPage } from '../../data/ingredients';
-import { ingredientData } from '../../lib/structured-data';
+import { ownIngredients, plainName, type ExplorerPage } from '../../data/explorer';
+import { explorerData, ingredientData } from '../../lib/structured-data';
 
 export function getStaticPaths() {
-  return ingredients.map((p) => ({ params: { slug: p.id }, props: { p } }));
+  const taken = new Set([...ingredients.map((p) => p.id), 'world']);
+  const own = ownIngredients.filter((x) => !taken.has(x.slug));
+  return [...ingredients.map((p) => ({ params: { slug: p.id }, props: { p } })), ...own.map((x) => ({ params: { slug: x.slug }, props: { x } }))];
 }
-const { p } = Astro.props as { p: IngredientPage };
-const used = [p.blends.length && 'blends and sauces', p.ratios.length && 'ratios', p.guides.length && 'techniques'].filter(Boolean).join(', ');
-const description = `${p.name}: ${ingredientDesc(p) ? ingredientDesc(p).toLowerCase() + '; ' : ''}the ${used} that use it, what goes well with it and recipes to cook with it.`;
+const { p, x } = Astro.props as { p?: IngredientPage; x?: ExplorerPage };
+const image = '/og-ingredients.png';
+const imageAlt = 'Ingredients, from Cooking reference by Kyle Pace: what each ingredient goes well with and what uses it.';
+let title = '';
+let description = '';
+if (p) {
+  const used = [p.blends.length && 'blends and sauces', p.ratios.length && 'ratios', p.guides.length && 'techniques'].filter(Boolean).join(', ');
+  title = p.name;
+  description = `${p.name}: ${ingredientDesc(p) ? ingredientDesc(p).toLowerCase() + '; ' : ''}the ${used} that use it, what goes well with it and recipes to cook with it.`;
+} else if (x) {
+  title = plainName(x.name);
+  const lower = title.toLowerCase();
+  description = `${title}: where in the world it’s cooked, the dishes it goes in${x.grown ? ', where it’s grown' : ''} and recipes to cook with ${lower}.`;
+}
 ---
 
-<Page title={p.name} description={description} current="ingredients" image="/og-ingredients.png" imageAlt="Ingredients, from Cooking reference by Kyle Pace: what each ingredient goes well with and what uses it." structuredData={ingredientData(p)}>
-  <IngredientArticle p={p} />
+<Page title={title} description={description} current="ingredients" image={image} imageAlt={imageAlt} structuredData={p ? ingredientData(p) : explorerData(x!, `/ingredients/${x!.slug}/`, title, description)}>
+  {p ? <IngredientArticle p={p} /> : <ExplorerArticle p={x!} />}
 </Page>

@@ -1,10 +1,10 @@
 // Refresh src/data/cuisines.json (the seed for the Cuisines section) from the world cuisine
-// explorer's cuisine list (this repo's copy in vendor/explore/ by default), and src/data/recipeaha-cuisines.json (which cuisines have a page on
-// Recipe Aha) from recipeaha.com. Usage: npm run cuisines [path to a recipe-aha or
+// explorer's cuisine list (this repo's copy in vendor/explore/ by default). Which cuisines have
+// recipes is src/data/recipe-links.json (npm run recipe-links) since 2026-12-06. Usage: npm run cuisines [path to a recipe-aha or
 // world-cuisines clone]. Refuses a thin list, so a bad sync can't empty the section.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { seedCuisines, recipeAhaCuisines } from './cuisines-lib.mjs';
+import { seedCuisines } from './cuisines-lib.mjs';
 
 const given = process.argv[2];
 const candidates = given
@@ -19,8 +19,3 @@ const cuisines = seedCuisines(JSON.parse(readFileSync(file, 'utf8')));
 writeFileSync('src/data/cuisines.json', JSON.stringify(cuisines) + '\n');
 console.log(`${cuisines.length} cuisines from ${file}`);
 
-const res = await fetch('https://recipeaha.com/explore/merged.json');
-if (!res.ok) throw new Error(`recipeaha.com/explore/merged.json: ${res.status}`);
-const pages = recipeAhaCuisines(await res.json());
-writeFileSync('src/data/recipeaha-cuisines.json', JSON.stringify(pages, null, 1) + '\n');
-console.log(`${Object.keys(pages).length} cuisine pages on Recipe Aha`);

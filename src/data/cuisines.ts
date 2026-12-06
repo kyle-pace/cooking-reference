@@ -6,7 +6,7 @@
 // reference: its meal guide, the techniques, blends and ratio versions tied to it, and where
 // to find recipes on Recipe Aha. Wikipedia's own text is never copied in.
 import seed from './cuisines.json';
-import pages from './recipeaha-cuisines.json';
+import recipeLinks from './recipe-links.json';
 import { blends, guides, meals, ratios, guideHref, mealHref, ratioHref } from './foundations';
 import { B, type Blend, type Guide, type Meal, type Ratio, type Source } from './types';
 
@@ -115,9 +115,11 @@ for (const m of meals) {
 for (const g of guides) for (const id of GUIDE_CUISINES[g.slug] ?? []) get(must(id, `guide ${g.slug}`)).guides.push(g);
 for (const b of blends) get(mustSlug(slugOfHref(b.cuisine.href), `blend ${b.slug}`)).blends.push(b);
 for (const r of ratios) for (const s of r.swaps) if (s.cuisine) get(mustSlug(slugOfHref(s.cuisine.href), `ratio ${r.slug}`)).ratios.push({ ratio: r, style: s.style });
-for (const [slug, path] of Object.entries(pages as Record<string, string>)) {
+// Recipes for a cuisine (Kyle, 2026-12-06: "relink recipes to cuisines"): every cuisine the
+// recipe search has a page for, from src/data/recipe-links.json (npm run recipe-links).
+for (const [slug, v] of Object.entries((recipeLinks as { cuisines: Record<string, { page: string }> }).cuisines)) {
   const c = bySlug.get(slug);
-  if (c) get(c.id).recipes = `https://recipeaha.com${path}`;
+  if (c) get(c.id).recipes = `https://recipeaha.com${v.page}`;
 }
 for (const x of content.values()) x.count = (x.meal ? 1 : 0) + x.guides.length + x.blends.length + x.ratios.length;
 for (const id of Object.keys(GUIDE_CUISINES)) if (!guides.some((g) => g.slug === id)) throw new Error(`GUIDE_CUISINES names a guide that doesn't exist: ${id}`);

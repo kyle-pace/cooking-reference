@@ -1,0 +1,20 @@
+---
+// One dish from the globe's data (src/data/explorer.ts): where it's from, what goes in it, where
+// to cook it from, recipes when there are some. Lights the Cuisines tab.
+import Page from '../../components/Page.astro';
+import ExplorerArticle from '../../components/ExplorerArticle.astro';
+import { dishes, plainName, type ExplorerPage } from '../../data/explorer';
+import { explorerData } from '../../lib/structured-data';
+
+export function getStaticPaths() {
+  return dishes.map((x) => ({ params: { slug: x.slug }, props: { x } }));
+}
+const { x } = Astro.props as { x: ExplorerPage };
+const title = plainName(x.name);
+const from = (x.from ?? []).map(([n]) => n.replace(/ cuisine$/i, ''));
+const description = `${title}${from.length ? `, from ${from.slice(0, 3).join(', ')} cooking` : ''}: what goes in it, where to learn to cook it and recipes to try.`;
+---
+
+<Page title={title} description={description} current="dishes" image="/og-cuisines.png" imageAlt="Cuisines, from Cooking reference by Kyle Pace: the world's cuisines, their dishes, meals and techniques." structuredData={explorerData(x, `/dishes/${x.slug}/`, title, description)}>
+  <ExplorerArticle p={x} />
+</Page>

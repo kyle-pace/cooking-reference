@@ -1,0 +1,26 @@
+---
+// Every dish, A to Z, from the globe's data (src/data/explorer.ts), with the cuisines each is
+// from for the filter. Lights the Cuisines tab.
+import Page from '../../components/Page.astro';
+import Index from '../../components/Index.astro';
+import { dishes, dishHref, plainName } from '../../data/explorer';
+import { byLetter } from '../../lib/letters';
+import '../../styles/index.css';
+
+const rows = dishes.map((d) => ({ href: dishHref(d.slug), name: plainName(d.name), summary: '', text: [d.name, ...(d.from ?? []).map(([n]) => n)].join(' ') }));
+const groups = byLetter(rows, (r) => r.name).map(({ letter, items }) => ({ key: letter === '#' ? 'other' : letter.toLowerCase(), name: letter, entries: items }));
+---
+
+<Page
+  title="Dishes"
+  description={`${rows.length.toLocaleString('en-US')} dishes from the world’s cuisines, A to Z, each with where it’s from, what goes in it and where to learn to cook it.`}
+  current="dishes"
+  image="/og-cuisines.png"
+  imageAlt="Cuisines, from Cooking reference by Kyle Pace: the world's cuisines, their dishes, meals and techniques."
+>
+  <div class="page">
+    <h1 class="title">Dishes</h1>
+    <p class="section-lead">Dishes from the world’s <a href="/cuisines/">cuisines</a>, with where each is from, what goes in it and where to learn to cook it. Type a cuisine to see its dishes.</p>
+    <Index list="dishes" label="Find a dish" groups={groups} dense />
+  </div>
+</Page>

@@ -5,6 +5,7 @@
 //
 // Only what the page already shows goes in: no ratings, no made-up times, no author photos.
 // Page.astro turns the object into a <script type="application/ld+json">.
+import type { ExplorerPage } from '../data/explorer';
 import { cuisinePhoto, photoFor, photoSrc, type Photo } from '../data/images';
 import type { Blend, Guide, Meal, Ratio, Source } from '../data/types';
 import { guideHref, mealHref, ratioHref, B } from '../data/foundations';
@@ -93,4 +94,12 @@ export const ingredientData = (p: IngredientPage) => ({
   '@type': 'Article',
   ...about(p.name, [ingredientSource(p)]),
   ...image(p.fact.photo),
+});
+
+/** A dish, or an ingredient with a page of its own from the globe's data: an Article about the thing. */
+export const explorerData = (p: ExplorerPage, url: string, name: string, description: string) => ({
+  ...base(url, name, description),
+  '@type': 'Article',
+  ...about(name, p.wiki ? [{ title: p.wiki.title, url: p.wiki.url }] : []),
+  ...image(p.photo),
 });

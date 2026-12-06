@@ -9,6 +9,7 @@ import Photo from './Photo.astro';
 import WikiIntro from './WikiIntro.astro';
 import { cleanDesc, introFor } from '../data/intros';
 import { cuisinePhoto } from '../data/images';
+import { refHref } from '../data/explorer';
 import { cuisineHref, cuisineById, contentOf, moreOf, cuisineSource, globeHref, guideHref, mealHref, ratioHref, B, type Cuisine } from '../data/cuisines';
 import '../styles/foundation.css';
 import '../styles/guide.css';
@@ -35,6 +36,11 @@ const KINDS: Record<string, string> = {
 const where = c.region.filter((r) => r !== c.id);
 const desc = cleanDesc(c.desc);
 const photo = cuisinePhoto(c.slug);
+// Dish and ingredient links straight to their pages here (cuisine-more.json still says /globe/dish/<slug>/).
+const direct = (h: string) => {
+  const m = h.match(/^\/globe\/((?:dish|ingredient)\/[a-z0-9-]+)\/$/);
+  return m ? (refHref(m[1]) ?? h) : h;
+};
 const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '');
 ---
 
@@ -88,15 +94,15 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
       <section aria-labelledby="dishes-h">
         <h2 id="dishes-h">Dishes</h2>
         <ul class="pairs">
-          {more.dishes.map((d) => <li><a href={d.href} data-out-link="dish">{d.name}</a> {d.line && <span>{d.line}</span>}</li>)}
+          {more.dishes.map((d) => <li><a href={direct(d.href)} data-out-link="dish">{d.name}</a> {d.line && <span>{d.line}</span>}</li>)}
         </ul>
         {more.ingredients && (
           <p>
             <strong>What they lean on:</strong>{' '}
-            {more.ingredients.map((i, n) => <><a href={i.href} data-out-link="ingredient">{i.name.toLowerCase()}</a>{n < more.ingredients!.length - 2 ? ', ' : n === more.ingredients!.length - 2 ? ' and ' : '.'}</>)}
+            {more.ingredients.map((i, n) => <><a href={direct(i.href)} data-out-link="ingredient">{i.name.toLowerCase()}</a>{n < more.ingredients!.length - 2 ? ', ' : n === more.ingredients!.length - 2 ? ' and ' : '.'}</>)}
           </p>
         )}
-        <p class="note">Each opens with a photo, and recipes where there are some.</p>
+        <p class="note">Each has where it’s from, what goes in it and where to learn to cook it. <a href="/dishes/">Every dish</a>.</p>
       </section>
     )}
 
