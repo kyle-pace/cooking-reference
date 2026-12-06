@@ -1,54 +1,34 @@
 ---
-// The contents page at cooking.kylepace.net/: everything in the reference on a few screens, like
-// the index at the back of a cookbook. Each section is a shelf with its name in the margin and
-// its entries in columns; one filter narrows all of them (src/scripts/filter.ts).
+// The home page at cooking.kylepace.net/: one question, "what do you want to do?", answered by
+// a search box that ranks the whole reference (src/scripts/home-search.ts, the same matching
+// the MCP server uses). Under it, a short path for someone new and the contents: one line per
+// section with its count. Without JavaScript the search box stays hidden and the page is that
+// contents list. The sections themselves carry the detail (design/IA.md).
 import Page from '../components/Page.astro';
-import { cookingRatios, coffeeRatios, blends, guides, meals, BLEND_REGIONS, ratioHref, guideHref, mealHref } from '../data/foundations';
-import { findishPairs } from '../lib/findish';
-import { figures, said } from '../lib/ratio';
+import { cookingRatios, coffeeRatios, blends, guides, meals, guideHref } from '../data/foundations';
 import { creators } from '../data/creators';
-import { equipment, gearHref } from '../data/equipment';
-import '../styles/index.css';
+import { courses } from '../data/courses';
+import { equipment } from '../data/equipment';
 import '../styles/home.css';
 
-const fig = (r: (typeof cookingRatios)[number]) => {
-  const calc = { show: r.show ?? ('parts' as const), parts: r.parts, measure: r.measure };
-  return { figure: figures(calc), figureSaid: r.said ?? said(calc) };
-};
-const region = (key: string) => BLEND_REGIONS.find((g) => g.key === key)!.name;
-
-interface Row {
-  href: string;
-  name: string;
-  note?: string;
-  figure?: string;
-  figureSaid?: string;
-  text: string;
-}
-const techniques: Row[] = guides
-  .filter((g) => g.section === 'techniques')
-  .map((g) => ({ href: guideHref(g), name: g.name, note: g.summary, text: [g.name, g.summary, g.group].join(' ') }));
-const coffee: Row[] = [
-  ...coffeeRatios.map((r) => ({ href: ratioHref(r), name: r.name, note: r.summary, ...fig(r), text: [r.name, r.summary, 'coffee'].join(' ') })),
-  ...guides.filter((g) => g.section === 'coffee').map((g) => ({ href: guideHref(g), name: g.name, note: g.summary, text: [g.name, g.summary, 'coffee'].join(' ') })),
+const count = (section: string) => guides.filter((g) => g.section === section).length;
+const sections = [
+  { name: 'Techniques', href: '/techniques/', n: count('techniques') + count('coffee') + count('fermentation') + coffeeRatios.length, what: 'How to do the basics well, from knife work to braising, plus coffee by weight and fermenting with salt.' },
+  { name: 'Meals', href: '/meals/', n: meals.length, what: 'How a typical meal is put together around the world, and what each part is.' },
+  { name: 'Ratios', href: '/ratios/', n: cookingRatios.length, what: 'The proportions behind the classics, each with a calculator for any amount.' },
+  { name: 'Blends and sauces', href: '/blends/', n: blends.length, what: 'Spice blends, pastes and sauces from around the world, with amounts and method.' },
+  { name: 'Equipment', href: '/equipment/', n: equipment.length, what: 'The gear worth buying, and what to look for when you do.' },
+  { name: 'Learn from', href: '/learn/', n: creators.length + courses.length, what: 'The cooks, bakers and baristas who teach these things best, and the courses worth paying for.' },
 ];
-const fermentation: Row[] = guides
-  .filter((g) => g.section === 'fermentation')
-  .map((g) => ({ href: guideHref(g), name: g.name, note: g.summary, text: [g.name, g.summary, 'fermentation', g.group].join(' ') }));
-const mealRows: Row[] = meals.map((m) => ({ href: mealHref(m), name: m.name, note: m.summary, text: [m.name, m.summary, m.region, ...(m.aliases ?? [])].join(' ') }));
-const ratioRows: Row[] = cookingRatios.map((r) => ({ href: ratioHref(r), name: r.name, ...fig(r), text: [r.name, r.summary, ...r.parts.map((p) => p.name)].join(' ') }));
-const gearRows: Row[] = equipment.map((g) => ({ href: gearHref(g), name: g.name, note: g.summary, text: [g.name, g.summary, g.group, ...(g.aliases ?? [])].join(' ') }));
-const blendRows: Row[] = blends.map((b) => ({ href: `/blends/${b.slug}/`, name: b.name, note: region(b.region), text: [b.name, b.summary, region(b.region), ...b.amounts.map((a) => a.ingredient.name)].join(' ') }));
+const total = sections.reduce((n, s) => n + s.n, 0);
 
-const shelves = [
-  { key: 'techniques', name: 'Techniques', href: '/techniques/', blurb: 'How to do the basics well, from knife work to braising, stir-frying and tempering spices.', rows: techniques, kind: 'long' },
-  { key: 'meals', name: 'Meals', href: '/meals/', blurb: 'How a typical meal is put together around the world, and what each part is.', rows: mealRows, kind: 'long' },
-  { key: 'coffee', name: 'Coffee', href: '/coffee/', blurb: 'Brewing by weight, espresso and milk.', rows: coffee, kind: 'long' },
-  { key: 'fermentation', name: 'Fermentation', href: '/fermentation/', blurb: 'Salt, vegetables and time: how ferments work and how to keep them safe.', rows: fermentation, kind: 'long' },
-  { key: 'ratios', name: 'Ratios', href: '/ratios/', blurb: 'The proportions behind the classics, with a calculator.', rows: ratioRows, kind: 'short' },
-  { key: 'blends', name: 'Blends and sauces', href: '/blends/', blurb: 'Spice blends, pastes and sauces from around the world.', rows: blendRows, kind: 'short' },
-  { key: 'equipment', name: 'Equipment', href: '/equipment/', blurb: 'The gear worth buying, and what to look for when you do.', rows: gearRows, kind: 'long' },
-];
+// Example asks, in the words someone would type. Each is a button that fills the box.
+const ASKS = ['how do I braise', '5% brine', 'garam masala', 'dicing an onion', 'pour over', 'what goes in a Japanese breakfast'];
+
+// A first path through the techniques for someone new: the grips, then the cuts, then sharpening.
+const PATH = ['holding-a-knife', 'honing-a-knife', 'dicing-an-onion', 'mincing-garlic', 'sharpening-a-knife'];
+const path = PATH.map((slug) => guides.find((g) => g.slug === slug)!).filter(Boolean);
+
 // Who and what this site is, for search engines. The Person @id is shared with kylepace.net
 // and kylepace.dev, so all three read as one person's sites.
 const structuredData = {
@@ -59,114 +39,74 @@ const structuredData = {
       '@id': 'https://cooking.kylepace.net/#site',
       name: 'Cooking reference',
       url: 'https://cooking.kylepace.net/',
-      description: 'How to cook well without a recipe: techniques, coffee by weight, fermentation, ratios, blends and sauces, and what goes with what.',
+      description: 'How to cook well without a recipe: techniques, coffee by weight, fermentation, meals around the world, ratios, blends and sauces, and equipment.',
       inLanguage: 'en',
       author: { '@id': 'https://kylepace.net/#kyle' },
     },
     { '@type': 'Person', '@id': 'https://kylepace.net/#kyle', name: 'Kyle Pace', url: 'https://kylepace.net/' },
   ],
 };
-// A first path through the techniques for someone new: the grips, then the cuts, then sharpening.
-const PATH = ['holding-a-knife', 'honing-a-knife', 'dicing-an-onion', 'mincing-garlic', 'sharpening-a-knife'];
-const path = PATH.map((slug) => guides.find((g) => g.slug === slug)!).filter(Boolean);
-const total = shelves.reduce((n, s) => n + s.rows.length, 0);
-const starters = [
-  { id: 'miso', name: 'Miso' },
-  { id: 'lamb', name: 'Lamb' },
-  { id: 'basil', name: 'Basil' },
-  { id: 'ginger', name: 'Ginger' },
-  { id: 'pork', name: 'Pork' },
-];
 ---
 
 <Page
-  title="Cooking reference: techniques, coffee, ratios and blends for cooking without a recipe"
+  title="Cooking reference: how to cook well without a recipe"
   structuredData={structuredData}
-  description="How to cook well without a recipe: knife skills and other techniques, coffee by weight, fermentation, the ratios behind the classics, blends and sauces, and what goes with what. By Kyle Pace."
+  description="How to cook well without a recipe: knife skills and other techniques, coffee by weight, fermentation, meals around the world, the ratios behind the classics, blends and sauces, and equipment. By Kyle Pace."
   current="home"
 >
-  <div class="page home index" data-index="home">
-    <h1 class="title">Cooking reference</h1>
-    <p class="home-lead">How to cook well without a recipe: techniques to practice, coffee by weight, ferments to start, the ratios behind the classics, blends and sauces to make, and what goes with what.</p>
+  <div class="page home">
+    <h1 class="title">What do you want to cook, make or do?</h1>
 
-    <section class="start-path" aria-labelledby="start-h">
-      <h2 id="start-h">New to cooking? Start here</h2>
-      <ol>
-        {path.map((g) => (
-          <li>
-            <a href={guideHref(g)}>{g.name.replace(/: .*/, '')}</a>
-            {g.time && <span class="note">{g.time}</span>}
-          </li>
-        ))}
-      </ol>
+    <form class="ask" data-search role="search" hidden>
+      <label for="q">Search the reference</label>
+      <div class="ask-row">
+        <input id="q" name="q" type="search" placeholder="a technique, a dish, a blend, a ratio" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" />
+        <button type="submit">Search</button>
+      </div>
+      <p class="asks">
+        <span>Try</span>
+        {ASKS.map((a) => <button type="button" data-ask={a}>{a}</button>)}
+      </p>
+    </form>
+
+    <section class="results" data-results aria-labelledby="results-h" hidden>
+      <h2 id="results-h" class="sr">Matches</h2>
+      <p class="status" role="status" data-status></p>
+      <ol class="hits"></ol>
     </section>
 
-    <div class="find" data-find hidden>
-      <label for="filter">Find anything</label>
-      <input id="filter" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" />
-      <p class="count" role="status" data-count data-total={total}></p>
-    </div>
+    <div data-contents>
+      <p class="home-lead">{total} short entries on cooking well without a recipe: the techniques and the ratios behind the classics, how meals are built around the world, blends and sauces to make, and the gear and teachers worth your time. Every fact says where it comes from.</p>
 
-    {
-      shelves.map((s) => (
-        <section class="shelf" id={s.key} aria-labelledby={`${s.key}-h`} data-group>
-          <div class="shelf-head">
-            <h2 id={`${s.key}-h`}>
-              <a href={s.href}>{s.name}</a>
-            </h2>
-            <p>{s.blurb}</p>
-            <p class="shelf-all"><a href={s.href}>See all {s.rows.length}</a></p>
-          </div>
-          <ul class:list={['shelf-list', s.kind]}>
-            {s.rows.map((r, i) => (
-              <li data-text={r.text.toLowerCase()} class:list={{ more: s.kind === 'short' && i >= 9 }}>
-                <a href={r.href}>{r.name}</a>
-                {r.figure && <span class="figure num" aria-hidden="true">{r.figure}</span>}
-                {r.figureSaid && <span class="sr">{r.figureSaid}.</span>}
-                {r.note && <span class="note">{r.note}</span>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
-
-    <section class="shelf" id="pairings" aria-labelledby="pairings-h">
-      <div class="shelf-head">
-        <h2 id="pairings-h">What goes with what</h2>
-        <p>On finDish: what an ingredient is cooked with, across thousands of recipes.</p>
-      </div>
-      <div class="pair-start">
-        <p>Start with{' '}
-          {starters.map((s, i) => (
-            <>
-              <a href={findishPairs(s.id)} data-out-link="pairings">{s.name}</a>{i < starters.length - 2 ? ', ' : i === starters.length - 2 ? ' or ' : ', '}
-            </>
+      <section class="start-path" aria-labelledby="start-h">
+        <h2 id="start-h">New to cooking? Start here</h2>
+        <ol>
+          {path.map((g) => (
+            <li>
+              <a href={guideHref(g)}>{g.name.replace(/: .*/, '')}</a>
+              {g.time && <span class="note">{g.time}</span>}
+            </li>
           ))}
-          or <a href="https://recipeaha.com/browse/#ingredients" data-out-link="findish">any ingredient</a>.
-        </p>
-      </div>
-    </section>
+        </ol>
+      </section>
 
-    <section class="shelf" id="learn" aria-labelledby="learn-h">
-      <div class="shelf-head">
-        <h2 id="learn-h"><a href="/learn/">Learn from</a></h2>
-        <p>The cooks, bakers and baristas who teach these things best.</p>
-      </div>
-      <div class="pair-start">
-        <p>
-          {creators.slice(0, 8).map((c, i) => (
-            <><a href={`/learn/#${c.id}`}>{c.name}</a>{i < 7 ? ', ' : ''}</>
-          ))}{' '}
-          and <a href="/learn/">{creators.length - 8} more</a>. For something structured, the <a href="/learn/courses/">courses I recommend</a>.
-        </p>
-      </div>
-    </section>
-
-    <p class="none" data-none hidden>Nothing here matches. <button type="button" data-clear>Show everything</button></p>
+      <section class="contents" aria-labelledby="contents-h">
+        <h2 id="contents-h">Contents</h2>
+        <ul>
+          {sections.map((s) => (
+            <li>
+              <a href={s.href}>{s.name}</a>
+              <span class="n num">{s.n}</span>
+              <span class="what">{s.what}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="aside">What an ingredient goes well with lives on <a href="https://recipeaha.com/browse/#ingredients" data-out-link="findish">Recipe Aha</a>, which is also where the recipes are.</p>
+      </section>
+    </div>
   </div>
 </Page>
 
 <script>
-  import '../scripts/filter';
+  import '../scripts/home-search';
 </script>

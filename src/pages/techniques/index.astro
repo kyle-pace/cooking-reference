@@ -1,32 +1,56 @@
 ---
-// Every technique, grouped (Knives, Prep...), with the same filter as the other indexes.
+// Every technique, grouped (Knives, Prep, the cooking methods...), then Coffee and Fermentation
+// as two more groups: they are techniques too, and since the home page became search-first
+// (design/IA.md) they sit here instead of in their own tabs. Their pages keep their paths, and
+// /coffee/ and /fermentation/ stay as shorter indexes.
 import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
-import { guides } from '../../data/foundations';
+import { guides, coffeeRatios, guideHref, ratioHref } from '../../data/foundations';
+import { figures, said } from '../../lib/ratio';
 import '../../styles/index.css';
 
 const list = guides.filter((g) => g.section === 'techniques');
 const names = [...new Set(list.map((g) => g.group))];
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
-const groups = names.map((name) => ({
-  key: slug(name),
-  name,
-  entries: list
-    .filter((g) => g.group === name)
-    .map((g) => ({ href: `/techniques/${g.slug}/`, name: g.name, summary: g.summary, text: [g.name, g.summary, ...(g.aliases ?? []), ...g.gear].join(' ') })),
-}));
+const row = (g: (typeof guides)[number], extra: string[] = []) => ({
+  href: guideHref(g),
+  name: g.name,
+  summary: g.summary,
+  text: [g.name, g.summary, ...(g.aliases ?? []), ...g.gear, ...extra].join(' '),
+});
+const groups = [
+  ...names.map((name) => ({ key: slug(name), name, entries: list.filter((g) => g.group === name).map((g) => row(g)) })),
+  {
+    key: 'coffee',
+    name: 'Coffee',
+    href: '/coffee/',
+    entries: [
+      ...coffeeRatios.map((r) => {
+        const calc = { show: r.show ?? ('parts' as const), parts: r.parts, measure: r.measure };
+        return { href: ratioHref(r), name: r.name, summary: r.summary, figure: figures(calc), figureSaid: r.said ?? said(calc), text: [r.name, r.summary, 'coffee', ...r.swaps.map((s) => s.style)].join(' ') };
+      }),
+      ...guides.filter((g) => g.section === 'coffee').map((g) => row(g, ['coffee'])),
+    ],
+  },
+  {
+    key: 'fermentation',
+    name: 'Fermentation',
+    href: '/fermentation/',
+    entries: guides.filter((g) => g.section === 'fermentation').map((g) => row(g, ['fermentation', g.group])),
+  },
+];
 ---
 
 <Page
   title="Techniques"
-  description="How to do the basics well, from dicing an onion to braising, searing, stir-frying and tempering spices: the steps, how you know it’s right, and where the facts come from."
+  description="How to do the basics well, from dicing an onion to braising, searing, stir-frying and tempering spices, plus coffee by weight and fermenting with salt: the steps, how you know it’s right, and where the facts come from."
   image="/og-techniques.png"
   imageAlt="Techniques, from Cooking reference by Kyle Pace: knife work and the cooking methods, step by step."
   current="techniques"
 >
   <div class="page">
     <h1 class="title">Techniques</h1>
-    <p class="section-lead">How to do the basics well, from knife work to the ways heat, water and fat cook food. Each one has the steps, how you know it’s right, the usual mistakes, and where to learn more.</p>
+    <p class="section-lead">How to do the basics well, from knife work to the ways heat, water and fat cook food, then coffee by weight and fermenting with salt. Each one has the steps, how you know it’s right, the usual mistakes, and where to learn more.</p>
     <Index list="techniques" label="Find a technique" groups={groups} />
   </div>
 </Page>

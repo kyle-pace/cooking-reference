@@ -6,7 +6,7 @@
 // The look is src/styles/theme.css; the plan is design/PLAN.md.
 import LabLayout from 'kp-design/layouts/LabLayout.astro';
 import { DEV_ANALYTICS } from 'kp-design/kylepace-dev';
-import { SECTIONS } from '../lib/sections';
+import { SECTIONS, tabFor } from '../lib/sections';
 import '../styles/theme.css';
 
 export type Section = 'home' | 'techniques' | 'meals' | 'fermentation' | 'coffee' | 'ratios' | 'blends' | 'equipment' | 'learn' | 'about';
@@ -72,7 +72,7 @@ const site = {
       <nav aria-label="Sections">
         <ul class="cr-nav">
           {SECTIONS.map((s) => (
-            <li><a href={s.href} aria-current={s.key === current ? 'page' : undefined}>{s.name}</a></li>
+            <li><a href={s.href} aria-current={s.key === tabFor(current) ? 'page' : undefined}>{s.name}</a></li>
           ))}
         </ul>
       </nav>

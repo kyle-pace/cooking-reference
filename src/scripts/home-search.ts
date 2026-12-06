@@ -1,0 +1,116 @@
+// The search box on the home page. Type what you want to do ("how do I braise", "garam
+// masala", "5% brine") and the matches appear below, grouped by what they are, ranked the same
+// way the MCP server ranks them (src/lib/search-core.ts). The entries come from /search.json,
+// fetched once on the first keystroke; until then, and without JavaScript, the page is a plain
+// contents list. Enter opens the first match.
+import { prepare, rank, type SearchEntry } from '../lib/search-core';
+import { track } from '../lib/track';
+
+const KIND_NAMES: Record<string, string> = {
+  technique: 'Technique',
+  coffee: 'Coffee',
+  fermentation: 'Fermentation',
+  meal: 'Meal',
+  ratio: 'Ratio',
+  blend: 'Blend or sauce',
+  equipment: 'Equipment',
+  teacher: 'Learn from',
+  course: 'Course',
+};
+
+const form = document.querySelector<HTMLFormElement>('[data-search]');
+if (form) {
+  const input = form.querySelector<HTMLInputElement>('input[type=search]')!;
+  const results = document.querySelector<HTMLElement>('[data-results]')!;
+  const list = results.querySelector<HTMLOListElement>('ol')!;
+  const status = results.querySelector<HTMLElement>('[data-status]')!;
+  const contents = document.querySelector<HTMLElement>('[data-contents]');
+  const examples = form.querySelectorAll<HTMLButtonElement>('[data-ask]');
+  const MAX = 12;
+
+  form.hidden = false;
+  let pool: ReturnType<typeof prepare>[] | null = null;
+  let loading: Promise<void> | null = null;
+  let timer = 0;
+  let shown = 0;
+
+  const load = () =>
+    (loading ??= fetch('/search.json')
+      .then((r) => r.json())
+      .then((entries: SearchEntry[]) => {
+        pool = entries.map(prepare);
+      })
+      .catch(() => {
+        status.textContent = 'Search isn’t available right now. The contents below list everything.';
+      }));
+
+  function render() {
+    const query = input.value.trim();
+    if (!query) {
+      results.hidden = true;
+      list.replaceChildren();
+      status.textContent = '';
+      if (contents) contents.hidden = false;
+      document.body.classList.remove('searching');
+      return;
+    }
+    if (!pool) {
+      load().then(render);
+      return;
+    }
+    const { hits, all } = rank(pool, query);
+    shown = hits.length;
+    const top = hits.slice(0, MAX);
+    list.replaceChildren(
+      ...top.map(({ p: { e } }, i) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = e.url;
+        a.textContent = e.name;
+        a.dataset.position = String(i + 1);
+        a.dataset.kind = e.kind;
+        const kind = document.createElement('span');
+        kind.className = 'kind';
+        kind.textContent = KIND_NAMES[e.kind] ?? e.kind;
+        const note = document.createElement('span');
+        note.className = 'note';
+        note.textContent = e.summary;
+        li.append(a, ' ', kind, note);
+        return li;
+      }),
+    );
+    status.textContent = !hits.length
+      ? 'Nothing matches those words. Try another word for it, or browse the contents below.'
+      : !all
+        ? `Nothing matches every word. ${hits.length} match some of them.`
+        : hits.length > MAX
+          ? `The best ${MAX} of ${hits.length} matches.`
+          : `${hits.length} ${hits.length === 1 ? 'match' : 'matches'}.`;
+    results.hidden = false;
+    if (contents) contents.hidden = hits.length > 0;
+    document.body.classList.add('searching');
+    // One event once the typing stops, with how many matched and never what was typed.
+    clearTimeout(timer);
+    timer = window.setTimeout(() => track('Searched Reference', { result_count: shown, matched_all: all }), 1500);
+  }
+
+  input.addEventListener('focus', () => void load(), { once: true });
+  input.addEventListener('input', render);
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const first = list.querySelector<HTMLAnchorElement>('a');
+    if (first) first.click();
+  });
+  list.addEventListener('click', (ev) => {
+    const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a');
+    if (a) track('Opened Search Result', { kind: a.dataset.kind, position: Number(a.dataset.position), result_count: shown });
+  });
+  for (const b of examples) {
+    b.addEventListener('click', () => {
+      input.value = b.dataset.ask ?? b.textContent ?? '';
+      input.focus();
+      render();
+    });
+  }
+  if (input.value) render();
+}
