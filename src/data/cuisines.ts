@@ -148,3 +148,12 @@ export interface CuisineMore {
   ingredients?: { name: string; href: string }[];
 }
 export const moreOf = (c: Pick<Cuisine, 'slug'>): CuisineMore => (more as Record<string, CuisineMore>)[c.slug] ?? {};
+
+/** Whether search engines should index the cuisine's page: it has something of its own here
+ * (a meal, techniques, blends, ratios), or dishes, recipe sites or cookbooks from the globe's data.
+ * Key ingredients alone aren't enough. Kyle, 2026-12-07: index the ones with dishes, sites or books. */
+export const isIndexable = (c: Pick<Cuisine, 'id' | 'slug'>): boolean => {
+  if (contentOf(c).count > 0) return true;
+  const m = moreOf(c);
+  return Boolean(m.dishes?.length || m.sites?.length || m.books?.length);
+};
