@@ -1,9 +1,9 @@
 ---
-// One cuisine. A cuisine the reference has nothing about yet is still a page (its family, the
-// globe, its recipes, its article) but asks not to be indexed until it has something of its own.
+// One cuisine. A cuisine with nothing of its own here and no dishes, recipe sites or cookbooks is
+// still a page (its family, the globe, its recipes, its article) but asks not to be indexed.
 import Page from '../../components/Page.astro';
 import CuisineArticle from '../../components/CuisineArticle.astro';
-import { cuisines, contentOf, type Cuisine } from '../../data/cuisines';
+import { cuisines, contentOf, moreOf, isIndexable, type Cuisine } from '../../data/cuisines';
 import { cuisineData } from '../../lib/structured-data';
 
 export function getStaticPaths() {
@@ -11,11 +11,22 @@ export function getStaticPaths() {
 }
 const { c } = Astro.props as { c: Cuisine };
 const x = contentOf(c);
-const description = x.count
-  ? `${c.name}: ${[x.meal && 'how a meal is put together', x.guides.length && 'its techniques', x.blends.length && 'blends and sauces', x.ratios.length && 'ratio versions'].filter(Boolean).join(', ')}.`
+const m = moreOf(c);
+const parts = [
+  x.meal && 'how a meal is put together',
+  x.guides.length && 'its techniques',
+  x.blends.length && 'blends and sauces',
+  x.ratios.length && 'ratio versions',
+  m.dishes?.length && 'its dishes',
+  m.sites?.length && 'recipe sites',
+  m.books?.length && 'cookbooks',
+].filter(Boolean) as string[];
+const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0];
+const description = parts.length
+  ? `${c.name}: ${list}.`
   : `${c.name}: where it sits among the world's cuisines, with its place on the globe and recipes to cook.`;
 ---
 
-<Page title={c.name} description={description} current="cuisines" image="/og-cuisines.png" imageAlt="Cuisines, from Cooking reference by Kyle Pace: the world's cuisines, their dishes, meals and techniques." structuredData={cuisineData(c)} noindex={x.count === 0}>
+<Page title={c.name} description={description} current="cuisines" image="/og-cuisines.png" imageAlt="Cuisines, from Cooking reference by Kyle Pace: the world's cuisines, their dishes, meals and techniques." structuredData={cuisineData(c)} noindex={!isIndexable(c)}>
   <CuisineArticle c={c} />
 </Page>
