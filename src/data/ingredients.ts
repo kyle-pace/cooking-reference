@@ -10,6 +10,8 @@
 // techniques by their `ingredients`. Wikipedia's text is never copied in.
 import { cleanDesc } from './intros';
 import facts from './ingredient-facts.json';
+import merged from './ingredient-aliases.json';
+import { nameKey } from '../lib/name-key.mjs';
 import pairing from './pairings.json';
 import { blends, guides, ratios, guideHref, ratioHref } from './foundations';
 import { B, wp, type Blend, type Guide, type Ingredient, type Ratio, type Source } from './types';
@@ -52,7 +54,12 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 // every other name here ("Fennel seed"), keeping the words that are names of places or peoples.
 const PROPER = new Set(['Asian', 'Chinese', 'Dijon', 'Shaoxing', 'Sichuan', 'Thai', 'Worcestershire', 'Arborio', 'Indian', 'Japanese', 'Korean', 'Mexican', 'Italian', 'Greek', 'French', 'Spanish', 'Kashmiri', 'Persian', 'Turkish', 'Vietnamese', 'Aleppo', 'Espelette', 'Parmesan', 'Parmigiano', 'Reggiano', 'Pecorino', 'Romano', 'Gruyère', 'Marsala', 'Madeira', 'Tabasco']);
 export const sentenceCase = (s: string) =>
-  cap(s.split(' ').map((w, i) => (i === 0 || PROPER.has(w) ? w : w.toLowerCase())).join(' '));
+  cap(
+    s
+      .split(' ')
+      .map((w, i) => w.split('-').map((part, j) => ((i === 0 && j === 0) || PROPER.has(part) ? part : part.toLowerCase())).join('-'))
+      .join(' '),
+  );
 /** The name inside a sentence: "Find recipes with fennel seed", "with Thai basil". */
 export const lowerName = (s: string) => (PROPER.has(s.split(' ')[0]) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 
@@ -91,22 +98,41 @@ export const ingredientSource = (p: IngredientPage): Source => wp(p.fact.title, 
 export const ingredientDesc = (p: IngredientPage) => cleanDesc(p.fact.desc);
 /** Its place on the globe. */
 export const globeHref = (p: IngredientPage) => (p.fact.explorer ? `/globe/#ingredient-${p.fact.explorer}` : undefined);
-// The globe's ingredients (src/data/explorer.ts) and these pages are one list at /ingredients/:
-// a globe ingredient is shown on the page here that claims it (its catalog fact names it), or the
-// page here with the same id (the globe often has both "Carrot" and "Carrots"), and otherwise gets
-// a page of its own at /ingredients/<its slug>/. No fs and no big data here, so the Worker's
-// /globe/<type>/<slug>/ route can use it too.
+// The globe's ingredients (src/data/explorer.ts) and these pages are one list at /ingredients/.
+// The build merges the globe's own duplicates first (scripts/explorer-pages-lib.mjs,
+// mergeIngredients): src/data/ingredient-aliases.json maps each merged slug to the one kept, and
+// each name key to its slug. A globe ingredient is then shown on the catalog page here that is the
+// same ingredient: the page with the same name ("Almonds" and the globe's "Almond"), else the
+// page whose facts name it, else the page with its slug as id. Otherwise it gets a page of its
+// own at /ingredients/<slug>/. No big data here, so the Worker's /globe/<type>/<slug>/ route can
+// use it too.
+const MERGED = merged as { aliases: Record<string, string>; keys: Record<string, string>; hidden: string[] };
+/** The slug a globe ingredient is kept under, after its duplicates are merged. */
+export const keptSlug = (slug: string) => MERGED.aliases[slug] ?? slug;
+const globeSlugs = new Set(Object.values(MERGED.keys));
 const claimed = new Map<string, IngredientPage>();
-for (const p of ingredients) if (p.fact.explorer && !claimed.has(p.fact.explorer)) claimed.set(p.fact.explorer, p);
+const claimOf = new Map<IngredientPage, string>();
+const claim = (slug: string | undefined, p: IngredientPage) => {
+  if (!slug || claimed.has(slug) || claimOf.has(p)) return;
+  claimed.set(slug, p);
+  claimOf.set(p, slug);
+};
+for (const p of ingredients) claim(MERGED.keys[nameKey(p.name)], p);
+for (const p of ingredients) if (p.fact.explorer) claim(keptSlug(p.fact.explorer), p);
+for (const p of ingredients) if (globeSlugs.has(keptSlug(p.id))) claim(keptSlug(p.id), p);
 /** The catalog page that shows this globe ingredient, if one does. */
-export const pageForExplorer = (slug: string): IngredientPage | undefined => claimed.get(slug) ?? bySlug.get(slug);
-/** The globe ingredient a catalog page shows: the one it names, else the one with its own id. */
-export const explorerSlugOf = (p: IngredientPage): string => p.fact.explorer ?? p.id;
+export const pageForExplorer = (slug: string): IngredientPage | undefined => claimed.get(keptSlug(slug));
+/** The globe ingredient a catalog page shows: the one it claimed, else the one its facts name, else its own id. */
+export const explorerSlugOf = (p: IngredientPage): string => claimOf.get(p) ?? keptSlug(p.fact.explorer ?? p.id);
 /** Where a globe ingredient's page is here. */
 export const explorerIngredientHref = (slug: string) => {
   const p = pageForExplorer(slug);
-  return p ? ingredientHref(p) : `/ingredients/${slug}/`;
+  return p ? ingredientHref(p) : `/ingredients/${keptSlug(slug)}/`;
 };
+/** Globe items that aren't ingredients ("Charcoal"): their pages stay, off the lists and out of search engines. */
+export const notAnIngredient = (slug: string) => MERGED.hidden.includes(keptSlug(slug));
+/** The key that says two names are one ingredient. */
+export { nameKey };
 export const recipesHref = (p: IngredientPage) => `https://recipeaha.com/?with=${encodeURIComponent(p.id)}`;
 export { B, guideHref, ratioHref };
 

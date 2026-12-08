@@ -29,6 +29,6 @@ if (p) {
 }
 ---
 
-<Page title={title} description={description} current="ingredients" image={image} imageAlt={imageAlt} structuredData={p ? ingredientData(p) : explorerData(x!, `/ingredients/${x!.slug}/`, title, description)}>
+<Page title={title} description={description} current="ingredients" image={image} imageAlt={imageAlt} noindex={!!x?.hidden} structuredData={p ? ingredientData(p) : explorerData(x!, `/ingredients/${x!.slug}/`, title, description)}>
   {p ? <IngredientArticle p={p} /> : <ExplorerArticle p={x!} />}
 </Page>

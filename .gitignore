@@ -26,3 +26,4 @@ npm-debug.log*
 # The globe, staged from vendor/explore/ before every build (scripts/stage-explore.mjs)
 public/globe/app/
 src/data/explorer-pages.json
+src/data/ingredient-aliases.json
