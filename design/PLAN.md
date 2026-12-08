@@ -248,3 +248,41 @@ phone                          wide
 
 - Still no hero, no pills, no cards. The header is two kinds of plain text.
 - One accent, spent on the bars and links; the header has none.
+
+## Usability pass with mock visitors (2026-12-08)
+
+Kyle asked for another Mobbin pass and some mock user testing. Five made-up visitors walked a
+local build on a phone (390 px) and a laptop:
+
+1. A new cook sent a link to Dicing an onion, cooking with the phone propped up. Worked well:
+   level and time up front, tick-off steps, Cook mode. No change.
+2. Someone brining chicken who types "brine chicken" on the home page. Found Brining and Wet
+   brine first; the calculator answered the amount. No change.
+3. Someone back from Japan who types "japanese", then "pad thai". **Nothing about Japanese
+   cuisine or any dish came up**, though the site has a page for each (the box searched only the
+   techniques, ratios, blends and teachers). On the Japanese cuisine page, a 900-character
+   Wikipedia quotation filled the first phone screen before anything of the reference's own.
+4. Someone with fennel left over who types "fennel". Only three blends that contain it; the
+   Fennel seed page and its "Goes well with" never showed. On that page, "Find recipes with
+   fennel Seed": the grocery list's Title Case leaking into a sentence.
+5. Someone typing fast: "bra" found nothing until the word was whole, and "garm masala" put
+   Chaat masala first.
+
+References on Mobbin: Erewhon's and DoorDash's search (results from the first letters, names
+first), Airbnb's and Klook's listings (a long description cut after a few lines with "Show
+more"), Klook's section tabs under a listing's top, and A to Z lists with a letter row (Rover,
+Klook; the Ingredients index already has one).
+
+What changed:
+
+- The home box finds every cuisine, ingredient and dish too (`/search-more.json`), a little below
+  the reference's own entries when they tie. The placeholder says "Dish, cuisine or technique".
+- Matching forgives a half-typed word and one wrong letter, against names only.
+- Long Wikipedia openings show their first sentences, then "Read the rest" (native `<details>`).
+- Cuisine pages with two or more sections get an "On this page" row of plain links under the
+  opening (a plain row of words like the index's group links, not tabs or pills).
+- Ingredient names are in sentence case, like every other name here.
+
+Seen but left alone: the display-settings button (kp-design) sits over the right edge of text on
+a phone; the catalog's "Eggs" page is described as duck eggs (the catalog's Wikidata link); a
+dish's ingredient list can name the same thing twice ("bean sprouts", "mung bean sprout").

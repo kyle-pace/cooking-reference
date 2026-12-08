@@ -48,6 +48,13 @@ export interface IngredientPage {
 
 const plain = (s: string) => s.replace(/, .*| \(.*/, '');
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+// The grocery list names things in Title Case ("Fennel Seed"); the pages use sentence case, like
+// every other name here ("Fennel seed"), keeping the words that are names of places or peoples.
+const PROPER = new Set(['Asian', 'Chinese', 'Dijon', 'Shaoxing', 'Sichuan', 'Thai', 'Worcestershire', 'Arborio', 'Indian', 'Japanese', 'Korean', 'Mexican', 'Italian', 'Greek', 'French', 'Spanish', 'Kashmiri', 'Persian', 'Turkish', 'Vietnamese', 'Aleppo', 'Espelette', 'Parmesan', 'Parmigiano', 'Reggiano', 'Pecorino', 'Romano', 'Gruyère', 'Marsala', 'Madeira', 'Tabasco']);
+export const sentenceCase = (s: string) =>
+  cap(s.split(' ').map((w, i) => (i === 0 || PROPER.has(w) ? w : w.toLowerCase())).join(' '));
+/** The name inside a sentence: "Find recipes with fennel seed", "with Thai basil". */
+export const lowerName = (s: string) => (PROPER.has(s.split(' ')[0]) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 
 function gather(): IngredientPage[] {
   const byId = new Map<string, IngredientPage>();
@@ -57,7 +64,7 @@ function gather(): IngredientPage[] {
     if (!fact) return;
     let p = byId.get(g.id);
     if (!p) {
-      const name = cap(fact.name);
+      const name = sentenceCase(fact.name);
       const alsoCalled = fact.aliases.map((a) => a.toLowerCase()).filter((a, i, all) => a !== name.toLowerCase() && all.indexOf(a) === i);
       byId.set(g.id, (p = { id: g.id, name, fact, blends: [], ratios: [], guides: [], alsoCalled, saidAs: [], count: 0 }));
     }

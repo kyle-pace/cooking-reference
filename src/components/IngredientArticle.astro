@@ -10,7 +10,7 @@ import WikiIntro from './WikiIntro.astro';
 import { introFor } from '../data/intros';
 import ExplorerSections from './ExplorerSections.astro';
 import { explorerFor } from '../data/explorer';
-import { ingredientSource, ingredientDesc, globeHref, recipesHref, guideHref, ratioHref, pairsFor, pairingRecipes, B, type IngredientPage } from '../data/ingredients';
+import { ingredientSource, ingredientDesc, globeHref, recipesHref, guideHref, ratioHref, pairsFor, pairingRecipes, lowerName, B, type IngredientPage } from '../data/ingredients';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -23,7 +23,7 @@ const pairs = pairsFor(p);
 const more = explorerFor(p);
 const photo = p.fact.photo ?? more?.photo;
 const globe = globeHref(p);
-const lower = p.name.charAt(0).toLowerCase() + p.name.slice(1);
+const lower = lowerName(p.name);
 ---
 
 <article class="detail guide ingredient" data-foundation={p.id} data-kind="ingredient">

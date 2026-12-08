@@ -18,6 +18,9 @@ export interface SearchEntry {
   also: string[];
   /** Everything else worth matching: ingredients, what it's about. */
   text: string;
+  /** Added to a match's score: the home box gives the thousands of cuisines, ingredients and
+   * dishes a little less than the reference's own entries, so a tie goes to the guide. */
+  weight?: number;
 }
 
 /** Lowercase, no accents or punctuation: "Ichijū-sansai" and "ichiju sansai" read the same. */
@@ -65,6 +68,28 @@ export function prepare<E extends SearchEntry>(e: E): Prepared<E> {
   };
 }
 
+/** Whether two words are one typed letter apart: one added, dropped or changed ("garm", "garam"). */
+export function oneOff(a: string, b: string): boolean {
+  if (a === b) return false;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+
+/** A half-typed or slightly mistyped word still finds the name: "bra" finds Braising while the
+ * word is being typed, and "garm masala" finds Garam masala. Only for words of three letters or
+ * more, and only against names, so it never outranks a whole-word match. */
+function near(w: string, set: Set<string>): boolean {
+  if (w.length < 3) return false;
+  for (const n of set) {
+    if (n.length > w.length && n.startsWith(w)) return true;
+    if (w.length >= 4 && n.length >= 4 && oneOff(w, n)) return true;
+  }
+  return false;
+}
+
 export function score(p: Prepared, q: string, qs: string[]): { s: number; all: boolean } {
   if (!qs.length) return { s: 0, all: false };
   let s = 0;
@@ -75,9 +100,11 @@ export function score(p: Prepared, q: string, qs: string[]): { s: number; all: b
     if (p.nameWords.has(w)) (s += 30), hit++;
     else if (p.alsoWords.has(w)) (s += 20), hit++;
     else if (p.restWords.has(w)) (s += 4), hit++;
+    else if (near(w, p.nameWords)) (s += 18), hit++;
+    else if (near(w, p.alsoWords)) (s += 10), hit++;
   }
   const all = hit === qs.length;
-  return { s: hit ? s + (all ? 10 : 0) : 0, all };
+  return { s: hit ? Math.max(1, s + (all ? 10 : 0) + (p.e.weight ?? 0)) : 0, all };
 }
 
 /** Every entry that matches, best first; `all` says whether the best one matched every word. */

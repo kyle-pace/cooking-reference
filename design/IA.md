@@ -4,7 +4,7 @@ How the reference is arranged, decided with Kyle on 2026-12-06 ("lets do it"), a
 
 ## Home: search first
 
-- One question as the heading ("What do you want to cook, make or do?") and one large search box, the page's bold element. It ranks every entry in the reference with the same matching the MCP server uses (`src/lib/search-core.ts`), so "how do I braise" finds the same thing in a browser and in an assistant. The entries come from `/search.json`, fetched on the first keystroke.
+- One question as the heading ("What do you want to cook, make or do?") and one large search box, the page's bold element. It ranks every entry in the reference with the same matching the MCP server uses (`src/lib/search-core.ts`), so "how do I braise" finds the same thing in a browser and in an assistant. The entries come from `/search.json`, fetched on the first keystroke, and since 2026-12-08 every cuisine, ingredient and dish from `/search-more.json`, fetched beside it (a mock test found "japanese", "fennel" and "pad thai" answered by none of their pages). The MCP server doesn't search those yet.
 - Under the box, example asks in the words someone would type. Each fills the box.
 - Matches are a ruled list: name, what kind of thing it is, its one-line summary. Enter opens the first one.
 - Below: the "Start here" path for someone new, and the contents as one line per section with its count. Without JavaScript the box stays hidden and the page is that contents list.
