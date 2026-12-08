@@ -10,13 +10,34 @@ interface Props {
 }
 const { title, url } = Astro.props;
 const text = introFor(title);
+// A long opening shows its first sentences and folds the rest behind "Read the rest", so the
+// reference's own sections (the meal, the dishes) are on the first screen of a phone. The split
+// falls at a sentence end after about 260 characters; a short opening shows whole.
+const FOLD = 260;
+let lead = text ?? '';
+let rest = '';
+if (text && text.length > FOLD + 120) {
+  const m = /[.!?](?=\s+[A-Z“"(])/g;
+  m.lastIndex = FOLD;
+  const hit = m.exec(text);
+  if (hit && text.length - hit.index > 120) {
+    lead = text.slice(0, hit.index + 1);
+    rest = text.slice(hit.index + 1).trim();
+  }
+}
 ---
 
 {
   text && (
     <figure class="wiki-intro">
       <blockquote cite={url}>
-        <p>{text}</p>
+        <p>{lead}</p>
+        {rest && (
+          <details class="wiki-rest">
+            <summary><span class="more">Read the rest</span><span class="less">Show less</span></summary>
+            <p>{rest}</p>
+          </details>
+        )}
       </blockquote>
       <figcaption>
         The opening of Wikipedia’s article <a href={url} data-source="wikipedia" rel="noopener">{title}</a>. Text under{' '}

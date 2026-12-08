@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { collectPages, pageOf, photoOf } from './explorer-pages-lib.mjs';
+import { collectPages, onceEach, pageOf, photoOf } from './explorer-pages-lib.mjs';
 import { collectRecipeLinks } from './recipe-links-lib.mjs';
 
 const items = JSON.parse(readFileSync(new URL('./fixtures/explorer-items.json', import.meta.url), 'utf8'));
@@ -55,4 +55,28 @@ test('recipe links read a saved file, skip bad rows and refuse a thin one', () =
   assert.throws(() => collectRecipeLinks(bad, { log: (m) => logged.push(m) }), /thin/);
   assert.equal(logged.length, 2);
   assert.throws(() => collectRecipeLinks(null), /not an object/);
+});
+
+test('a dish names each ingredient once, without Wikipedia brackets', () => {
+  assert.deepEqual(
+    onceEach([
+      ['Clams', 'ingredient/clams'],
+      ['Clam', 'ingredient/clam'],
+      ['Smetana (dairy product)', 'ingredient/smetana-dairy-product'],
+      ['Smetana', 'ingredient/smetana'],
+      ['Lime (fruit)', 'ingredient/lime-fruit'],
+      ['Tomatoes', 'ingredient/tomatoes'],
+      ['Tomato', 'ingredient/tomato'],
+      ['Potato', 'ingredient/potato'],
+      ['Sweet potato', 'ingredient/sweet-potato'],
+    ]),
+    [
+      ['Clams', 'ingredient/clams'],
+      ['Smetana', 'ingredient/smetana'],
+      ['Lime', 'ingredient/lime-fruit'],
+      ['Tomatoes', 'ingredient/tomatoes'],
+      ['Potato', 'ingredient/potato'],
+      ['Sweet potato', 'ingredient/sweet-potato'],
+    ],
+  );
 });

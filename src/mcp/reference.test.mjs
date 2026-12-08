@@ -140,6 +140,16 @@ test('search ranks the thing itself first', () => {
   assert.equal(R.search({ query: 'zzzz' }).total, 0);
 });
 
+test('search forgives a half-typed or mistyped word', () => {
+  // The home box searches as you type, so a word part-way through still finds the name.
+  assert.equal(R.search({ query: 'brais' }).results[0].slug, 'braising');
+  assert.ok(R.search({ query: 'sauerk' }).results.some((r) => r.slug === 'sauerkraut'));
+  // One letter dropped, added or changed.
+  assert.equal(R.search({ query: 'garm masala' }).results[0].slug, 'garam-masala');
+  assert.equal(R.search({ query: 'sauerkruat' }).total, 0); // two letters swapped is too far
+  assert.equal(R.search({ query: 'braissing' }).results[0].slug, 'braising');
+});
+
 test('learn from lists teachers and courses with their own links', () => {
   const l = R.whoToLearnFrom({ topic: 'fermentation' });
   assert.ok(l.teachers.length && l.teachers.every((t) => t.url.startsWith('https://') && t.page.startsWith(SITE)));

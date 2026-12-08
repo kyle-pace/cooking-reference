@@ -222,9 +222,50 @@
 .wiki-intro blockquote p {
   margin: 0;
 }
+.wiki-rest {
+  margin-top: 0.25rem;
+}
+.wiki-rest summary {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.wiki-rest summary::-webkit-details-marker {
+  display: none;
+}
+.wiki-rest .less,
+.wiki-rest[open] .more {
+  display: none;
+}
+.wiki-rest[open] .less {
+  display: inline;
+}
+.wiki-rest p {
+  margin: 0;
+}
 .wiki-intro figcaption {
   margin-top: 0.5rem;
   padding-left: calc(1rem + 3px);
   font-size: 0.875rem;
   color: var(--ink-muted);
+}
+
+/* A cuisine page's links to its own sections, under the opening. */
+.on-page ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.on-page a {
+  display: inline-block;
+  padding-block: var(--space-2);
+}
+.cuisine .reading h2[id] {
+  scroll-margin-top: var(--space-4);
 }

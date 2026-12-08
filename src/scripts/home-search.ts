@@ -16,6 +16,9 @@ const KIND_NAMES: Record<string, string> = {
   equipment: 'Equipment',
   teacher: 'Learn from',
   course: 'Course',
+  cuisine: 'Cuisine',
+  ingredient: 'Ingredient',
+  dish: 'Dish',
 };
 
 const form = document.querySelector<HTMLFormElement>('[data-search]');
@@ -51,11 +54,26 @@ if (form) {
   let timer = 0;
   let shown = 0;
 
+  // The cuisines, ingredients and dishes come in a second, compact file (src/pages/search-more.json.ts):
+  // rows of [address, name, short line, other names, other words]. They join the pool when they
+  // arrive, so the entries above can be searched first on a slow connection.
+  type Row = [url: string, name: string, line: string, also?: string[], text?: string];
+  const expand = (kind: string, rows: Row[]): SearchEntry[] =>
+    rows.map(([url, name, summary, also = [], text = '']) => ({ kind, slug: url, name, summary, group: '', url, also, text, weight: -3 }));
+  const loadMore = () =>
+    fetch('/search-more.json')
+      .then((r) => r.json())
+      .then((more: Record<string, Row[]>) => {
+        const extra = Object.entries(more).flatMap(([kind, rows]) => expand(kind, rows).map(prepare));
+        pool = [...(pool ?? []), ...extra];
+        if (input.value.trim()) render();
+      })
+      .catch(() => {});
   const load = () =>
-    (loading ??= fetch('/search.json')
+    (loading ??= (void loadMore(), fetch('/search.json'))
       .then((r) => r.json())
       .then((entries: SearchEntry[]) => {
-        pool = entries.map(prepare);
+        pool = [...entries.map(prepare), ...(pool ?? [])];
       })
       .catch(() => {
         status.textContent = 'Search isn’t available right now. The contents below list everything.';

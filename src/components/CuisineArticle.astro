@@ -41,6 +41,16 @@ const direct = (h: string) => {
   const m = h.match(/^\/globe\/((?:dish|ingredient)\/[a-z0-9-]+)\/$/);
   return m ? (refHref(m[1]) ?? h) : h;
 };
+// A long page gets a row of links to its own sections under the opening, so someone who came
+// for the dishes or the cookbooks doesn't have to scroll past everything else to find them.
+const onPage = [
+  x.meal && ['#meal-h', 'Meal'],
+  more.dishes && ['#dishes-h', 'Dishes'],
+  learn > 0 && ['#learn-h', 'Learn to cook it'],
+  x.guides.length > 0 && ['#techniques-h', 'Techniques'],
+  x.blends.length > 0 && ['#blends-h', 'Blends and sauces'],
+  x.ratios.length > 0 && ['#ratios-h', 'Ratios'],
+].filter(Boolean) as [string, string][];
 const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '');
 ---
 
@@ -53,6 +63,11 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
       {KINDS[c.kind] ?? 'A cuisine'}{where.length > 0 && <>, in {where.join(', ')}</>}.
       {x.count === 0 && !more.dishes && !learn && ' There’s nothing more about it here yet. See it on the globe, or read its Wikipedia article below.'}
     </p>
+    {onPage.length >= 2 && (
+      <nav class="on-page" aria-label="On this page">
+        <ul>{onPage.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+      </nav>
+    )}
   </div>
 
   <aside class="side" aria-label="Family">
