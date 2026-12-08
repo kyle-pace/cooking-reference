@@ -125,7 +125,7 @@ export function pairsFor(p: Pick<IngredientPage, 'id'>) {
     const page = bySlug.get(x.id);
     return {
       id: x.id,
-      name: page ? page.name : plain(x.name),
+      name: page ? page.name : sentenceCase(plain(x.name)),
       href: page ? ingredientHref(page) : undefined,
       band: PAIR_BANDS[x.band],
       both: `https://recipeaha.com/?with=${encodeURIComponent(p.id)},${encodeURIComponent(x.id)}`,

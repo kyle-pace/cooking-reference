@@ -212,11 +212,11 @@
    "watercress"
   ],
   "section": "produce",
-  "title": "Watercress",
-  "url": "https://en.wikipedia.org/wiki/Watercress",
-  "qid": "Q150452",
+  "title": "Leaf vegetable",
+  "url": "https://en.wikipedia.org/wiki/Leaf_vegetable",
+  "qid": "Q20134",
   "linked_by": "explorer",
-  "desc": "species of plant",
+  "desc": "plant leaves eaten as a vegetable",
   "explorer": "watercress",
   "photo": {
    "path": "thumb/d/dd/Watercress_%282%29.JPG/500px-Watercress_%282%29.JPG",
@@ -651,11 +651,11 @@
    "toast"
   ],
   "section": "bakery",
-  "title": "Baguette",
-  "url": "https://en.wikipedia.org/wiki/Baguette",
-  "qid": "Q208172",
+  "title": "Bread",
+  "url": "https://en.wikipedia.org/wiki/Bread",
+  "qid": "Q7802",
   "linked_by": "explorer",
-  "desc": "Long French white bread",
+  "desc": "baked food made of flour, water and other ingredients",
   "explorer": "baguette",
   "photo": {
    "path": "thumb/8/86/Baguettes%2C_Paris%2C_France_-_panoramio.jpg/500px-Baguettes%2C_Paris%2C_France_-_panoramio.jpg",
@@ -1676,11 +1676,11 @@
    "sunflower oil"
   ],
   "section": "pantry",
-  "title": "Sunflower oil",
-  "url": "https://en.wikipedia.org/wiki/Sunflower_oil",
-  "qid": "Q94787",
+  "title": "Cooking oil",
+  "url": "https://en.wikipedia.org/wiki/Cooking_oil",
+  "qid": "Q427457",
   "linked_by": "explorer",
-  "desc": "oil pressed from the seed of Helianthus annuus",
+  "desc": "oil consumed by humans, from vegetable or animal origin",
   "explorer": "sunflower-oil",
   "photo": {
    "path": "thumb/0/0f/OleicSunflowerOil.png/500px-OleicSunflowerOil.png",
@@ -2332,11 +2332,11 @@
    "ziti"
   ],
   "section": "pantry",
-  "title": "Fettuccine",
-  "url": "https://en.wikipedia.org/wiki/Fettuccine",
-  "qid": "Q20032",
+  "title": "Pasta",
+  "url": "https://en.wikipedia.org/wiki/Pasta",
+  "qid": "Q178",
   "linked_by": "explorer",
-  "desc": "type of pasta",
+  "desc": "Italian food made from flour, eggs and water and shaped in different forms, usually cooked and served with a sauce",
   "explorer": "fettuccine",
   "photo": {
    "path": "thumb/c/cf/Fettucine1.JPG/500px-Fettucine1.JPG",
@@ -2618,12 +2618,12 @@
    "liquid egg whites"
   ],
   "section": "dairy-eggs",
-  "title": "Duck egg",
-  "url": "https://en.wikipedia.org/wiki/Duck_egg",
-  "qid": "Q11173928",
+  "title": "Eggs as food",
+  "url": "https://en.wikipedia.org/wiki/Eggs_as_food",
+  "qid": "Q93189",
   "linked_by": "explorer",
-  "desc": "egg from ducks",
-  "explorer": "duck-egg"
+  "desc": "edible animal product",
+  "explorer": "egg"
  },
  "farro": {
   "name": "Farro",
@@ -2831,11 +2831,11 @@
   "name": "Fresh Herbs",
   "aliases": [],
   "section": "produce",
-  "title": "Tarragon",
-  "url": "https://en.wikipedia.org/wiki/Tarragon",
-  "qid": "Q155814",
+  "title": "Herb",
+  "url": "https://en.wikipedia.org/wiki/Herb",
+  "qid": "Q207123",
   "linked_by": "explorer",
-  "desc": "perennial herb with an aniseed scent",
+  "desc": "plant part used for flavoring, food, medicine, or perfume",
   "explorer": "tarragon",
   "photo": {
    "path": "6/6c/Estragon_1511.jpg",

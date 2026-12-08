@@ -61,6 +61,32 @@ function grownOf(s) {
   return { what: String(g.what ?? ''), years: String(g.years ?? ''), url: typeof g.url === 'string' ? g.url : '', world: g.world, top };
 }
 
+/** "Clams" and "Clam", or "Smetana" and "Smetana (dairy product)", are one ingredient on a list. */
+const sameKey = (name) =>
+  name
+    .replace(/\s*\(.*?\)/g, '')
+    .toLowerCase()
+    .trim()
+    .replace(/(o)es$|s$/, '$1');
+
+/**
+ * A dish's ingredients, each once: the globe's lists can name the same thing twice, as singular
+ * and plural or with and without Wikipedia's bracketed note. The bracket is left off the name
+ * ("Lime (fruit)" reads "Lime"); the link still goes to the article it names. The first
+ * bracket-free spelling wins.
+ */
+export function onceEach(list) {
+  const seen = new Map();
+  for (const [name, ref] of list) {
+    const key = sameKey(name);
+    const plain = name.replace(/\s*\(.*?\)/g, '').trim() || name;
+    const had = seen.get(key);
+    if (!had) seen.set(key, { name: plain, ref, bracketed: plain !== name });
+    else if (had.bracketed && plain === name) seen.set(key, { name: plain, ref, bracketed: false });
+  }
+  return [...seen.values()].map(({ name, ref }) => [name, ref]);
+}
+
 /** One item as a page, or undefined (with the reason) when it can't be one. */
 export function pageOf(item) {
   if (!item || (item.t !== 'dish' && item.t !== 'ingredient') || typeof item.r !== 'string' || !REF.test(item.r) || typeof item.n !== 'string') return { why: 'not a dish or ingredient item' };
@@ -87,7 +113,7 @@ export function pageOf(item) {
   } else {
     const from = links(section(item, "Where it's from")?.links);
     if (from.length) page.from = from;
-    const ing = links(section(item, 'Ingredients')?.links);
+    const ing = onceEach(links(section(item, 'Ingredients')?.links));
     if (ing.length) page.ingredients = ing;
     const cook = cookRows(section(item, 'Cook it')?.rows);
     if (cook.length) page.cook = cook;

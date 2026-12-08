@@ -323,6 +323,16 @@ What changed:
   opening (a plain row of words like the index's group links, not tabs or pills).
 - Ingredient names are in sentence case, like every other name here.
 
-Seen but left alone: the display-settings button (kp-design) sits over the right edge of text on
-a phone; the catalog's "Eggs" page is described as duck eggs (the catalog's Wikidata link); a
-dish's ingredient list can name the same thing twice ("bean sprouts", "mung bean sprout").
+Followed up the same evening (Kyle: "Let's do the fixes"):
+
+- The catalog's Eggs page described duck eggs: the explorer maps several egg articles to the
+  catalog's `eggs` and the first one won. It now points at Wikipedia's "Eggs as food" (pinned in
+  `scripts/ingredient-titles.json` so the next `npm run ingredients` keeps it), and five unused
+  catalog items with the same kind of slip were pinned too (bread, dried pasta, fresh herbs,
+  cooking oil, Asian greens).
+- A dish's ingredient list names each thing once: singular and plural, or with and without
+  Wikipedia's bracketed note, are one item, and the bracket is left off ("Lime", not "Lime
+  (fruit)"). Different things stay apart (Potato and Sweet potato; Bean sprouts and Mung bean sprout).
+- "Goes well with" names read in sentence case too.
+- The display-settings button already tucks away while the page scrolls down (kp-design); the
+  overlap seen in the first pass was a still, full-page screenshot. No change.
