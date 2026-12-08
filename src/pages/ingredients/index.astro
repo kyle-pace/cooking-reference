@@ -1,20 +1,29 @@
 ---
-// Every ingredient, A to Z: the ones the reference's own entries use (with their one line) and
-// every ingredient the globe knows (src/data/explorer.ts), with the same filter as the other
-// indexes. /ingredients/world/ has the same list by part of the world.
+// Every ingredient, A to Z: the ones the reference's own entries use and every ingredient the
+// globe knows (src/data/explorer.ts, merged and named for cooks at build time), with the same
+// filter as the other indexes. Names only, in even columns (Kyle, 2026-12-08: the list "is
+// chaotic" when some rows carried a one-line description and broke the columns); the one-liners
+// still feed the filter. /ingredients/world/ has the same list by part of the world.
 import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
-import { ingredients, ingredientHref, ingredientDesc } from '../../data/ingredients';
-import { ownIngredients, plainName } from '../../data/explorer';
+import { ingredients, ingredientHref, ingredientDesc, nameKey } from '../../data/ingredients';
+import { listedIngredients } from '../../data/explorer';
 import { byLetter } from '../../lib/letters';
 import '../../styles/index.css';
 
 type Row = { href: string; name: string; summary: string; text: string };
 const taken = new Set([...ingredients.map((p) => p.id), 'world']);
+// One row per ingredient: a page here wins over a globe item with the same name.
+const seen = new Set<string>();
 const rows: Row[] = [
-  ...ingredients.map((p) => ({ href: ingredientHref(p), name: p.name, summary: ingredientDesc(p), text: [p.name, ...p.alsoCalled, ...p.saidAs, ingredientDesc(p)].join(' ') })),
-  ...ownIngredients.filter((x) => !taken.has(x.slug)).map((x) => ({ href: `/ingredients/${x.slug}/`, name: plainName(x.name), summary: '', text: x.name })),
-];
+  ...ingredients.map((p) => ({ href: ingredientHref(p), name: p.name, summary: '', text: [p.name, ...p.alsoCalled, ...p.saidAs, ingredientDesc(p)].join(' ') })),
+  ...listedIngredients.filter((x) => !taken.has(x.slug)).map((x) => ({ href: `/ingredients/${x.slug}/`, name: x.name, summary: '', text: [x.name, ...(x.alsoNames ?? [])].join(' ') })),
+].filter((r) => {
+  const k = nameKey(r.name);
+  if (seen.has(k)) return false;
+  seen.add(k);
+  return true;
+});
 const groups = byLetter(rows, (r) => r.name).map(({ letter, items }) => ({ key: letter === '#' ? 'other' : letter.toLowerCase(), name: letter, entries: items }));
 const starts = ingredients.slice().sort((a, b) => b.count - a.count).slice(0, 8);
 ---

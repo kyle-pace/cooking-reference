@@ -4,22 +4,37 @@
 // rest folded under one line.
 import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
-import { explorerIngredientHref } from '../../data/ingredients';
-import { plainName } from '../../data/explorer';
+import { explorerIngredientHref, notAnIngredient, pageForExplorer, keptSlug } from '../../data/ingredients';
+import { plainName, ingredientName } from '../../data/explorer';
 import data from '../../../vendor/explore/data/ingredient_groups.json';
 import '../../styles/index.css';
 
 type Item = { name: string; slug: string };
 type Group = { id: string; name: string; lead?: Item[]; rest?: Item[] };
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
-const row = (i: Item) => ({ href: explorerIngredientHref(i.slug), name: plainName(i.name), summary: '', text: i.name });
-const ok = (list?: Item[]) => (list ?? []).filter((i) => typeof i?.name === 'string' && SLUG.test(i?.slug ?? ''));
-const groups = ((data as { groups: Group[] }).groups ?? [])
-  .filter((g) => SLUG.test(g.id) && ok(g.lead).length + ok(g.rest).length > 0)
-  .map((g) => {
-    const more = ok(g.rest).map(row);
-    return { key: g.id, name: g.name, entries: ok(g.lead).map(row), more, moreLabel: `${more.length} more from ${g.name.replace(/^The /, 'the ')}` };
+// Each ingredient once, under the name its page has, and only real ingredients.
+const placed = new Set<string>();
+const row = (i: Item) => {
+  const href = explorerIngredientHref(i.slug);
+  const name = pageForExplorer(i.slug)?.name ?? ingredientName(keptSlug(i.slug)) ?? plainName(i.name);
+  return { href, name, summary: '', text: [name, i.name].join(' ') };
+};
+const ok = (list?: Item[]) =>
+  (list ?? []).filter((i) => {
+    if (typeof i?.name !== 'string' || !SLUG.test(i?.slug ?? '') || notAnIngredient(i.slug)) return false;
+    const href = explorerIngredientHref(i.slug);
+    if (placed.has(href)) return false;
+    placed.add(href);
+    return true;
   });
+const groups = ((data as { groups: Group[] }).groups ?? [])
+  .filter((g) => SLUG.test(g.id))
+  .map((g) => {
+    const entries = ok(g.lead).map(row);
+    const more = ok(g.rest).map(row);
+    return { key: g.id, name: g.name, entries, more, moreLabel: `${more.length} more from ${g.name.replace(/^The /, 'the ')}` };
+  })
+  .filter((g) => g.entries.length + g.more.length > 0);
 ---
 
 <Page

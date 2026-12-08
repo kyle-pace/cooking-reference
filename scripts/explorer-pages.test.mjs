@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { collectPages, onceEach, pageOf, photoOf } from './explorer-pages-lib.mjs';
+import { collectPages, mergeIngredients, onceEach, pageOf, photoOf } from './explorer-pages-lib.mjs';
+import { nameKey } from '../src/lib/name-key.mjs';
 import { collectRecipeLinks } from './recipe-links-lib.mjs';
 
 const items = JSON.parse(readFileSync(new URL('./fixtures/explorer-items.json', import.meta.url), 'utf8'));
@@ -79,4 +80,52 @@ test('a dish names each ingredient once, without Wikipedia brackets', () => {
       ['Sweet potato', 'ingredient/sweet-potato'],
     ],
   );
+});
+
+test('one name key for the ways one ingredient is written', () => {
+  for (const [a, b] of [['Apples', 'Apple'], ['Anchovies as food', 'Anchovy'], ['Corn starch', 'Cornstarch'], ['Amba (condiment)', 'Amba'], ['Bay leaves', 'Bay leaf'], ['Tomatoes', 'Tomato'], ['Crêpes', 'Crepe']]) assert.equal(nameKey(a), nameKey(b), `${a} / ${b}`);
+  assert.notEqual(nameKey('Apricot jam'), nameKey('Apricot'));
+  assert.notEqual(nameKey('Asparagus'), nameKey('Asparagus bean'));
+});
+
+test('the globe\'s duplicate ingredients merge, Latin names read plainly and non-ingredients are marked', () => {
+  const ing = (slug, name, extra = {}) => ({ kind: 'ingredient', slug, name, ...extra });
+  const raw = {
+    dishes: [{ kind: 'dish', slug: 'pie', name: 'Pie', ingredients: [['Apples', 'ingredient/apples'], ['Apple', 'ingredient/apple'], ['Anethum', 'ingredient/anethum']] }],
+    ingredients: [
+      ing('apple', 'Apple', { cooked: [['British cuisine', 'cuisine/british-cuisine', [['Pie', 'dish/pie']]]] }),
+      ing('apples', 'Apples', { cooked: [['British cuisine', 'cuisine/british-cuisine', [['Crumble', 'dish/crumble']]], ['French cuisine', 'cuisine/french-cuisine', []]], intro: 'Apples are a fruit, eaten raw and cooked.', wiki: { title: 'Apple', url: 'https://en.wikipedia.org/wiki/Apple' } }),
+      ing('anethum', 'Anethum', { with: [['Apples', 'ingredient/apples']] }),
+      ing('dill', 'Dill'),
+      ing('allium-tuberosum', 'Allium tuberosum'),
+      ing('charcoal', 'Charcoal'),
+    ],
+  };
+  const logged = [];
+  const out = mergeIngredients(raw, { names: { 'allium-tuberosum': 'Garlic chives' }, same: { anethum: 'dill', ghost: 'dill' }, notIngredients: ['charcoal'] }, { log: (m) => logged.push(m) });
+  const by = Object.fromEntries(out.ingredients.map((p) => [p.slug, p]));
+  assert.deepEqual(Object.keys(by).sort(), ['allium-tuberosum', 'apple', 'charcoal', 'dill']);
+  assert.equal(by.apple.name, 'Apple');
+  assert.deepEqual(by.apple.also, ['apples']);
+  assert.ok(by.apple.intro, 'the intro comes over from the merged item');
+  const british = by.apple.cooked.find((c) => c[1] === 'cuisine/british-cuisine');
+  assert.equal(british[2].length, 2);
+  assert.ok(by.apple.cooked.some((c) => c[1] === 'cuisine/french-cuisine'));
+  assert.equal(by.dill.name, 'Dill');
+  assert.deepEqual(by.dill.with, [['Apple', 'ingredient/apple']]);
+  assert.deepEqual(by.dill.alsoNames, ['Anethum']);
+  assert.equal(by['allium-tuberosum'].name, 'Garlic chives');
+  assert.equal(by.charcoal.hidden, true);
+  assert.equal(out.aliases.apples, 'apple');
+  assert.equal(out.aliases.anethum, 'dill');
+  assert.equal(out.keys[nameKey('Apples')], 'apple');
+  assert.deepEqual(out.dishes[0].ingredients, [['Apple', 'ingredient/apple'], ['Dill', 'ingredient/dill']]);
+  assert.ok(logged.some((m) => m.includes('ghost')), 'a hand entry for a missing slug is logged');
+});
+
+test('the hand list names only real slugs', () => {
+  const curation = JSON.parse(readFileSync(new URL('./ingredient-names.json', import.meta.url), 'utf8'));
+  for (const k of ['names', 'same']) assert.equal(typeof curation[k], 'object');
+  assert.ok(Array.isArray(curation.notIngredients));
+  for (const [a, b] of Object.entries(curation.same)) assert.notEqual(a, b);
 });

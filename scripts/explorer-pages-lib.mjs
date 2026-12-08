@@ -11,6 +11,7 @@
 // Links stay as the explorer's refs ("dish/kasha"); src/data/explorer.ts turns them into addresses.
 // A malformed item or row is skipped and logged; a thin result is refused.
 import { lead, tidy } from './intros-lib.mjs';
+import { cookName, nameKey } from '../src/lib/name-key.mjs';
 
 const REF = /^(cuisine|dish|ingredient)\/[a-z0-9][a-z0-9-]*$/;
 const isLink = (l) => Array.isArray(l) && typeof l[0] === 'string' && l[0].trim() !== '' && typeof l[1] === 'string' && REF.test(l[1]);
@@ -147,4 +148,121 @@ export function collectPages(items, { minimum = 500, log = console.warn } = {}) 
   ingredients.sort(byName);
   if (dishes.length < minimum || ingredients.length < minimum) throw new Error(`only ${dishes.length} dishes and ${ingredients.length} ingredients; refusing a thin copy`);
   return { dishes, ingredients };
+}
+
+/**
+ * The globe's ingredients as a cook's list (Kyle, 2026-12-08: the A to Z "is chaotic"). The globe
+ * has one item per Wikipedia article, so one ingredient can turn up as "Apple" and "Apples",
+ * "Anchovy" and "Anchovies as food", "Dill" and "Anethum", and some items aren't ingredients at
+ * all ("Alcoholic beverage", "Charcoal"). With the hand list in scripts/ingredient-names.json
+ * (`names`: a plain name for a Latin or Wikipedia-style title; `same`: one slug that is another;
+ * `notIngredients`), this:
+ * - names each item as a cook would (`cookName`, or the hand name),
+ * - merges items that are one ingredient: the same hand pair, the same name key (nameKey: plural,
+ *   spacing, brackets and "as food" set aside) or the same Wikipedia article. The item with the
+ *   most on it keeps its slug and page; the others' slugs become its `also`, and their dishes,
+ *   cuisines, partners and mentions join its own,
+ * - marks the items that aren't ingredients `hidden` (their pages stay, off the lists),
+ * - points every ingredient link (a dish's ingredients, "Often cooked with") at the kept slug and
+ *   names each once.
+ * Returns the pages plus `aliases` (merged slug to kept slug) and `keys` (name key to kept slug).
+ * A hand entry naming a slug that isn't there is logged and skipped.
+ */
+export function mergeIngredients({ dishes, ingredients }, curation = {}, { log = console.warn } = {}) {
+  const names = curation.names ?? {};
+  const same = curation.same ?? {};
+  const notIngredients = new Set(curation.notIngredients ?? []);
+  const bySlug = new Map(ingredients.map((p) => [p.slug, p]));
+  for (const s of [...Object.keys(names), ...Object.keys(same), ...Object.values(same), ...notIngredients]) if (!bySlug.has(s)) log(`ingredient-names: no ingredient ${s}`);
+
+  const parent = new Map(ingredients.map((p) => [p.slug, p.slug]));
+  const find = (s) => {
+    while (parent.get(s) !== s) s = parent.get(s);
+    return s;
+  };
+  const join = (a, b) => {
+    if (!bySlug.has(a) || !bySlug.has(b)) return;
+    const [x, y] = [find(a), find(b)];
+    if (x !== y) parent.set(x, y);
+  };
+  const shown = (p) => names[p.slug] ?? cookName(p.name);
+  for (const [a, b] of Object.entries(same)) join(a, b);
+  const firstBy = new Map();
+  const byFirst = (k, slug) => (k && firstBy.has(k) ? join(slug, firstBy.get(k)) : k && firstBy.set(k, slug));
+  for (const p of ingredients) {
+    byFirst(`name:${nameKey(shown(p))}`, p.slug);
+    if (p.wiki) byFirst(`wiki:${p.wiki.title}`, p.slug);
+  }
+
+  const groups = new Map();
+  for (const p of ingredients) {
+    const root = find(p.slug);
+    if (!groups.has(root)) groups.set(root, []);
+    groups.get(root).push(p);
+  }
+  const weight = (p) => (p.cooked ?? []).reduce((n, g) => n + 1 + g[2].length, 0) + (p.with?.length ?? 0) + (p.mentioned?.length ?? 0) + (p.intro ? 5 : 0) + (p.photo ? 3 : 0);
+  const targets = new Set(Object.values(same));
+  const aliases = {};
+  const keys = {};
+  const kept = [];
+  for (const members of groups.values()) {
+    // The name: a hand name, else the name of the item a hand pair points to, else the shortest.
+    // The item that has that name keeps its slug and page (the one with the most on it if two do).
+    const named = members.find((m) => names[m.slug]);
+    const target = members.find((m) => targets.has(m.slug) && !same[m.slug]);
+    const name = named ? names[named.slug] : target ? shown(target) : members.map(shown).sort((a, b) => a.length - b.length || a.localeCompare(b))[0];
+    members.sort((a, b) => Number(shown(b) === name || b === named) - Number(shown(a) === name || a === named) || weight(b) - weight(a) || a.slug.localeCompare(b.slug));
+    const keep = { ...members[0], name };
+    for (const m of members.slice(1)) {
+      aliases[m.slug] = keep.slug;
+      if (!keep.intro && m.intro) Object.assign(keep, { intro: m.intro, wiki: m.wiki });
+      for (const f of ['wiki', 'photo', 'globe', 'catalog', 'grown']) if (!keep[f] && m[f]) keep[f] = m[f];
+      if (m.cooked) {
+        const cooked = (keep.cooked ?? []).map((g) => [g[0], g[1], [...g[2]]]);
+        for (const g of m.cooked) {
+          const had = cooked.find((c) => c[1] === g[1]);
+          if (had) for (const d of g[2]) { if (!had[2].some((x) => x[1] === d[1])) had[2].push(d); }
+          else cooked.push([g[0], g[1], [...g[2]]]);
+        }
+        keep.cooked = cooked;
+      }
+      for (const f of ['with', 'mentioned']) if (m[f]) keep[f] = [...(keep[f] ?? []), ...m[f]];
+    }
+    if (members.length > 1) keep.also = members.slice(1).map((m) => m.slug).sort();
+    // The other names it went by ("Aubergine", "Brinjal"), so a search for them finds it.
+    const other = [...new Set(members.flatMap((m) => [shown(m), cookName(m.name)]))].filter((n) => nameKey(n) !== nameKey(name));
+    if (other.length) keep.alsoNames = other;
+    if (members.some((m) => notIngredients.has(m.slug))) keep.hidden = true;
+    for (const m of members) {
+      keys[nameKey(shown(m))] ??= keep.slug;
+      keys[nameKey(m.name)] ??= keep.slug;
+    }
+    kept.push(keep);
+  }
+
+  // Every ingredient link to the kept slug, under the kept name, each once.
+  const keptName = new Map(kept.map((p) => [`ingredient/${p.slug}`, p.name]));
+  const canon = (ref) => {
+    if (!ref.startsWith('ingredient/')) return ref;
+    const s = ref.slice('ingredient/'.length);
+    return `ingredient/${aliases[s] ?? s}`;
+  };
+  const once = (list, self) => {
+    const seen = new Set(self ? [self] : []);
+    const out = [];
+    for (const [n, ref] of list) {
+      const r = canon(ref);
+      if (seen.has(r)) continue;
+      seen.add(r);
+      out.push([keptName.get(r) ?? n, r]);
+    }
+    return out;
+  };
+  for (const p of kept) {
+    if (p.with) p.with = once(p.with, `ingredient/${p.slug}`);
+    if (p.mentioned) p.mentioned = once(p.mentioned);
+  }
+  const outDishes = dishes.map((d) => (d.ingredients ? { ...d, ingredients: once(d.ingredients) } : d));
+  kept.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  return { dishes: outDishes, ingredients: kept, aliases, keys };
 }

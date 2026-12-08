@@ -7,7 +7,7 @@
 import data from './explorer-pages.json';
 import recipeLinks from './recipe-links.json';
 import { cuisineBySlug, cuisineHref } from './cuisines';
-import { explorerIngredientHref, explorerSlugOf, pageForExplorer, type IngredientPage } from './ingredients';
+import { explorerIngredientHref, explorerSlugOf, notAnIngredient, pageForExplorer, type IngredientPage } from './ingredients';
 import type { Photo } from './images';
 
 export type Link = [name: string, ref: string];
@@ -43,6 +43,12 @@ export interface ExplorerPage {
   cook?: CookRow[];
   more?: { h: string; links: Link[] };
   mentioned?: Link[];
+  /** An ingredient's merged duplicates' slugs (scripts/explorer-pages-lib.mjs, mergeIngredients). */
+  also?: string[];
+  /** The names those went by ("Aubergine", "Brinjal" on Eggplant). */
+  alsoNames?: string[];
+  /** Not an ingredient ("Charcoal"): the page stays, off the lists and out of search engines. */
+  hidden?: boolean;
 }
 
 const PAGES = data as { dishes: ExplorerPage[]; ingredients: ExplorerPage[] };
@@ -52,6 +58,12 @@ export const dishes: ExplorerPage[] = PAGES.dishes;
 const ingredientItems = new Map(PAGES.ingredients.map((p) => [p.slug, p]));
 /** The globe's ingredients with no catalog page to show them: each gets its own page. */
 export const ownIngredients: ExplorerPage[] = PAGES.ingredients.filter((p) => !pageForExplorer(p.slug));
+const ingredientNames = new Map(PAGES.ingredients.map((p) => [p.slug, p.name]));
+/** A globe ingredient's name, as its page here has it. */
+export const ingredientName = (slug: string) => ingredientNames.get(slug);
+/** The ones that belong on the lists: real ingredients. */
+export const listedIngredients: ExplorerPage[] = ownIngredients.filter((p) => !p.hidden);
+export { notAnIngredient };
 /** The globe's page for an ingredient a catalog page here is about. */
 export const explorerFor = (p: IngredientPage): ExplorerPage | undefined => ingredientItems.get(explorerSlugOf(p));
 
