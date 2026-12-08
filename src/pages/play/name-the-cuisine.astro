@@ -1,0 +1,42 @@
+---
+// Name the cuisine: five dish photos a day, four cuisines to choose from for each. The game is
+// src/scripts/name-the-cuisine.ts; the plan is design/PLAN.md, "Play".
+import Page from '../../components/Page.astro';
+import '../../styles/play.css';
+---
+
+<Page
+  title="Name the cuisine: five dishes a day, four cuisines to choose from"
+  description="A daily game: see a photo of a dish and pick the cuisine it comes from. Five dishes a day, the same for everyone, each one leading to its cuisine."
+  current="play"
+  image="/og-play.png"
+  imageAlt="Name the cuisine, from Cooking reference: see a dish, pick the cuisine it comes from."
+>
+  <div class="page play name-game">
+    <h1 class="title">Name the cuisine</h1>
+    <p class="section-lead">See a dish, pick the cuisine it comes from. Five a day, the same for everyone. Want it harder? Place them on the globe in <a href="/play/dish-drop/">Dish drop</a>.</p>
+
+    <p id="name-loading">
+      Setting the table…
+      <noscript>Name the cuisine needs JavaScript. The <a href="/dishes/">dishes</a> and <a href="/cuisines/">cuisines</a> don’t.</noscript>
+    </p>
+    <section class="ticket-wrap ticket-paper" id="name-ticket-wrap" aria-labelledby="ticket-title" hidden>
+      <div class="ticket" id="name-ticket" tabindex="-1"></div>
+    </section>
+    <div class="sr" aria-live="polite" id="play-live"></div>
+
+    <div class="play-notes">
+      <p>
+        One wrong answer is always a near neighbour, so the continent alone won’t get you there. Your results stay in this browser.
+      </p>
+      <p>
+        The dishes are ones with a single home cuisine and a free photo on Wikimedia Commons, credited when the answer shows. Each answer quotes the first line of
+        the dish’s Wikipedia article (CC BY-SA 4.0).
+      </p>
+    </div>
+  </div>
+</Page>
+
+<script>
+  import '../../scripts/name-the-cuisine';
+</script>

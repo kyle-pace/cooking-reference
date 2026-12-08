@@ -1,0 +1,34 @@
+---
+// /play/: the reference's two games, both about where dishes come from (Kyle, 2026-12-06: bring
+// back the cuisine guessing game). Plan: design/PLAN.md, "Play".
+import Page from '../../components/Page.astro';
+import '../../styles/play.css';
+---
+
+<Page
+  title="Play: two daily games about where dishes come from"
+  description="Dish drop and Name the cuisine: five dishes a day, the same for everyone. Guess where each comes from, then read about it."
+  current="play"
+  image="/og-play.png"
+  imageAlt="Play, from Cooking reference: Dish drop and Name the cuisine."
+>
+  <div class="page play">
+    <h1 class="title">Play</h1>
+    <p class="section-lead">Two daily games about where dishes come from. Each day brings five new dishes, the same for everyone, and every answer leads to the dish and its cuisine.</p>
+
+    <ul class="games">
+      <li>
+        <h2><a href="/play/name-the-cuisine/">Name the cuisine</a></h2>
+        <p>See a photo of a dish and pick its cuisine from four. One of the wrong answers is always a neighbour.</p>
+        <p class="note">About two minutes. Works anywhere, with a keyboard or a screen reader too.</p>
+      </li>
+      <li>
+        <h2><a href="/play/dish-drop/">Dish drop</a></h2>
+        <p>See a photo of a dish and drop a pin on the globe where it comes from, or type a country. The closer, the more points.</p>
+        <p class="note">About three minutes. Best on a bigger screen.</p>
+      </li>
+    </ul>
+
+    <p class="play-notes">Your results stay in this browser. Afterwards, the <a href="/cuisines/">cuisine pages</a> say how each one cooks.</p>
+  </div>
+</Page>

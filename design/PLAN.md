@@ -248,3 +248,43 @@ phone                          wide
 
 - Still no hero, no pills, no cards. The header is two kinds of plain text.
 - One accent, spent on the bars and links; the header has none.
+
+## Play (2026-12-06): Dish drop and Name the cuisine
+
+Kyle asked to bring back his cuisine guessing game. Dish drop was a prototype in
+kyle-pace/world-cuisines (drop.html, 2026-11-10, never linked); it now lives here at
+`/play/dish-drop/`, with a multiple-choice sibling at `/play/name-the-cuisine/` (Kyle picked
+"Dish drop plus Name the cuisine" on 2026-12-06). `/play/` lists the two.
+
+**Subject and who it's for.** Curious eaters, not trivia experts: five dishes a day, the same for
+everyone, and every answer leads to the dish's and the cuisine's pages here.
+
+**The one bold element: the order ticket**, kept from the prototype. The dish arrives on a paper
+kitchen ticket (square corners, torn bottom edge, "Order 2 of 5"); at the reveal it fills in like
+a filled order, and at the end it becomes the check, listing all five. In Name the cuisine the
+ticket sits in the page column; in Dish drop it is clipped over the globe. Everything around it
+stays quiet.
+
+**Colors.** The ticket is paper in both modes: Raised (#fffefb) with Cast iron ink (#232420),
+Muted (#5c5b55, 6.6:1) and Bay links (#2a523d, 8.6:1). Dish drop's stage is the globe's own dark
+(as on `/globe/`): sea #0b0d10, land #353b36, land under the pointer #4a544b, the arc and the
+answer's pin in light bay (#9fc5a7, 9.9:1 on the sea), your pin in paper (#fffefb). Pins carry
+their label ("Your pin", the cuisine's name), so color is never the only cue. Choices in Name the
+cuisine are full-width buttons ruled like the site's lists; after you answer, the right one says
+"Right answer" and a wrong pick says "Your pick", in words beside the color.
+
+**Layout**
+
+```
+Dish drop, desktop                        Name the cuisine, any width
++ header -----------------------------+   + header --------------+
+| +---------+                         |   | Name the cuisine      |
+| | TICKET  |        globe            |   | +------------------+  |
+| | photo   |                         |   | | TICKET  photo    |  |
+| +--/\/\---+                         |   | | Which cuisine?   |  |
+|        [ Or type a country ][Lock]  |   | | [ choice ] x 4   |  |
++-------------------------------------+   | +--/\/\/\/\/\/\----+  |
+```
+
+**Checked against the generated defaults:** no hero over a pill button, no card grid on `/play/`
+(two ruled entries, like the home page's contents), no dots, no small labels over headings.
