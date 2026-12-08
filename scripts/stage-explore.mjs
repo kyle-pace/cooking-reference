@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Copies the world cuisine explorer (vendor/explore/, a word-for-word copy of
 // kyle-pace/world-cuisines kept fresh by scripts/sync-explore.mjs) into public/globe/app/
-// before every build and dev run, so the Worker serves the globe, the page browser and Dish
-// drop at cooking.kylepace.net/globe/app/. The staged copy is generated and not committed.
+// before every build and dev run, so the Worker serves the globe and the page browser at
+// cooking.kylepace.net/globe/app/. The staged copy is generated and not committed. The explorer's
+// Dish drop prototype (drop.html) is left out: the game is the reference's own now, at
+// /play/dish-drop/ (src/scripts/dish-drop.ts), reading the same dish pool (data/drop.json).
 //
 // On the way, every address that pointed at the explorer's old home is pointed here, and
 // two things are changed so the site talks to no outside host it hasn't approved (RULES):
@@ -21,7 +23,6 @@ import { fileURLToPath } from 'node:url';
 // Order matters: the specific rules run before the general /world-cuisine/ one.
 export const RULES = [
   ['<span aria-hidden="true">‹</span> Back to World cuisine', '<span aria-hidden="true">‹</span> Back to Cooking reference', 'html'],
-  ['← World cuisine', '← The globe', 'html'],
   ['https://kylepace.dev/world-cuisine/', 'https://cooking.kylepace.net/globe/', 'html'],
   ['/world-cuisine/', '/globe/', 'html'],
   ['hostname.endsWith("kylepace.dev")', 'hostname.endsWith("cooking.kylepace.net")', 'html'],
@@ -44,6 +45,8 @@ export function rewrite(text, seen = new Map()) {
 }
 
 const TEXT = /\.(html|js|json)$/;
+/** Explorer pages the reference doesn't serve: Dish drop lives at /play/dish-drop/. */
+export const LEFT_OUT = ['drop.html'];
 
 export function stage(src, dest) {
   const seen = new Map();
@@ -51,7 +54,7 @@ export function stage(src, dest) {
   const walk = (from, to, lib = false) => {
     mkdirSync(to, { recursive: true });
     for (const name of readdirSync(from)) {
-      if (name === 'SOURCE.json') continue;
+      if (name === 'SOURCE.json' || (from === src && LEFT_OUT.includes(name))) continue;
       const a = join(from, name);
       const b = join(to, name);
       // The libraries (globe.gl, force-graph) and fonts in vendor/ are copied as they are

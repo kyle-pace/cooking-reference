@@ -1,0 +1,51 @@
+---
+// Dish drop: the daily dish-placing game, on a globe under the reference's header. The game is
+// src/scripts/dish-drop.ts; the plan is design/PLAN.md, "Play". Like /globe/, it loads globe.gl
+// and the country shapes (a few hundred KB more than the 50 KB budget), the exception the
+// principles allow for a globe, and only on this page.
+import Page from '../../components/Page.astro';
+import '../../styles/play.css';
+---
+
+<Page
+  title="Dish drop: place five dishes on the globe, every day"
+  description="A daily game: see a photo of a dish and drop a pin where it comes from. Five dishes a day, the same for everyone, each one leading to its cuisine."
+  current="play"
+  image="/og-play.png"
+  imageAlt="Dish drop, from Cooking reference: see a dish, drop a pin where it comes from."
+>
+  <div class="page play">
+    <h1 class="title">Dish drop</h1>
+    <p class="section-lead">See a dish, drop a pin where it comes from. Five a day, the same for everyone. Prefer choosing from four? Try <a href="/play/name-the-cuisine/">Name the cuisine</a>.</p>
+
+    <section class="drop-stage" id="drop-stage" aria-labelledby="ticket-title">
+      <div class="drop-globe" id="drop-globe" aria-hidden="true"></div>
+      <p class="drop-loading" id="drop-loading">
+        Setting the table…
+        <noscript>Dish drop needs JavaScript. The <a href="/dishes/">dishes</a> and <a href="/cuisines/">cuisines</a> don’t.</noscript>
+      </p>
+      <div class="ticket-wrap ticket-paper" id="drop-ticket-wrap" hidden>
+        <div class="ticket" id="drop-ticket" tabindex="-1"></div>
+      </div>
+      <p class="drop-status" id="drop-status" aria-hidden="true"></p>
+      <form class="drop-controls ticket-paper" id="drop-controls" autocomplete="off"></form>
+      <datalist id="drop-countries"></datalist>
+    </section>
+    <div class="sr" aria-live="polite" id="play-live"></div>
+
+    <div class="play-notes">
+      <p>
+        How it scores: up to 5,000 points a dish, fewer the farther your pin lands. The right country scores full marks for a national dish and at least 4,000
+        for a regional one. Showing the dish’s name halves what it can score. Your results stay in this browser.
+      </p>
+      <p>
+        The dishes are ones with a single home cuisine and a free photo on Wikimedia Commons, credited when the answer shows. Each answer quotes the first line of
+        the dish’s Wikipedia article (CC BY-SA 4.0). Country shapes from <a href="https://www.naturalearthdata.com">Natural Earth</a>, globe by <a href="https://globe.gl">globe.gl</a>.
+      </p>
+    </div>
+  </div>
+</Page>
+
+<script>
+  import '../../scripts/dish-drop';
+</script>
