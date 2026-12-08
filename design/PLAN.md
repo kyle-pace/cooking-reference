@@ -213,8 +213,11 @@ page). None of the calm reading sites uses a saturated accent, and none in dark 
   wrap under it. The footer keeps "Made by Kyle Pace" and About, Privacy and Accessibility.
 - **The bars** (still the one bold element) are bay with a sage wash, so a ratio page still
   reads as a chart, in a color that sits still.
-- **Share cards and favicon** take the same values. The favicon is a new file (favicon-v2.svg)
-  so search engines don't keep showing the old one.
+- **Share cards and favicon** take the same values. The favicon (favicon-v3.svg, Kyle's pick on
+  2026-12-06) is a flour-colored bay leaf with a bay midrib on a bay-green rounded tile; in dark
+  mode the tile is the light bay and the leaf the near-black page. The solid tile keeps it readable
+  at 16 px and lets it double as an app icon. It replaced the three-bar mark, which read as
+  nothing in a tab. Each change gets a new file name so search engines drop the old one.
 
 | Name | Light | Dark | Use |
 | --- | --- | --- | --- |
