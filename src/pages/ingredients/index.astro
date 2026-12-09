@@ -38,7 +38,7 @@ const starts = ingredients.slice().sort((a, b) => b.count - a.count).slice(0, 8)
   <div class="page">
     <h1 class="title">Ingredients</h1>
     <p class="section-lead">
-      Every ingredient, with where in the world it’s cooked, what it goes well with and recipes to cook with it. The ones used most across these pages:{' '}
+      What goes with what, where it’s cooked, and recipes that use it. The ones that come up most here:{' '}
       {starts.map((p, i) => <><a href={ingredientHref(p)}>{p.name.toLowerCase()}</a>{i < starts.length - 2 ? ', ' : i === starts.length - 2 ? ' and ' : ''}</>)}.
       Or see them <a href="/ingredients/world/">by part of the world</a>.
     </p>
