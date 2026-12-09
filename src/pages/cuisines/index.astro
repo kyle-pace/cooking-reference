@@ -63,7 +63,7 @@ const starts = cuisinesWithContent.slice().sort((a, b) => contentOf(b).count - c
     </div>
     <div data-view-panel="list">
       <p class="section-lead">
-        The world’s cuisines, with their dishes, how a meal is put together, and the techniques, blends and sauces, and ratios behind them.
+        Every cuisine I could find, with its dishes. The ones with a meal guide say how a meal there comes together.
         Start with {starts.map((c, i) => <><a href={cuisineHref(c)}>{c.name.replace(/ cuisine$/, '')}</a>{i < starts.length - 2 ? ', ' : i === starts.length - 2 ? ' or ' : ''}</>)}.
         The <a href="/meals/">meal guides</a> are also listed on their own, and every cuisine is on <a href="/globe/">the globe</a>. Test yourself with <a href="/play/">two daily games</a>.
       </p>

@@ -17,15 +17,15 @@ import '../styles/home.css';
 
 const count = (section: string) => guides.filter((g) => g.section === section).length;
 const sections = [
-  { name: 'Techniques', href: '/techniques/', n: count('techniques') + count('coffee') + count('fermentation') + coffeeRatios.length, what: 'How to do the basics well, from knife work to braising, plus coffee by weight and fermenting with salt.' },
-  { name: 'Cuisines', href: '/cuisines/', n: cuisines.length, what: `The world's cuisines: their dishes, how a meal is put together, and the techniques, blends and ratios behind them.` },
-  { name: 'Ingredients', href: '/ingredients/', n: ingredients.length, what: 'What each ingredient goes well with, what uses it here, and recipes to cook with it.' },
-  { name: 'Ratios', href: '/ratios/', n: cookingRatios.length, what: 'The proportions behind the classics, each with a calculator for any amount.' },
-  { name: 'Blends and sauces', href: '/blends/', n: blends.length, what: 'Spice blends, pastes and sauces from around the world, with amounts and method.' },
-  { name: 'Equipment', href: '/equipment/', n: equipment.length, what: 'The gear worth buying, and what to look for when you do.' },
-  { name: 'Learn from', href: '/learn/', n: creators.length + courses.length, what: 'The cooks, bakers and baristas who teach these things best, and the courses worth paying for.' },
+  { name: 'Techniques', href: '/techniques/', n: count('techniques') + count('coffee') + count('fermentation') + coffeeRatios.length, what: 'Knife work, braising, rice, coffee, fermenting. Step by step.' },
+  { name: 'Cuisines', href: '/cuisines/', n: cuisines.length, what: 'Dishes from around the world, and how a meal comes together.' },
+  { name: 'Ingredients', href: '/ingredients/', n: ingredients.length, what: 'What goes with what, and recipes that use it.' },
+  { name: 'Ratios', href: '/ratios/', n: cookingRatios.length, what: 'Brines, doughs and sauces as proportions, with a calculator.' },
+  { name: 'Blends and sauces', href: '/blends/', n: blends.length, what: 'Spice mixes, pastes and sauces to make yourself.' },
+  { name: 'Equipment', href: '/equipment/', n: equipment.length, what: 'What I’d buy, and what I’d skip.' },
+  { name: 'Learn from', href: '/learn/', n: creators.length + courses.length, what: 'The people I learn from, and the courses I’d pay for.' },
 ];
-const total = sections.reduce((n, s) => n + s.n, 0);
+// No counts on the home page since 2026-12-08 (Kyle: the site "feels very AI generated", and big totals like "916 entries" were part of it).
 
 // Example asks, in the words someone would type. Each is a button that fills the box.
 const ASKS = ['how do I braise', '5% brine', 'garam masala', 'dicing an onion', 'pour over', 'Sichuan'];
@@ -79,8 +79,8 @@ const structuredData = {
     <dialog id="what-dialog" class="what-dialog" data-what-dialog aria-labelledby="what-h">
       <form method="dialog">
         <h2 id="what-h">What this is</h2>
-        <p>{total} short entries on cooking well without a recipe: the techniques and the ratios behind the classics, how meals are built around the world, the ingredients, blends and sauces to make, and the gear and teachers worth your time. Every fact says where it comes from.</p>
-        <p>Type what you want to do and the box finds it. New to cooking? The <a href="#start-h">Start here</a> path below is five short pages in order. More on the <a href="/about/">About page</a>.</p>
+        <p>I’m Kyle, a home cook. This is where I keep the stuff that carries over from one recipe to the next - how to dice an onion, how much salt goes in a brine, what’s in garam masala, how a braise works.</p>
+        <p>Type what you want to do and the box finds it. New to cooking? Start with the five pages under <a href="#start-h">Start here</a> - they make a good first week. When something here comes from someone else, the page says who and links to them. More on the <a href="/about/">About page</a>.</p>
         <button type="submit" autofocus>Got it</button>
       </form>
     </dialog>
@@ -110,7 +110,6 @@ const structuredData = {
           {sections.map((s) => (
             <li>
               <a href={s.href}>{s.name}</a>
-              <span class="n num">{s.n}</span>
               <span class="what">{s.what}</span>
             </li>
           ))}
