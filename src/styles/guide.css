@@ -303,3 +303,83 @@
 .recipe-more {
   margin-top: 0;
 }
+
+/* "Recipes to try" as plates (Recipes.astro): each recipe site's own photo, square-cornered at
+   4:3 like the dish plates, the recipe's name under it in the serif with the bay underline, and
+   the site and time in a muted line. No box or shadow. Two across on a phone, three in the
+   reading column, more where the column is wider. */
+.recipe-plates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+  gap: var(--space-6) var(--space-4);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 30rem) {
+  .recipe-plates {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  }
+}
+
+.recipe-plates a {
+  display: block;
+  text-decoration: none;
+}
+
+.recipe-photo {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--space-2);
+  overflow: hidden;
+  background: var(--line);
+}
+
+.recipe-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* No photo, or one that wouldn't load: an empty plate seen from above, the rim and the well,
+   drawn in CSS. Decoration only (hidden from screen readers). */
+.recipe-photo.no-photo {
+  display: grid;
+  place-items: center;
+  color: var(--ink-muted);
+}
+
+.recipe-photo.no-photo::before {
+  content: '';
+  height: 58%;
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: radial-gradient(closest-side circle, transparent 0 58%, currentColor 60% 63%, transparent 65%);
+  opacity: 0.4;
+}
+
+.recipe-name {
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.recipe-plates a:hover .recipe-name {
+  color: var(--accent-ink);
+  text-decoration-thickness: 2px;
+}
+
+.recipe-by {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}

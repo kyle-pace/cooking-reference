@@ -3,6 +3,11 @@
 // link to find more (Kyle, 2026-12-10: "every page where it makes sense should have recipes
 // attached to it"). Picked at build time (src/data/recipe-picks.ts); a page with no fit shows
 // nothing. Clicks send "Opened Recipe" (src/scripts/links.ts).
+// Each recipe is a plate (2026-12-10, Kyle: richer previews, like Recipe Aha's results): the
+// recipe site's own photo, loaded straight from the site the way Recipe Aha loads it (lazily,
+// no referrer, only from hosts in .agents/allowed-hosts.txt), the name in the serif, and the
+// site and time under it. A recipe with no photo, or whose photo won't load, gets an empty
+// plate drawn in CSS instead, never a broken image.
 import { recipesFor, timeOf } from '../data/recipe-picks';
 import '../styles/guide.css';
 
@@ -24,11 +29,28 @@ const id = `recipes-${pick.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}`;
     <section class="recipe-picks" aria-labelledby={id}>
       <h2 id={id}>Recipes to try</h2>
       <p class="recipe-note">From cooks I trust. Each one opens on the cook’s own site.</p>
-      <ul class="pairs">
+      <ul class="recipe-plates">
         {found.list.map((r) => (
           <li>
-            <a href={r.href} data-recipe rel="noopener">{r.name}</a>
-            <span>{r.site}{r.minutes ? `, ${timeOf(r.minutes)}` : ''}</span>
+            <a href={r.href} data-recipe rel="noopener">
+              {/* The photo repeats the link's name, so it has empty alt, like the plates. */}
+              <span class:list={['recipe-photo', { 'no-photo': !r.photo }]} aria-hidden={r.photo ? undefined : 'true'}>
+                {r.photo && (
+                  <img
+                    src={r.photo}
+                    alt=""
+                    width="480"
+                    height="360"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    onerror="this.parentElement.classList.add('no-photo');this.parentElement.setAttribute('aria-hidden','true');this.remove()"
+                  />
+                )}
+              </span>
+              <span class="recipe-name">{r.name}</span>
+            </a>
+            <span class="recipe-by">{r.site}{r.minutes ? `, ${timeOf(r.minutes)}` : ''}</span>
           </li>
         ))}
       </ul>

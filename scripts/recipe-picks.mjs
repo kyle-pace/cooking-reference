@@ -3,12 +3,15 @@
 // Usage: npm run recipe-picks [path to a recipe-aha clone]. Reads the clone's public/index.json,
 // building it first (node scripts/build-index.mjs there, about a minute) if it isn't built.
 // Run `npm run recipe-links` first when the recipe search has new cuisines or dishes.
+// Photos: each pick keeps the recipe site's own photo from the index, but only on a host listed in
+// .agents/allowed-hosts.txt here; others are dropped and listed below, to be copied over from
+// the recipe search's own list (its comment included) and the script run again.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { pickRecipes } from './recipe-picks-lib.mjs';
+import { pickRecipes, hostOf } from './recipe-picks-lib.mjs';
 
-const roots = (process.argv[2] ? [process.argv[2]] : ['../recipe-aha', '../kyle-pace/recipe-aha']).map((p) => resolve(p));
+const roots = (process.argv[2] ? [process.argv[2]] : ['../recipe-search', '../recipe-aha', '../kyle-pace/recipe-aha']).map((p) => resolve(p));
 const root = roots.find((r) => existsSync(join(r, 'scripts/build-index.mjs')));
 if (!root) {
   console.error(`No recipe-aha clone found. Looked in:\n  ${roots.join('\n  ')}`);
@@ -45,9 +48,21 @@ for (const [slug, m] of Object.entries(more)) {
   cuisineDishes[slug] = { names: m.dishes.map((d) => d.name), ok, own: (c?.name ?? '').replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '') };
 }
 
+const photoHosts = new Set(
+  readFileSync('.agents/allowed-hosts.txt', 'utf8')
+    .split('\n')
+    .map((l) => l.replace(/#.*/, '').trim().toLowerCase())
+    .filter(Boolean),
+);
+const heldHosts = new Map();
 let skipped = 0;
-const out = pickRecipes(read(file), terms, { with: withIds, cuisines, dishes, cuisineDishes }, { log: () => skipped++ });
+const out = pickRecipes(read(file), terms, { with: withIds, cuisines, dishes, cuisineDishes }, { photoHosts, heldHosts, log: () => skipped++ });
 writeFileSync('src/data/recipe-picks.json', JSON.stringify(out) + '\n');
 const kinds = {};
 for (const k of Object.keys(out.picks)) kinds[k.split(':')[0]] = (kinds[k.split(':')[0]] || 0) + 1;
-console.log(`recipe picks: ${out.recipes.length} recipes for ${JSON.stringify(kinds)}${skipped ? `, ${skipped} rows skipped` : ''}`);
+const withPhoto = out.recipes.filter((r) => r[4]).length;
+console.log(`recipe picks: ${out.recipes.length} recipes (${withPhoto} with a photo) for ${JSON.stringify(kinds)}${skipped ? `, ${skipped} rows skipped` : ''}`);
+// Hosts whose photos were held back, among all the index's recipes (not only the picked ones).
+if (heldHosts.size) console.log(`photos held back, host not in .agents/allowed-hosts.txt:\n  ${[...heldHosts].sort((a, b) => b[1] - a[1]).map(([h, n]) => `${h} (${n})`).join('\n  ')}`);
+const used = new Set(out.recipes.filter((r) => r[4]).map((r) => (r[4].startsWith('/') ? hostOf(r[2]) : hostOf(r[4]))));
+console.log(`photo hosts used: ${used.size}`);

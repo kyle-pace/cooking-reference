@@ -9,7 +9,7 @@ import { B } from './types';
 
 const D = data as {
   sites: string[];
-  recipes: [site: number, name: string, href: string, minutes: number][];
+  recipes: [site: number, name: string, href: string, minutes: number, photo?: string][];
   picks: Record<string, { r: number[]; more: boolean }>;
 };
 
@@ -18,6 +18,8 @@ export interface RecipePick {
   href: string;
   site: string;
   minutes: number;
+  /** The recipe site's own photo (an https address on a host in .agents/allowed-hosts.txt), or ''. */
+  photo: string;
 }
 
 /** The recipes for a key ("words:/techniques/confit/", "with:garlic", "cuisine:korean",
@@ -26,8 +28,9 @@ export function recipesFor(key: string): { list: RecipePick[]; more: boolean } |
   const p = D.picks[key];
   if (!p) return undefined;
   const list = p.r.map((i) => {
-    const [s, name, href, minutes] = D.recipes[i];
-    return { name, href, site: D.sites[s], minutes };
+    const [s, name, href, minutes, photo = ''] = D.recipes[i];
+    // A photo on the recipe's own host is stored from "/".
+    return { name, href, site: D.sites[s], minutes, photo: photo.startsWith('/') ? new URL(href).origin + photo : photo };
   });
   return { list, more: p.more };
 }
