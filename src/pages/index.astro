@@ -1,13 +1,13 @@
 ---
 // The home page at cooking.kylepace.net/: one question, "what do you want to do?", answered by
 // a search box that ranks the whole reference (src/scripts/home-search.ts, the same matching
-// the MCP server uses). Under it, a short path for someone new and the contents: one line per
+// the MCP server uses). Under it, the contents: one line per
 // section with its count. Without JavaScript the search box stays hidden and the page is that
 // contents list. The one-paragraph "what this is" lives in a dialog behind a "What is this?"
 // button under the box (Kyle, 2026-12-07: the line under the box had to go; that sort of thing
 // belongs in an inviting modal). The sections themselves carry the detail (design/IA.md).
 import Page from '../components/Page.astro';
-import { cookingRatios, coffeeRatios, blends, guides, meals, guideHref } from '../data/foundations';
+import { cookingRatios, coffeeRatios, blends, guides, meals } from '../data/foundations';
 import { creators } from '../data/creators';
 import { courses } from '../data/courses';
 import { equipment } from '../data/equipment';
@@ -32,12 +32,17 @@ const sections = [
 // Three dishes with photos, a different three each week, so the first screen shows food.
 const plates = dishesOfTheWeek(3).map(({ page, cuisine }) => ({ name: plainName(page.name), href: dishHref(page.slug), photo: page.photo!, line: cuisine }));
 
-// Example asks, in the words someone would type. Each is a button that fills the box.
-const ASKS = ['how do I braise', '5% brine', 'garam masala', 'dicing an onion', 'pour over', 'Sichuan'];
-
-// A first path through the techniques for someone new: the grips, then the cuts, then sharpening.
-const PATH = ['holding-a-knife', 'honing-a-knife', 'dicing-an-onion', 'mincing-garlic', 'sharpening-a-knife'];
-const path = PATH.map((slug) => guides.find((g) => g.slug === slug)!).filter(Boolean);
+// Example asks, in the words someone would type. Each is a button that fills the box. Six show
+// at a time, a fresh six on each visit (Kyle, 2026-12-10), picked in the browser from this pool
+// (src/scripts/home-search.ts). Each one finds a page here.
+const ASKS = [
+  'how do I braise', '5% brine', 'garam masala', 'dicing an onion', 'pour over', 'Sichuan',
+  'pizza dough', 'how to sear', 'chimichurri', 'Japanese meal', 'stir-fry', 'pie dough',
+  'mincing garlic', 'za’atar', 'espresso', 'sauerkraut', 'vinaigrette', 'Ethiopian',
+  'confit', 'pesto', 'sushi rice', 'Thai', 'harissa', 'poaching', 'ramen', 'kimchi',
+  'deglazing', 'sharpening a knife', 'Mexican', 'mayonnaise', 'curing', 'five-spice',
+];
+const SHOWN = 6;
 
 // Who and what this site is, for search engines. The Person @id is shared with kylepace.net
 // and kylepace.dev, so all three read as one person's sites.
@@ -47,7 +52,7 @@ const structuredData = {
     {
       '@type': 'WebSite',
       '@id': 'https://cooking.kylepace.net/#site',
-      name: 'Cooking reference',
+      name: 'Cooking Reference',
       url: 'https://cooking.kylepace.net/',
       description: 'How to cook well without a recipe: techniques, coffee by weight, fermentation, meals around the world, ingredients, ratios, blends and sauces, and equipment.',
       inLanguage: 'en',
@@ -59,7 +64,7 @@ const structuredData = {
 ---
 
 <Page
-  title="Cooking reference: how to cook well without a recipe"
+  title="Cooking Reference: how to cook well without a recipe"
   structuredData={structuredData}
   description="How to cook well without a recipe: knife skills and other techniques, coffee by weight, fermentation, meals around the world, the ratios behind the classics, blends and sauces, and equipment. By Kyle Pace."
   current="home"
@@ -67,7 +72,7 @@ const structuredData = {
   <div class="page home">
     <h1 class="title">What do you want to cook, make or do?</h1>
 
-    <form class="ask" data-search role="search" hidden>
+    <form class="ask" data-search data-asks={JSON.stringify(ASKS)} role="search" hidden>
       <label class="sr" for="q">Search the reference</label>
       <div class="box">
         <svg class="lens" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"></circle><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>
@@ -76,7 +81,7 @@ const structuredData = {
       </div>
       <p class="asks">
         <span>Try</span>
-        {ASKS.map((a) => <button type="button" data-ask={a}>{a}</button>)}
+        {ASKS.slice(0, SHOWN).map((a) => <button type="button" data-ask={a}>{a}</button>)}
         <!-- The way over to Recipe Aha (Kyle, 2026-12-10: an easy way back and forth that blends
              in). Recipe Aha's home page links back the same way, beside Browse, Watch and Creators. -->
         <a class="what" href="https://recipeaha.com/" data-switch="recipe_aha">Find recipes</a>
@@ -100,17 +105,6 @@ const structuredData = {
     </section>
 
     <div data-contents>
-      <section class="start-path" aria-labelledby="start-h">
-        <h2 id="start-h">New to cooking? Start here</h2>
-        <ol>
-          {path.map((g) => (
-            <li>
-              <a href={guideHref(g)}>{g.name.replace(/: .*/, '')}</a>
-              {g.time && <span class="note">{g.time}</span>}
-            </li>
-          ))}
-        </ol>
-      </section>
 
       <div class="home-split">
       <section class="contents" aria-labelledby="contents-h">
