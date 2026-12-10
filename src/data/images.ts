@@ -40,3 +40,9 @@ export const photoFor = (sources?: Source[]): Photo | undefined => {
   const q = sources?.[0]?.wikidata;
   return q ? itemPhotos[q] : undefined;
 };
+
+/** The photo the globe picked for a dish or ingredient, by its Wikidata id. */
+export const itemPhoto = (qid?: string): Photo | undefined => (qid ? itemPhotos[qid] : undefined);
+
+/** "CC BY-SA 3.0", "CC0" or "Public domain", the way a credit line names a licence. */
+export const licenceName = (p: Photo) => (/^cc0/i.test(p.lic) ? 'CC0' : /^(pd|public domain)/i.test(p.lic) ? 'Public domain' : p.lic);

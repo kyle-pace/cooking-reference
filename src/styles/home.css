@@ -2,7 +2,7 @@
    contents, one line per section. The search box is the page's bold element: large, ruled on
    the bottom like a line in a notebook, with the Search button sitting on the same rule. */
 .home .title {
-  max-width: 24ch;
+  max-width: 20ch;
   margin-bottom: var(--space-6);
 }
 
@@ -22,8 +22,8 @@
   min-height: 4rem;
   padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
   background: var(--bg-raised);
-  border: 1.5px solid var(--ink-muted);
-  border-radius: 0.6rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
   cursor: text;
 }
 
@@ -77,7 +77,7 @@
   background: var(--accent);
   color: var(--bg);
   border: 0;
-  border-radius: 0.4rem;
+  border-radius: 0;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -107,10 +107,16 @@
   background: none;
   border: 0;
   font: inherit;
-  color: var(--accent-ink);
+  color: var(--ink);
   text-decoration: underline;
-  text-underline-offset: 0.15em;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
   cursor: pointer;
+}
+
+.asks button:hover {
+  color: var(--accent-ink);
+  text-decoration-thickness: 2px;
 }
 
 /* Matches: a ruled list, the kind of thing in the muted color after the name. */
@@ -170,8 +176,8 @@
   padding: var(--space-6);
   background: var(--bg-raised);
   color: var(--ink);
-  border: 1.5px solid var(--ink-muted);
-  border-radius: 0.6rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
 }
 
 .what-dialog::backdrop {
@@ -196,7 +202,7 @@
   background: var(--accent-ink);
   color: var(--bg);
   border: 0;
-  border-radius: 0.4rem;
+  border-radius: 0;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -215,9 +221,11 @@
 }
 
 .start-path h2,
-.contents h2 {
-  margin: 0 0 var(--space-3);
-  font-size: var(--step-1);
+.contents h2,
+.week h2 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--step-2);
+  font-weight: 560;
 }
 
 .start-path ol {
@@ -233,17 +241,19 @@
 .start-path li {
   counter-increment: path;
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
+  grid-template-columns: 3rem minmax(0, 1fr);
   align-items: baseline;
 }
 
 .start-path li::before {
   content: counter(path);
   grid-row: 1 / span 2;
-  font-size: var(--step-2);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-weight: 400;
+  font-style: italic;
   color: var(--accent);
-  line-height: 1;
+  line-height: 0.8;
 }
 
 .start-path a {
@@ -254,6 +264,26 @@
   grid-column: 2;
   color: var(--ink-muted);
   font-size: var(--step--1);
+}
+
+/* Contents beside "Dishes this week" on a wide screen: the list on the left, the plates on the
+   right, where the page was empty. On a phone the plates follow the contents. */
+.home-split {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.week {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--ink);
+}
+
+@media (min-width: 64rem) {
+  .home-split {
+    grid-template-columns: minmax(0, 44rem) minmax(0, 1fr);
+    gap: var(--space-12);
+    align-items: start;
+  }
 }
 
 /* Contents: one ruled line per section, its count in the strong color, what it holds under it. */
@@ -279,8 +309,10 @@
 }
 
 .contents li a {
-  font-size: var(--step-1);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 .contents .what {

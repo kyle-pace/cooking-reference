@@ -336,3 +336,61 @@ Followed up the same evening (Kyle: "Let's do the fixes"):
 - "Goes well with" names read in sentence case too.
 - The display-settings button already tucks away while the page scrolls down (kp-design); the
   overlap seen in the first pass was a still, full-page screenshot. No change.
+## Cookbook (2026-12-10): less generated, more printed
+
+Kyle: the site still looked a bit AI generated. He approved six directions: a real serif for
+headings, a warmer paper palette with one food color, fewer rounded boxes, real photos, a more
+editorial voice and a few uneven layouts. What was already true stayed (no cards, no pills, one
+accent, ruled lists); this pass is about type, photos and a few breaks in the grid.
+
+- **Type.** Newsreader (OFL, self-hosted from `@fontsource-variable/newsreader`, the weight axis
+  only: 58 KB, italic 65 KB) for the wordmark, page titles, section headings and a few set
+  pieces: the italic kicker under a title, the Start here numerals, dish names under photos and
+  the pull quote. Everything people read or cook from stays in Atkinson Hyperlegible Next:
+  paragraphs, steps, amounts, labels, list rows, buttons. This is a project exception to the
+  principles' "Atkinson for all text", at Kyle's request; the device-font setting still swaps the
+  serif out (it sets `--font-display`).
+- **Palette.** The same Flour and bay, warmed slightly: a little yellow in the page, a little
+  brown in the ink, warmer rules. Bay stays the one color.
+- **Links** are ink with a bay underline, like a printed cross-reference, instead of bay text,
+  so a page full of links doesn't turn green. The underline is what marks a link; hover brings
+  the bay up.
+- **Square corners.** `--radius` is 0 and inputs keep a 2 px hairline. Photos, the search box,
+  its button and the dialog are square.
+- **Section headings** in the reading column sit on a thin ink rule, a size up, in the serif.
+  Headings that only label a row or the side column stay in Atkinson.
+- **The opener (uneven layout).** Cuisine, ingredient and dish pages open like a cookbook
+  chapter: the photo on the left at the size it's stored (500 px, so it's never blown up), the
+  name set large beside it on the photo's lower edge, an italic line under it, and a 3 px ink
+  rule under both. On a phone the photo runs edge to edge above the name. Without a photo it's
+  just the title.
+- **Plates.** A cuisine page shows its first four dishes with photos as a row of plates (photo,
+  italic name, the "Made with" line), the rest as the list. The home page has "Dishes this
+  week": three dishes with photos, one large and two under it, picked by the week's number
+  (`dishesOfTheWeek()` in `src/data/explorer.ts`) from dishes with a cuisine page here and
+  recipes to find. Credits are gathered in one line under the plates, the way a book credits
+  its plates, each naming the photographer and licence and linking the Commons file.
+- **Pull quotes.** Technique, coffee and fermentation pages lift the first sentence of "Why it
+  works" into a large italic quote on a short bay rule between the steps and the reading. It
+  repeats a sentence that follows, so it's hidden from screen readers, and Cook mode hides it.
+- **Editorial voice.** Not written in this pass: the notes should be Kyle's own opinions, not
+  generated ones. The pull quotes use the reference's own words.
+
+Contrast (light / dark): ink on page 14.5 / 14.3; muted 6.2 / 7.8; bay links 7.8 / 10.1; bay
+figures 6.8 / 9.2; page color on a bay button 6.8 / 9.2.
+
+| Name | Light | Dark |
+| --- | --- | --- |
+| Flour (page) | #F5F0E6 | #1A1916 |
+| Raised | #FFFDF8 | #24221E |
+| Cast iron (ink) | #221F1A | #EDE7DC |
+| Muted | #5E584F | #B2ACA1 |
+| Line | #DDD5C6 | #36322B |
+| Bay, sage | unchanged | unchanged |
+
+### Checked against the generated defaults
+
+- The big headline is a serif question over a search box, not a muted sentence and a pill.
+- One corner radius: none. No cards: plates are photos with names, no box or shadow.
+- No small labels above headings: the kicker goes under the title.
+- Boldness is spent on the openers and plates; the lists stay quiet.

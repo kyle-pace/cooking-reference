@@ -1,0 +1,23 @@
+---
+// The top of a cuisine, ingredient or dish page, set like a chapter opener in a cookbook
+// (2026-12-10): when there's a photo, the plate sits on the left at the size it was stored and
+// the name is set large beside it, sitting on the photo's lower edge, with an ink rule under
+// both. On a phone the photo comes first, the width of the screen. With no photo it is just the
+// title. Anything in the slot goes under the name (a short line on what the thing is).
+import Photo from './Photo.astro';
+import type { Photo as PhotoData } from '../data/images';
+
+interface Props {
+  name: string;
+  photo?: PhotoData;
+}
+const { name, photo } = Astro.props;
+---
+
+<header class:list={['opener', photo && 'has-photo']}>
+  {photo && <Photo photo={photo} name={name} class="opener-photo" />}
+  <div class="opener-text">
+    <h1 class="title">{name}</h1>
+    <slot />
+  </div>
+</header>

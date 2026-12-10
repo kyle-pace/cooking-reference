@@ -5,7 +5,7 @@
 // and its place on the globe; after the reference's own entries come the globe's lists for it
 // (where it's cooked, what with, where it's grown: ExplorerSections.astro).
 import Sources from './Sources.astro';
-import Photo from './Photo.astro';
+import Opener from './Opener.astro';
 import WikiIntro from './WikiIntro.astro';
 import { introFor } from '../data/intros';
 import ExplorerSections from './ExplorerSections.astro';
@@ -27,15 +27,15 @@ const lower = lowerName(p.name);
 ---
 
 <article class="detail guide ingredient" data-foundation={p.id} data-kind="ingredient">
-  <h1 class="title">{p.name}</h1>
+  <Opener name={p.name} photo={photo}>
+    {p.alsoCalled.length > 0 && <p class="kicker">Also called {p.alsoCalled.join(', ')}.</p>}
+  </Opener>
   <div class="intro">
     {desc && !introFor(p.fact.title) && <p class="lead">{desc}.</p>}
     <WikiIntro title={p.fact.title} url={p.fact.url} />
-    {p.alsoCalled.length > 0 && <p>Also called {p.alsoCalled.join(', ')}.</p>}
   </div>
 
   <aside class="side" aria-label="Elsewhere">
-    {photo && <Photo photo={photo} name={p.name} />}
     <section aria-labelledby="elsewhere-h">
       <h2 id="elsewhere-h">Cook with it</h2>
       <ul class="ticks">

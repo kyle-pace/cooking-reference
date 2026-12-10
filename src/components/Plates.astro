@@ -1,0 +1,39 @@
+---
+// A row of photos, like the plates section of a cookbook (2026-12-10): each one a link, the
+// dish's name set under it in the serif's italic, and the photo credits gathered in one line
+// underneath, in order, the way a printed book credits its plates. Every photo is from
+// Wikimedia Commons through this site's own image route. A photo the route no longer has takes
+// its plate away with it.
+import { photoSrc, licenceName, type Photo } from '../data/images';
+
+interface Props {
+  items: { name: string; href: string; photo: Photo; line?: string }[];
+  /** 'row' shares the width evenly; 'feature' puts the first plate across the width and the rest in pairs under it. */
+  shape?: 'row' | 'feature';
+  /** Sent with clicks, like the links they sit beside. */
+  outLink?: string;
+}
+const { items, shape = 'row', outLink } = Astro.props;
+---
+
+{items.length > 0 && (
+  <div class:list={['plates', `plates-${shape}`]}>
+    <ul>
+      {items.map((d) => (
+        <li class="plate">
+          <a href={d.href} data-out-link={outLink}>
+            <img src={photoSrc(d.photo)} width={d.photo.w} height={d.photo.h} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('li').hidden=true" />
+            <span class="plate-name">{d.name}</span>
+          </a>
+          {d.line && <span class="plate-line">{d.line}</span>}
+        </li>
+      ))}
+    </ul>
+    <p class="plate-credits">
+      Photos from Wikimedia Commons:{' '}
+      {items.map((d, i) => (
+        <><a href={d.photo.page} data-source="commons" rel="noopener">{d.name}</a> by {d.photo.by} ({d.photo.licUrl ? <a href={d.photo.licUrl} rel="license noopener">{licenceName(d.photo)}</a> : licenceName(d.photo)}){i < items.length - 1 ? '; ' : '.'}</>
+      ))}
+    </p>
+  </div>
+)}
