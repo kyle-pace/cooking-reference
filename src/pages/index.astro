@@ -13,6 +13,8 @@ import { courses } from '../data/courses';
 import { equipment } from '../data/equipment';
 import { cuisines } from '../data/cuisines';
 import { ingredients } from '../data/ingredients';
+import { dishesOfTheWeek, dishHref, plainName } from '../data/explorer';
+import Plates from '../components/Plates.astro';
 import '../styles/home.css';
 
 const count = (section: string) => guides.filter((g) => g.section === section).length;
@@ -26,6 +28,9 @@ const sections = [
   { name: 'Learn from', href: '/learn/', n: creators.length + courses.length, what: 'The people I learn from, and the courses I’d pay for.' },
 ];
 // No counts on the home page since 2026-12-08 (Kyle: the site "feels very AI generated", and big totals like "916 entries" were part of it).
+
+// Three dishes with photos, a different three each week, so the first screen shows food.
+const plates = dishesOfTheWeek(3).map(({ page, cuisine }) => ({ name: plainName(page.name), href: dishHref(page.slug), photo: page.photo!, line: cuisine }));
 
 // Example asks, in the words someone would type. Each is a button that fills the box.
 const ASKS = ['how do I braise', '5% brine', 'garam masala', 'dicing an onion', 'pour over', 'Sichuan'];
@@ -104,6 +109,7 @@ const structuredData = {
         </ol>
       </section>
 
+      <div class="home-split">
       <section class="contents" aria-labelledby="contents-h">
         <h2 id="contents-h">Contents</h2>
         <ul>
@@ -117,6 +123,14 @@ const structuredData = {
         <p class="aside">Looking for something to make tonight? <a href="https://recipeaha.com/" data-out-link="findish">Find recipes</a>, or start from an ingredient.</p>
         <p class="aside">Want a game? See five dishes a day and guess where they’re from in <a href="/play/name-the-cuisine/">Name the cuisine</a> or <a href="/play/dish-drop/">Dish drop</a>.</p>
       </section>
+
+      {plates.length > 0 && (
+        <section class="week" aria-labelledby="week-h">
+          <h2 id="week-h">Dishes this week</h2>
+          <Plates items={plates} shape="feature" outLink="dish" />
+        </section>
+      )}
+      </div>
     </div>
   </div>
 </Page>

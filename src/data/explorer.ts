@@ -93,3 +93,31 @@ export function dishRecipes(p: ExplorerPage): { href: string; count: number } | 
 /** Recipes with an ingredient, by its grocery id. */
 export const ingredientRecipes = (p: ExplorerPage) => (p.catalog ? `https://recipeaha.com/?with=${encodeURIComponent(p.catalog)}` : undefined);
 export const globeFor = (p: ExplorerPage) => (p.globe ? `/globe/#${p.globe}` : undefined);
+
+/**
+ * A few dishes for the home page's plates, the same all week and different the next (2026-12-10):
+ * dishes with a photo, a cuisine with a page here and enough recipes to be known, shuffled by the
+ * week's number, one per cuisine.
+ */
+export function dishesOfTheWeek(n: number, now = new Date()): { page: ExplorerPage; cuisine: string }[] {
+  const week = Math.floor((now.getTime() / 86_400_000 + 3) / 7); // weeks since 1970, from Monday
+  const pool = dishes
+    .filter((p) => p.photo && dishRecipes(p) && p.from?.length)
+    .map((p) => ({ page: p, cuisine: cuisineBySlug(p.from![0][1].replace(/^cuisine\//, ''))?.name }))
+    .filter((x): x is { page: ExplorerPage; cuisine: string } => Boolean(x.cuisine));
+  // A small seeded shuffle (mulberry32), so the pick doesn't depend on the order of the data.
+  let t = week * 2654435761;
+  const rand = () => {
+    t += 0x6d2b79f5;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+  const sorted = [...pool].sort((a, b) => a.page.slug.localeCompare(b.page.slug));
+  for (let i = sorted.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [sorted[i], sorted[j]] = [sorted[j], sorted[i]];
+  }
+  const seen = new Set<string>();
+  return sorted.filter((x) => !seen.has(x.cuisine) && seen.add(x.cuisine)).slice(0, n);
+}

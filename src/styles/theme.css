@@ -1,3 +1,9 @@
+/* Newsreader for titles and section headings only (Kyle, 2026-12-10: a real serif, like a
+   cookbook). Reading text, labels, numbers you cook from and every control stay in Atkinson
+   Hyperlegible Next. Self-hosted from npm; the weight axis only (58 KB, italic 65 KB). */
+@import '@fontsource-variable/newsreader/wght.css';
+@import '@fontsource-variable/newsreader/wght-italic.css';
+
 /*
   Cooking reference's look: "Flour and bay" (2026-12-06, after Kyle found the tomato palette and
   the bar mark hard on the eyes). A soft off-white page, or a near-black in dark mode, neutral
@@ -6,25 +12,49 @@
   for AA (see design/PLAN.md, "Flour and bay").
 */
 :root {
-  --bg: light-dark(#f6f3ec, #191b19); /* Flour */
-  --bg-raised: light-dark(#fffefb, #222522); /* Raised */
-  --ink: light-dark(#232420, #ebe8e1); /* Cast iron */
-  --ink-muted: light-dark(#5c5b55, #aeaba3); /* Muted */
-  --line: light-dark(#e2ded5, #2d302d); /* Line */
+  /* Warmed a little on 2026-12-10 (paper and cast iron rather than grey): same lightness, a
+     touch of yellow in the page and brown in the ink. Contrast in design/PLAN.md, "Cookbook". */
+  --bg: light-dark(#f5f0e6, #1a1916); /* Flour */
+  --bg-raised: light-dark(#fffdf8, #24221e); /* Raised */
+  --ink: light-dark(#221f1a, #ede7dc); /* Cast iron */
+  --ink-muted: light-dark(#5e584f, #b2aca1); /* Muted */
+  --line: light-dark(#ddd5c6, #36322b); /* Line */
   --accent: light-dark(#2f5b44, #9fc5a7); /* Bay: bars, figures */
   --accent-ink: light-dark(#2a523d, #a9cdb0); /* Bay for links and focus */
   --beet-wash: light-dark(#d3dfd3, #2d3b31); /* Sage: the pale part of a bar */
-  --radius: 0.5rem;
-  --radius-sm: 0.25rem;
+  /* Square corners, like a printed page: no rounded cards or pills. Inputs keep a hairline. */
+  --radius: 0;
+  --radius-sm: 2px;
+  --font-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
 }
 
+/* Headings below h2 stay in Atkinson: they label things rather than open a section. */
+h3,
+h4,
+h5 {
+  font-family: var(--font-text);
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+}
+
+/* Links read as ink with a bay underline, like a printed cross-reference, so a page full of
+   links doesn't turn green. The underline tells them apart from text; hover brings the bay up. */
 a {
-  color: var(--accent-ink);
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
+  color: var(--accent-ink);
   text-decoration-thickness: 2px;
 }
 
@@ -72,8 +102,9 @@ a:hover {
   display: inline-block;
   padding-block: var(--space-2);
   color: var(--ink);
-  font-weight: 700;
-  font-size: var(--step-1);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-2);
   letter-spacing: -0.01em;
   text-decoration: none;
 }
@@ -115,11 +146,12 @@ a:hover {
 
 .title {
   margin-block: 0 var(--space-3);
-  font-size: var(--step-3);
-  font-weight: 700;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-weight: 560;
+  line-height: 1.02;
   letter-spacing: -0.02em;
-  max-width: 28ch;
+  max-width: 22ch;
 }
 
 .section-lead {
@@ -208,4 +240,105 @@ select {
 /* Styles that set display must not undo the hidden attribute. */
 [hidden] {
   display: none !important;
+}
+
+/* ---------- Printed-reference headings (2026-12-10) ----------
+   A section in the reading column opens like a section of a cookbook: the name in the serif,
+   a size up, on a short ink rule. Headings that only label a list row or the side column stay
+   in Atkinson, so the serif marks where the reading starts, not every label. */
+.detail .reading > section > h2,
+.detail .reading > .resources > h2,
+.detail .reading > section.sources > h2,
+.about-page h2 {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--ink);
+  font-size: var(--step-2);
+  font-weight: 560;
+}
+
+.ruled h2,
+.detail .side h2,
+.creators h2,
+.what-dialog h2 {
+  font-family: var(--font-text);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* ---------- Plates (Plates.astro) ----------
+   Photos of dishes in a row, square-cornered, each name under its photo in the serif's italic,
+   the credits in one small line underneath. Not cards: no box, no shadow, just the plate. */
+.plates {
+  margin: 0 0 var(--space-6);
+}
+
+.plates ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--space-6) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plate a {
+  display: block;
+  text-decoration: none;
+}
+
+.plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--line);
+}
+
+.plate-name {
+  display: inline;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.plate img + .plate-name {
+  display: inline-block;
+  margin-top: var(--space-2);
+}
+
+.plate a:hover .plate-name {
+  color: var(--accent-ink);
+  text-decoration-thickness: 2px;
+}
+
+.plate-line {
+  display: block;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+.plate-credits {
+  max-width: var(--measure);
+  margin: var(--space-3) 0 0;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+/* 'feature': the first plate across the whole width, the others in pairs under it. */
+.plates-feature ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.plates-feature .plate:first-child {
+  grid-column: 1 / -1;
+}
+
+.plates-feature .plate:first-child .plate-name {
+  font-size: var(--step-2);
 }

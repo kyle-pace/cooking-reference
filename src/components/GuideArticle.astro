@@ -17,6 +17,10 @@ const { g } = Astro.props;
 const watch = g.resources.find((r) => r.kind === 'Video');
 // The ingredients it's most often done with, linked to what goes with them (here, or on Recipe Aha).
 const goes = withPairs(g.ingredients ?? []);
+// A pull quote between the steps and the reading, the way a cookbook lifts one line out of the
+// text (2026-12-10): the first sentence of "Why it works", in our own words already. Hidden from
+// screen readers, which meet the same sentence a moment later.
+const pull = g.why[0]?.match(/^(.{40,180}?[.!?])(?=\s|$)/)?.[1];
 ---
 
 <article class="detail guide" data-foundation={g.slug} data-kind={g.section === 'techniques' ? 'technique' : g.section} data-group={g.group}>
@@ -64,6 +68,8 @@ const goes = withPairs(g.ingredients ?? []);
         }
       </ol>
     </section>
+
+    {pull && <p class="pull" aria-hidden="true">{pull}</p>}
 
     <section aria-labelledby="why-h">
       <h2 id="why-h">Why it works</h2>

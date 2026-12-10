@@ -149,3 +149,12 @@ if (form) {
   }
   if (input.value) render();
 }
+
+// "Dishes this week" (2026-12-10): which plate was opened, and the photo credits. The dish's slug
+// is the page's own address; nothing typed is sent.
+document.querySelector('.week')?.addEventListener('click', (e) => {
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a');
+  if (!a) return;
+  if (a.dataset.source) track('Opened Source', { opened_from: 'home', source_site: a.dataset.source });
+  else if (a.dataset.outLink === 'dish') track('Opened Dish', { foundation: a.pathname.split('/')[2] || '', opened_from: 'home', on_site: 'reference' });
+});

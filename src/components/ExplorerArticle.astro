@@ -2,7 +2,7 @@
 // A dish, or an ingredient none of the reference's own entries use, from the globe's data: the
 // opening of its Wikipedia article (quoted), its photo, where to find recipes and its place on
 // the globe in the side column, then its lists (ExplorerSections.astro) and its source.
-import Photo from './Photo.astro';
+import Opener from './Opener.astro';
 import ExplorerQuote from './ExplorerQuote.astro';
 import ExplorerSections from './ExplorerSections.astro';
 import Sources from './Sources.astro';
@@ -21,13 +21,12 @@ const globe = globeFor(p);
 ---
 
 <article class="detail guide explorer" data-foundation={p.slug} data-kind={p.kind}>
-  <h1 class="title">{name}</h1>
+  <Opener name={name} photo={p.photo} />
   <div class="intro">
     {p.intro && p.wiki && <ExplorerQuote text={p.intro} title={p.wiki.title} url={p.wiki.url} />}
   </div>
 
   <aside class="side" aria-label="Elsewhere">
-    {p.photo && <Photo photo={p.photo} name={name} />}
     {(recipes || globe) && (
       <section aria-labelledby="elsewhere-h">
         <h2 id="elsewhere-h">{p.kind === 'dish' ? 'Cook it' : 'Cook with it'}</h2>

@@ -269,3 +269,28 @@
 .cuisine .reading h2[id] {
   scroll-margin-top: var(--space-4);
 }
+
+/* The pull quote: one sentence from "Why it works", set large in the serif's italic between
+   the steps and the reading, on a short bay rule. Not a box. */
+.pull {
+  max-width: 32ch;
+  margin: 0 0 var(--space-12) var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 3px solid var(--accent);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-2);
+  font-weight: 450;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+@media (max-width: 40rem) {
+  .pull {
+    margin-left: 0;
+  }
+}
+
+.cook-mode .pull {
+  display: none;
+}
