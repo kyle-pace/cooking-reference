@@ -3,7 +3,7 @@
 //
 //   npm run preview                  (in another terminal: builds, then serves on :8787)
 //   npm run try-mcp                  (uses http://localhost:8787/mcp)
-//   npm run try-mcp -- https://cooking.kylepace.net/mcp
+//   npm run try-mcp -- https://cookreference.com/mcp
 //
 // Exits non-zero if anything fails, so it works as a smoke test after a deploy.
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
@@ -37,7 +37,7 @@ const want = ['search', 'list_contents', 'get_technique', 'get_ratio', 'get_blen
 for (const w of want) if (!names.includes(w)) (failures++, console.log(`FAIL missing tool ${w}`));
 for (const t of tools) if (!t.annotations?.readOnlyHint) (failures++, console.log(`FAIL ${t.name} is not marked read-only`));
 
-const s = await call('search', { query: 'braise' }, (d) => expect(d.results?.[0]?.url?.startsWith('https://cooking.kylepace.net/'), 'no result with a url'));
+const s = await call('search', { query: 'braise' }, (d) => expect(d.results?.[0]?.url?.startsWith('https://cookreference.com/'), 'no result with a url'));
 console.log(`     ${s?.results?.slice(0, 3).map((r) => `${r.name} (${r.kind})`).join(', ')}`);
 
 const c = await call('list_contents', {}, (d) => expect(d.sections?.length === 8, 'expected 8 sections'));

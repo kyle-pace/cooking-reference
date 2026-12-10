@@ -1,4 +1,4 @@
-// Cooking Reference as an MCP server, at cooking.kylepace.net/mcp: lets an AI assistant
+// Cooking Reference as an MCP server, at cookreference.com/mcp: lets an AI assistant
 // (Claude, ChatGPT, anything that speaks MCP over Streamable HTTP) look up techniques, meals,
 // ratios, blends, fermentation, coffee, equipment and who to learn from. Read-only, no sign-in,
 // no analytics, and nothing about the person asking is kept or logged.
@@ -26,7 +26,7 @@ const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: 
 const answer = (value: Record<string, unknown>) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value) }], structuredContent: value });
 const failed = (e: unknown) => ({
   isError: true,
-  content: [{ type: 'text' as const, text: `Could not answer right now: ${e instanceof Error ? e.message : 'unknown error'}. The pages are at https://cooking.kylepace.net/` }],
+  content: [{ type: 'text' as const, text: `Could not answer right now: ${e instanceof Error ? e.message : 'unknown error'}. The pages are at https://cookreference.com/` }],
 });
 const run = (f: () => Record<string, unknown>) => {
   try {
@@ -37,22 +37,22 @@ const run = (f: () => Record<string, unknown>) => {
 };
 // Every answer has these, and extra fields are allowed, so reference.ts can add to its answers
 // without this file turning them away.
-const ANY = z.looseObject({ url: z.string().optional().describe('The page on cooking.kylepace.net. Always give this link.'), notes: z.array(z.string()).optional().describe('Plain notes about this answer. Read them.'), error: z.string().optional() });
+const ANY = z.looseObject({ url: z.string().optional().describe('The page on cookreference.com. Always give this link.'), notes: z.array(z.string()).optional().describe('Plain notes about this answer. Read them.'), error: z.string().optional() });
 const NAME = z.string().min(1).max(120);
 
 function createServer() {
   const server = new McpServer(
-    { name: 'cooking-reference', title: 'Cooking Reference', version: VERSION, websiteUrl: 'https://cooking.kylepace.net/' },
+    { name: 'cooking-reference', title: 'Cooking Reference', version: VERSION, websiteUrl: 'https://cookreference.com/' },
     {
       // Nothing is kept between requests, so the lists never change under a client.
       capabilities: { tools: { listChanged: false } },
       instructions:
-        'Kyle Pace’s Cooking Reference (cooking.kylepace.net): how to cook well without a recipe. Use it for how-to and technique questions. ' +
+        'Kyle Pace’s Cooking Reference (cookreference.com): how to cook well without a recipe. Use it for how-to and technique questions. ' +
         'search looks across everything; list_contents lists it by section. get_technique gives a technique, cooking method, coffee skill or ferment: steps, how you know it’s right, common mistakes, and the videos and guides to learn it from. ' +
         'get_ratio gives a ratio and works out amounts the way the page’s calculator does (pass amount, unit and which part). get_blend gives a spice blend, paste or sauce. how_a_meal_is_built says how a typical meal is put together in one cuisine. get_equipment says how to use a piece of gear and what to look for when buying one. who_to_learn_from lists trusted teachers and courses. ' +
         'Every answer has the page `url`: always give it. Answers with Wikipedia `sources` carry a `license` line: credit and link those articles when you pass the facts on (CC BY-SA 4.0). Describe the outside videos and guides in `learn_it_from` by who made them and link them; don’t write out their content. ' +
         'Fermentation: repeat salt amounts, temperatures and signs to throw a batch out exactly as given, never rounded or loosened, and name the tested source in `safety.checked_against`. ' +
-        'What an ingredient goes well with (counted from Recipe Aha’s recipes) is on its ingredient page here: use the `goes_with` links, or https://cooking.kylepace.net/ingredients/. For recipes, use the `recipes` link or Recipe Aha’s own MCP server. ' +
+        'What an ingredient goes well with (counted from Recipe Aha’s recipes) is on its ingredient page here: use the `goes_with` links, or https://cookreference.com/ingredients/. For recipes, use the `recipes` link or Recipe Aha’s own MCP server. ' +
         'Only what’s listed here is covered: “not found” means not in this reference yet, not that it can’t be done.',
     },
   );

@@ -2,7 +2,7 @@
 // Copies the world cuisine explorer (vendor/explore/, a word-for-word copy of
 // kyle-pace/world-cuisines kept fresh by scripts/sync-explore.mjs) into public/globe/app/
 // before every build and dev run, so the Worker serves the globe and the page browser at
-// cooking.kylepace.net/globe/app/. The staged copy is generated and not committed. The explorer's
+// cookreference.com/globe/app/. The staged copy is generated and not committed. The explorer's
 // Dish drop prototype (drop.html) is left out: the game is the reference's own now, at
 // /play/dish-drop/ (src/scripts/dish-drop.ts), reading the same dish pool (data/drop.json).
 //
@@ -23,9 +23,9 @@ import { fileURLToPath } from 'node:url';
 // Order matters: the specific rules run before the general /world-cuisine/ one.
 export const RULES = [
   ['<span aria-hidden="true">‹</span> Back to World cuisine', '<span aria-hidden="true">‹</span> Back to Cooking Reference', 'html'],
-  ['https://kylepace.dev/world-cuisine/', 'https://cooking.kylepace.net/globe/', 'html'],
+  ['https://kylepace.dev/world-cuisine/', 'https://cookreference.com/globe/', 'html'],
   ['/world-cuisine/', '/globe/', 'html'],
-  ['hostname.endsWith("kylepace.dev")', 'hostname.endsWith("cooking.kylepace.net")', 'html'],
+  ['hostname.endsWith("kylepace.dev")', 'hostname.endsWith("cookreference.com")', 'html'],
   // No live calls to Wikipedia from this site: a cuisine without a saved intro shows none.
   ['fetch("https://en.wikipedia.org/w/api.php?" + q)', 'Promise.reject(q)', 'html'],
   // Covers from Recipe Aha's self-hosted copies (npm run covers there), never from Open Library

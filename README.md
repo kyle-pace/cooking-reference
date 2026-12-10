@@ -1,6 +1,6 @@
 # Cooking Reference
 
-How to cook well without a recipe, for home cooks, at [cooking.kylepace.net](https://cooking.kylepace.net/). The home page is a search box over everything (the same matching the MCP server uses, see `design/IA.md`); the header has Techniques, Cuisines, Ingredients, Ratios, Blends and sauces, Equipment and Learn from. Its sections:
+How to cook well without a recipe, for home cooks, at [cookreference.com](https://cookreference.com/). The home page is a search box over everything (the same matching the MCP server uses, see `design/IA.md`); the header has Techniques, Cuisines, Ingredients, Ratios, Blends and sauces, Equipment and Learn from. Its sections:
 
 - **Techniques**: knife work (sharpening, honing, the pinch grip and the claw, dicing an onion, mincing garlic, julienne and brunoise, chiffonade), prep (mise en place, butterflying and spatchcocking, zesting citrus) and the cooking methods: braising, stewing, searing, roasting, steaming, stir-frying, deep frying, deglazing, tempering spices, velveting, red cooking, dum pukht, tempura, sous vide, smoking, brining, pickling, kneading, hot pot and more (about 50). Each has the steps, how you know it's right and common mistakes. Knife pages link the best outside videos and guides; method pages take their facts from Wikipedia (CC BY-SA) and Wikidata (CC0), cited under Sources, in our own words. Every other entry (knife and prep guides, ratios, blends) names its Wikipedia article and Wikidata item as background for what the thing is, and every entry page carries them in JSON-LD (`src/lib/structured-data.ts`).
 - **Cuisines** (`/cuisines/`, added 2026-12-06): 592 cuisines seeded from the world cuisine explorer's list (kyle-pace/world-cuisines, from the copy in `vendor/explore/`), each with its Wikipedia article, Wikidata item and Wikidata's one-line description, where it sits (continent, region, parents, children), and what the reference holds about it: the meal guide, the techniques tagged to it, its blends and sauces, ratios with a version from it, and its recipes on Recipe Aha and place on the globe. A cuisine with nothing here yet is a page but asks not to be indexed. Most cuisine pages (474 of 592), and the ratios and blends whose Wikidata item the explorer has a photo for, show a freely licensed Wikimedia Commons photo with its credit, from the explorer's set served by this site's `/globe/img/` route (`npm run images`, see `src/data/images.ts`). Each also lists, from the explorer's data, its dishes, the ingredients they lean on, and the recipe sites and cookbooks to learn it from (`npm run cuisine-more [path to a recipe-aha clone]` refreshes `src/data/cuisine-more.json`). `npm run cuisines [path to a recipe-aha or world-cuisines clone]` refreshes `src/data/cuisines.json`; it refuses a thin list.
@@ -19,9 +19,9 @@ How to cook well without a recipe, for home cooks, at [cooking.kylepace.net](htt
 - **Learn from**: the cooks, bakers and baristas who teach these things best, by topic, each linking to their own work, and **Courses I recommend** (`/learn/courses/`): the structured courses Kyle picks, starting with Rouxbe.
 - **What goes with what** (back here since 2026-12-06): each ingredient page has "Goes well with", up to 8 ingredients that turn up with it far more often than chance in Recipe Aha's recipes, counted by Recipe Aha's own scoring. `npm run pairings [recipe-aha clone]` (`scripts/pairings.mjs`, logic in `pairings-lib.mjs`, tested) builds the clone's index if needed and writes `src/data/pairings.json`; it refuses a thin result. Ratio, blend and technique pages link an ingredient to its list here, or to Recipe Aha's page when there's no list here.
 
-- **For AI assistants**: an MCP server at `https://cooking.kylepace.net/mcp` answers from the same entries (see "The MCP server" below), with an Add to Claude button on the [About page](https://cooking.kylepace.net/about/#assistants).
+- **For AI assistants**: an MCP server at `https://cookreference.com/mcp` answers from the same entries (see "The MCP server" below), with an Add to Claude button on the [About page](https://cookreference.com/about/#assistants).
 
-It started as a lab in November 2026 at kylepace.dev/cooking-reference/ and became its own site at cooking.kylepace.net on 2026-11-29.
+It started as a lab in November 2026 at kylepace.dev/cooking-reference/ and became its own site at cooking.kylepace.net on 2026-11-29. Since 2026-12-10 its address is cookreference.com; the old address was turned off with no redirects.
 
 ## Working on it
 
@@ -42,7 +42,7 @@ Adding a ratio is an entry in one of the `src/data/ratios-*.ts` files (coffee in
 
 ## The MCP server
 
-`https://cooking.kylepace.net/mcp` lets an AI assistant (Claude, ChatGPT, anything that speaks MCP over Streamable HTTP) look things up here. Live since 2026-12-05. Read-only, no sign-in, no analytics, and nothing about the person asking is kept or logged. It follows Kyle's two other servers: Recipe Aha's `src/pages/mcp.ts` and Seattle Grocery Deals' `mcp/`.
+`https://cookreference.com/mcp` lets an AI assistant (Claude, ChatGPT, anything that speaks MCP over Streamable HTTP) look things up here. Live since 2026-12-05. Read-only, no sign-in, no analytics, and nothing about the person asking is kept or logged. It follows Kyle's two other servers: Recipe Aha's `src/pages/mcp.ts` and Seattle Grocery Deals' `mcp/`.
 
 | Tool | What it answers |
 | --- | --- |
@@ -62,18 +62,18 @@ How it fits together:
 - `src/mcp/reference.ts`: the answers, as plain functions over `src/data/` (the same entries the pages are built from, so an answer can't drift from its page) and `src/lib/ratio.ts` (the calculator's own arithmetic). No network, no MCP. Tests: `src/mcp/reference.test.mjs` (`npm test`).
 - `src/pages/mcp.ts`: the endpoint (`prerender = false`, the only part of the site that runs on the server). It describes the tools and hands requests to `createMcpHandler` from Cloudflare's Agents SDK (`agents`) with MCP SDK v2 (`@modelcontextprotocol/server`) and `zod`; stateless, a fresh server per request. `nodejs_compat` in `wrangler.jsonc` is for it. A browser opening the address is sent to `/about/#assistants`. Bump `VERSION` there when tools, arguments or answers change.
 - `src/lib/assistants.ts`: the address, the hosts it answers on and the Add to Claude link. If the server moves, change it there.
-- `scripts/try-mcp.mjs`: connects with the official client and checks every tool (`npm run try-mcp -- https://cooking.kylepace.net/mcp` after a deploy).
+- `scripts/try-mcp.mjs`: connects with the official client and checks every tool (`npm run try-mcp -- https://cookreference.com/mcp` after a deploy).
 
 It's on the same Worker and Custom Domain as the site, so it deploys with `main` and needed no DNS change.
 
 ## foundations.json
 
-Every technique, coffee and fermentation guide, meal guide, ratio and blend, in one file for kitchen apps (Henwood bundles a copy), at [cooking.kylepace.net/foundations.json](https://cooking.kylepace.net/foundations.json). It's built with the site by `src/pages/foundations.json.ts`, so it always matches the pages.
+Every technique, coffee and fermentation guide, meal guide, ratio and blend, in one file for kitchen apps (Henwood bundles a copy), at [cookreference.com/foundations.json](https://cookreference.com/foundations.json). It's built with the site by `src/pages/foundations.json.ts`, so it always matches the pages.
 
 ```jsonc
 {
   "version": 1,                 // bumped when a field changes meaning or is removed (new fields don't bump it)
-  "site": "https://cooking.kylepace.net",
+  "site": "https://cookreference.com",
   "built": "2026-11-29",
   "license": "…",               // how the wording and facts may be used; credit the sources
   "counts": { "technique": 24, "ratio": 36, "blend": 40, "meal": 0, "coffee": 1, "fermentation": 2 },
@@ -92,10 +92,10 @@ Every technique, coffee and fermentation guide, meal guide, ratio and blend, in 
       "amounts": [{ "amount": "2 tbsp", "name": "Cumin", "id": "cumin" }], "makes": "…", "uses": ["…"], "form": "dry", // blends
       "parts": [{ "name": "Rice", "what": "…", "links": [] }], "balance": ["…"], "recipes": "https://findish.now/cuisine/japanese/", // meals
       "ingredients": [{ "name": "Beef chuck", "id": "beef-chuck" }],   // id is a KitchenCatalog id, left off when the catalog has none
-      "related": [{ "name": "Searing", "url": "https://cooking.kylepace.net/techniques/searing/" }],
+      "related": [{ "name": "Searing", "url": "https://cookreference.com/techniques/searing/" }],
       "sources": [{ "title": "Braising", "url": "https://en.wikipedia.org/wiki/Braising", "wikidata": "Q784148" }],
       "sources_are": "facts",   // facts: the facts come from the sources (methods, meals) | background: the sources say what it is, the amounts are ours (ratios, blends) | none
-      "url": "https://cooking.kylepace.net/techniques/braising/"
+      "url": "https://cookreference.com/techniques/braising/"
     }
   ]
 }

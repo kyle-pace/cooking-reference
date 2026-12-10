@@ -4,7 +4,8 @@ import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import { readFileSync } from 'node:fs';
 
-// Cooking Reference is its own site at cooking.kylepace.net (since 2026-11-29), served from the
+// Cooking Reference is its own site at cookreference.com (since 2026-12-10; it was at
+// cooking.kylepace.net from 2026-11-29, turned off without redirects), served from the
 // root: pages in src/pages/, public files in public/. Its Worker owns that address as a Custom
 // Domain (wrangler.jsonc). It was a lab at kylepace.dev/cooking-reference/ until 2026-11-29;
 // those old addresses were dropped without redirects.
@@ -24,7 +25,7 @@ const asksNotToBeIndexed = (page) => {
 };
 
 export default defineConfig({
-  site: 'https://cooking.kylepace.net',
+  site: 'https://cookreference.com',
   session: false,
   adapter: cloudflare({ imageService: 'compile' }),
   integrations: [sitemap({ filter: (page) => !asksNotToBeIndexed(page) })],
