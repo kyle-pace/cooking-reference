@@ -240,7 +240,7 @@ function play(pool: PlayPool, countries: any, Globe: any) {
       $('drop-share')?.addEventListener('click', (e) =>
         share(
           'dish_drop',
-          `Dish drop No. ${dayNo}: ${fmt(total)} / ${fmt(FULL * ROUNDS)}\n${state.results.map((r) => dropSquare(r.s)).join('')}\nhttps://cooking.kylepace.net/play/dish-drop/`,
+          `Dish drop No. ${dayNo}: ${fmt(total)} / ${fmt(FULL * ROUNDS)}\n${state.results.map((r) => dropSquare(r.s)).join('')}\nhttps://cookreference.com/play/dish-drop/`,
           e.currentTarget as HTMLButtonElement,
         ),
       );

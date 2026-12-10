@@ -7,10 +7,13 @@
   // Node built-ins for the MCP endpoint (src/pages/mcp.ts); its SDK uses them.
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
-  // The site, at cooking.kylepace.net since 2026-11-29. (Until then that address was Kyle's
-  // private cooking-fundamentals site, now at cook.kylepace.net.) The old kylepace.dev
-  // addresses were dropped with no redirects: there was no audience to keep.
-  "routes": [{ "pattern": "cooking.kylepace.net", "custom_domain": true }],
+  // The site, at cookreference.com since 2026-12-10 (Kyle bought it that day; its DNS is on
+  // Cloudflare). Its address from 2026-11-29, cooking.kylepace.net, was turned off the same day
+  // with no redirects, at Kyle's call, like the kylepace.dev addresses before it.
+  "routes": [
+    { "pattern": "cookreference.com", "custom_domain": true },
+    { "pattern": "www.cookreference.com", "custom_domain": true }
+  ],
   // The globe's photos (src/pages/globe/img/[...path].ts): each listed Wikimedia photo is fetched
   // once and kept here. The same bucket World cuisine filled on kylepace.dev and Recipe Aha's
   // Explore used, so nothing is fetched twice. Free tier; only listed photos are stored.

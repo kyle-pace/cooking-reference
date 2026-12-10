@@ -119,7 +119,7 @@ function play(all: PlayPool) {
     $('name-share')?.addEventListener('click', (e) =>
       share(
         'name_the_cuisine',
-        `Name the cuisine No. ${dayNo}: ${score} / ${ROUNDS}\n${state.results.map(mark).join('')}\nhttps://cooking.kylepace.net/play/name-the-cuisine/`,
+        `Name the cuisine No. ${dayNo}: ${score} / ${ROUNDS}\n${state.results.map(mark).join('')}\nhttps://cookreference.com/play/name-the-cuisine/`,
         e.currentTarget as HTMLButtonElement,
       ),
     );

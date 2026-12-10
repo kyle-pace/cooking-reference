@@ -10,7 +10,7 @@ const out = fileURLToPath(new URL('../../node_modules/.cache/mcp-test/reference.
 await build({ entryPoints: [fileURLToPath(new URL('./reference.ts', import.meta.url))], bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error' });
 const R = await import(pathToFileURL(out).href);
 
-const SITE = 'https://cooking.kylepace.net/';
+const SITE = 'https://cookreference.com/';
 const contents = R.listContents();
 const all = (key) => contents.sections.find((s) => s.key === key).entries;
 

@@ -8,7 +8,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
-// The site is served from the root of cooking.kylepace.net, so the cards go straight in public/.
+// The site is served from the root of cookreference.com, so the cards go straight in public/.
 
 const cards = readdirSync('design').filter((f) => /^og.*\.html$/.test(f));
 if (!cards.length) throw new Error('No design/og*.html files to render.');

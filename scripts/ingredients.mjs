@@ -42,7 +42,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function ask(query) {
   for (let tries = 0; ; tries++) {
     const res = await fetch('https://query.wikidata.org/sparql?' + new URLSearchParams({ query }), {
-      headers: { Accept: 'application/sparql-results+json', 'User-Agent': 'CookingReferenceBuild/1.0 (https://cooking.kylepace.net/about/)' },
+      headers: { Accept: 'application/sparql-results+json', 'User-Agent': 'CookingReferenceBuild/1.0 (https://cookreference.com/about/)' },
     });
     if (res.ok) {
       await sleep(2000);

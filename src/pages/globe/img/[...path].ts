@@ -12,7 +12,7 @@ import { env } from 'cloudflare:workers';
 
 export const prerender = false;
 
-const UA = 'CookingReferenceGlobe/1.0 (https://cooking.kylepace.net/about/) cooking.kylepace.net-worker';
+const UA = 'CookingReferenceGlobe/1.0 (https://cookreference.com/about/) cookreference.com-worker';
 const YEAR = 60 * 60 * 24 * 365;
 const SHAPE = /^(thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/[^/]+(\/\d+px-[^/]+)?$/;
 
