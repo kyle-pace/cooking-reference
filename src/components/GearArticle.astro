@@ -5,7 +5,9 @@
 // layout (foundation.css) and the guide styles (guide.css) with the technique pages.
 import Resources from './Resources.astro';
 import Sources from './Sources.astro';
-import type { Gear } from '../data/equipment';
+import Recipes from './Recipes.astro';
+import { pageRecipes } from '../data/recipe-picks';
+import { gearHref, type Gear } from '../data/equipment';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -13,6 +15,7 @@ interface Props {
   g: Gear;
 }
 const { g } = Astro.props;
+const recipes = pageRecipes(gearHref(g));
 const watch = g.resources.find((r) => r.kind === 'Video');
 ---
 
@@ -89,6 +92,8 @@ const watch = g.resources.find((r) => r.kind === 'Video');
         </section>
       )
     }
+
+    <Recipes {...recipes} />
 
     {g.sources && g.sources.length > 0 && <Sources sources={g.sources} />}
   </div>

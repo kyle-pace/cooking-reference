@@ -20,6 +20,7 @@
     "ingredients": "node scripts/ingredients.mjs",
     "intros": "node scripts/intros.mjs",
     "recipe-links": "node scripts/recipe-links.mjs",
+    "recipe-picks": "node scripts/recipe-picks.mjs",
     "pairings": "node scripts/pairings.mjs",
     "sync-explore": "node scripts/sync-explore.mjs"
   },

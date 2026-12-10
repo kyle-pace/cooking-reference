@@ -18,8 +18,13 @@ if (kind === 'dish') track('Viewed Dish', { foundation });
 if (kind === 'equipment') track('Viewed Equipment', { foundation, equipment_group: page?.dataset.group || '' });
 
 document.addEventListener('click', (e) => {
-  const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-out-link], a[data-resource], a[data-source]');
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-out-link], a[data-resource], a[data-source], a[data-recipe]');
   if (!a) return;
+  if (a.dataset.recipe !== undefined) {
+    // A recipe under "Recipes to try" (Recipes.astro), by the site it opens on.
+    track('Opened Recipe', { foundation, opened_from: kind, recipe_host: a.hostname.replace(/^www\./, '') });
+    return;
+  }
   if (a.dataset.source) {
     track('Opened Source', { foundation, opened_from: kind, source_site: a.dataset.source });
     return;

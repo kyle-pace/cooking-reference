@@ -5,9 +5,11 @@
 import Further from './Further.astro';
 import Resources from './Resources.astro';
 import Sources from './Sources.astro';
+import Recipes from './Recipes.astro';
+import { pageRecipes } from '../data/recipe-picks';
 import Photo from './Photo.astro';
 import { photoFor } from '../data/images';
-import { ratios, type Ratio } from '../data/foundations';
+import { ratios, ratioHref, type Ratio } from '../data/foundations';
 import { UNITS, toBase, fraction } from '../lib/amounts';
 import { perText, said, work, type Calc } from '../lib/ratio';
 import { withPairs } from '../lib/findish';
@@ -15,6 +17,7 @@ import '../styles/foundation.css';
 
 interface Props { r: Ratio }
 const { r } = Astro.props;
+const recipes = pageRecipes(ratioHref(r));
 const calc: Calc = {
   slug: r.slug,
   measure: r.measure,
@@ -165,6 +168,8 @@ const percent = r.show === 'percent';
     </section>
 
     {r.resources && r.resources.length > 0 && <Resources resources={r.resources} page={r.slug} />}
+
+    <Recipes {...recipes} />
 
     <section aria-labelledby="related-h">
       <h2 id="related-h">Related</h2>

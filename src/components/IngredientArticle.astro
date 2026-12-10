@@ -5,6 +5,7 @@
 // and its place on the globe; after the reference's own entries come the globe's lists for it
 // (where it's cooked, what with, where it's grown: ExplorerSections.astro).
 import Sources from './Sources.astro';
+import Recipes from './Recipes.astro';
 import Opener from './Opener.astro';
 import WikiIntro from './WikiIntro.astro';
 import { introFor } from '../data/intros';
@@ -60,6 +61,8 @@ const lower = lowerName(p.name);
         </ul>
       </section>
     )}
+
+    <Recipes pick={`with:${p.id}`} more={recipesHref(p)} moreLabel={`with ${lower}`} />
 
     {p.blends.length > 0 && (
       <section aria-labelledby="blends-h">

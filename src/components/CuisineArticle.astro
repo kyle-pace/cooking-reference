@@ -5,6 +5,8 @@
 // Aha): its dishes, the ingredients they lean on, and the recipe sites and cookbooks to learn it
 // from. The side column is the family: its region, parents and children.
 import Sources from './Sources.astro';
+import Recipes from './Recipes.astro';
+import { recipesFor } from '../data/recipe-picks';
 import Opener from './Opener.astro';
 import WikiIntro from './WikiIntro.astro';
 import { cleanDesc, introFor } from '../data/intros';
@@ -44,9 +46,14 @@ const direct = (h: string) => {
 };
 // A long page gets a row of links to its own sections under the opening, so someone who came
 // for the dishes or the cookbooks doesn't have to scroll past everything else to find them.
+// Its recipes, by the recipe search's own cuisine slug (from x.recipes, its page there).
+const recipeSlug = x.recipes?.match(/\/cuisine\/([a-z0-9-]+)\/$/)?.[1];
+// A cuisine with no recipes under its own name shows recipes named for its dishes instead.
+const recipePick = recipeSlug && recipesFor(`cuisine:${recipeSlug}`) ? `cuisine:${recipeSlug}` : recipesFor(`dishes-of:${c.slug}`) ? `dishes-of:${c.slug}` : undefined;
 const onPage = [
   x.meal && ['#meal-h', 'Meal'],
   more.dishes && ['#dishes-h', 'Dishes'],
+  recipePick && ['#recipes-' + recipePick.replace(/[^a-z0-9]+/gi, '-'), 'Recipes'],
   learn > 0 && ['#learn-h', 'Learn to cook it'],
   x.guides.length > 0 && ['#techniques-h', 'Techniques'],
   x.blends.length > 0 && ['#blends-h', 'Blends and sauces'],
@@ -128,6 +135,8 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
         <p class="note">Each has where it’s from, what goes in it and where to learn to cook it. <a href="/dishes/">Every dish</a>.</p>
       </section>
     )}
+
+    {recipePick && <Recipes pick={recipePick} more={recipePick.startsWith('cuisine:') ? x.recipes : undefined} moreLabel={`from ${plain} cooking`} />}
 
     {learn > 0 && (
       <section aria-labelledby="learn-h">

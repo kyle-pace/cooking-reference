@@ -4,6 +4,7 @@
 // and blends here that make them, then how it balances, related pages, recipes on Findish and
 // the Wikipedia articles the facts come from.
 import Sources from './Sources.astro';
+import Recipes from './Recipes.astro';
 import type { Meal } from '../data/types';
 import '../styles/foundation.css';
 import '../styles/guide.css';
@@ -60,6 +61,8 @@ const { m } = Astro.props;
       <h2 id="balance-h">How it balances</h2>
       {m.balance.map((t) => <p>{t}</p>)}
     </section>
+
+    {m.findish && <Recipes pick={`cuisine:${m.findish.cuisine}`} more={`https://recipeaha.com/cuisine/${m.findish.cuisine}/`} moreLabel={`from ${m.findish.label.replace(/^Find | recipes$/g, '')} cooking`} />}
 
     <section aria-labelledby="related-h">
       <h2 id="related-h">Related</h2>
