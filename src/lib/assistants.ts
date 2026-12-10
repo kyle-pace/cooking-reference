@@ -6,7 +6,7 @@ export const NAME = 'Cooking reference';
 export const MCP_ROUTE = '/mcp';
 export const MCP_ADDRESS = 'https://cookreference.com/mcp';
 /** Hosts the server answers on: the live address, and localhost for `npm run preview`. */
-export const MCP_HOSTS = ['cookreference.com', 'cooking.kylepace.net', 'localhost', '127.0.0.1'];
+export const MCP_HOSTS = ['cookreference.com', 'www.cookreference.com', 'localhost', '127.0.0.1'];
 /** Where a browser that opens the address is sent: the About page's section on it. */
 export const MCP_PAGE = '/about/#assistants';
 export const ADD_TO_CLAUDE = `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${encodeURIComponent(NAME).replace(/%20/g, '+')}&connectorUrl=${encodeURIComponent(MCP_ADDRESS)}`;
