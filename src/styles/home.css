@@ -168,6 +168,25 @@
   color: var(--ink-muted);
 }
 
+/* "Find recipes" (to Recipe Aha) and "What is this?" sit together at the end of the Try line. */
+.asks .what + .what {
+  margin-left: 0;
+}
+
+.asks a.what {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.asks a.what:hover {
+  color: var(--accent-ink);
+  text-decoration-thickness: 2px;
+}
+
 /* The one paragraph about the site, in a native dialog: a raised sheet with the page's own
    radius, over a dimmed page. No motion. */
 .what-dialog {

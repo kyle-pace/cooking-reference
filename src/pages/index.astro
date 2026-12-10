@@ -82,6 +82,9 @@ const structuredData = {
       <p class="asks">
         <span>Try</span>
         {ASKS.slice(0, SHOWN).map((a) => <button type="button" data-ask={a}>{a}</button>)}
+        <!-- The way over to Recipe Aha (Kyle, 2026-12-10: an easy way back and forth that blends
+             in). Recipe Aha's home page links back the same way, beside Browse, Watch and Creators. -->
+        <a class="what" href="https://recipeaha.com/" data-switch="recipe_aha">Find recipes</a>
         <button type="button" class="what" data-what aria-haspopup="dialog" aria-controls="what-dialog">What is this?</button>
       </p>
     </form>
@@ -90,7 +93,7 @@ const structuredData = {
       <form method="dialog">
         <h2 id="what-h">What this is</h2>
         <p>I’m Kyle, a home cook. This is where I keep the stuff that carries over from one recipe to the next - how to dice an onion, how much salt goes in a brine, what’s in garam masala, how a braise works.</p>
-        <p>Type what you want to do and the box finds it. New to cooking? The top of the <a href="/techniques/">Techniques</a> page has five to start with - they make a good first week. When something here comes from someone else, the page says who and links to them. More on the <a href="/about/">About page</a>.</p>
+        <p>Type what you want to do and the box finds it. When something here comes from someone else, the page says who and links to them. More on the <a href="/about/">About page</a>.</p>
         <button type="submit" autofocus>Got it</button>
       </form>
     </dialog>

@@ -5,6 +5,10 @@
 // contents list. Enter opens the first match.
 import { prepare, rank, type SearchEntry } from '../lib/search-core';
 import { track } from '../lib/track';
+import { isAutomated } from 'kp-design/analytics';
+
+// Remembers, on this device only, that the first-visit note was shown.
+const WELCOMED = 'cooking-reference:welcomed';
 
 const KIND_NAMES: Record<string, string> = {
   technique: 'Technique',
@@ -65,6 +69,33 @@ if (form) {
     dialog.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('a')) dialog.close();
     });
+    // A first visit sees the note on its own, once per browser (Kyle, 2026-12-10), the way Recipe
+    // Aha's welcome works. Never for bots and test browsers, and not when storage is off (private
+    // mode), so nobody is shown it on every visit. "What is this?" still opens it any time.
+    let seen = true;
+    try {
+      seen = localStorage.getItem(WELCOMED) !== null;
+    } catch {}
+    if (!seen && !isAutomated()) {
+      dialog.showModal();
+      track('Opened Home Note', { opened_from: 'first_visit' });
+      dialog.addEventListener(
+        'close',
+        () => {
+          try {
+            localStorage.setItem(WELCOMED, new Date().toISOString());
+          } catch {}
+          // Closing returns focus to nowhere on a fresh page; start a keyboard user at the title
+          // (not the search box, which would pop a phone's keyboard up).
+          const h1 = document.querySelector<HTMLElement>('main h1');
+          if (h1) {
+            h1.setAttribute('tabindex', '-1');
+            h1.focus({ preventScroll: true });
+          }
+        },
+        { once: true },
+      );
+    }
   }
   let pool: ReturnType<typeof prepare>[] | null = null;
   let loading: Promise<void> | null = null;
@@ -174,4 +205,10 @@ document.querySelector('.week')?.addEventListener('click', (e) => {
   if (!a) return;
   if (a.dataset.source) track('Opened Source', { opened_from: 'home', source_site: a.dataset.source });
   else if (a.dataset.outLink === 'dish') track('Opened Dish', { foundation: a.pathname.split('/')[2] || '', opened_from: 'home', on_site: 'reference' });
+});
+
+// "Find recipes" on the Try line, the way over to Recipe Aha (2026-12-10). Same event as the contents' "Find recipes" link.
+document.querySelector('.asks')?.addEventListener('click', (e) => {
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-switch]');
+  if (a) track('Opened Findish Link', { opened_from: 'home_switch' });
 });
