@@ -65,6 +65,14 @@ const structuredData = {
   current="home"
 >
   <div class="page home">
+    <!-- The two cooking sites, side by side (Kyle, 2026-12-10: "a clear toggle to get back and
+         forth between cooking reference and recipe aha on their home pages"). Recipe Aha's home
+         page has the same switch, in the same order, so it reads as one control on both. -->
+    <nav class="site-switch" aria-label="Switch site">
+      <a href="https://recipeaha.com/" data-switch="recipe_aha">Recipes</a>
+      <a href="/" aria-current="page">Cooking reference</a>
+    </nav>
+
     <h1 class="title">What do you want to cook, make or do?</h1>
 
     <form class="ask" data-search role="search" hidden>

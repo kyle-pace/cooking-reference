@@ -1,6 +1,38 @@
 /* The home page: one big question and the box that answers it, then a short start path and the
    contents, one line per section. The search box is the page's bold element: large, ruled on
    the bottom like a line in a notebook, with the Search button sitting on the same rule. */
+/* The switch between the two cooking sites: two joined ink-edged links, the one you're on filled
+   with ink, like the Cuisines index's List / Globe switch. Recipe Aha's home page has its twin. */
+.site-switch {
+  display: inline-flex;
+  margin-bottom: var(--space-6);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.site-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-switch a + a {
+  border-inline-start: 2px solid var(--ink);
+}
+
+.site-switch a[aria-current='page'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.site-switch a:not([aria-current]):hover {
+  text-decoration: underline;
+}
+
 .home .title {
   max-width: 20ch;
   margin-bottom: var(--space-6);
