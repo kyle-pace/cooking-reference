@@ -112,7 +112,7 @@ function ratios_by_measure(m) {
 test('blends and ratios point to what goes with their ingredients', () => {
   const b = R.getBlend({ name: 'garam masala' });
   assert.ok(b.amounts.length && b.method.length);
-  assert.ok(b.goes_with.length ? b.goes_with.every((g) => /^https:\/\/(cooking\.kylepace\.net\/ingredients\/[^/]+\/#pairs|recipeaha\.com\/with\/)/.test(g.url)) : /cooking\.kylepace\.net/.test(b.goes_with_note));
+  assert.ok(b.goes_with.length ? b.goes_with.every((g) => /^https:\/\/(cookreference\.com\/ingredients\/[^/]+\/#pairs|recipeaha\.com\/with\/)/.test(g.url)) : /cookreference\.com/.test(b.goes_with_note));
   const anyLinked = all('ratios').some((e) => R.getRatio({ name: e.slug }).goes_with.length);
   assert.ok(anyLinked, 'some ratio links what goes with an ingredient');
 });
