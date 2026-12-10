@@ -294,3 +294,12 @@
 .cook-mode .pull {
   display: none;
 }
+
+/* "Recipes to try" (Recipes.astro): the pairs list, with a quiet line above and a link under. */
+.recipe-note {
+  color: var(--ink-muted);
+}
+
+.recipe-more {
+  margin-top: 0;
+}

@@ -6,6 +6,7 @@ import Opener from './Opener.astro';
 import ExplorerQuote from './ExplorerQuote.astro';
 import ExplorerSections from './ExplorerSections.astro';
 import Sources from './Sources.astro';
+import Recipes from './Recipes.astro';
 import { dishRecipes, globeFor, ingredientRecipes, plainName, type ExplorerPage } from '../data/explorer';
 import '../styles/foundation.css';
 import '../styles/guide.css';
@@ -40,6 +41,8 @@ const globe = globeFor(p);
 
   <div class="reading">
     <ExplorerSections p={p} name={lower} />
+    {p.kind === 'dish' && <Recipes pick={`dish:${p.slug}`} more={recipes} moreLabel={`for ${lower}`} />}
+    {p.kind === 'ingredient' && p.catalog && <Recipes pick={`with:${p.catalog}`} more={recipes} moreLabel={`with ${lower}`} />}
     {p.wiki && <Sources sources={[{ title: p.wiki.title, url: p.wiki.url }]} role="about" />}
   </div>
 </article>

@@ -4,8 +4,11 @@
 // cues. Then where to learn it from, and related pages.
 import Resources from './Resources.astro';
 import Sources from './Sources.astro';
+import Recipes from './Recipes.astro';
+import { pageRecipes } from '../data/recipe-picks';
 import { withPairs, pairsHref } from '../lib/findish';
 import type { Guide } from '../data/types';
+import { guideHref } from '../data/foundations';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -13,6 +16,7 @@ interface Props {
   g: Guide;
 }
 const { g } = Astro.props;
+const recipes = pageRecipes(guideHref(g));
 // The first video among the resources, offered up top for people who'd rather watch first.
 const watch = g.resources.find((r) => r.kind === 'Video');
 // The ingredients it's most often done with, linked to what goes with them (here, or on Recipe Aha).
@@ -91,6 +95,8 @@ const pull = g.why[0]?.match(/^(.{40,180}?[.!?])(?=\s|$)/)?.[1];
     </section>}
 
     {g.resources.length > 0 && <Resources resources={g.resources} page={g.slug} />}
+
+    <Recipes {...recipes} />
 
     <section aria-labelledby="related-h">
       <h2 id="related-h">Related</h2>

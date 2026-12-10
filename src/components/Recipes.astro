@@ -1,0 +1,46 @@
+---
+// "Recipes to try": a few recipes that fit the page, each opening on the cook's own site, and a
+// link to find more (Kyle, 2026-12-10: "every page where it makes sense should have recipes
+// attached to it"). Picked at build time (src/data/recipe-picks.ts); a page with no fit shows
+// nothing. Clicks send "Opened Recipe" (src/scripts/links.ts).
+import { recipesFor, timeOf } from '../data/recipe-picks';
+import '../styles/guide.css';
+
+interface Props {
+  /** The pick's key: "words:<page address>", "with:<id>", "cuisine:<slug>" or "dish:<slug>". */
+  pick: string;
+  /** Where "More recipes" goes, when there are more. */
+  more?: string;
+  /** What the more link names, after "More recipes": "with garlic", "for bibimbap". */
+  moreLabel?: string;
+}
+const { pick, more, moreLabel } = Astro.props;
+const found = recipesFor(pick);
+const id = `recipes-${pick.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}`;
+---
+
+{
+  found && (
+    <section class="recipe-picks" aria-labelledby={id}>
+      <h2 id={id}>Recipes to try</h2>
+      <p class="recipe-note">From cooks I trust. Each one opens on the cook’s own site.</p>
+      <ul class="pairs">
+        {found.list.map((r) => (
+          <li>
+            <a href={r.href} data-recipe rel="noopener">{r.name}</a>
+            <span>{r.site}{r.minutes ? `, ${timeOf(r.minutes)}` : ''}</span>
+          </li>
+        ))}
+      </ul>
+      {found.more && more && (
+        <p class="recipe-more">
+          <a href={more} data-out-link="findish">More recipes{moreLabel ? ` ${moreLabel}` : ''}</a>
+        </p>
+      )}
+    </section>
+  )
+}
+
+<script>
+  import '../scripts/links';
+</script>

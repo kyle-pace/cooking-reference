@@ -3,10 +3,13 @@
 import Page from '../../components/Page.astro';
 import Further from '../../components/Further.astro';
 import Sources from '../../components/Sources.astro';
+import Recipes from '../../components/Recipes.astro';
+import { pageRecipes } from '../../data/recipe-picks';
 import Photo from '../../components/Photo.astro';
 import { photoFor } from '../../data/images';
 import { blendData } from '../../lib/structured-data';
 import { blends, type Blend } from '../../data/foundations';
+import { B } from '../../data/types';
 import { withPairs } from '../../lib/findish';
 import '../../styles/foundation.css';
 
@@ -78,6 +81,8 @@ const AMOUNTS_NOTE = { dry: 'Whole spices unless it says ground.', herbs: '', pa
       <h2 id="uses-h">Ways to use it</h2>
       <ul class="uses">{b.uses.map((t) => <li>{t}</li>)}</ul>
     </section>
+
+    <Recipes {...pageRecipes(`${B}${b.slug}/`)} />
 
     {b.sources && b.sources.length > 0 && <Sources sources={b.sources} role="background" />}
 

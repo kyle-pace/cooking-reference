@@ -1,0 +1,912 @@
+{
+  "_about": "Which recipes each page shows (scripts/recipe-picks.mjs): words matched against recipe names (whole words, any case, accents and hyphens ignored, a plural s or es allowed), and/or ingredient ids (KitchenCatalog) a recipe lists. Pages left out have no recipes that fit (knife skills, coffee, measuring). Keyed by the page's address.",
+  "/techniques/dicing-an-onion/": {
+    "words": [
+      "caramelized onion",
+      "french onion",
+      "onion"
+    ]
+  },
+  "/techniques/mincing-garlic/": {
+    "words": [
+      "garlic"
+    ]
+  },
+  "/techniques/julienne-and-brunoise/": {
+    "words": [
+      "julienne",
+      "julienned",
+      "matchstick"
+    ]
+  },
+  "/techniques/butterflying-and-spatchcocking/": {
+    "words": [
+      "spatchcock",
+      "spatchcocked",
+      "butterflied"
+    ]
+  },
+  "/techniques/zesting-citrus/": {
+    "words": [
+      "lemon zest",
+      "orange zest",
+      "zest",
+      "zesty"
+    ]
+  },
+  "/techniques/braising/": {
+    "words": [
+      "braised",
+      "braise"
+    ]
+  },
+  "/techniques/stewing/": {
+    "words": [
+      "stew"
+    ]
+  },
+  "/techniques/boiling-and-simmering/": {
+    "words": [
+      "boiled",
+      "simmered",
+      "soup"
+    ]
+  },
+  "/techniques/poaching/": {
+    "words": [
+      "poached"
+    ]
+  },
+  "/techniques/blanching/": {
+    "words": [
+      "blanched"
+    ]
+  },
+  "/techniques/steaming/": {
+    "words": [
+      "steamed"
+    ]
+  },
+  "/techniques/confit/": {
+    "words": [
+      "confit"
+    ]
+  },
+  "/techniques/searing/": {
+    "words": [
+      "seared",
+      "pan seared"
+    ]
+  },
+  "/techniques/roasting/": {
+    "words": [
+      "roasted",
+      "roast"
+    ]
+  },
+  "/techniques/grilling-and-broiling/": {
+    "words": [
+      "grilled",
+      "broiled",
+      "grill"
+    ]
+  },
+  "/techniques/sauteing/": {
+    "words": [
+      "sauteed",
+      "saute"
+    ]
+  },
+  "/techniques/stir-frying/": {
+    "words": [
+      "stir fry",
+      "stir fried"
+    ]
+  },
+  "/techniques/pan-frying/": {
+    "words": [
+      "pan fried",
+      "pan fry",
+      "shallow fried"
+    ]
+  },
+  "/techniques/deep-frying/": {
+    "words": [
+      "deep fried",
+      "fritters",
+      "tempura",
+      "pakora",
+      "karaage"
+    ]
+  },
+  "/techniques/velveting/": {
+    "words": [
+      "velveted",
+      "velvet chicken",
+      "beef and broccoli",
+      "moo goo gai pan"
+    ]
+  },
+  "/techniques/deglazing/": {
+    "words": [
+      "pan sauce",
+      "deglazed"
+    ]
+  },
+  "/techniques/emulsifying/": {
+    "words": [
+      "aioli",
+      "hollandaise",
+      "mayonnaise",
+      "beurre blanc",
+      "emulsion"
+    ]
+  },
+  "/techniques/tempering-spices/": {
+    "words": [
+      "tadka",
+      "tarka",
+      "tempered",
+      "dal"
+    ]
+  },
+  "/techniques/nut-butter/": {
+    "words": [
+      "peanut butter",
+      "almond butter",
+      "cashew butter",
+      "tahini",
+      "nut butter"
+    ]
+  },
+  "/techniques/red-cooking/": {
+    "words": [
+      "red braised",
+      "red cooked",
+      "hong shao"
+    ]
+  },
+  "/techniques/white-cut-chicken/": {
+    "words": [
+      "white cut chicken",
+      "hainanese chicken",
+      "poached chicken"
+    ]
+  },
+  "/techniques/double-steaming/": {
+    "words": [
+      "double steamed",
+      "double boiled"
+    ]
+  },
+  "/techniques/coddling/": {
+    "words": [
+      "coddled"
+    ]
+  },
+  "/techniques/parboiling/": {
+    "words": [
+      "parboiled"
+    ]
+  },
+  "/techniques/en-papillote/": {
+    "words": [
+      "en papillote",
+      "in parchment",
+      "parchment baked"
+    ]
+  },
+  "/techniques/clay-pot-cooking/": {
+    "words": [
+      "clay pot",
+      "claypot",
+      "donabe",
+      "tagine"
+    ]
+  },
+  "/techniques/dum-pukht/": {
+    "words": [
+      "dum",
+      "biryani"
+    ]
+  },
+  "/techniques/sous-vide/": {
+    "words": [
+      "sous vide"
+    ]
+  },
+  "/techniques/smoking/": {
+    "words": [
+      "smoked"
+    ]
+  },
+  "/techniques/barbecue/": {
+    "words": [
+      "barbecue",
+      "bbq",
+      "barbecued"
+    ]
+  },
+  "/techniques/tandoor/": {
+    "words": [
+      "tandoori",
+      "tikka",
+      "naan"
+    ]
+  },
+  "/techniques/dry-roasting/": {
+    "words": [
+      "toasted",
+      "dry roasted"
+    ]
+  },
+  "/techniques/bhuna/": {
+    "words": [
+      "bhuna",
+      "bhuna gosht"
+    ]
+  },
+  "/techniques/tempura/": {
+    "words": [
+      "tempura"
+    ]
+  },
+  "/techniques/jeon/": {
+    "words": [
+      "jeon",
+      "pajeon",
+      "buchimgae"
+    ]
+  },
+  "/techniques/reducing/": {
+    "words": [
+      "reduction",
+      "glazed"
+    ]
+  },
+  "/techniques/caramelizing/": {
+    "words": [
+      "caramelized",
+      "caramel"
+    ]
+  },
+  "/techniques/flambe/": {
+    "words": [
+      "flambe",
+      "flambeed",
+      "bananas foster",
+      "crepes suzette"
+    ]
+  },
+  "/techniques/brining/": {
+    "words": [
+      "brined",
+      "brine"
+    ]
+  },
+  "/techniques/marinating/": {
+    "words": [
+      "marinated",
+      "marinade"
+    ]
+  },
+  "/techniques/curing/": {
+    "words": [
+      "cured",
+      "gravlax",
+      "bacon"
+    ]
+  },
+  "/techniques/pickling/": {
+    "words": [
+      "pickled",
+      "pickles",
+      "pickle"
+    ]
+  },
+  "/techniques/kneading/": {
+    "words": [
+      "bread",
+      "loaf",
+      "noodles"
+    ]
+  },
+  "/techniques/proofing/": {
+    "words": [
+      "bread",
+      "rolls",
+      "buns",
+      "brioche",
+      "focaccia"
+    ]
+  },
+  "/techniques/laminating/": {
+    "words": [
+      "croissant",
+      "puff pastry",
+      "laminated",
+      "paratha",
+      "kouign amann"
+    ]
+  },
+  "/techniques/hot-pot/": {
+    "words": [
+      "hot pot",
+      "hotpot",
+      "shabu shabu"
+    ]
+  },
+  "/techniques/nabemono/": {
+    "words": [
+      "nabe",
+      "sukiyaki",
+      "shabu shabu",
+      "oden"
+    ]
+  },
+  "/techniques/basting/": {
+    "words": [
+      "butter basted",
+      "basted"
+    ]
+  },
+  "/techniques/creaming-butter-and-sugar/": {
+    "words": [
+      "butter cake",
+      "sugar cookies",
+      "pound cake",
+      "cupcakes"
+    ]
+  },
+  "/techniques/clarified-butter-and-ghee/": {
+    "words": [
+      "ghee",
+      "clarified butter",
+      "brown butter"
+    ]
+  },
+  "/techniques/rendering-fat/": {
+    "words": [
+      "lard",
+      "schmaltz",
+      "chicharron",
+      "cracklings",
+      "crispy pork belly"
+    ]
+  },
+  "/fermentation/fermenting-vegetables/": {
+    "words": [
+      "kimchi",
+      "fermented",
+      "sauerkraut",
+      "lacto fermented"
+    ]
+  },
+  "/fermentation/sauerkraut/": {
+    "words": [
+      "sauerkraut"
+    ]
+  },
+  "/ratios/bread-dough/": {
+    "words": [
+      "bread",
+      "loaf",
+      "focaccia"
+    ]
+  },
+  "/ratios/pizza-dough/": {
+    "words": [
+      "pizza"
+    ]
+  },
+  "/ratios/fresh-pasta/": {
+    "words": [
+      "fresh pasta",
+      "homemade pasta",
+      "egg pasta",
+      "tagliatelle",
+      "pappardelle",
+      "ravioli"
+    ]
+  },
+  "/ratios/pie-dough/": {
+    "words": [
+      "pie",
+      "galette",
+      "tart"
+    ]
+  },
+  "/ratios/biscuits/": {
+    "words": [
+      "biscuits",
+      "scones"
+    ]
+  },
+  "/ratios/pancakes/": {
+    "words": [
+      "pancakes"
+    ]
+  },
+  "/ratios/crepes/": {
+    "words": [
+      "crepes"
+    ]
+  },
+  "/ratios/muffins/": {
+    "words": [
+      "muffins",
+      "quick bread",
+      "banana bread"
+    ]
+  },
+  "/ratios/pound-cake/": {
+    "words": [
+      "pound cake"
+    ]
+  },
+  "/ratios/shortbread/": {
+    "words": [
+      "shortbread"
+    ]
+  },
+  "/ratios/wet-brine/": {
+    "words": [
+      "brined",
+      "brine"
+    ]
+  },
+  "/ratios/salt-for-meat/": {
+    "words": [
+      "dry brined",
+      "dry brine"
+    ]
+  },
+  "/ratios/meatballs/": {
+    "words": [
+      "meatballs",
+      "meatloaf",
+      "kofta"
+    ]
+  },
+  "/ratios/gravlax-cure/": {
+    "words": [
+      "gravlax",
+      "cured salmon"
+    ]
+  },
+  "/ratios/quick-pickle/": {
+    "words": [
+      "quick pickled",
+      "quick pickles",
+      "pickled"
+    ]
+  },
+  "/ratios/rice/": {
+    "words": [
+      "steamed rice",
+      "jasmine rice",
+      "basmati rice",
+      "rice pilaf",
+      "pilaf",
+      "fried rice"
+    ]
+  },
+  "/ratios/sushi-rice/": {
+    "words": [
+      "sushi",
+      "onigiri",
+      "temaki",
+      "chirashi"
+    ]
+  },
+  "/ratios/polenta/": {
+    "words": [
+      "polenta",
+      "grits"
+    ]
+  },
+  "/ratios/oats/": {
+    "words": [
+      "oatmeal",
+      "porridge",
+      "overnight oats"
+    ]
+  },
+  "/ratios/congee/": {
+    "words": [
+      "congee",
+      "jook",
+      "juk",
+      "lugaw",
+      "arroz caldo",
+      "chao"
+    ]
+  },
+  "/ratios/stock/": {
+    "words": [
+      "stock",
+      "broth"
+    ]
+  },
+  "/ratios/dashi/": {
+    "words": [
+      "dashi",
+      "miso soup"
+    ]
+  },
+  "/ratios/vinaigrette/": {
+    "words": [
+      "vinaigrette",
+      "dressing"
+    ]
+  },
+  "/ratios/mayonnaise/": {
+    "words": [
+      "mayonnaise",
+      "aioli",
+      "mayo"
+    ]
+  },
+  "/ratios/bechamel/": {
+    "words": [
+      "bechamel",
+      "white sauce",
+      "mac and cheese",
+      "lasagna",
+      "croque monsieur",
+      "gratin"
+    ]
+  },
+  "/ratios/pan-sauce/": {
+    "words": [
+      "pan sauce"
+    ]
+  },
+  "/ratios/cornstarch-slurry/": {
+    "words": [
+      "gravy",
+      "sweet and sour"
+    ]
+  },
+  "/ratios/teriyaki/": {
+    "words": [
+      "teriyaki"
+    ]
+  },
+  "/ratios/nuoc-cham/": {
+    "words": [
+      "nuoc cham",
+      "nuoc mam",
+      "bun cha",
+      "vermicelli bowl",
+      "spring rolls"
+    ]
+  },
+  "/ratios/custard/": {
+    "words": [
+      "custard",
+      "flan",
+      "creme caramel",
+      "creme brulee"
+    ]
+  },
+  "/ratios/creme-anglaise/": {
+    "words": [
+      "creme anglaise",
+      "ice cream",
+      "floating island"
+    ]
+  },
+  "/ratios/ganache/": {
+    "words": [
+      "ganache",
+      "truffles",
+      "chocolate tart"
+    ]
+  },
+  "/ratios/simple-syrup/": {
+    "words": [
+      "lemonade",
+      "iced tea",
+      "syrup"
+    ]
+  },
+  "/blends/garam-masala/": {
+    "words": [
+      "garam masala"
+    ],
+    "with": [
+      "garam-masala"
+    ]
+  },
+  "/blends/curry-powder/": {
+    "words": [
+      "curry powder"
+    ],
+    "with": [
+      "curry-powder"
+    ]
+  },
+  "/blends/panch-phoron/": {
+    "words": [
+      "panch phoron",
+      "panch phoran"
+    ]
+  },
+  "/blends/chaat-masala/": {
+    "words": [
+      "chaat"
+    ],
+    "with": [
+      "chaat-masala"
+    ]
+  },
+  "/blends/sambar-powder/": {
+    "words": [
+      "sambar"
+    ]
+  },
+  "/blends/five-spice/": {
+    "words": [
+      "five spice",
+      "5 spice"
+    ],
+    "with": [
+      "five-spice-powder"
+    ]
+  },
+  "/blends/shichimi-togarashi/": {
+    "words": [
+      "shichimi",
+      "togarashi"
+    ]
+  },
+  "/blends/furikake/": {
+    "words": [
+      "furikake"
+    ]
+  },
+  "/blends/ponzu/": {
+    "words": [
+      "ponzu"
+    ]
+  },
+  "/blends/ssamjang/": {
+    "words": [
+      "ssamjang",
+      "ssam",
+      "bossam"
+    ]
+  },
+  "/blends/chili-oil/": {
+    "words": [
+      "chili oil",
+      "chilli oil",
+      "hong you",
+      "wontons in chili oil"
+    ]
+  },
+  "/blends/red-curry-paste/": {
+    "words": [
+      "red curry",
+      "panang",
+      "panang curry"
+    ]
+  },
+  "/blends/green-curry-paste/": {
+    "words": [
+      "green curry"
+    ]
+  },
+  "/blends/sambal-oelek/": {
+    "words": [
+      "sambal"
+    ]
+  },
+  "/blends/zaatar/": {
+    "words": [
+      "zaatar",
+      "za atar",
+      "manakish",
+      "manoushe"
+    ]
+  },
+  "/blends/baharat/": {
+    "words": [
+      "baharat"
+    ]
+  },
+  "/blends/advieh/": {
+    "words": [
+      "advieh",
+      "tahdig",
+      "polo",
+      "khoresh"
+    ]
+  },
+  "/blends/hawaij/": {
+    "words": [
+      "hawaij"
+    ]
+  },
+  "/blends/khmeli-suneli/": {
+    "words": [
+      "khmeli suneli",
+      "kharcho",
+      "chakapuli"
+    ]
+  },
+  "/blends/toum/": {
+    "words": [
+      "toum",
+      "garlic sauce",
+      "shawarma"
+    ]
+  },
+  "/blends/dukkah/": {
+    "words": [
+      "dukkah"
+    ]
+  },
+  "/blends/ras-el-hanout/": {
+    "words": [
+      "ras el hanout",
+      "tagine"
+    ]
+  },
+  "/blends/harissa/": {
+    "words": [
+      "harissa"
+    ]
+  },
+  "/blends/chermoula/": {
+    "words": [
+      "chermoula"
+    ]
+  },
+  "/blends/berbere/": {
+    "words": [
+      "berbere",
+      "doro wat",
+      "misir wat",
+      "wat"
+    ]
+  },
+  "/blends/suya-spice/": {
+    "words": [
+      "suya"
+    ]
+  },
+  "/blends/herbes-de-provence/": {
+    "words": [
+      "herbes de provence",
+      "provencal",
+      "ratatouille"
+    ]
+  },
+  "/blends/quatre-epices/": {
+    "words": [
+      "quatre epices",
+      "pate",
+      "terrine"
+    ]
+  },
+  "/blends/fines-herbes/": {
+    "words": [
+      "fines herbes",
+      "omelette"
+    ]
+  },
+  "/blends/persillade/": {
+    "words": [
+      "persillade"
+    ]
+  },
+  "/blends/gremolata/": {
+    "words": [
+      "gremolata",
+      "osso buco"
+    ]
+  },
+  "/blends/pesto/": {
+    "words": [
+      "pesto"
+    ]
+  },
+  "/blends/jerk/": {
+    "words": [
+      "jerk"
+    ]
+  },
+  "/blends/cajun-seasoning/": {
+    "words": [
+      "cajun",
+      "creole",
+      "jambalaya",
+      "gumbo",
+      "blackened"
+    ]
+  },
+  "/blends/chili-powder/": {
+    "words": [
+      "chili con carne",
+      "texas chili",
+      "beef chili",
+      "turkey chili",
+      "bean chili",
+      "chili powder"
+    ]
+  },
+  "/blends/taco-seasoning/": {
+    "words": [
+      "tacos",
+      "taco"
+    ]
+  },
+  "/blends/adobo-seasoning/": {
+    "words": [
+      "adobo"
+    ]
+  },
+  "/blends/seafood-seasoning/": {
+    "words": [
+      "old bay",
+      "crab cakes",
+      "seafood boil",
+      "shrimp boil",
+      "crab boil"
+    ]
+  },
+  "/blends/pumpkin-pie-spice/": {
+    "words": [
+      "pumpkin pie",
+      "pumpkin spice",
+      "pumpkin bread"
+    ]
+  },
+  "/blends/chimichurri/": {
+    "words": [
+      "chimichurri"
+    ]
+  },
+  "/equipment/wok/": {
+    "words": [
+      "stir fry",
+      "stir fried",
+      "fried rice",
+      "chow mein",
+      "wok"
+    ]
+  },
+  "/equipment/cast-iron-skillet/": {
+    "words": [
+      "cast iron",
+      "skillet",
+      "cornbread",
+      "dutch baby"
+    ]
+  },
+  "/equipment/stainless-steel-skillet/": {
+    "words": [
+      "pan seared",
+      "pan sauce",
+      "seared"
+    ]
+  },
+  "/equipment/dutch-oven/": {
+    "words": [
+      "dutch oven",
+      "braised",
+      "no knead bread",
+      "stew"
+    ]
+  },
+  "/equipment/sheet-pan/": {
+    "words": [
+      "sheet pan",
+      "tray bake",
+      "traybake",
+      "roasted vegetables"
+    ]
+  }
+}
