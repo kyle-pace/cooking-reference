@@ -1,5 +1,5 @@
 ---
-// The shell for every page of Cooking reference at cooking.kylepace.net/: kp-design's
+// The shell for every page of Cooking reference at cookreference.com/: kp-design's
 // LabLayout (the lab bar with "More labs by Kyle" and "About this project", the footer, display
 // settings and analytics), then the reference's own header: the proportion-bar mark, the
 // wordmark and the sections.
@@ -33,10 +33,10 @@ const {
 
 // Analytics stays in the kylepace.dev Amplitude project (902556), where this reference's events
 // have been since it started as a lab, so its history stays in one place. Only the live host
-// changed when it moved to cooking.kylepace.net.
+// changed when it moved to cooking.kylepace.net (2026-11-29) and then cookreference.com (2026-12-10); the old address still serves the site.
 const site = {
   name: 'Cooking reference',
-  analytics: { apiKey: DEV_ANALYTICS.apiKey, liveHosts: ['cooking.kylepace.net'] },
+  analytics: { apiKey: DEV_ANALYTICS.apiKey, liveHosts: ['cookreference.com', 'cooking.kylepace.net'] },
   // The site stands on its own (Kyle, 2026-12-06): no links back to kylepace.net or kylepace.dev
   // in the header, and only the pages a reader needs in the footer. LabLayout's "Made by Kyle
   // Pace" line stays as the one credit.

@@ -33,7 +33,7 @@ import { withPairs, pairsHref } from '../lib/findish';
 import { work, said, figures, perText, type Calc } from '../lib/ratio';
 import { toBase, UNITS, type Unit } from '../lib/amounts';
 
-export const SITE = 'https://cooking.kylepace.net';
+export const SITE = 'https://cookreference.com';
 const RECIPE_AHA = 'https://recipeaha.com';
 const abs = (href: string) => (href.startsWith('http') ? href : SITE + href);
 
@@ -77,7 +77,7 @@ function goesWith(xs: (Ingredient | undefined)[]) {
   const links = withPairs(xs).map((g) => ({ ingredient: g.name, url: abs(pairsHref(g.id)) }));
   return {
     goes_with: links,
-    ...(links.length ? {} : { goes_with_note: 'None of these ingredients has a "Goes well with" list yet. The ingredient pages that do are listed at https://cooking.kylepace.net/ingredients/' }),
+    ...(links.length ? {} : { goes_with_note: 'None of these ingredients has a "Goes well with" list yet. The ingredient pages that do are listed at https://cookreference.com/ingredients/' }),
   };
 }
 

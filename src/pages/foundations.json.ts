@@ -1,6 +1,6 @@
 // foundations.json: everything on the reference that a kitchen app needs to answer "how do I
 // braise?" from our own pages instead of guessing. Built with the site (so it's always in step
-// with the pages) and served at https://cooking.kylepace.net/foundations.json. Henwood bundles a
+// with the pages) and served at https://cookreference.com/foundations.json. Henwood bundles a
 // copy. The shape is documented in README.md; bump VERSION whenever a field changes meaning or
 // goes away (adding a field doesn't need a bump).
 import type { APIRoute } from 'astro';
@@ -8,7 +8,7 @@ import { ratios, blends, guides, meals, ratioHref, guideHref, mealHref, B, type 
 import { formatPer } from '../lib/json-helpers';
 
 const VERSION = 1;
-const SITE = 'https://cooking.kylepace.net';
+const SITE = 'https://cookreference.com';
 const abs = (href: string) => (href.startsWith('http') ? href : SITE + href);
 const ing = (xs: (Ingredient | undefined)[]) => {
   const seen = new Set<string>();

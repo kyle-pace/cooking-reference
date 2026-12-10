@@ -23,9 +23,9 @@ import { fileURLToPath } from 'node:url';
 // Order matters: the specific rules run before the general /world-cuisine/ one.
 export const RULES = [
   ['<span aria-hidden="true">‹</span> Back to World cuisine', '<span aria-hidden="true">‹</span> Back to Cooking reference', 'html'],
-  ['https://kylepace.dev/world-cuisine/', 'https://cooking.kylepace.net/globe/', 'html'],
+  ['https://kylepace.dev/world-cuisine/', 'https://cookreference.com/globe/', 'html'],
   ['/world-cuisine/', '/globe/', 'html'],
-  ['hostname.endsWith("kylepace.dev")', 'hostname.endsWith("cooking.kylepace.net")', 'html'],
+  ['hostname.endsWith("kylepace.dev")', '(hostname.endsWith("cookreference.com") || hostname.endsWith("cooking.kylepace.net"))', 'html'],
   // No live calls to Wikipedia from this site: a cuisine without a saved intro shows none.
   ['fetch("https://en.wikipedia.org/w/api.php?" + q)', 'Promise.reject(q)', 'html'],
   // Covers from Recipe Aha's self-hosted copies (npm run covers there), never from Open Library

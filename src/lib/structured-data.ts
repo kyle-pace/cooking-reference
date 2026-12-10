@@ -13,7 +13,7 @@ import type { Gear } from '../data/equipment';
 import { cuisineSource, type Cuisine } from '../data/cuisines';
 import { ingredientSource, ingredientDesc, type IngredientPage } from '../data/ingredients';
 
-const SITE = 'https://cooking.kylepace.net';
+const SITE = 'https://cookreference.com';
 const KYLE = { '@id': 'https://kylepace.net/#kyle' };
 const WEBSITE = { '@id': `${SITE}/#site` };
 
