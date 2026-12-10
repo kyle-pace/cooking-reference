@@ -1,6 +1,6 @@
-# Design plan: Cooking reference
+# Design plan: Cooking Reference
 
-Cooking reference is its own site at cooking.kylepace.net/ (a lab on kylepace.dev until
+Cooking Reference is its own site at cooking.kylepace.net/ (a lab on kylepace.dev until
 2026-11-29). kp-design's `LabLayout` gives it the lab bar; under that it has its own header. The tokens live in `src/styles/theme.css`.
 
 ## Subject and audience
@@ -58,7 +58,7 @@ The sketches below are history from before 2026-11-29; the Pairings page they sh
 phone                          wide
 +----------------------+       +---------------------------------------------+
 | < More labs   About  |       | < More labs                          About  |
-| Cooking reference    |       | Cooking reference                           |
+| Cooking Reference    |       | Cooking Reference                           |
 | Pairings Ratios Blends|      | Pairings   Ratios   Blends and sauces       |
 | [find an ingredient] |       | [search, picks,  | Goes with pork           |
 | Goes with pork       |       |  cuisine view]   | Strong  ===== soy sauce  |
@@ -119,7 +119,7 @@ of a wide screen empty, and every section had the same weight, so nothing led.
 The cupboard-door chart stays (palette, ruled lines, beet for the numbers; replaced by the minimal look on 2026-11-29). What changes:
 
 - **Its own header.** A small proportion-bar mark (three segments, the bold element in
-  miniature) and "Cooking reference" as the wordmark, the five sections as plain words with the
+  miniature) and "Cooking Reference" as the wordmark, the five sections as plain words with the
   ink rule under the current one, and "Kyle Pace" at the far end linking to kylepace.net. On a
   phone the sections wrap under the wordmark.
 - **A contents page at /.** Like the index at the back of a cookbook, not a landing
@@ -143,7 +143,7 @@ The cupboard-door chart stays (palette, ruled lines, beet for the numbers; repla
 ```
 phone                          wide
 +----------------------+       +---------------------------------------------+
-| ▮▮▯ Cooking reference|       | ▮▮▯ Cooking reference   Techniques Coffee   |
+| ▮▮▯ Cooking Reference|       | ▮▮▯ Cooking Reference   Techniques Coffee   |
 | Techniques Coffee    |       |   Ratios Blends Pairings          Kyle Pace |
 | Ratios Blends ...    |       |---------------------------------------------|
 |----------------------|       | Sharpening a knife                          |
@@ -236,7 +236,7 @@ dark; bay against sage (the two parts of a bar) 5.7:1 and 6.2:1; white on bay (f
 ```
 phone                          wide
 +----------------------+       +---------------------------------------------+
-| Cooking reference    |       | Cooking reference    Techniques Meals Coffee|
+| Cooking Reference    |       | Cooking Reference    Techniques Meals Coffee|
 | Techniques Meals     |       |              Fermentation Ratios Blends ... |
 | Coffee Fermentation  |       |---------------------------------------------|
 | Ratios Blends ...    |       | Béchamel and roux                           |
@@ -345,7 +345,7 @@ accent, ruled lists); this pass is about type, photos and a few breaks in the gr
 
 - **Type.** Newsreader (OFL, self-hosted from `@fontsource-variable/newsreader`, the weight axis
   only: 58 KB, italic 65 KB) for the wordmark, page titles, section headings and a few set
-  pieces: the italic kicker under a title, the Start here numerals, dish names under photos and
+  pieces: the italic kicker under a title, dish names under photos and
   the pull quote. Everything people read or cook from stays in Atkinson Hyperlegible Next:
   paragraphs, steps, amounts, labels, list rows, buttons. This is a project exception to the
   principles' "Atkinson for all text", at Kyle's request; the device-font setting still swaps the
@@ -394,3 +394,8 @@ figures 6.8 / 9.2; page color on a bay button 6.8 / 9.2.
 - One corner radius: none. No cards: plates are photos with names, no box or shadow.
 - No small labels above headings: the kicker goes under the title.
 - Boldness is spent on the openers and plates; the lists stay quiet.
+
+Followed up the same evening (Kyle): the numbered "New to cooking? Start here" row left the home
+page, which didn't have room for it beside the contents and the plates; the same five pages are
+now one sentence under the Techniques lead. The "Try" asks under the search box change on each
+visit (six from a pool of 32). The name is written "Cooking Reference", both words capitalized.

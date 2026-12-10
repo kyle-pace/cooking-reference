@@ -1,5 +1,5 @@
 ---
-// The shell for every page of Cooking reference at cooking.kylepace.net/: kp-design's
+// The shell for every page of Cooking Reference at cooking.kylepace.net/: kp-design's
 // LabLayout (the lab bar with "More labs by Kyle" and "About this project", the footer, display
 // settings and analytics), then the reference's own header: the proportion-bar mark, the
 // wordmark and the sections.
@@ -26,7 +26,7 @@ const {
   description,
   current,
   image = '/og.png',
-  imageAlt = 'Cooking reference by Kyle Pace: techniques, coffee, ratios, blends and sauces, and what goes with what.',
+  imageAlt = 'Cooking Reference by Kyle Pace: techniques, coffee, ratios, blends and sauces, and what goes with what.',
   noindex,
   structuredData,
 } = Astro.props;
@@ -35,7 +35,7 @@ const {
 // have been since it started as a lab, so its history stays in one place. Only the live host
 // changed when it moved to cooking.kylepace.net.
 const site = {
-  name: 'Cooking reference',
+  name: 'Cooking Reference',
   analytics: { apiKey: DEV_ANALYTICS.apiKey, liveHosts: ['cooking.kylepace.net'] },
   // The site stands on its own (Kyle, 2026-12-06): no links back to kylepace.net or kylepace.dev
   // in the header, and only the pages a reader needs in the footer. LabLayout's "Made by Kyle
@@ -68,7 +68,7 @@ const site = {
   </Fragment>
   <div class="cr">
     <header class="cr-head">
-      <a class="mark" href="/" aria-current={current === 'home' ? 'page' : undefined}>Cooking reference</a>
+      <a class="mark" href="/" aria-current={current === 'home' ? 'page' : undefined}>Cooking Reference</a>
       <nav aria-label="Sections">
         <ul class="cr-nav">
           {SECTIONS.map((s) => (
