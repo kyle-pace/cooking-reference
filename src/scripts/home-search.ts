@@ -31,6 +31,23 @@ if (form) {
   const examples = form.querySelectorAll<HTMLButtonElement>('[data-ask]');
   const MAX = 12;
 
+  // A fresh set of example asks on each visit, drawn from the pool the page lists, before the
+  // form is shown so they never change in front of anyone.
+  try {
+    const pool: string[] = JSON.parse(form.dataset.asks ?? '[]');
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    examples.forEach((b, i) => {
+      if (!pool[i]) return;
+      b.dataset.ask = pool[i];
+      b.textContent = pool[i];
+    });
+  } catch {
+    // Keep the six the page was built with.
+  }
+
   form.hidden = false;
 
   // "What is this?" opens the one-paragraph note as a native modal dialog (Esc and the button

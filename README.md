@@ -1,4 +1,4 @@
-# Cooking reference
+# Cooking Reference
 
 How to cook well without a recipe, for home cooks, at [cooking.kylepace.net](https://cooking.kylepace.net/). The home page is a search box over everything (the same matching the MCP server uses, see `design/IA.md`); the header has Techniques, Cuisines, Ingredients, Ratios, Blends and sauces, Equipment and Learn from. Its sections:
 
