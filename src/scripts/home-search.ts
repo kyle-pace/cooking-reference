@@ -159,8 +159,8 @@ document.querySelector('.week')?.addEventListener('click', (e) => {
   else if (a.dataset.outLink === 'dish') track('Opened Dish', { foundation: a.pathname.split('/')[2] || '', opened_from: 'home', on_site: 'reference' });
 });
 
-// The switch to Recipe Aha at the top of the page (2026-12-10). Same event as the contents' "Find recipes" link.
-document.querySelector('.site-switch')?.addEventListener('click', (e) => {
+// "Find recipes" on the Try line, the way over to Recipe Aha (2026-12-10). Same event as the contents' "Find recipes" link.
+document.querySelector('.asks')?.addEventListener('click', (e) => {
   const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-switch]');
   if (a) track('Opened Findish Link', { opened_from: 'home_switch' });
 });
