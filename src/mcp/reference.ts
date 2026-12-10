@@ -40,17 +40,17 @@ const abs = (href: string) => (href.startsWith('http') ? href : SITE + href);
 // ---------- Shared pieces of an answer ----------
 
 export const WIKIPEDIA_LICENSE =
-  'The facts in this entry come from the Wikipedia articles in `sources`, written up in Cooking reference’s own words. Wikipedia text is CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) and Wikidata is CC0. When you pass these facts on, credit and link the articles.';
+  'The facts in this entry come from the Wikipedia articles in `sources`, written up in Cooking Reference’s own words. Wikipedia text is CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) and Wikidata is CC0. When you pass these facts on, credit and link the articles.';
 
 const NO_OUTSIDE_SOURCES =
-  'Common kitchen knowledge, written up for Cooking reference in its own words; less familiar amounts were compared with more than one published version. `reading` lists books on the same ground as recommendations, not sources.';
+  'Common kitchen knowledge, written up for Cooking Reference in its own words; less familiar amounts were compared with more than one published version. `reading` lists books on the same ground as recommendations, not sources.';
 
 /** Ratios and blends: the Wikipedia articles say what the thing is, not what the amounts are. */
 const BACKGROUND_SOURCES =
-  'The amounts and method are common kitchen knowledge, written up for Cooking reference in its own words and compared with more than one published version. The Wikipedia articles in `sources` are background: what the thing is and where it comes from (CC BY-SA 4.0; Wikidata CC0). Credit and link them when you pass on those facts. `reading` lists books on the same ground as recommendations, not sources.';
+  'The amounts and method are common kitchen knowledge, written up for Cooking Reference in its own words and compared with more than one published version. The Wikipedia articles in `sources` are background: what the thing is and where it comes from (CC BY-SA 4.0; Wikidata CC0). Credit and link them when you pass on those facts. `reading` lists books on the same ground as recommendations, not sources.';
 const sourcesNote = (xs: Source[] | undefined, extra = '') => (xs?.length ? BACKGROUND_SOURCES : NO_OUTSIDE_SOURCES) + extra;
 const BACKGROUND_LICENSE =
-  'The Wikipedia articles in `sources` are background for what this is; the amounts and method are Cooking reference’s own. Wikipedia text is CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) and Wikidata is CC0. When you pass on facts from the articles, credit and link them.';
+  'The Wikipedia articles in `sources` are background for what this is; the amounts and method are Cooking Reference’s own. Wikipedia text is CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) and Wikidata is CC0. When you pass on facts from the articles, credit and link them.';
 const backgroundLicense = (xs: Source[] | undefined) => (xs?.length ? { license: BACKGROUND_LICENSE } : {});
 
 /** Wikipedia sources as the pages show them: article, link, Wikidata item. */
@@ -204,7 +204,7 @@ export function search({ query, kind, limit = 10 }: SearchArgs) {
   const { hits: shown } = rank(pool, query);
   const notes: string[] = [];
   if (shown.length && !shown[0].all) notes.push('Nothing matched every word, so these match some of them.');
-  if (!shown.length) notes.push('Nothing in Cooking reference matches. It covers techniques, meals, coffee, fermentation, ratios, blends and sauces, equipment and who to learn from; call list_contents to see everything.');
+  if (!shown.length) notes.push('Nothing in Cooking Reference matches. It covers techniques, meals, coffee, fermentation, ratios, blends and sauces, equipment and who to learn from; call list_contents to see everything.');
   if (shown.length && /\b(pair|pairs|pairing|pairings|goes with|go with)\b/.test(norm(query ?? '')))
     notes.push('What an ingredient goes well with is on Recipe Aha, not here: https://recipeaha.com/browse/#ingredients');
   return {
@@ -242,7 +242,7 @@ function find<T>(items: T[], kinds: Kind[], name: string, slugOf: (t: T) => stri
 }
 
 const notFound = (what: string, name: string, suggestions: { name: string; slug: string; kind: Kind }[], list: string) => ({
-  error: `No ${what} called “${name}” in Cooking reference.`,
+  error: `No ${what} called “${name}” in Cooking Reference.`,
   ...(suggestions.length ? { did_you_mean: suggestions } : {}),
   notes: [`Call ${list} to see every ${what}, or search to look across the whole reference.`],
 });
@@ -275,7 +275,7 @@ export function listContents({ section }: { section?: Section } = {}) {
   const pick = section ? [section] : SECTIONS;
   return {
     site: SITE,
-    about: 'Cooking reference: how to cook well without a recipe, by Kyle Pace. What an ingredient goes with is on Recipe Aha (https://recipeaha.com/), not here.',
+    about: 'Cooking Reference: how to cook well without a recipe, by Kyle Pace. What an ingredient goes with is on Recipe Aha (https://recipeaha.com/), not here.',
     sections: pick.map((k) => ({ key: k, ...all[k], count: all[k].entries.length })),
   };
 }
@@ -326,7 +326,7 @@ export function getTechnique({ name }: { name: string }) {
     ...(g.ingredients?.length ? goesWith(g.ingredients) : {}),
     ...(g.findish ? { recipes: { label: g.findish.label.replace(/Findish|finDish/g, 'Recipe Aha'), url: `${RECIPE_AHA}/?${g.findish.query}` } } : {}),
     sources: wikiSources(g.sources),
-    ...(g.sources?.length ? { license: WIKIPEDIA_LICENSE } : { sources_note: 'Written for Cooking reference in its own words; the outside guides it draws on are in `learn_it_from`.' }),
+    ...(g.sources?.length ? { license: WIKIPEDIA_LICENSE } : { sources_note: 'Written for Cooking Reference in its own words; the outside guides it draws on are in `learn_it_from`.' }),
     ...(g.reading?.length ? { reading: reading(g.reading) } : {}),
     ...(notes.length ? { notes } : {}),
   };
@@ -528,7 +528,7 @@ export function howAMealIsBuilt({ cuisine }: { cuisine?: string } = {}) {
   }
   if (!m) {
     return {
-      error: `Cooking reference has no meal guide for “${cuisine}” yet.`,
+      error: `Cooking Reference has no meal guide for “${cuisine}” yet.`,
       meals: meals.map((x) => ({ name: x.name, cuisine: x.slug, region: x.region })),
       ...(suggestions.length ? { did_you_mean: suggestions } : {}),
       notes: [`For recipes in a cuisine, Recipe Aha has cuisine pages: ${RECIPE_AHA}/browse/`],
@@ -603,7 +603,7 @@ export function whoToLearnFrom({ topic, seattle, name }: { topic?: Topic; seattl
   }
   return {
     url: `${SITE}/learn/`,
-    about: 'The people and places Cooking reference trusts to teach cooking, described in its own words. Every link goes to their own site or channel.',
+    about: 'The people and places Cooking Reference trusts to teach cooking, described in its own words. Every link goes to their own site or channel.',
     ...(topic ? { topic: topicName(topic) } : {}),
     topics: TOPICS.map((t) => ({ key: t.key, name: t.name })),
     teachers: list.map((c) => ({

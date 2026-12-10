@@ -15,6 +15,6 @@ const from = (x.from ?? []).map(([n]) => n.replace(/ cuisine$/i, ''));
 const description = `${title}${from.length ? `, from ${from.slice(0, 3).join(', ')} cooking` : ''}: what goes in it, where to learn to cook it and recipes to try.`;
 ---
 
-<Page title={title} description={description} current="dishes" image="/og-cuisines.png" imageAlt="Cuisines, from Cooking reference by Kyle Pace: the world's cuisines, their dishes, meals and techniques." structuredData={explorerData(x, `/dishes/${x.slug}/`, title, description)}>
+<Page title={title} description={description} current="dishes" image="/og-cuisines.png" imageAlt="Cuisines, from Cooking Reference by Kyle Pace: the world's cuisines, their dishes, meals and techniques." structuredData={explorerData(x, `/dishes/${x.slug}/`, title, description)}>
   <ExplorerArticle p={x} />
 </Page>

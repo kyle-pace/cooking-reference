@@ -1,4 +1,4 @@
-// Cooking reference as an MCP server, at cookreference.com/mcp: lets an AI assistant
+// Cooking Reference as an MCP server, at cookreference.com/mcp: lets an AI assistant
 // (Claude, ChatGPT, anything that speaks MCP over Streamable HTTP) look up techniques, meals,
 // ratios, blends, fermentation, coffee, equipment and who to learn from. Read-only, no sign-in,
 // no analytics, and nothing about the person asking is kept or logged.
@@ -42,12 +42,12 @@ const NAME = z.string().min(1).max(120);
 
 function createServer() {
   const server = new McpServer(
-    { name: 'cooking-reference', title: 'Cooking reference', version: VERSION, websiteUrl: 'https://cookreference.com/' },
+    { name: 'cooking-reference', title: 'Cooking Reference', version: VERSION, websiteUrl: 'https://cookreference.com/' },
     {
       // Nothing is kept between requests, so the lists never change under a client.
       capabilities: { tools: { listChanged: false } },
       instructions:
-        'Kyle Pace’s Cooking reference (cookreference.com): how to cook well without a recipe. Use it for how-to and technique questions. ' +
+        'Kyle Pace’s Cooking Reference (cookreference.com): how to cook well without a recipe. Use it for how-to and technique questions. ' +
         'search looks across everything; list_contents lists it by section. get_technique gives a technique, cooking method, coffee skill or ferment: steps, how you know it’s right, common mistakes, and the videos and guides to learn it from. ' +
         'get_ratio gives a ratio and works out amounts the way the page’s calculator does (pass amount, unit and which part). get_blend gives a spice blend, paste or sauce. how_a_meal_is_built says how a typical meal is put together in one cuisine. get_equipment says how to use a piece of gear and what to look for when buying one. who_to_learn_from lists trusted teachers and courses. ' +
         'Every answer has the page `url`: always give it. Answers with Wikipedia `sources` carry a `license` line: credit and link those articles when you pass the facts on (CC BY-SA 4.0). Describe the outside videos and guides in `learn_it_from` by who made them and link them; don’t write out their content. ' +
@@ -60,9 +60,9 @@ function createServer() {
   server.registerTool(
     'search',
     {
-      title: 'Search the cooking reference',
+      title: 'Search the Cooking Reference',
       description:
-        'Search everything in Cooking reference by name, other names, ingredients and what it’s about: techniques and cooking methods, meals by cuisine, coffee, fermentation, ratios, blends and sauces, equipment, and teachers and courses. ' +
+        'Search everything in Cooking Reference by name, other names, ingredients and what it’s about: techniques and cooking methods, meals by cuisine, coffee, fermentation, ratios, blends and sauces, equipment, and teachers and courses. ' +
         "Use plain words: 'braise', 'pie crust', 'garam masala', 'sauerkraut', 'pour over'. Each result has its kind, a one-line summary, the page url, and which tool gives the whole entry (`details`).",
       inputSchema: z.object({
         query: z.string().min(1).max(200).describe('What to look for, in plain words.'),
@@ -80,7 +80,7 @@ function createServer() {
     {
       title: 'What’s in the reference',
       description:
-        'Every entry in Cooking reference by section, the way its contents page lists them: name, slug, group and page url, plus which tool gives each section’s entries. Give `section` to list one section with each entry’s summary.',
+        'Every entry in Cooking Reference by section, the way its contents page lists them: name, slug, group and page url, plus which tool gives each section’s entries. Give `section` to list one section with each entry’s summary.',
       inputSchema: z.object({ section: z.enum(SECTIONS as [string, ...string[]]).optional().describe('Just this section.') }),
       outputSchema: ANY,
       annotations: READ_ONLY,
@@ -171,7 +171,7 @@ function createServer() {
     {
       title: 'Who to learn from',
       description:
-        'The teachers Cooking reference trusts (YouTube channels, sites, schools and shops), each with who they are, why they’re worth your time, their topics, their own link and the best first thing to open, plus the courses Kyle recommends. ' +
+        'The teachers Cooking Reference trusts (YouTube channels, sites, schools and shops), each with who they are, why they’re worth your time, their topics, their own link and the best first thing to open, plus the courses Kyle recommends. ' +
         'Filter by topic, by Seattle (in person), or by name.',
       inputSchema: z.object({
         topic: z.enum(TOPIC_KEYS).optional().describe('Only teachers for this topic.'),

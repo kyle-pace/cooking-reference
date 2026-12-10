@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 // [what the explorer says, what the reference says, which file kind it has to be found in]
 // Order matters: the specific rules run before the general /world-cuisine/ one.
 export const RULES = [
-  ['<span aria-hidden="true">‹</span> Back to World cuisine', '<span aria-hidden="true">‹</span> Back to Cooking reference', 'html'],
+  ['<span aria-hidden="true">‹</span> Back to World cuisine', '<span aria-hidden="true">‹</span> Back to Cooking Reference', 'html'],
   ['https://kylepace.dev/world-cuisine/', 'https://cookreference.com/globe/', 'html'],
   ['/world-cuisine/', '/globe/', 'html'],
   ['hostname.endsWith("kylepace.dev")', 'hostname.endsWith("cookreference.com")', 'html'],

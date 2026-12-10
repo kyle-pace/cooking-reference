@@ -2,7 +2,7 @@
 // Claude's "add connector" dialog with the name and address filled in. One place, so a move is
 // one change here. Same link as Recipe Aha's and Grocery Deals' Add to Claude buttons; Claude
 // doesn't document it, so the page also shows the address and the written steps.
-export const NAME = 'Cooking reference';
+export const NAME = 'Cooking Reference';
 export const MCP_ROUTE = '/mcp';
 export const MCP_ADDRESS = 'https://cookreference.com/mcp';
 /** Hosts the server answers on: the live address, and localhost for `npm run preview`. */

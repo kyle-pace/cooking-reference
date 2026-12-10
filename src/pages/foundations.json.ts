@@ -100,7 +100,7 @@ export const GET: APIRoute = () => {
     site: SITE,
     built: new Date().toISOString().slice(0, 10),
     license:
-      'Wording, choices and structure are Cooking reference’s own. Where sources_are is "facts" (cooking methods, meals), the facts come from the English Wikipedia articles in the entry’s sources (CC BY-SA 4.0) and their Wikidata items (CC0); credit and link them when showing these facts. Where sources_are is "background" (ratios, blends), the sources say what the thing is; the amounts and method are common kitchen knowledge written up here, compared across published versions. Knife and prep guides with sources_are "none" draw on the outside guides each page links.',
+      'Wording, choices and structure are Cooking Reference’s own. Where sources_are is "facts" (cooking methods, meals), the facts come from the English Wikipedia articles in the entry’s sources (CC BY-SA 4.0) and their Wikidata items (CC0); credit and link them when showing these facts. Where sources_are is "background" (ratios, blends), the sources say what the thing is; the amounts and method are common kitchen knowledge written up here, compared across published versions. Knife and prep guides with sources_are "none" draw on the outside guides each page links.',
     counts: entries.reduce<Record<string, number>>((n, e) => ((n[e.kind] = (n[e.kind] ?? 0) + 1), n), {}),
     entries,
   };

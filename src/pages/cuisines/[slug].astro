@@ -27,6 +27,6 @@ const description = parts.length
   : `${c.name}: where it sits among the world's cuisines, with its place on the globe and recipes to cook.`;
 ---
 
-<Page title={c.name} description={description} current="cuisines" image="/og-cuisines.png" imageAlt="Cuisines, from Cooking reference by Kyle Pace: the world's cuisines, their dishes, meals and techniques." structuredData={cuisineData(c)} noindex={!isIndexable(c)}>
+<Page title={c.name} description={description} current="cuisines" image="/og-cuisines.png" imageAlt="Cuisines, from Cooking Reference by Kyle Pace: the world's cuisines, their dishes, meals and techniques." structuredData={cuisineData(c)} noindex={!isIndexable(c)}>
   <CuisineArticle c={c} />
 </Page>

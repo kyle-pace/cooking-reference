@@ -232,57 +232,11 @@
   outline-offset: 2px;
 }
 
-/* "Start here": a short numbered path for someone new. */
-.start-path {
-  margin: 0 0 var(--space-8);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--ink);
-}
-
-.start-path h2,
 .contents h2,
 .week h2 {
   margin: 0 0 var(--space-4);
   font-size: var(--step-2);
   font-weight: 560;
-}
-
-.start-path ol {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  gap: var(--space-2) var(--space-6);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: path;
-}
-
-.start-path li {
-  counter-increment: path;
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  align-items: baseline;
-}
-
-.start-path li::before {
-  content: counter(path);
-  grid-row: 1 / span 2;
-  font-family: var(--font-display);
-  font-size: var(--step-4);
-  font-weight: 400;
-  font-style: italic;
-  color: var(--accent);
-  line-height: 0.8;
-}
-
-.start-path a {
-  font-weight: 700;
-}
-
-.start-path .note {
-  grid-column: 2;
-  color: var(--ink-muted);
-  font-size: var(--step--1);
 }
 
 /* Contents beside "Dishes this week" on a wide screen: the list on the left, the plates on the

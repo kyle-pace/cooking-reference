@@ -18,6 +18,12 @@ const row = (g: (typeof guides)[number], extra: string[] = []) => ({
   summary: g.summary,
   text: [g.name, g.summary, ...(g.aliases ?? []), ...g.gear, ...extra].join(' '),
 });
+// Where someone new should start (on the home page until 2026-12-10, when Kyle found the big
+// numbered row didn't fit there): one plain sentence under the lead, in order.
+const START = ['holding-a-knife', 'honing-a-knife', 'dicing-an-onion', 'mincing-garlic', 'sharpening-a-knife'];
+const start = START.map((s) => guides.find((g) => g.slug === s)!).filter(Boolean);
+const startName = (g: (typeof guides)[number]) => g.name.replace(/: .*/, '').replace(/^./, (c) => c.toLowerCase());
+
 const groups = [
   ...names.map((name) => ({ key: slug(name), name, entries: list.filter((g) => g.group === name).map((g) => row(g)) })),
   {
@@ -45,12 +51,23 @@ const groups = [
   title="Techniques"
   description="How to do the basics well, from dicing an onion to braising, searing, stir-frying and tempering spices, plus coffee by weight and fermenting with salt: the steps, how you know it’s right, and where the facts come from."
   image="/og-techniques.png"
-  imageAlt="Techniques, from Cooking reference by Kyle Pace: knife work and the cooking methods, step by step."
+  imageAlt="Techniques, from Cooking Reference by Kyle Pace: knife work and the cooking methods, step by step."
   current="techniques"
 >
   <div class="page">
     <h1 class="title">Techniques</h1>
     <p class="section-lead">Knife work first, then the ways heat, water and fat cook food. Coffee and fermenting are here too. Each page has the steps, what right looks like, the usual mistakes, and who teaches it best.</p>
+    <p class="start-line" id="start">
+      New to cooking? I’d go in this order:{' '}
+      {start.map((g, i) => <><a href={guideHref(g)}>{startName(g)}</a>{i < start.length - 2 ? ', ' : i === start.length - 2 ? ', then ' : '.'}</>)}
+    </p>
     <Index list="techniques" label="Find a technique" groups={groups} />
   </div>
 </Page>
+
+<style>
+  .start-line {
+    max-width: var(--measure);
+    margin: 0 0 var(--space-8);
+  }
+</style>
