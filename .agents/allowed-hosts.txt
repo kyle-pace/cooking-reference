@@ -9,3 +9,189 @@
 # (The photos were served from recipeaha.com/explore/img/ until the same day; they now come
 # from this site's own /globe/img/ route.)
 recipeaha.com
+
+# Recipe photos under "Recipes to try" (since 2026-12-10): each recipe site's own photo, shown on
+# its own recipe, lazily and with no referrer, as the recipe search shows them. Added under the
+# content-image rule. Each host and its comment is copied from the recipe search's own list
+# (kyle-pace/recipe-search .agents/allowed-hosts.txt), so a host it drops goes here too.
+# npm run recipe-picks only keeps photos on hosts listed here and names any it held back.
+
+# Recipe photos from The Woks of Life, on its own results, lazily and with no referrer. Approved by Kyle, 2026-11-08.
+thewoksoflife.com
+
+# Recipe photos from Hot Thai Kitchen, on its own results, lazily and with no referrer. Approved by Kyle, 2026-11-08.
+hot-thai-kitchen.com
+
+# Recipe photos from Smitten Kitchen, served by WordPress.com's image CDN, lazily and with no referrer. Approved by Kyle, 2026-11-08.
+i0.wp.com
+
+# Recipe photos from The Mala Market's blog, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-08.
+blog.themalamarket.com
+
+# Recipe photos from RecipeTin Eats, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-08.
+www.recipetineats.com
+
+# Recipe photos from RecipeTin Japan, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-08.
+japan.recipetineats.com
+
+# Recipe photos from Sudachi, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-08.
+sudachirecipes.com
+
+# Recipe photos from Made With Lau, served by its image CDN (Sanity), on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-08.
+cdn.sanity.io
+
+# Recipe photos from Alton Brown, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-08.
+altonbrown.com
+
+# Recipe photos from Substack newsletters (Ruhlman's Newsletter, a grain of salt), served by Substack's image CDN, on their own results, lazily and with no referrer. Added under the content-image rule, 2026-11-17.
+substackcdn.com
+
+# Recipe photos from Korean Bapsang, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+www.koreanbapsang.com
+
+# Recipe photos from Pati Jinich, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+patijinich.com
+
+# Recipe photos from Maureen Abood, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+maureenabood.com
+
+# Recipe photos from Ozlem's Turkish Table, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+ozlemsturkishtable.com
+
+# Recipe photos from Unicorns in the Kitchen, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+www.unicornsinthekitchen.com
+
+# Recipe photos from Hungry Huy, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+www.hungryhuy.com
+
+# Some of Hungry Huy's recipe photos are served by its image CDN (ShortPixel), on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+cdn.shortpixel.ai
+
+# Recipe photos from Hebbar's Kitchen, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+hebbarskitchen.com
+
+# Recipe photos from Spice Up The Curry, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+www.spiceupthecurry.com
+
+# Recipe photos from Panlasang Pinoy, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+panlasangpinoy.com
+
+# Recipe photos from Rasa Malaysia, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+rasamalaysia.com
+
+# Recipe photos from Dimitra's Dishes, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+www.dimitrasdishes.com
+
+# Recipe photos from My Colombian Recipes, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+www.mycolombianrecipes.com
+
+# Recipe photos from Taste of Maroc, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+tasteofmaroc.com
+
+# Recipe photos from Delightful Plate, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+delightfulplate.com
+
+# Recipe photos from Wok and Kin, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+www.wokandkin.com
+
+# Recipe photos from I Am a Food Blog, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+iamafoodblog.com
+
+# Recipe photos from Preppy Kitchen, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+preppykitchen.com
+
+# Recipe photos from Baker by Nature, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+bakerbynature.com
+
+# Recipe photos from Joy the Baker, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+joythebaker.com
+
+# Recipe photos from Chopstick Chronicles, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+www.chopstickchronicles.com
+
+# Recipe photos from Okonomi Kitchen, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+www.okonomikitchen.com
+
+# Recipe photos from Omnivore's Cookbook, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+omnivorescookbook.com
+
+# Recipe photos from Half Baked Harvest, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+www.halfbakedharvest.com
+
+# ahnest kitchen's recipe photos, which its recipe cards load from Imgur, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-18.
+i.imgur.com
+
+# I Am a Food Blog: recipe photos on its image CDN (content images), added 2026-11-19
+iamafoodblog.b-cdn.net
+
+# Recipe photos from ahnest kitchen, served by Squarespace's image CDN, on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-24.
+static1.squarespace.com
+
+# Recipe photos from the nine sites Kyle kept in the 2026-11-30 review, each on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-30. Jewish Food Society serves its photos from its CMS's image host, images.prismic.io.
+norecipes.com
+
+chitrasfoodbook.com
+
+cookingfromheart.com
+
+dailycookingquest.com
+
+hildaskitchenblog.com
+
+www.olgasflavorfactory.com
+
+images.prismic.io
+
+www.hungrylankan.com
+
+palestineinadish.com
+
+# Recipe photos from the plain-text blogs Kyle kept on 2026-11-30 (Aakhol Ghor and Brahmos Foodie on Blogger's image host, My Singapore Food, hsa*ba), each on its own results, lazily and with no referrer. Added under the content-image rule, 2026-11-30. Afghan Culture Unveiled uses static1.squarespace.com, already listed.
+blogger.googleusercontent.com
+
+mysingaporefood.com
+
+hsaba.com
+
+# French sources added 2026-12-01 (Kyle's call): each site's own recipe photos. Pardon Your French's come through i0.wp.com (listed above); Kyle allowed its photos.
+everydayfrenchchef.com
+
+mimithorisson.com
+
+lechefswife.com
+
+# Peter's Food Adventures (added 2026-12-01): its own recipe photos.
+petersfoodadventures.com
+
+# Playful Cooking (added 2026-12-01): its own recipe photos.
+www.playfulcooking.com
+
+# Sites kept on 2026-12-01: their own recipe photos.
+theodehlicious.com
+
+thearmeniankitchen.com
+
+www.asmallkitcheningenoa.com
+
+# Recipe photos from Day with Mei, on her own results, lazily and with no referrer. Added under the content-image rule, 2026-12-03.
+www.daywithmei.com
+
+# Recipe photos from the African sources Kyle kept on 2026-12-05, each on its own results, lazily
+# and with no referrer. Added under the content-image rule, 2026-12-05. My Moroccan Food's come from
+# images.squarespace-cdn.com (listed above); The Sudanese Kitchen's and The Saint Cooks' from Webflow's
+# cdn.prod.website-files.com.
+salimaskitchen.com
+
+drizzleanddip.com
+
+thecinnamonjar.com
+
+eatwithafia.com
+
+amiraspantry.com
+
+xawaash.com
+
+www.crumbsnatched.com
+
+cdn.prod.website-files.com

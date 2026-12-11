@@ -370,6 +370,12 @@ accent, ruled lists); this pass is about type, photos and a few breaks in the gr
   (`dishesOfTheWeek()` in `src/data/explorer.ts`) from dishes with a cuisine page here and
   recipes to find. Credits are gathered in one line under the plates, the way a book credits
   its plates, each naming the photographer and licence and linking the Commons file.
+- **Recipe plates.** "Recipes to try" uses the same plate (added later on 2026-12-10, Kyle:
+  richer previews): the recipe site's own photo at 4:3, square, the recipe's name in the serif
+  (upright, not italic: recipe names run long) with the bay underline, and the site and time
+  muted under it. Two across on a phone, three in the reading column. No credits line: each
+  photo is the cook's own, on a link to the cook's own page. A missing photo is an empty plate
+  drawn in CSS on the line color.
 - **Pull quotes.** Technique, coffee and fermentation pages lift the first sentence of "Why it
   works" into a large italic quote on a short bay rule between the steps and the reading. It
   repeats a sentence that follows, so it's hidden from screen readers, and Cook mode hides it.

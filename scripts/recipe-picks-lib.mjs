@@ -7,7 +7,10 @@
 //   dish:<globe slug>     dish pages: recipes named for the dish
 //   dishes-of:<slug>      cuisine pages with no cuisine label there: recipes named for its dishes
 // Picks favour recipes people open most, then ones with a photo, at most two per site, so one
-// prolific site doesn't fill a page. A malformed recipe row is skipped and logged; a thin index
+// prolific site doesn't fill a page. Each pick carries the recipe's photo link from the index (the
+// recipe site's own photo, as the recipe search shows it), kept only when its host is in
+// `photoHosts` (this repo's .agents/allowed-hosts.txt); a photo on any other host is dropped and
+// its host reported, so a new host never reaches a page unlisted. A malformed recipe row is skipped and logged; a thin index
 // is refused so a bad run never empties the pages.
 
 /** Lowercase, accents off, punctuation and hyphens to spaces: "Crêpes Suzette" -> "crepes suzette". */
@@ -45,9 +48,21 @@ export const slugOf = (name) => fold(name).replace(/ /g, '-');
 /**
  * index: the recipe search's index.json. terms: scripts/recipe-terms.json. wants: what else to pick
  * for: { with: catalog ids, cuisines: { [slug]: true }, dishes: { [globe slug]: name } }.
- * Returns { sites, recipes, picks } where picks[key] = { r: [recipe positions], more: boolean }.
+ * Returns { sites, recipes, picks } where recipes[i] = [site, name, link, minutes, photo] (photo ''
+ * when there is none, or from "/" when it is on the recipe's own host) and
+ * picks[key] = { r: [recipe positions], more: boolean }.
  */
-export function pickRecipes(index, terms, wants, { per = 6, perSite = 2, minRecipes = 5000, minDish = 2, commonDish = 8, log = console.warn } = {}) {
+/** The host of an https address, or '' for anything else. */
+export function hostOf(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' ? u.hostname.toLowerCase() : '';
+  } catch {
+    return '';
+  }
+}
+
+export function pickRecipes(index, terms, wants, { per = 6, perSite = 2, minRecipes = 5000, minDish = 2, commonDish = 8, photoHosts, heldHosts = new Map(), log = console.warn } = {}) {
   if (!index || !Array.isArray(index.recipes) || !Array.isArray(index.sources) || !Array.isArray(index.ing)) throw new Error('index.json is missing recipes, sources or ing');
   const ingIds = index.ing.map((x) => (Array.isArray(x) ? x[0] : undefined));
   const rows = [];
@@ -64,6 +79,12 @@ export function pickRecipes(index, terms, wants, { per = 6, perSite = 2, minReci
       continue;
     }
     if (ROUNDUP.test(name)) continue; // "20 Korean Soup Recipes" is a list, not a recipe
+    let photo = typeof img === 'string' ? img.trim() : '';
+    const host = photo ? hostOf(photo) : '';
+    if (photo && (!host || (photoHosts && !photoHosts.has(host)))) {
+      if (host) heldHosts.set(host, (heldHosts.get(host) || 0) + 1);
+      photo = '';
+    }
     const folded = fold(name);
     rows.push({
       s,
@@ -76,7 +97,7 @@ export function pickRecipes(index, terms, wants, { per = 6, perSite = 2, minReci
       cuisine: typeof cuisine === 'string' ? cuisine : '',
       all: new Set(pos.map((i) => ingIds[i]).filter(Boolean)),
       own: new Set((Array.isArray(own) ? own : []).map((i) => ingIds[i]).filter(Boolean)),
-      photo: Boolean(img),
+      photo,
       opens: Number(opens) || 0,
     });
   }
@@ -84,7 +105,7 @@ export function pickRecipes(index, terms, wants, { per = 6, perSite = 2, minReci
 
   // Most opened first, then with a photo, then the plainest name ("Bibimbap" before "Bolognese
   // Crispy Rice Dolsot Bibimbap Bowls"), then a fixed shuffle, so a rerun picks the same ones.
-  const better = (a, b) => b.opens - a.opens || Number(b.photo) - Number(a.photo) || a.words - b.words || a.hash - b.hash || a.href.localeCompare(b.href);
+  const better = (a, b) => b.opens - a.opens || Number(Boolean(b.photo)) - Number(Boolean(a.photo)) || a.words - b.words || a.hash - b.hash || a.href.localeCompare(b.href);
   const chosen = new Map(); // row -> position in the output
   const recipes = [];
   const picks = {};
@@ -110,7 +131,9 @@ export function pickRecipes(index, terms, wants, { per = 6, perSite = 2, minReci
       r: out.map((r) => {
         if (!chosen.has(r)) {
           chosen.set(r, recipes.length);
-          recipes.push([r.s, r.name, r.href, r.min]);
+          // The photo is written from "/" when it is on the recipe's own host, to keep the file small.
+          const same = r.photo && hostOf(r.photo) === hostOf(r.href);
+          recipes.push([r.s, r.name, r.href, r.min, same ? r.photo.slice(`https://${hostOf(r.href)}`.length) : r.photo]);
         }
         return chosen.get(r);
       }),

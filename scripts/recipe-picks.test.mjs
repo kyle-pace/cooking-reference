@@ -47,3 +47,22 @@ test('skips broken rows and refuses a thin index', () => {
   assert.throws(() => pickRecipes({ ...sample, recipes: sample.recipes.slice(0, 10) }, terms, wants, opts), /thin/);
   assert.throws(() => pickRecipes({}, terms, wants, opts), /missing/);
 });
+
+test('keeps each pick’s photo from listed hosts only, and names the hosts it held back', () => {
+  const hosts = new Set(sample.recipes.map((r) => r[7]).filter(Boolean).map((u) => new URL(u).hostname));
+  const out = pickRecipes(sample, terms, wants, { ...opts, photoHosts: hosts });
+  const withPhoto = out.recipes.filter((r) => r[4]);
+  assert.ok(withPhoto.length > out.recipes.length / 2);
+  // A photo on the recipe's own host is written from "/", any other as a full https address.
+  for (const r of withPhoto) assert.match(r[4], /^(\/|https:\/\/)/);
+  assert.ok(withPhoto.some((r) => r[4].startsWith('/')));
+
+  const held = new Map();
+  const none = pickRecipes(sample, terms, wants, { ...opts, photoHosts: new Set(), heldHosts: held });
+  assert.equal(none.recipes.filter((r) => r[4]).length, 0);
+  assert.ok(held.size > 0);
+  // An http, malformed or non-string photo link is dropped, never passed on.
+  const odd = { ...sample, recipes: sample.recipes.map((r, i) => (i < 3 ? [...r.slice(0, 7), i === 0 ? 'http://x.example/a.jpg' : i === 1 ? 'not a link' : 42, ...r.slice(8)] : r)) };
+  const oddOut = pickRecipes(odd, terms, wants, { ...opts, photoHosts: hosts });
+  for (const r of oddOut.recipes) assert.ok(typeof r[4] === 'string' && !/^http:|not a link/.test(r[4]));
+});
