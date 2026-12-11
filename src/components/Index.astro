@@ -15,9 +15,12 @@ interface Props {
 }
 const { list, label, groups, dense = false } = Astro.props;
 const total = groups.reduce((n, g) => n + g.entries.length + (g.more?.length ?? 0), 0);
-// A long index (Techniques has ten groups) gets a way back to the group links after each group,
-// so a phone reader doesn't scroll the whole page to reach the next group.
+// A long index (Techniques has ten groups) gets a way back to the group links on a phone, so a
+// reader doesn't scroll the whole page to reach the next group. Only after a group long enough to
+// scroll past (a two-row group sits right under its jump link), and never on the wide two-column
+// layout (src/styles/index.css), where it read as out of place.
 const long = groups.length > 4;
+const backAfter = 5;
 ---
 
 <div class="index" data-index={list}>
@@ -49,7 +52,7 @@ const long = groups.length > 4;
             </ul>
           </details>
         )}
-        {long && <p class="back" data-back><a href="#groups">Back to the groups</a></p>}
+        {long && g.entries.length >= backAfter && <p class="back" data-back><a href="#groups">Back to the groups</a></p>}
       </section>
     ))
   }

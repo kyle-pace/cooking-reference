@@ -136,10 +136,14 @@
     align-content: start;
   }
 
-  /* The folded tail and the way back sit under the rows, not beside the heading. */
-  .group > .more,
-  .group > .back {
+  /* The folded tail sits under the rows, not beside the heading. */
+  .group > .more {
     grid-column: 2;
+  }
+
+  /* The way back is for phones: on this layout it read as a stray link under short groups. */
+  .group > .back {
+    display: none;
   }
 }
 
