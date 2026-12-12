@@ -85,6 +85,8 @@ export interface Ratio {
   related: { name: string; note: string; href?: string }[];
   /** Recipes on Findish. Left out where recipes don't apply (coffee). */
   findish?: { label: string; query: string };
+  /** Other names it goes by ("salad dressing"), for search. */
+  aliases?: string[];
   reading: { title: string; author: string }[];
   /** The best outside places to learn it: videos, articles, classes. */
   resources?: Resource[];
