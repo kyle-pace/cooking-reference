@@ -1015,5 +1015,87 @@
       "traybake",
       "roasted vegetables"
     ]
+  },
+  "/techniques/boiling-eggs/": {
+    "words": [
+      "boiled egg",
+      "hard boiled",
+      "soft boiled",
+      "jammy egg",
+      "deviled egg",
+      "egg salad"
+    ]
+  },
+  "/techniques/cooking-pasta/": {
+    "words": [
+      "spaghetti",
+      "pasta",
+      "cacio e pepe",
+      "linguine",
+      "penne",
+      "rigatoni"
+    ],
+    "not": [
+      "pasta salad",
+      "pasta bake",
+      "baked ziti"
+    ]
+  },
+  "/techniques/cooking-dried-beans/": {
+    "words": [
+      "beans",
+      "pot of beans",
+      "red beans",
+      "black beans",
+      "pinto beans"
+    ],
+    "not": [
+      "green beans",
+      "jelly beans",
+      "coffee beans"
+    ]
+  },
+  "/techniques/pressure-cooking/": {
+    "words": [
+      "pressure cooker",
+      "instant pot"
+    ]
+  },
+  "/techniques/scrambling-eggs/": {
+    "words": [
+      "scrambled eggs",
+      "scrambled egg",
+      "egg scramble"
+    ]
+  },
+  "/techniques/frying-eggs/": {
+    "words": [
+      "fried egg",
+      "sunny side up",
+      "over easy"
+    ]
+  },
+  "/techniques/making-a-roux/": {
+    "words": [
+      "roux",
+      "gumbo",
+      "bechamel",
+      "sausage gravy",
+      "mac and cheese"
+    ]
+  },
+  "/techniques/whipping-cream/": {
+    "words": [
+      "whipped cream",
+      "chantilly"
+    ]
+  },
+  "/techniques/whipping-egg-whites/": {
+    "words": [
+      "meringue",
+      "pavlova",
+      "souffle",
+      "angel food"
+    ]
   }
 }
