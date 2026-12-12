@@ -19,8 +19,9 @@ const row = (g: (typeof guides)[number], extra: string[] = []) => ({
   text: [g.name, g.summary, ...(g.aliases ?? []), ...g.gear, ...extra].join(' '),
 });
 // Where someone new should start (on the home page until 2026-12-10, when Kyle found the big
-// numbered row didn't fit there): one plain sentence under the lead, in order.
-const START = ['holding-a-knife', 'honing-a-knife', 'dicing-an-onion', 'mincing-garlic', 'sharpening-a-knife'];
+// numbered row didn't fit there): one plain sentence under the lead, in order. Knife work, then a
+// first way to cook with heat (sharpening on a whetstone is a next step, so it isn't here).
+const START = ['holding-a-knife', 'honing-a-knife', 'dicing-an-onion', 'mincing-garlic', 'sauteing'];
 const start = START.map((s) => guides.find((g) => g.slug === s)!).filter(Boolean);
 const startName = (g: (typeof guides)[number]) => g.name.replace(/: .*/, '').replace(/^./, (c) => c.toLowerCase());
 
@@ -56,7 +57,7 @@ const groups = [
 >
   <div class="page">
     <h1 class="title">Techniques</h1>
-    <p class="section-lead">Knife work first, then the ways heat, water and fat cook food. Coffee and fermenting are here too. Each page has the steps, what right looks like, the usual mistakes, and who teaches it best.</p>
+    <p class="section-lead">Knife work first, then the ways heat, water and fat cook food. Coffee and fermenting are here too. Each page has the steps, what right looks like and where the facts come from. The knife, coffee and fermenting pages also point to the people I learn them from.</p>
     <p class="start-line" id="start">
       New to cooking? I’d go in this order:{' '}
       {start.map((g, i) => <><a href={guideHref(g)}>{startName(g)}</a>{i < start.length - 2 ? ', ' : i === start.length - 2 ? ', then ' : '.'}</>)}
