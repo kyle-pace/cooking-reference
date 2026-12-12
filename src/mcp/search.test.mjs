@@ -85,3 +85,20 @@ test('the MCP server finds the same first page', () => {
   assert.equal(ref.search({ query: 'how to cook rice' }).results[0].slug, 'rice');
   assert.equal(ref.search({ query: 'salad dressing' }).results[0].slug, 'vinaigrette');
 });
+
+test('the egg, pasta, bean, roux, whipping and pressure cooker guides answer their questions', () => {
+  const cases = {
+    'how to boil an egg': '/techniques/boiling-eggs/',
+    'scrambled eggs': '/techniques/scrambling-eggs/',
+    'over easy': '/techniques/frying-eggs/',
+    'how to cook pasta': '/techniques/cooking-pasta/',
+    'pasta water': '/techniques/cooking-pasta/',
+    'dried beans': '/techniques/cooking-dried-beans/',
+    'kidney beans': '/techniques/cooking-dried-beans/',
+    'how to make a roux': '/techniques/making-a-roux/',
+    'whipped cream': '/techniques/whipping-cream/',
+    'stiff peaks': '/techniques/whipping-egg-whites/',
+    'pressure cooker': '/techniques/pressure-cooking/',
+  };
+  for (const [q, url] of Object.entries(cases)) assert.equal(top(q), url, `"${q}"`);
+});
