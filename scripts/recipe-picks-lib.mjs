@@ -31,6 +31,12 @@ export function matcher(words) {
   return (name) => re.test(name);
 }
 
+/** True for a (folded) recipe name that none of a page's "not" words match. */
+export function notMatcher(not) {
+  const m = matcher(Array.isArray(not) ? not : []);
+  return (folded) => !m(folded);
+}
+
 /** A list of recipes, not one: "20 Korean Soup Recipes", "15 Best Kimchi Recipes". */
 const ROUNDUP = /^\s*\d+\b.*\brecipes\b/i;
 
@@ -144,9 +150,11 @@ export function pickRecipes(index, terms, wants, { per = 6, perSite = 2, minReci
   for (const [page, t] of Object.entries(terms)) {
     if (page.startsWith('_')) continue;
     // Each word or phrase is its own group, in the order written: the first is the best fit.
-    const named = (t.words ?? []).map((w) => matcher([w])).map((m) => rows.filter((r) => m(r.folded)));
+    // A recipe named with one of the page's "not" words never fits ("Dry-Brined Turkey" on wet brine).
+    const fits = notMatcher(t.not);
+    const named = (t.words ?? []).map((w) => matcher([w])).map((m) => rows.filter((r) => m(r.folded) && fits(r.folded)));
     const ids = (t.with ?? []).filter((id) => ingIds.includes(id));
-    const using = ids.length ? rows.filter((r) => ids.some((id) => r.own.has(id))) : [];
+    const using = ids.length ? rows.filter((r) => ids.some((id) => r.own.has(id)) && fits(r.folded)) : [];
     take(`words:${page}`, [...named, using]);
   }
 

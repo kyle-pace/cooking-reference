@@ -176,6 +176,12 @@
   white-space: nowrap;
 }
 
+.ticket .rows .from-line {
+  display: block;
+  white-space: normal;
+  font-size: 0.9em;
+}
+
 .ticket .rows .total {
   margin-top: var(--space-2);
   padding-top: var(--space-2);

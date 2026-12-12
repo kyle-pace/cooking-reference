@@ -26,6 +26,15 @@ type DropDish = {
 
 const slugOf = (ref: string) => ref.split('/')[1] ?? '';
 
+/** A dish as the games name it: "Ageh (food)" reads "Ageh", and "Adobo (Filipino dish)" reads
+ * "Adobo", so the bracket never gives the answer away. The dish's page keeps the full name. */
+export const gameDishName = (n: string) => n.replace(/\s*\([^)]*\)$/, '');
+
+/** A cuisine as the games name it: "Chaoshan (Teochew) cuisine" reads "Chaoshan cuisine", and
+ * a name with a choice in it ("Lazian or Roman") gives way to its article's title. */
+export const gameCuisineName = (name: string, title?: string) =>
+  (/ or /.test(name) && title ? title : name).replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+
 export function buildPool(): PlayPool {
   const source = drop as unknown as { places: PlayPool['places']; dishes: DropDish[] };
   const pages = new Map(dishPages.map((p) => [p.slug, p]));
@@ -40,12 +49,12 @@ export function buildPool(): PlayPool {
     if (!cuisines[cslug]) {
       const c = cuisineBySlug(cslug);
       const fam = c ? [...c.parents, ...c.children].map((id) => cuisineById(id)?.slug).filter((s): s is string => !!s) : [];
-      cuisines[cslug] = { name: c?.name ?? d.c, href: c ? cuisineHref(c) : `/globe/cuisine/${cslug}/`, iso: d.iso, fam };
+      cuisines[cslug] = { name: gameCuisineName(c?.name ?? d.c, c?.id), href: c ? cuisineHref(c) : `/globe/cuisine/${cslug}/`, iso: d.iso, fam };
     }
     const page = pages.get(slug);
     const wiki = page?.wiki?.url;
     dishes.push({
-      n: d.n,
+      n: gameDishName(d.n),
       href: page ? dishHref(slug) : `/globe/dish/${slug}/`,
       img: d.img,
       c: cslug,

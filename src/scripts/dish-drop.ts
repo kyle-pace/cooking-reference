@@ -2,8 +2,8 @@
 // from, or type a country. Points by distance (src/lib/play.ts). Ported from the prototype in
 // kyle-pace/world-cuisines (drop.html, 2026-11-10). The globe is globe.gl, the same copy the
 // globe page uses (/globe/app/vendor/), loaded only on this page.
-import { ROUNDS, FULL, HINT_CAP, dayNumber, dropScore, dropSquare, pickDishes, rng, type PlayDish, type PlayPool } from '../lib/play';
-import { $, announce, completed, esc, fmt, loadPool, nudge, photoHtml, quoteHtml, savedFor, share, started, ticketTop, type Mode } from './play-common';
+import { ROUNDS, FULL, HINT_CAP, dayNumber, dropScore, dropSquare, pickDishes, rng, countryKey, countryNames, type PlayDish, type PlayPool } from '../lib/play';
+import { $, announce, checkDishHtml, completed, esc, fmt, loadPool, nudge, photoHtml, quoteHtml, savedFor, share, started, ticketTop, type Mode } from './play-common';
 import { track } from '../lib/track';
 
 const FIRST_DAY = new Date(2026, 11, 6); // No. 1: December 6, 2026, the day it came to the reference (the prototype's November days were never public)
@@ -42,7 +42,7 @@ function play(pool: PlayPool, countries: any, Globe: any) {
   const dayNo = dayNumber(FIRST_DAY);
   const isoOf = (p: any): string => [p.ISO_A3_EH, p.ADM0_A3].find((c: string) => places[c]) || p.ADM0_A3;
   const land = countries.features.filter((f: any) => f.properties.ADM0_A3 !== 'ATA');
-  const byName = new Map(Object.entries(places).map(([iso, p]) => [p.n.toLowerCase(), iso]));
+  const byName = countryNames(places);
   $('drop-countries').innerHTML = Object.values(places)
     .map((p) => p.n)
     .sort()
@@ -228,7 +228,7 @@ function play(pool: PlayPool, countries: any, Globe: any) {
         ticketTop('Your check', state.mode, dayNo) +
         `${total >= 20000 ? `<span class="stamp">CHEF'S KISS</span>` : total >= 12500 ? `<span class="stamp">WELL TRAVELED</span>` : ''}
         <ul class="rows">
-          ${state.results.map((r) => `<li><span class="k"><span aria-hidden="true">${dropSquare(r.s)}</span> ${esc(r.n)}</span><span class="v">${fmt(r.s)}</span></li>`).join('')}
+          ${state.results.map((r, i) => `<li><span class="k"><span aria-hidden="true">${dropSquare(r.s)}</span> ${checkDishHtml(state.dishes[i], pool, r.n)}</span><span class="v">${fmt(r.s)}</span></li>`).join('')}
           <li class="total"><span class="k">Total</span><span class="v">${fmt(total)} / ${fmt(FULL * ROUNDS)}</span></li>
         </ul>
         ${streak}
@@ -257,7 +257,7 @@ function play(pool: PlayPool, countries: any, Globe: any) {
         <button class="play-btn" id="drop-lock" type="submit" disabled>Lock in</button>`;
       const input = $<HTMLInputElement>('drop-country');
       const fromInput = () => {
-        const iso = byName.get(input.value.trim().toLowerCase());
+        const iso = byName.get(countryKey(input.value));
         if (iso) {
           setGuess(places[iso].loc, iso, true);
           aim(places[iso].loc, 1.6);
@@ -265,10 +265,14 @@ function play(pool: PlayPool, countries: any, Globe: any) {
         return iso;
       };
       input.addEventListener('change', fromInput);
+      // Lock in works as soon as there's something typed, so a name we don't know gets an answer.
+      input.addEventListener('input', () => {
+        $<HTMLButtonElement>('drop-lock').disabled = !state.guess && !input.value.trim();
+      });
       c.onsubmit = (e) => {
         e.preventDefault();
-        const typed = input.value.trim().toLowerCase();
-        const already = state.guess?.iso && places[state.guess.iso].n.toLowerCase() === typed;
+        const typed = countryKey(input.value);
+        const already = state.guess?.iso && byName.get(typed) === state.guess.iso;
         if (typed && !already && !fromInput()) {
           status('Pick a country from the list, or drop a pin on the globe.');
           announce('No country by that name. Pick one from the list.');
