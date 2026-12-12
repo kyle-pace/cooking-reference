@@ -7,19 +7,12 @@
 // through to it. Its JavaScript (about 2 MB of globe.gl and the data it loads) only loads inside
 // the frame; this page's own script is a few lines.
 import Page from '../../components/Page.astro';
-import cuisineData from '../../../vendor/explore/data/cuisines.json';
-import foodData from '../../../vendor/explore/data/food.json';
 import '../../styles/globe.css';
-
-const all: { kind: string; iso3: string }[] = (cuisineData as any).cuisines ?? [];
-const dishCount: number = ((foodData as any).dishes ?? []).length;
-const countries = new Set(all.filter((c) => c.kind === 'national').map((c) => c.iso3)).size;
-const round = (n: number) => Math.floor(n / 10) * 10;
 ---
 
 <Page
   title="The globe: the world's cuisines and dishes on a map"
-  description={`More than ${round(all.length)} of the world's cuisines and ${round(dishCount).toLocaleString('en-US')} dishes on one globe. See where a dish is from, what goes in it and where an ingredient is cooked with.`}
+  description="The world's cuisines and their dishes on one globe. Pick a dish to see where it's cooked and what goes in it, or an ingredient to see which cuisines use it."
   current="cuisines"
   image="/og-globe.png"
   imageAlt="The globe, from Cooking Reference by Kyle Pace: the world's cuisines and dishes on a map."
@@ -27,8 +20,8 @@ const round = (n: number) => Math.floor(n / 10) * 10;
   <div class="page globe">
     <h1 class="title">The globe</h1>
     <p class="section-lead">
-      {round(all.length)}+ cuisines from {countries} countries and territories, their regional cooking and {dishCount.toLocaleString('en-US')} dishes.
-      Search an ingredient to see where it’s cooked with, or pick a dish to see where it’s from and what goes in it.
+      The world’s cuisines and their dishes, on a globe you can spin. Pick a dish to see where it’s cooked and what goes in it. Search an ingredient to
+      see which cuisines use it.
     </p>
 
     <p class="globe-actions">
