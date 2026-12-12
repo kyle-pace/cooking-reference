@@ -52,6 +52,8 @@ export function buildPool(): PlayPool {
       cuisines[cslug] = { name: gameCuisineName(c?.name ?? d.c, c?.id), href: c ? cuisineHref(c) : `/globe/cuisine/${cslug}/`, iso: d.iso, fam };
     }
     const page = pages.get(slug);
+    // Not a dish (a restaurant, a house): not in the games.
+    if (page?.hidden) continue;
     const wiki = page?.wiki?.url;
     dishes.push({
       n: gameDishName(d.n),
@@ -62,7 +64,8 @@ export function buildPool(): PlayPool {
       iso: d.iso,
       loc: d.loc,
       // The quoted sentence only shows with its source
-      ...(d.sum && wiki ? { sum: d.sum, wiki } : {}),
+      // and only when the page's own quote is about the dish (a redirected title brings another article's)
+      ...(d.sum && wiki && page?.intro ? { sum: d.sum, wiki } : {}),
     });
   }
   if (dishes.length < 300) throw new Error(`Only ${dishes.length} dishes for the games; the globe's drop.json looks thin.`);

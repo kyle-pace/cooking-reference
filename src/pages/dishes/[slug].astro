@@ -1,9 +1,11 @@
 ---
-// One dish from the globe's data (src/data/explorer.ts): where it's from, what goes in it, where
-// to cook it from, recipes when there are some. Lights the Cuisines tab.
+// One dish from the globe's data (src/data/explorer.ts): where it's cooked, what goes in it, where
+// to cook it from, recipes when there are some. Lights the Cuisines tab. A page that isn't really
+// a dish (a restaurant, a house; scripts/dish-names.json) stays, but asks not to be indexed.
 import Page from '../../components/Page.astro';
 import ExplorerArticle from '../../components/ExplorerArticle.astro';
 import { dishes, plainName, type ExplorerPage } from '../../data/explorer';
+import { recipesFor } from '../../data/recipe-picks';
 import { explorerData } from '../../lib/structured-data';
 
 export function getStaticPaths() {
@@ -12,9 +14,13 @@ export function getStaticPaths() {
 const { x } = Astro.props as { x: ExplorerPage };
 const title = plainName(x.name);
 const from = (x.from ?? []).map(([n]) => n.replace(/ cuisine$/i, ''));
-const description = `${title}${from.length ? `, from ${from.slice(0, 3).join(', ')} cooking` : ''}: what goes in it, where to learn to cook it and recipes to try.`;
+// The description names only what the page shows.
+const parts = [x.ingredients?.length && 'what goes in it', x.cook?.length && 'where to learn to cook it', recipesFor(`dish:${x.slug}`) && 'recipes to try'].filter(Boolean) as string[];
+const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0];
+const where = from.length ? `, from ${from.slice(0, 3).join(', ')} cooking` : '';
+const description = list ? `${title}${where}: ${list}.` : `${title}${where}.`;
 ---
 
-<Page title={title} description={description} current="dishes" image="/og-cuisines.png" imageAlt="Cuisines, from Cooking Reference by Kyle Pace: the world's cuisines, their dishes, meals and techniques." structuredData={explorerData(x, `/dishes/${x.slug}/`, title, description)}>
+<Page title={title} description={description} current="dishes" image="/og-cuisines.png" imageAlt="Cuisines, from Cooking Reference by Kyle Pace: the world's cuisines, their dishes, meals and techniques." structuredData={explorerData(x, `/dishes/${x.slug}/`, title, description)} noindex={!!x.hidden}>
   <ExplorerArticle p={x} />
 </Page>

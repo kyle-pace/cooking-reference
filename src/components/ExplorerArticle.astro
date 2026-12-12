@@ -7,7 +7,7 @@ import ExplorerQuote from './ExplorerQuote.astro';
 import ExplorerSections from './ExplorerSections.astro';
 import Sources from './Sources.astro';
 import Recipes from './Recipes.astro';
-import { dishRecipes, globeFor, hasLists, ingredientRecipes, plainName, type ExplorerPage } from '../data/explorer';
+import { dishRecipes, globeFor, hasLists, ingredientRecipes, lowerDish, plainName, type ExplorerPage } from '../data/explorer';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -16,7 +16,7 @@ interface Props {
 }
 const { p } = Astro.props;
 const name = plainName(p.name);
-const lower = /^[A-Z][a-z]/.test(name) && p.kind === 'ingredient' ? name.toLowerCase() : name;
+const lower = p.kind === 'dish' ? lowerDish(name) : /^[A-Z][a-z]/.test(name) ? name.toLowerCase() : name;
 const recipes = p.kind === 'dish' ? dishRecipes(p)?.href : ingredientRecipes(p);
 const globe = globeFor(p);
 ---

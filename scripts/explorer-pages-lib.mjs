@@ -10,7 +10,7 @@
 // from, its ingredients, the recipe sites and cookbooks to cook it from, and more from its cuisine.
 // Links stay as the explorer's refs ("dish/kasha"); src/data/explorer.ts turns them into addresses.
 // A malformed item or row is skipped and logged; a thin result is refused.
-import { lead, tidy } from './intros-lib.mjs';
+import { introIsAbout, lead, tidy } from './intros-lib.mjs';
 import { cookName, nameKey } from '../src/lib/name-key.mjs';
 
 const REF = /^(cuisine|dish|ingredient)\/[a-z0-9][a-z0-9-]*$/;
@@ -274,4 +274,112 @@ export function mergeIngredients({ dishes, ingredients }, curation = {}, { log =
   });
   kept.sort((a, b) => a.name.localeCompare(b.name, 'en'));
   return { dishes: outDishes, ingredients: kept, aliases, keys };
+}
+
+/** A dish's name without Wikipedia's bracket: "Panini (sandwich)" reads "Panini". */
+export const bareName = (name) => name.replace(/\s*\(.*?\)/g, '').trim() || name;
+
+/** Not a dish by its name alone: a "List of…" article, or a restaurant. */
+export const notADishByName = (name) => /^list of /i.test(name) || /\brestaurants?$/i.test(bareName(name));
+
+/**
+ * The globe's dishes as a cook's list (2026-12-12). With the hand list in scripts/dish-names.json
+ * (`notDishes`: restaurants, houses, shops and people the globe files as dishes; `same`: one slug
+ * that is another; `introWrong` and `introRight`: overrides for the quote check), this:
+ * - marks what isn't a dish `hidden` (the hand list, "List of…" and "… restaurant(s)"): the page
+ *   stays, off the lists, the cuisine pages and the games, and out of search engines,
+ * - merges a `same` pair into one page (the kept one gathers the other's cuisines and places to
+ *   cook it from) and returns `aliases` (merged slug to kept slug),
+ * - drops a quoted intro that is about something else (a title Wikipedia redirects: Torshi's
+ *   saved intro is Pickling's), by introIsAbout, unless `introRight` says it's fine,
+ * - names each dish without Wikipedia's bracket ("Panini"), and when two dishes would then share
+ *   a name, tells them apart by cuisine ("Stracciatella, Italian"), or keeps the bracket when
+ *   they share that too ("Stracciatella (soup)"),
+ * - names every dish link by its page's name, and takes hidden and merged dishes off the other
+ *   pages' "More from" rows and ingredients' "Where it's cooked".
+ * A hand entry naming a slug that isn't there is logged.
+ */
+export function curateDishes({ dishes, ingredients }, curation = {}, { log = console.warn } = {}) {
+  const notDishes = new Set(curation.notDishes ?? []);
+  const same = curation.same ?? {};
+  const wrong = new Set(curation.introWrong ?? []);
+  const right = new Set(curation.introRight ?? []);
+  const bySlug = new Map(dishes.map((d) => [d.slug, d]));
+  for (const s of [...notDishes, ...Object.keys(same), ...Object.values(same), ...wrong, ...right]) if (!bySlug.has(s)) log(`dish-names: no dish ${s}`);
+
+  const aliases = {};
+  const merged = new Map(dishes.map((d) => [d.slug, { ...d }]));
+  for (const [from, to] of Object.entries(same)) {
+    const a = merged.get(from);
+    const b = merged.get(to);
+    if (!a || !b) continue;
+    aliases[from] = to;
+    merged.delete(from);
+    const union = (x = [], y = []) => [...x, ...y.filter((l) => !x.some((k) => k[1] === l[1]))];
+    if (a.from) b.from = union(b.from, a.from).sort((p, q) => p[0].localeCompare(q[0], 'en'));
+    if (a.cook) b.cook = [...(b.cook ?? []), ...a.cook.filter((r) => !(b.cook ?? []).some((k) => k.url === r.url))];
+    for (const f of ['photo', 'intro', 'wiki', 'globe', 'ingredients']) if (!b[f] && a[f]) b[f] = a[f];
+  }
+
+  const out = [...merged.values()];
+  for (const d of out) {
+    if (notDishes.has(d.slug) || notADishByName(d.name)) d.hidden = true;
+    if (d.intro && (wrong.has(d.slug) || (!right.has(d.slug) && !introIsAbout(d.name, d.intro)))) delete d.intro;
+  }
+
+  // Names: no bracket, unless two dishes would share one.
+  const cuisineOf = (d) => (d.from?.length === 1 ? d.from[0][0].replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '') : '');
+  const byBare = new Map();
+  for (const d of out) {
+    const k = bareName(d.name).toLowerCase();
+    if (!byBare.has(k)) byBare.set(k, []);
+    byBare.get(k).push(d);
+  }
+  for (const group of byBare.values()) {
+    if (group.length === 1) {
+      group[0].name = bareName(group[0].name);
+      continue;
+    }
+    const cs = group.map(cuisineOf);
+    const distinct = cs.every((c) => c) && new Set(cs).size === cs.length;
+    for (const [i, d] of group.entries()) d.name = distinct ? `${bareName(d.name)}, ${cs[i]}` : d.name;
+  }
+
+  const kept = new Map(out.map((d) => [`dish/${d.slug}`, d]));
+  const canon = (ref) => (ref.startsWith('dish/') && aliases[ref.slice(5)] ? `dish/${aliases[ref.slice(5)]}` : ref);
+  // Dish links: renamed, merged ones pointed at their page, hidden ones left out, each once.
+  const fix = (list, self) => {
+    const seen = new Set(self ? [self] : []);
+    const res = [];
+    for (const [n, ref] of list) {
+      const r = canon(ref);
+      if (seen.has(r)) continue;
+      seen.add(r);
+      if (!r.startsWith('dish/')) {
+        res.push([n, r]);
+        continue;
+      }
+      const d = kept.get(r);
+      if (d && d.hidden) continue;
+      res.push([d ? d.name : n, r]);
+    }
+    return res;
+  };
+  for (const d of out) {
+    if (d.more) {
+      const links = fix(d.more.links, `dish/${d.slug}`);
+      if (links.length) d.more = { h: d.more.h, links };
+      else delete d.more;
+    }
+    if (d.mentioned) d.mentioned = fix(d.mentioned);
+  }
+  const outIngredients = ingredients.map((p) => {
+    if (!p.cooked && !p.mentioned) return p;
+    const q = { ...p };
+    if (p.cooked) q.cooked = p.cooked.map((g) => [g[0], g[1], fix(g[2])]);
+    if (p.mentioned) q.mentioned = fix(p.mentioned);
+    return q;
+  });
+  out.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  return { dishes: out, ingredients: outIngredients, aliases };
 }

@@ -32,7 +32,14 @@ const qids = new Map(data('food.json').dishes.map((d) => [d.name, d.qid]));
 // A dish is listed unless Recipe Aha's rules say it isn't one. A missing photo or a thin page is
 // fine here: those rules are for featuring a dish a day, not for naming it.
 const keep = new Set(dishes.filter((d) => !/not a dish|named as|overview|blocked/.test(reasonOut(d))).map((d) => d.ref));
-const info = Object.fromEntries(dishes.map((d) => [d.ref, { line: lineFor(d), qid: qids.get(d.name) }]));
+// What ranks a cuisine's dishes (src/lib/dish-rank.mjs): how many cuisines each is listed under,
+// how many recipes are named for it (src/data/recipe-links.json) and whether it has a photo.
+const recipeCounts = JSON.parse(readFileSync('src/data/recipe-links.json', 'utf8')).dishes;
+const fromOf = (ref) => (items[ref]?.sections?.find((s) => s.h === "Where it's from")?.links ?? []).map((l) => l[0]);
+const introOf = (ref) => (Array.isArray(items[ref]?.intro) ? items[ref].intro.map((p) => (Array.isArray(p) ? p.join('') : String(p))).join(' ') : '');
+const info = Object.fromEntries(
+  dishes.map((d) => [d.ref, { line: lineFor(d), qid: qids.get(d.name), cuisines: fromOf(d.ref).length || 1, from: fromOf(d.ref), intro: introOf(d.ref), recipes: recipeCounts[d.ref.slice(5)]?.count ?? 0, photo: Boolean(items[d.ref]?.img) }]),
+);
 
 const ours = JSON.parse(readFileSync('src/data/cuisines.json', 'utf8'));
 const catalog = data('catalog_links.json').links;

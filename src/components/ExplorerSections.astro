@@ -22,7 +22,7 @@ const cuisineName = (n: string) => n.replace(/ cuisine$/i, '');
 
 {p.from && (
   <section aria-labelledby="from-h">
-    <h2 id="from-h">Where it’s from</h2>
+    <h2 id="from-h">Cooked in</h2>
     <p class="family">
       {p.from.map(([n, ref], i) => { const h = refHref(ref); return <>{h ? <a href={h}>{n}</a> : n}{i < p.from!.length - 1 ? ', ' : ''}</>; })}
     </p>
