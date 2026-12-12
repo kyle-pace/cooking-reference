@@ -91,11 +91,14 @@ test('one name key for the ways one ingredient is written', () => {
 test('the globe\'s duplicate ingredients merge, Latin names read plainly and non-ingredients are marked', () => {
   const ing = (slug, name, extra = {}) => ({ kind: 'ingredient', slug, name, ...extra });
   const raw = {
-    dishes: [{ kind: 'dish', slug: 'pie', name: 'Pie', ingredients: [['Apples', 'ingredient/apples'], ['Apple', 'ingredient/apple'], ['Anethum', 'ingredient/anethum']] }],
+    dishes: [
+      { kind: 'dish', slug: 'pie', name: 'Pie', ingredients: [['Apples', 'ingredient/apples'], ['Apple', 'ingredient/apple'], ['Anethum', 'ingredient/anethum'], ['Charcoal', 'ingredient/charcoal']] },
+      { kind: 'dish', slug: 'grill', name: 'Grill', ingredients: [['Charcoal', 'ingredient/charcoal']] },
+    ],
     ingredients: [
       ing('apple', 'Apple', { cooked: [['British cuisine', 'cuisine/british-cuisine', [['Pie', 'dish/pie']]]] }),
       ing('apples', 'Apples', { cooked: [['British cuisine', 'cuisine/british-cuisine', [['Crumble', 'dish/crumble']]], ['French cuisine', 'cuisine/french-cuisine', []]], intro: 'Apples are a fruit, eaten raw and cooked.', wiki: { title: 'Apple', url: 'https://en.wikipedia.org/wiki/Apple' } }),
-      ing('anethum', 'Anethum', { with: [['Apples', 'ingredient/apples']] }),
+      ing('anethum', 'Anethum', { with: [['Apples', 'ingredient/apples'], ['Charcoal', 'ingredient/charcoal']] }),
       ing('dill', 'Dill'),
       ing('allium-tuberosum', 'Allium tuberosum'),
       ing('charcoal', 'Charcoal'),
@@ -119,7 +122,8 @@ test('the globe\'s duplicate ingredients merge, Latin names read plainly and non
   assert.equal(out.aliases.apples, 'apple');
   assert.equal(out.aliases.anethum, 'dill');
   assert.equal(out.keys[nameKey('Apples')], 'apple');
-  assert.deepEqual(out.dishes[0].ingredients, [['Apple', 'ingredient/apple'], ['Dill', 'ingredient/dill']]);
+  assert.deepEqual(out.dishes[0].ingredients, [['Apple', 'ingredient/apple'], ['Dill', 'ingredient/dill']], 'charcoal is left out: not an ingredient');
+  assert.equal(out.dishes[1].ingredients, undefined, 'a list of only non-ingredients goes away');
   assert.ok(logged.some((m) => m.includes('ghost')), 'a hand entry for a missing slug is logged');
 });
 

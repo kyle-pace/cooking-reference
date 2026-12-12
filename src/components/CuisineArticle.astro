@@ -181,7 +181,7 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
       </section>
     )}
 
-    <Sources sources={[cuisineSource(c)]} role="about" />
+    <Sources sources={[cuisineSource(c)]} role="about" quoted={Boolean(introFor(c.id))} lists={Boolean(more.dishes?.length || more.ingredients?.length)} />
   </div>
 </article>
 
