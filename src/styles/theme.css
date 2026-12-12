@@ -155,8 +155,8 @@ a:hover {
   padding-bottom: var(--space-12);
 }
 
-/* The header: the wordmark, then the sections as plain words in ink, the current one with an
-   ink rule under it. Nothing else: no mark, no name, no link off the site. On a wide screen the
+/* The header: the wordmark, then the sections as plain words in ink, the current one in its
+   section's color with a rule under it. Nothing else: no mark, no name, no link off the site. On a wide screen the
    sections sit on the same line as the wordmark, pushed to the end; on a phone they wrap onto
    their own line under it. */
 .cr-head {
@@ -171,7 +171,7 @@ a:hover {
   background: var(--sec-wash);
   box-shadow: 0 0 0 100vmax var(--sec-wash);
   clip-path: inset(0 -100vmax);
-  border-bottom: 4px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
 }
 
 .cr[data-section='home'] .cr-head,
@@ -202,25 +202,27 @@ a:hover {
   list-style: none;
 }
 
-/* Each section word sits on its own color, so the header is the color key. The current one
-   is bold, in its color, and its rule joins the band's rule. */
+/* The section words stay plain ink. Only the current one takes its section's color: bold, with a
+   thick rule that sits on the band's thinner one (Kyle, 2026-12-12: eight colored rules at once
+   read as noise). */
 .cr-nav a {
   display: inline-block;
   padding-block: var(--space-3);
-  margin-bottom: -4px;
+  margin-bottom: -2px;
   color: var(--ink);
   font-weight: 500;
   text-decoration: none;
-  border-bottom: 4px solid var(--accent);
+  border-bottom: 4px solid transparent;
 }
 
 .cr-nav a:hover {
-  color: var(--accent);
+  border-bottom-color: var(--line);
 }
 
 .cr-nav a[aria-current] {
   color: var(--accent);
   font-weight: 700;
+  border-bottom-color: var(--accent);
 }
 
 @media (max-width: 63.99rem) {
@@ -228,8 +230,8 @@ a:hover {
     flex-basis: 100%;
   }
 
-  /* When the sections wrap onto several lines, each keeps a thinner rule of its own instead of
-     the last line's rules running into the band's. */
+  /* When the sections wrap onto several lines, the current one keeps a thinner rule of its own
+     instead of running into the band's. */
   .cr-head {
     padding-bottom: var(--space-3);
   }

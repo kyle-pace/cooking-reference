@@ -425,13 +425,14 @@ and the colors teach themselves because the header and the home page's contents 
 - **Where it doesn't.** Reading text and links stay ink, so long pages stay calm. Home, About
   and Play keep bay; the home page gets paprika for its search button and links, with a saffron
   offset behind the box.
-- **The key.** Every section word in the header sits on its own colored rule; the current one is
-  bold and in its color. The home page's contents keeps plain ink rows with
+- **The key.** The header's section words are plain ink; only the current one is bold, in its
+  color, with a thick rule on the band's thinner one (every word on its own colored rule was
+  tried first; Kyle found eight rules at once read as noise). The home page's contents keeps plain ink rows with
   each name underlined in its section's color (it first had a colored bar, a wash and colored
   names; Kyle found that hard to read, so the underline is the only color left). Color is never the only signal: the current
   section is also bold, and every row is named.
-- **Phones.** When the header's sections wrap, each keeps a thinner rule of its own above the
-  band's rule.
+- **Phones.** When the header's sections wrap, the current one keeps a thinner rule of its own
+  above the band's rule.
 
 | Section | Color | Light | Dark | Wash light | Wash dark |
 | --- | --- | --- | --- | --- | --- |
