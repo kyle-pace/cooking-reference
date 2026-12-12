@@ -400,34 +400,6 @@ export const methods2: Guide[] = [
 
   // ---------- Frying ----------
   g({
-    slug: 'sweating',
-    group: 'Frying',
-    level: 'Start here',
-    name: 'Sweating',
-    aliases: ['soffritto', 'sweat onions'],
-    summary: 'Cook vegetables gently in a little fat, stirring, until soft and translucent without browning.',
-    about: [
-      'Sweating softens vegetables, most often onions, over low heat in a little oil or butter, stirred often so the liquid they give off evaporates. It’s usually the first step before something cooks in liquid: a stew, a soup, a sauce, a risotto. In Italian it’s soffritto, “under-frying”.',
-    ],
-    gear: ['A pan, or the pot you’ll cook in', 'A little oil or butter', 'A wooden spoon'],
-    steps: [
-      { lead: 'Keep the heat low.', text: 'Much lower than for sautéing.' },
-      { lead: 'Use a little fat.', text: 'Just enough to coat.' },
-      { lead: 'Salt it.', text: 'A pinch of salt helps draw out moisture.' },
-      { lead: 'Stir often.', text: 'Keep the pieces moving so the liquid cooks off and nothing browns.' },
-    ],
-    cues: ['Soft, often translucent pieces.', 'Little or no browning.'],
-    why: ['Gentle heat softens the vegetables without the browned flavor, so they melt into whatever comes next.'],
-    mistakes: [{ problem: 'Browning them.', fix: 'Turn it down. Sweating is meant to stay pale.' }],
-    ingredients: [{ name: 'Onion', id: 'onion' }, { name: 'Carrots', id: 'carrots' }, { name: 'Olive oil', id: 'olive-oil' }, { name: 'Butter', id: 'butter' }],
-    related: [
-      { name: 'Sautéing', note: 'Hotter, for color.', href: `${T}sauteing/` },
-      { name: 'Stewing', note: 'Often starts with sweated onions.', href: `${T}stewing/` },
-      { name: 'Dicing an onion', note: 'The prep before it.', href: `${T}dicing-an-onion/` },
-    ],
-    sources: [wp('Sweating (cooking)', 'Q569426')],
-  }),
-  g({
     slug: 'bhuna',
     group: 'Frying',
     level: 'Next step',
@@ -728,7 +700,7 @@ export const methods2: Guide[] = [
   // ---------- Dough ----------
   g({
     slug: 'kneading',
-    group: 'Dough',
+    group: 'Dough and baking',
     level: 'Start here',
     name: 'Kneading',
     aliases: ['knead', 'no-knead'],
@@ -756,7 +728,7 @@ export const methods2: Guide[] = [
   }),
   g({
     slug: 'proofing',
-    group: 'Dough',
+    group: 'Dough and baking',
     level: 'Start here',
     name: 'Proofing',
     aliases: ['proving', 'proof', 'final rise', 'bulk fermentation', 'poke test', 'retarding'],
@@ -786,7 +758,7 @@ export const methods2: Guide[] = [
   }),
   g({
     slug: 'laminating',
-    group: 'Dough',
+    group: 'Dough and baking',
     level: 'Next step',
     name: 'Laminating dough',
     aliases: ['lamination', 'laminated dough', 'puff pastry', 'croissant', 'paratha'],
