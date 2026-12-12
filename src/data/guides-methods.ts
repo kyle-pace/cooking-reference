@@ -2,8 +2,13 @@
 // English Wikipedia article in its `sources` (CC BY-SA, linked and credited, never copied) and
 // the matching Wikidata item (CC0); the wording, choices and order are our own. Anything those
 // articles don't support is left out, and so are times and temperatures they don't give: the
-// steps lean on cues you can see instead.
+// steps lean on cues you can see instead. Under "Learn it from", `resources` link the people who
+// teach each method best (Kenji first where he covers it); their steps are never copied here.
 import { T, R, B, wp, type Guide } from './types';
+
+const KENJI = 'J. Kenji López-Alt';
+const ATK = 'America’s Test Kitchen';
+const WOL = 'The Woks of Life';
 
 const g = (x: Omit<Guide, 'kind' | 'section' | 'resources'> & { resources?: Guide['resources'] }): Guide => ({
   kind: 'guide',
@@ -66,6 +71,10 @@ export const methods: Guide[] = [
       { name: 'Stewing', note: 'The same idea with more liquid and smaller pieces.', href: `${T}stewing/` },
     ],
     findish: { label: 'Find braise recipes', query: 'q=braised' },
+    resources: [
+      { title: 'Forget Short Ribs, Try Red Wine-Braised Chuck Instead', by: KENJI, url: 'https://www.youtube.com/watch?v=0yRT1vlwFfI', kind: 'Video', note: 'Kenji browns chuck, builds the liquid and braises it low until it gives, with the reasons as he goes.' },
+      { title: 'Braising 101', by: ATK, url: 'https://www.americastestkitchen.com/how-tos/6353-braising-101', kind: 'Guide', note: 'The cuts that braise well, how much liquid, and how to tell when it’s done.' },
+    ],
     sources: [wp('Braising', 'Q784148'), wp('Stew', 'Q2920963')],
   }),
   g({
@@ -110,6 +119,9 @@ export const methods: Guide[] = [
       { name: 'Stock', note: 'The best liquid to start with.', href: `${R}stock/` },
     ],
     findish: { label: 'Find stew recipes', query: 'q=stew' },
+    resources: [
+      { title: 'Really Good Beef Stew', by: KENJI, url: 'https://www.youtube.com/watch?v=VIdlVi-VzPY', kind: 'Video', note: 'One whole stew start to finish, from cutting the chuck to the low, slow simmer.' },
+    ],
     sources: [wp('Stew', 'Q2920963')],
   }),
   g({
@@ -142,6 +154,9 @@ export const methods: Guide[] = [
       { name: 'Poaching', note: 'Cooler still, for delicate food.', href: `${T}poaching/` },
       { name: 'Blanching', note: 'A quick dip in boiling water.', href: `${T}blanching/` },
       { name: 'Stock', note: 'Simmered, never boiled hard.', href: `${R}stock/` },
+    ],
+    resources: [
+      { title: 'Cooking Class: Boil versus Simmer', by: ATK, url: 'https://www.americastestkitchen.com/how-tos/10660-cooking-class-boil-versus-simmer', kind: 'Guide', note: 'What a boil and a simmer look like in the pot, and which one a dish wants.' },
     ],
     sources: [wp('Simmering', 'Q240164'), wp('Boiling', 'Q41716')],
   }),
@@ -224,6 +239,9 @@ export const methods: Guide[] = [
       { name: 'Steaming', note: 'The gentler way to blanch.', href: `${T}steaming/` },
       { name: 'Stir-frying', note: 'Dense vegetables are often blanched first.', href: `${T}stir-frying/` },
     ],
+    resources: [
+      { title: 'Why and How to Blanch and Shock Vegetables', by: ATK, url: 'https://www.americastestkitchen.com/how_tos/5506-why-and-how-to-blanch-and-shock-vegetables', kind: 'Guide', note: 'The boil, the ice bath and why the shock keeps green vegetables bright.' },
+    ],
     sources: [wp('Blanching (cooking)', 'Q506763')],
   }),
   g({
@@ -263,6 +281,10 @@ export const methods: Guide[] = [
       { name: 'Blanching', note: 'Steam can blanch, too.', href: `${T}blanching/` },
       { name: 'Rice and water', note: 'Rice, which some kitchens steam.', href: `${R}rice/` },
     ],
+    resources: [
+      { title: 'How to Steam Food: 3 Ways to Set Up a Steamer', by: WOL, url: 'https://thewoksoflife.com/how-to-steam-food/', kind: 'Guide', note: 'A rack in a wok, a metal steamer or bamboo, plus how much water and how to keep drips off the food.' },
+      { title: 'How to Use a Bamboo Steamer', by: WOL, url: 'https://thewoksoflife.com/how-to-use-bamboo-steamer/', kind: 'Guide', note: 'Setting a bamboo steamer in a wok or pot, lining it, and looking after it.' },
+    ],
     sources: [wp('Steaming', 'Q1415859')],
   }),
   g({
@@ -295,6 +317,9 @@ export const methods: Guide[] = [
     related: [
       { name: 'Poaching', note: 'The same gentle heat, in liquid.', href: `${T}poaching/` },
       { name: 'Salt for meat', note: 'How much salt to start from.', href: `${R}salt-for-meat/` },
+    ],
+    resources: [
+      { title: 'How to Confit', by: ATK, url: 'https://www.americastestkitchen.com/articles/7712-how-to-confit', kind: 'Article', note: 'What happens to meat slowly cooked under fat, and how to do it at home.' },
     ],
     sources: [wp('Confit', 'Q1125320')],
   }),
@@ -338,6 +363,10 @@ export const methods: Guide[] = [
       { name: 'Deglazing', note: 'Turn the browned bits into a sauce.', href: `${T}deglazing/` },
       { name: 'Pan sauce', note: 'What to make in the pan afterward.', href: `${R}pan-sauce/` },
       { name: 'Salt for meat', note: 'Season before you sear.', href: `${R}salt-for-meat/` },
+    ],
+    resources: [
+      { title: 'The Best Way to Cook Steak: The Reverse Sear', by: KENJI, url: 'https://www.youtube.com/watch?v=pO8TUuSv7HA', kind: 'Video', note: 'Kenji cooks the steak gently first and sears it last, so the crust comes fast and the inside stays even.' },
+      { title: 'How to Sear Steak on the Stovetop', by: ATK, url: 'https://www.americastestkitchen.com/articles/7548-how-to-sear-steak-on-stovetop', kind: 'Article', note: 'Pan, heat and timing for a deep crust in a home kitchen.' },
     ],
     sources: [wp('Searing', 'Q1483514')],
   }),
@@ -384,6 +413,9 @@ export const methods: Guide[] = [
       { name: 'Deglazing', note: 'Gravy from the roasting pan.', href: `${T}deglazing/` },
     ],
     findish: { label: 'Find roast recipes', query: 'q=roast' },
+    resources: [
+      { title: 'The Food Lab: How to Roast the Best Potatoes of Your Life', by: 'Serious Eats', url: 'https://www.youtube.com/watch?v=_wx__fEyDj0', kind: 'Video', note: 'Kenji parboils, roughs up and roasts potatoes for the crunchiest outsides, and shows why each step helps.' },
+    ],
     sources: [wp('Roasting', 'Q4865573')],
   }),
   g({
@@ -421,6 +453,10 @@ export const methods: Guide[] = [
       { name: 'Searing', note: 'The hot first stage of grilling.', href: `${T}searing/` },
       { name: 'Jerk', note: 'A marinade made for the grill.', href: `${B}jerk/` },
       { name: 'Chimichurri', note: 'What Argentina puts on grilled meat.', href: `${B}chimichurri/` },
+    ],
+    resources: [
+      { title: 'How to Grill a Big, Fat, Juicy Burger', by: KENJI, url: 'https://www.youtube.com/watch?v=EbfsckxsRV0', kind: 'Video', note: 'Kenji sets up a hot side and a cool side on the grill and moves the burgers between them.' },
+      { title: 'How to Grill Sausages', by: KENJI, url: 'https://www.youtube.com/watch?v=4aVS-QWoWlw', kind: 'Video', note: 'Cooking through gently, then browning over the coals, so the casings don’t burst.' },
     ],
     sources: [wp('Grilling', 'Q264619')],
   }),
@@ -465,6 +501,9 @@ export const methods: Guide[] = [
       { name: 'Stir-frying', note: 'The wok’s version.', href: `${T}stir-frying/` },
       { name: 'Pan-frying and shallow frying', note: 'Bigger pieces, more fat, lower heat.', href: `${T}pan-frying/` },
     ],
+    resources: [
+      { title: 'Searing vs. Sautéing', by: ATK, url: 'https://www.americastestkitchen.com/how-tos/5441-searing-vs-sauteing', kind: 'Guide', note: 'Where the two part ways: the size of the pieces, the heat and how much you move them.' },
+    ],
     sources: [wp('Sautéing', 'Q1521462')],
   }),
   g({
@@ -492,6 +531,9 @@ export const methods: Guide[] = [
       { name: 'Sautéing', note: 'Hotter, for color.', href: `${T}sauteing/` },
       { name: 'Stewing', note: 'Often starts with sweated onions.', href: `${T}stewing/` },
       { name: 'Dicing an onion', note: 'The prep before it.', href: `${T}dicing-an-onion/` },
+    ],
+    resources: [
+      { title: 'Technique: How to Sweat Vegetables', by: 'The Kitchn', url: 'https://www.thekitchn.com/technique-how-to-sweat-vegetab-69963', kind: 'Article', note: 'A short walk through softening onions and the rest without letting them brown.' },
     ],
     sources: [wp('Sweating (cooking)', 'Q569426')],
   }),
@@ -540,6 +582,11 @@ export const methods: Guide[] = [
       { name: 'Sautéing', note: 'The Western cousin.', href: `${T}sauteing/` },
     ],
     findish: { label: 'Find stir-fry recipes', query: 'q=stir-fry' },
+    resources: [
+      { title: 'Three core stir-frying techniques (feat. J Kenji Lopez-Alt)', by: 'Chinese Cooking Demystified', url: 'https://www.youtube.com/watch?v=X6JE7W8Z6Hs', kind: 'Video', note: 'Chris and Kenji on the moves that matter at home: a well-oiled wok, liquids down the side, small batches.' },
+      { title: 'A Whole Meal From the Wok: How to Stir-Fry Three Dishes in a Row', by: KENJI, url: 'https://www.youtube.com/watch?v=uYJCOI1fJQY', kind: 'Video', note: 'Kenji plans the prep so three stir-fries come out of one wok, one after another.' },
+      { title: 'How to Make Stir-fry: The Right Way!', by: WOL, url: 'https://thewoksoflife.com/how-to-make-stir-fry/', kind: 'Guide', note: 'Picking a flavor base, cutting three to five things, and keeping the wok hot and uncrowded.' },
+    ],
     sources: [wp('Stir frying', 'Q8980672')],
   }),
   g({
@@ -581,6 +628,9 @@ export const methods: Guide[] = [
       { name: 'Sautéing', note: 'Smaller pieces, hotter pan.', href: `${T}sauteing/` },
       { name: 'Deep frying', note: 'All the way under.', href: `${T}deep-frying/` },
       { name: 'Pan sauce', note: 'Make one in the same pan.', href: `${R}pan-sauce/` },
+    ],
+    resources: [
+      { title: 'How to Shallow-Fry', by: ATK, url: 'https://www.americastestkitchen.com/articles/7599-how-to-shallow-fry', kind: 'Article', note: 'How much oil, how hot, and how to keep the coating crisp and in one piece.' },
     ],
     sources: [wp('Pan frying', 'Q17073916'), wp('Shallow frying', 'Q7487285')],
   }),
@@ -624,6 +674,10 @@ export const methods: Guide[] = [
       { name: 'Pan-frying and shallow frying', note: 'Less oil, turned once.', href: `${T}pan-frying/` },
       { name: 'Confit', note: 'Food under fat at a much lower heat.', href: `${T}confit/` },
     ],
+    resources: [
+      { title: 'Wok Deep Frying (feat. J. Kenji López-Alt)', by: 'Binging with Babish', url: 'https://www.youtube.com/watch?v=vBX3EcUYMzU', kind: 'Video', note: 'Kenji shows why a wok makes a good home fryer and how he keeps the oil hot and safe.' },
+      { title: 'Our Guide to Deep-Frying with Confidence', by: ATK, url: 'https://www.americastestkitchen.com/articles/6006-our-guide-to-deep-frying-with-confidence', kind: 'Guide', note: 'Oil, pot, temperature and clean-up, with the safety habits that make it routine.' },
+    ],
     sources: [wp('Deep frying', 'Q854618')],
   }),
   g({
@@ -662,6 +716,11 @@ export const methods: Guide[] = [
       { name: 'Stir-frying', note: 'Where velveted meat usually ends up.', href: `${T}stir-frying/` },
       { name: 'Blanching', note: 'One way to set the coating.', href: `${T}blanching/` },
     ],
+    resources: [
+      { title: 'How to Velvet Chicken Master Class!', by: WOL, url: 'https://www.youtube.com/watch?v=odGG8AEf0LU', kind: 'Video', note: 'Bill marinates chicken in starch and sets it in oil or water, then shows the difference in the stir-fry.' },
+      { title: 'How to Velvet Chicken for Stir-fry', by: WOL, url: 'https://thewoksoflife.com/how-to-velvet-chicken-stir-fry/', kind: 'Guide', note: 'The same method written out, with oil and water versions and why they skip egg white and baking soda.' },
+      { title: 'A Guide to ‘Velveting’', by: 'Chinese Cooking Demystified', url: 'https://chinesecookingdemystified.substack.com/p/a-guide-to-velveting', kind: 'Article', note: 'Sorts out the many things the word gets used for, and what each step of the marinade does.' },
+    ],
     sources: [wp('Velveting', 'Q140078678')],
   }),
 
@@ -698,6 +757,9 @@ export const methods: Guide[] = [
       { name: 'Searing', note: 'Where the browned bits come from.', href: `${T}searing/` },
       { name: 'Stock', note: 'The best deglazing liquid.', href: `${R}stock/` },
       { name: 'Cornstarch slurry', note: 'One way to thicken it.', href: `${R}cornstarch-slurry/` },
+    ],
+    resources: [
+      { title: 'Pan Sauces 101', by: ATK, url: 'https://www.americastestkitchen.com/how-tos/5551-pan-sauces-101', kind: 'Guide', note: 'From the browned bits in the pan to a finished sauce: the liquid, the reducing and the butter at the end.' },
     ],
     sources: [wp('Deglazing (cooking)', 'Q322444')],
   }),
@@ -740,6 +802,10 @@ export const methods: Guide[] = [
       { name: 'Mayonnaise', note: 'The ratio for the classic.', href: `${R}mayonnaise/` },
       { name: 'Vinaigrette', note: 'The everyday emulsion.', href: `${R}vinaigrette/` },
       { name: 'Toum', note: 'Garlic and oil, emulsified.', href: `${B}toum/` },
+    ],
+    resources: [
+      { title: 'The Food Lab: Homemade Mayonnaise in Two Minutes or Less', by: 'Serious Eats', url: 'https://www.youtube.com/watch?v=uMzcrTRn3Zs', kind: 'Video', note: 'Kenji makes mayonnaise with a hand blender in a jar, and explains why it holds together.' },
+      { title: 'How to Make Mayonnaise', by: ATK, url: 'https://www.americastestkitchen.com/articles/7391-how-to-make-mayonnaise', kind: 'Article', note: 'The by-hand method, with what to do when it breaks.' },
     ],
     sources: [wp('Emulsion', 'Q187634'), wp('Mayonnaise', 'Q167893'), wp('Vinaigrette', 'Q847441')],
   }),
@@ -824,6 +890,9 @@ export const methods: Guide[] = [
     related: [
       { name: 'Blanching', note: 'How almonds and pistachios lose their skins.', href: `${T}blanching/` },
       { name: 'Dukkah', note: 'Another thing to do with toasted nuts.', href: `${B}dukkah/` },
+    ],
+    resources: [
+      { title: 'Homemade Peanut Butter', by: ATK, url: 'https://www.americastestkitchen.com/recipes/11339-homemade-peanut-butter', kind: 'Guide', note: 'Roasted peanuts and a food processor, with how long it takes to turn from crumbs to smooth.' },
     ],
     sources: [wp('Nut butter', 'Q10752679'), wp('Peanut butter', 'Q147651'), wp('Tahini', 'Q383389')],
   }),
