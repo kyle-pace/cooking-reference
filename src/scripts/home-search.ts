@@ -23,6 +23,7 @@ const KIND_NAMES: Record<string, string> = {
   cuisine: 'Cuisine',
   ingredient: 'Ingredient',
   dish: 'Dish',
+  chart: 'Chart',
 };
 
 const form = document.querySelector<HTMLFormElement>('[data-search]');

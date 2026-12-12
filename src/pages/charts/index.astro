@@ -1,0 +1,137 @@
+---
+// Kitchen charts (Kyle, 2026-12-12): every "how long, how hot, how much" table on one page,
+// with a jump list at the top. The numbers and their sources are in src/data/charts.ts. On a
+// phone each table row becomes a small block with its column names beside the values; the
+// ARIA roles keep it a table for screen readers when CSS changes how it's drawn.
+import Page from '../../components/Page.astro';
+import { CHART_SECTIONS, PANS, type Chart } from '../../data/charts';
+import '../../styles/charts.css';
+
+const cols = (c: Chart) => [c.first, ...c.columns];
+// "325 °F (163 °C)" → the main figure and the bracketed one, so the second can sit quieter.
+const split = (t: string) => {
+  const m = t.match(/^(.*?) \(([^)]*)\)(.*)$/);
+  return m ? { main: m[1], paren: m[2], rest: m[3] } : { main: t, paren: '', rest: '' };
+};
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Kitchen charts',
+  description: 'Safe temperatures, doneness, roasting, braising and steaming times, sugar stages, oven temperatures, measures, cup weights, pan sizes and ingredient swaps.',
+  url: 'https://cookreference.com/charts/',
+  author: { '@id': 'https://kylepace.net/#kyle' },
+  inLanguage: 'en',
+};
+---
+
+<Page
+  title="Kitchen charts: cooking times, temperatures and conversions"
+  description="Roasting times for meat, poultry and vegetables, braising and steaming times, safe and doneness temperatures, sugar stages, oven temperatures, cups to grams, pan sizes and ingredient swaps. With sources."
+  current="charts"
+  image="/og-charts.png"
+  imageAlt="Kitchen charts: how long, how hot and how much."
+  structuredData={structuredData}
+>
+  <div class="page charts">
+    <h1 class="title">Kitchen charts</h1>
+    <p class="section-lead">How long, how hot and how much. Every number comes from the source named under its table, mostly the USDA and university extension services.</p>
+
+    <nav class="jump" id="top-of-charts" aria-label="Charts on this page">
+      <ul>
+        {CHART_SECTIONS.map((s) => (
+          <li>
+            <span class="jump-h">{s.name}</span>
+            <ul>{s.charts.map((c) => <li><a href={`#${c.id}`}>{c.name}</a></li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <p class="thermo">For meat, the times get you close and the thermometer has the final word. Push it into the thickest part, away from bone.</p>
+
+    {CHART_SECTIONS.map((s) => (
+      <section class="chart-section" aria-labelledby={`${s.id}-h`}>
+        <h2 id={`${s.id}-h`} class="section-h">{s.name}</h2>
+        {s.charts.map((c) => (
+          <section class="chart" id={c.id} aria-labelledby={`${c.id}-h`} data-chart={c.id}>
+            <h3 id={`${c.id}-h`}>{c.name}</h3>
+            <p class="chart-lead">{c.lead}</p>
+
+            {c.id === 'oven-temperatures' && (
+              <form class="tool" data-temp hidden aria-labelledby="temp-h">
+                <h4 id="temp-h">Convert any temperature</h4>
+                <div class="fields">
+                  <label>Fahrenheit <input type="number" inputmode="decimal" step="any" name="f" data-unit="f" /></label>
+                  <label>Celsius <input type="number" inputmode="decimal" step="any" name="c" data-unit="c" /></label>
+                </div>
+                <p class="hint">Type in either box. °C is (°F − 32) × 5 ÷ 9.</p>
+              </form>
+            )}
+
+            {c.id === 'pan-sizes' && (
+              <form class="tool" data-pans hidden aria-labelledby="pans-h">
+                <h4 id="pans-h">Move a recipe to another pan</h4>
+                <div class="fields">
+                  <label>The recipe’s pan
+                    <select name="from">{PANS.map((p) => <option value={String(p.area)} data-pan={p.id} selected={p.id === 'round-9'}>{p.name}</option>)}</select>
+                  </label>
+                  <label>Your pan
+                    <select name="to">{PANS.map((p) => <option value={String(p.area)} data-pan={p.id} selected={p.id === 'rect-13x9'}>{p.name}</option>)}</select>
+                  </label>
+                </div>
+                <p class="answer" aria-live="polite" data-pans-answer></p>
+              </form>
+            )}
+
+            <div role="table" class="grid" aria-labelledby={`${c.id}-h`} style={`--cols: ${cols(c).length}`}>
+              <div role="rowgroup" class="head">
+                <div role="row">{cols(c).map((x) => <span role="columnheader">{x}</span>)}</div>
+              </div>
+              {c.groups.map((gr) => (
+                <div role="rowgroup">
+                  {gr.name && (
+                    <div role="row" class="group">
+                      <span role="rowheader" aria-colspan={cols(c).length}><strong>{gr.name}</strong>{gr.note && <span class="group-note"> {gr.note}</span>}</span>
+                    </div>
+                  )}
+                  {gr.rows.map((r) => (
+                    <div role="row">
+                      <span role="rowheader" class="what">{split(r.what).main}{split(r.what).paren && <span class="alt"> ({split(r.what).paren})</span>}{r.size && <span class="size">{r.size}</span>}</span>
+                      {r.cells.map((cell, i) => {
+                        const p = split(cell);
+                        return (
+                          <span role="cell" data-label={c.columns[i]}>
+                            <span class="v">{cell ? <>{p.main}{p.paren && <span class="alt"> ({p.paren})</span>}{p.rest}</> : <span class="none">–</span>}</span>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            {c.notes && c.notes.map((n) => <p class="chart-note">{n}</p>)}
+            {c.sources.length > 0 ? (
+              <p class="chart-source">
+                Source{c.sources.length > 1 ? 's' : ''}:{' '}
+                {c.sources.map((src, i) => (
+                  <>
+                    <a href={src.url} rel="noopener" data-chart-source={c.id}>{src.title}</a>, {src.by}{i < c.sources.length - 1 ? '; ' : '.'}
+                  </>
+                ))}
+              </p>
+            ) : (
+              <p class="chart-source">Worked out from each pan’s measurements.</p>
+            )}
+            <p class="top"><a href="#top-of-charts">Back to the list of charts</a></p>
+          </section>
+        ))}
+      </section>
+    ))}
+  </div>
+</Page>
+
+<script>
+  import '../../scripts/charts';
+</script>

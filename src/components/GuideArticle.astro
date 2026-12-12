@@ -10,6 +10,7 @@ import { withPairs, pairsHref } from '../lib/findish';
 import type { Guide } from '../data/types';
 import { guideHref, guideRelated } from '../data/foundations';
 import { gearFor } from '../data/equipment';
+import { charts, chartHref, CHARTS_FOR_GUIDE } from '../data/charts';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -32,6 +33,8 @@ const pull = first && g.why.join(' ').trim() !== first.trim() ? first : undefine
 const related = guideRelated(g);
 // The gear whose pages send people here, so the link runs both ways.
 const gear = gearFor(guideHref(g));
+// The kitchen charts with this method's times and temperatures (src/data/charts.ts).
+const timeCharts = (CHARTS_FOR_GUIDE[g.slug] ?? []).map((id) => charts.find((c) => c.id === id)!);
 ---
 
 <article class="detail guide" data-foundation={g.slug} data-kind={g.section === 'techniques' ? 'technique' : g.section} data-group={g.group}>
@@ -60,6 +63,12 @@ const gear = gearFor(guideHref(g));
       <h2 id="cues-h">How you know it’s right</h2>
       <ul class="ticks">{g.cues.map((x) => <li>{x}</li>)}</ul>
     </section>
+    {timeCharts.length > 0 && (
+      <section aria-labelledby="times-h">
+        <h2 id="times-h">How long, how hot</h2>
+        <ul class="ticks chart-links">{timeCharts.map((c) => <li><a href={chartHref(c.id)} data-chart-link={c.id}>{c.name}</a></li>)}</ul>
+      </section>
+    )}
   </aside>
 
   <div class="reading">

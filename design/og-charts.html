@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Share card for cookreference.com/charts/ (public/og-charts.png). Render with npm run og
+   (share-card skill). Dark mode of the reference's palette (src/styles/theme.css): a strip of
+   the roasting chart, ruled like the page, is the one bold element. */
+@font-face{font-family:A;src:url("../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2")}
+@font-face{font-family:A;font-weight:700;src:url("../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff2")}
+@font-face{font-family:N;font-weight:200 800;src:url("../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2")}
+:root{--bg:#1a1916;--ink:#ede7dc;--muted:#b2aca1;--line:#36322b;--bay:#9fc5a7}
+html,body{margin:0}
+body{width:1200px;height:630px;background:var(--bg);color:var(--ink);font-family:A;overflow:hidden}
+.card{box-sizing:border-box;width:1200px;height:630px;padding:72px;display:grid;grid-template-columns:1fr 470px;gap:56px;align-items:end}
+.site{position:absolute;top:72px;left:72px;font-size:30px;color:var(--muted)}
+h1{margin:0;font-family:N;font-size:104px;line-height:1;font-weight:560;letter-spacing:-0.02em}
+.sub{margin:24px 0 0;font-size:34px;line-height:1.3;color:var(--muted)}
+.chart{border-top:3px solid var(--ink);font-size:28px}
+.row{display:flex;justify-content:space-between;padding:16px 0;border-bottom:2px solid var(--line)}
+.row b{font-weight:700}
+.row span{color:var(--bay);font-weight:700}
+</style></head><body>
+<div class="card">
+  <div class="site">cookreference.com/charts</div>
+  <div>
+    <h1>Kitchen charts</h1>
+    <p class="sub">How long, how hot and how much. Roasting, braising, safe temperatures and conversions.</p>
+  </div>
+  <div class="chart" aria-hidden="true">
+    <div class="row"><b>Whole chicken</b><span>350 °F</span></div>
+    <div class="row"><b>Rib roast</b><span>325 °F</span></div>
+    <div class="row"><b>Carrots</b><span>425 °F</span></div>
+    <div class="row"><b>Medium rare</b><span>135 °F</span></div>
+    <div class="row"><b>1 cup flour</b><span>120 g</span></div>
+  </div>
+</div>
+</body></html>
