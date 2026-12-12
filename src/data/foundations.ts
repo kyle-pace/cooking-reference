@@ -21,6 +21,7 @@ import { techniques, coffeeGuides } from './guides-techniques';
 import { fermentationGuides } from './guides-fermentation';
 import { methods } from './guides-methods';
 import { methods2 } from './guides-methods-2';
+import { methods3 } from './guides-methods-3';
 import { prep, moreMethods } from './guides-techniques-2';
 import { meals as mealList } from './meals';
 import { ratioSources, blendSources } from './sources';
@@ -43,7 +44,7 @@ export const ratios: Ratio[] = withSources(byGroup([...doughs, ...sauces, ...pan
 export const cookingRatios = ratios.filter((r) => r.group !== 'coffee');
 export const coffeeRatios = ratios.filter((r) => r.group === 'coffee');
 /** Techniques and coffee guides. Guide pages live at /<section>/<slug>/. */
-const allMethods = [...methods, ...methods2, ...moreMethods];
+const allMethods = [...methods, ...methods2, ...methods3, ...moreMethods];
 export const guides: Guide[] = [...techniques, ...prep, ...byMethodGroup(allMethods), ...coffeeGuides, ...fermentationGuides];
 /** How a typical meal is put together, one cuisine at a time. Pages at /meals/<slug>/. */
 export const meals: Meal[] = mealList;
