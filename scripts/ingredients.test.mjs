@@ -1,7 +1,7 @@
 // The Ingredients seed against a sample of the explorer's links, Wikidata's answer and a broken row.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { titlesFor, byTitle, byQid, sparqlFor, sparqlForQids, fromCatalog, buildFacts } from './ingredients-lib.mjs';
+import { titlesFor, titleScore, byTitle, byQid, sparqlFor, sparqlForQids, fromCatalog, buildFacts } from './ingredients-lib.mjs';
 
 const links = { Cumin: { id: 'cumin', name: 'Cumin' }, 'Cumin seed': { id: 'cumin', name: 'Cumin' }, 'Allium sativum': { id: 'garlic', name: 'Garlic' }, Broken: {} };
 const rows = [
@@ -56,4 +56,31 @@ test("the catalog's own wikidata field wins over the explorer's link", () => {
   assert.equal(facts.garlic.title, 'Allium sativum', 'a Q-id with no article falls back to the explorer');
   assert.equal(facts.garlic.linked_by, 'explorer');
   assert.ok(reasons.some((r) => /garlic: the catalog's Q999/.test(r)));
+});
+
+test('the title that fits the catalog name best wins, not the first', () => {
+  const t = titlesFor({
+    'Kaffir lime': { id: 'limes', name: 'Limes' },
+    Lime: { id: 'limes', name: 'Limes' },
+    'Lime (fruit)': { id: 'limes', name: 'Limes' },
+    'Mandarin orange': { id: 'oranges', name: 'Oranges' },
+    Orange: { id: 'oranges', name: 'Oranges' },
+    'Beef tenderloin': { id: 'beef-steak', name: 'Beef steak' },
+    'Allium sativum': { id: 'garlic', name: 'Garlic' },
+    Anchovy: { id: 'anchovies', name: 'Anchovies' },
+    'Anchovies as food': { id: 'anchovies', name: 'Anchovies' },
+    'Celery salt': { id: 'salt', name: 'Salt' },
+    'Edible salt': { id: 'salt', name: 'Salt' },
+  }, { salt: 'Edible salt' });
+  assert.equal(t.limes, 'Lime (fruit)', 'a food bracket beats the bare name and another lime');
+  assert.equal(t.oranges, 'Orange', 'the singular beats a kind of orange');
+  assert.equal(t['beef-steak'], 'Beef tenderloin', 'with nothing better, the first stays');
+  assert.equal(t.garlic, 'Allium sativum');
+  assert.equal(t.anchovies, 'Anchovies as food');
+  assert.equal(t.salt, 'Edible salt', 'the hand map still wins');
+  assert.equal(titleScore('Mustard (condiment)', 'Mustard'), 3);
+  assert.equal(titleScore('Mustard (band)', 'Mustard'), 0);
+  assert.equal(titleScore('Cumin', 'Cumin'), 2);
+  assert.equal(titleScore('Lime', 'Limes'), 1);
+  assert.equal(titleScore('Kaffir lime', 'Limes'), 0);
 });
