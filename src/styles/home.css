@@ -164,8 +164,13 @@
 /* "What is this?": the quiet last item on the Try line, in ink rather than the accent so it
    reads as a note, not an example ask. It opens the dialog below. */
 .asks .what {
-  margin-left: auto;
   color: var(--ink-muted);
+}
+
+/* Starts a new line for "Find recipes" and "What is this?", which then sit at its start */
+.asks .what-break {
+  flex-basis: 100%;
+  height: 0;
 }
 
 /* "Find recipes" (to Recipe Aha) and "What is this?" sit together at the end of the Try line. */

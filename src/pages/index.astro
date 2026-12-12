@@ -78,6 +78,9 @@ const structuredData = {
     <SearchBox asks={ASKS} shown={SHOWN}>
       <!-- The way over to Recipe Aha (Kyle, 2026-12-10: an easy way back and forth that blends
            in). Recipe Aha's home page links back the same way, beside Browse, Watch and Creators. -->
+      <!-- On a line of their own: the Try examples are drawn fresh on each visit, so beside them
+           these two landed somewhere different every refresh (Kyle, 2026-12-11). -->
+      <span class="what-break" aria-hidden="true"></span>
       <a class="what" href="https://recipeaha.com/" data-switch="recipe_aha">Find recipes</a>
       <button type="button" class="what" data-what aria-haspopup="dialog" aria-controls="what-dialog">What is this?</button>
     </SearchBox>
@@ -85,8 +88,8 @@ const structuredData = {
     <dialog id="what-dialog" class="what-dialog" data-what-dialog aria-labelledby="what-h">
       <form method="dialog">
         <h2 id="what-h">What this is</h2>
-        <p>I’m Kyle, a home cook. This is where I keep the stuff that carries over from one recipe to the next - how to dice an onion, how much salt goes in a brine, what’s in garam masala, how a braise works.</p>
-        <p>Type what you want to do and the box finds it. When something here comes from someone else, the page says who and links to them. More on the <a href="/about/">About page</a>.</p>
+        <p>A reference for cooking without a recipe: the techniques, ratios, ingredients, spice blends and sauces that carry over from one dish to the next. How to dice an onion, how much salt goes in a brine, what’s in garam masala, how a braise works.</p>
+        <p>Type what you want to do and the search box finds it. Anything that comes from someone else is credited and linked. More on the <a href="/about/">About page</a>.</p>
         <button type="submit" autofocus>Start exploring</button>
       </form>
     </dialog>

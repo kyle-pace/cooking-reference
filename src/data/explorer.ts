@@ -119,7 +119,7 @@ export function dishRecipes(p: ExplorerPage): { href: string; count: number } | 
 }
 /** Recipes with an ingredient, by its grocery id. */
 export const ingredientRecipes = (p: ExplorerPage) => (p.catalog ? `https://recipeaha.com/?with=${encodeURIComponent(p.catalog)}` : undefined);
-export const globeFor = (p: ExplorerPage) => (p.globe ? `/globe/#${p.globe}` : undefined);
+export const globeFor = (p: ExplorerPage) => (p.globe ? `/globe/app/#${p.globe}` : undefined);
 
 /**
  * A few dishes for the home page's plates, the same all week and different the next (2026-12-10):

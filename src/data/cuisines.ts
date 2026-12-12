@@ -133,7 +133,7 @@ export const cuisinesWithContent = cuisines.filter((c) => contentOf(c).count > 0
 /** The cuisine's Wikipedia article and Wikidata item, as a background source. */
 export const cuisineSource = (c: Cuisine): Source => ({ title: c.id.replace(/#.*$/, ''), url: c.url, wikidata: c.qid });
 /** Where it sits on Recipe Aha's globe. */
-export const globeHref = (c: Pick<Cuisine, 'slug'>) => `/globe/#${c.slug}`;
+export const globeHref = (c: Pick<Cuisine, 'slug'>) => `/globe/app/#${c.slug}`;
 
 export { guideHref, mealHref, ratioHref, B };
 
