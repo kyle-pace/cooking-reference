@@ -13,19 +13,48 @@ import { photoRecord, slug } from './images-lib.mjs';
 /**
  * Catalog ids to Wikipedia titles. The explorer's catalog_links.json maps each of its ingredient
  * articles to a catalog id (several articles can share one id: "Cumin" and "Cumin seed" both to
- * `cumin`); the title whose explorer name is the catalog's own name wins, else the first. `extra`
- * adds hand-picked titles, and wins: the explorer's first title can be a redirect ("Carrots")
- * that Wikidata doesn't know.
+ * `cumin`, and "Kaffir lime", "Lime" and "Lime (fruit)" all to `limes`). The title that best
+ * matches the catalog's own name wins (titleScore), else the first. `extra` adds hand-picked
+ * titles, and wins: the explorer's first title can be a redirect ("Carrots") that Wikidata
+ * doesn't know, or no title matches the name at all ("Salt" has only "Celery salt", "Edible salt"
+ * and "Salt-cured meat").
  */
 export function titlesFor(links, extra = {}) {
   const out = {};
+  const best = {};
   for (const [title, v] of Object.entries(links)) {
     if (!v?.id) continue;
-    const cur = out[v.id];
-    if (!cur || title.toLowerCase() === String(v.name).toLowerCase()) out[v.id] = title;
+    const score = titleScore(title, v.name);
+    if (!(v.id in out) || score > best[v.id]) {
+      out[v.id] = title;
+      best[v.id] = score;
+    }
   }
   for (const [id, title] of Object.entries(extra)) if (!id.startsWith('_')) out[id] = title;
   return out;
+}
+
+// Brackets that name the food itself: "Lime (fruit)", "Mustard (condiment)". When an article has
+// one, the bare title is usually a page listing every meaning ("Mustard"), so it ranks first.
+const FOOD_BRACKET = /^(?:food|fruit|condiment|spice|herb|vegetable|plant|ingredient|cheese|sauce|nut|grain|seasoning)$/i;
+const singularWord = (w) => (/ies$/.test(w) ? w.slice(0, -3) + 'y' : /(?:oes|ches|shes|sses|xes)$/.test(w) ? w.slice(0, -2) : /[^su]s$/.test(w) ? w.slice(0, -1) : w);
+const singularName = (s) => String(s).toLowerCase().trim().replace(/\S+$/, singularWord);
+
+/**
+ * How well a Wikipedia title fits a catalog name: 3 for the name with a food bracket ("Limes" and
+ * "Lime (fruit)") or "as food" ("Anchovies as food"), 2 for the name itself, 1 for its singular or plural ("Limes" and "Lime"), 0 for
+ * anything else ("Kaffir lime").
+ */
+export function titleScore(title, name) {
+  const t = String(title).toLowerCase().trim();
+  const n = String(name ?? '').toLowerCase().trim();
+  if (!n) return 0;
+  const m = t.match(/^(.*?) \(([^)]*)\)$/);
+  if (m && FOOD_BRACKET.test(m[2]) && singularName(m[1]) === singularName(n)) return 3;
+  if (/ as food$/.test(t) && singularName(t.replace(/ as food$/, '')) === singularName(n)) return 3;
+  if (t === n) return 2;
+  if (singularName(t) === singularName(n)) return 1;
+  return 0;
 }
 
 /**

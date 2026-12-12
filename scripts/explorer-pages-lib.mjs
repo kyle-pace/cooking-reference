@@ -163,8 +163,8 @@ export function collectPages(items, { minimum = 500, log = console.warn } = {}) 
  *   most on it keeps its slug and page; the others' slugs become its `also`, and their dishes,
  *   cuisines, partners and mentions join its own,
  * - marks the items that aren't ingredients `hidden` (their pages stay, off the lists),
- * - points every ingredient link (a dish's ingredients, "Often cooked with") at the kept slug and
- *   names each once.
+ * - points every ingredient link (a dish's ingredients, "Often cooked with") at the kept slug,
+ *   names each once and leaves out the ones that aren't ingredients.
  * Returns the pages plus `aliases` (merged slug to kept slug) and `keys` (name key to kept slug).
  * A hand entry naming a slug that isn't there is logged and skipped.
  */
@@ -247,22 +247,31 @@ export function mergeIngredients({ dishes, ingredients }, curation = {}, { log =
     const s = ref.slice('ingredient/'.length);
     return `ingredient/${aliases[s] ?? s}`;
   };
-  const once = (list, self) => {
+  // Things that aren't ingredients ("Goldfish", "Barrel") stay off "Often cooked with" and a
+  // dish's "What goes in it": their pages are out of search engines, and they aren't cooked with.
+  const notFood = new Set(kept.filter((p) => p.hidden).map((p) => `ingredient/${p.slug}`));
+  const once = (list, self, food = false) => {
     const seen = new Set(self ? [self] : []);
     const out = [];
     for (const [n, ref] of list) {
       const r = canon(ref);
-      if (seen.has(r)) continue;
+      if (seen.has(r) || (food && notFood.has(r))) continue;
       seen.add(r);
       out.push([keptName.get(r) ?? n, r]);
     }
     return out;
   };
   for (const p of kept) {
-    if (p.with) p.with = once(p.with, `ingredient/${p.slug}`);
+    if (p.with) p.with = once(p.with, `ingredient/${p.slug}`, true);
+    if (p.with && !p.with.length) delete p.with;
     if (p.mentioned) p.mentioned = once(p.mentioned);
   }
-  const outDishes = dishes.map((d) => (d.ingredients ? { ...d, ingredients: once(d.ingredients) } : d));
+  const outDishes = dishes.map((d) => {
+    if (!d.ingredients) return d;
+    const ingredients = once(d.ingredients, undefined, true);
+    const { ingredients: _, ...rest } = d;
+    return ingredients.length ? { ...d, ingredients } : rest;
+  });
   kept.sort((a, b) => a.name.localeCompare(b.name, 'en'));
   return { dishes: outDishes, ingredients: kept, aliases, keys };
 }

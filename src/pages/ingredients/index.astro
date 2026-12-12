@@ -6,7 +6,7 @@
 // still feed the filter. /ingredients/world/ has the same list by part of the world.
 import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
-import { ingredients, ingredientHref, ingredientDesc, nameKey } from '../../data/ingredients';
+import { ingredients, ingredientById, ingredientHref, ingredientDesc, nameKey } from '../../data/ingredients';
 import { listedIngredients } from '../../data/explorer';
 import { byLetter } from '../../lib/letters';
 import '../../styles/index.css';
@@ -16,7 +16,7 @@ const taken = new Set([...ingredients.map((p) => p.id), 'world']);
 // One row per ingredient: a page here wins over a globe item with the same name.
 const seen = new Set<string>();
 const rows: Row[] = [
-  ...ingredients.map((p) => ({ href: ingredientHref(p), name: p.name, summary: '', text: [p.name, ...p.alsoCalled, ...p.saidAs, ingredientDesc(p)].join(' ') })),
+  ...ingredients.map((p) => ({ href: ingredientHref(p), name: p.name, summary: '', text: [p.name, ...p.words, ...p.saidAs, ingredientDesc(p)].join(' ') })),
   ...listedIngredients.filter((x) => !taken.has(x.slug)).map((x) => ({ href: `/ingredients/${x.slug}/`, name: x.name, summary: '', text: [x.name, ...(x.alsoNames ?? [])].join(' ') })),
 ].filter((r) => {
   const k = nameKey(r.name);
@@ -25,7 +25,10 @@ const rows: Row[] = [
   return true;
 });
 const groups = byLetter(rows, (r) => r.name).map(({ letter, items }) => ({ key: letter === '#' ? 'other' : letter.toLowerCase(), name: letter, entries: items }));
-const starts = ingredients.slice().sort((a, b) => b.count - a.count).slice(0, 8);
+// The A to Z opens on Abomasum and Acetic acid, so the everyday ones come first: a short plain
+// list, like the staples page at the front of a cookbook (2026-12-12). An id with no page is skipped.
+const EVERYDAY = ['all-purpose-flour', 'basil', 'beef', 'black-pepper', 'butter', 'carrots', 'celery', 'cheese', 'chicken', 'chili-peppers', 'cilantro', 'cumin', 'eggs', 'garlic', 'ginger', 'green-onion', 'lemons', 'limes', 'mushrooms', 'olive-oil', 'onion', 'parsley', 'rice', 'salt', 'soy-sauce', 'sugar', 'tofu', 'tomatoes', 'vinegar', 'yogurt'];
+const everyday = EVERYDAY.map((id) => ingredientById(id)).filter((p) => p !== undefined).sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <Page
@@ -38,10 +41,14 @@ const starts = ingredients.slice().sort((a, b) => b.count - a.count).slice(0, 8)
   <div class="page">
     <h1 class="title">Ingredients</h1>
     <p class="section-lead">
-      What goes with what, where it’s cooked, and recipes that use it. The ones that come up most here:{' '}
-      {starts.map((p, i) => <><a href={ingredientHref(p)}>{p.name.toLowerCase()}</a>{i < starts.length - 2 ? ', ' : i === starts.length - 2 ? ' and ' : ''}</>)}.
-      Or see them <a href="/ingredients/world/">by part of the world</a>.
+      What goes with what, where it’s cooked, and recipes that use it. Start with the everyday ones, look one up in the A to Z, or see them <a href="/ingredients/world/">by part of the world</a>.
     </p>
+    <section class="group everyday" aria-labelledby="everyday-h">
+      <h2 id="everyday-h">Everyday</h2>
+      <ul class="ruled entries dense">
+        {everyday.map((p) => <li><a href={ingredientHref(p)}>{p.name}</a></li>)}
+      </ul>
+    </section>
     <Index list="ingredients" label="Find an ingredient" groups={groups} dense />
   </div>
 </Page>

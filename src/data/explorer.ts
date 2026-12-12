@@ -69,6 +69,18 @@ export const explorerFor = (p: IngredientPage): ExplorerPage | undefined => ingr
 
 export const dishHref = (slug: string) => `/dishes/${slug}/`;
 
+/**
+ * A globe ingredient with next to nothing on its page (Moose, Guayusa: a name and a "Mentioned in"
+ * line): no quoted opening, no dishes, no partners, no recipes, no growing figures. Its page stays
+ * and stays on the lists, but out of search engines, the way thin cuisines are.
+ */
+export const isThin = (p: ExplorerPage) =>
+  p.kind === 'ingredient' && !p.intro && !p.cooked?.length && !p.with?.length && !p.grown && !p.catalog && !p.cook?.length;
+
+/** Whether the page shows any of the globe's lists (ExplorerSections.astro), for its Sources note. */
+export const hasLists = (p: ExplorerPage) =>
+  Boolean(p.from?.length || p.ingredients?.length || p.cooked?.length || p.with?.length || p.more?.links.length || p.mentioned?.length);
+
 /** "Burgo (food)" reads "Burgo"; other brackets say which one is meant, so they stay. */
 export const plainName = (name: string) => name.replace(/\s*\((?:food|dish|cuisine|ingredient)\)$/i, '');
 

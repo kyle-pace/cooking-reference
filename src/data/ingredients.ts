@@ -12,6 +12,7 @@ import { cleanDesc } from './intros';
 import facts from './ingredient-facts.json';
 import merged from './ingredient-aliases.json';
 import { nameKey } from '../lib/name-key.mjs';
+import { alsoCalled as alsoCalledFor } from '../lib/also-called.mjs';
 import pairing from './pairings.json';
 import { blends, guides, ratios, guideHref, ratioHref } from './foundations';
 import { B, wp, type Blend, type Guide, type Ingredient, type Ratio, type Source } from './types';
@@ -26,7 +27,8 @@ interface Fact {
   linked_by: 'catalog' | 'explorer';
   title: string;
   url: string;
-  qid: string;
+  /** The Wikidata item. Left out on the few articles corrected by hand until `npm run ingredients` fills it in. */
+  qid?: string;
   desc?: string;
   photo?: Photo;
   /** The explorer's slug, when it has a page (and a place on the globe) for it. */
@@ -41,8 +43,10 @@ export interface IngredientPage {
   blends: Blend[];
   ratios: Ratio[];
   guides: Guide[];
-  /** The catalog's other names for it ("cumin seeds", "jeera"), besides its own. */
+  /** The catalog's other names worth showing ("jeera"; not "ground cumin"): see src/lib/also-called.mjs. */
   alsoCalled: string[];
+  /** All the catalog's other names and wordings, for the filter. */
+  words: string[];
   /** The names the entries here use for it that aren't the catalog's. */
   saidAs: string[];
   count: number;
@@ -72,11 +76,11 @@ function gather(): IngredientPage[] {
     let p = byId.get(g.id);
     if (!p) {
       const name = sentenceCase(fact.name);
-      const alsoCalled = fact.aliases.map((a) => a.toLowerCase()).filter((a, i, all) => a !== name.toLowerCase() && all.indexOf(a) === i);
-      byId.set(g.id, (p = { id: g.id, name, fact, blends: [], ratios: [], guides: [], alsoCalled, saidAs: [], count: 0 }));
+      const words = fact.aliases.map((a) => a.toLowerCase()).filter((a, i, all) => a !== name.toLowerCase() && all.indexOf(a) === i);
+      byId.set(g.id, (p = { id: g.id, name, fact, blends: [], ratios: [], guides: [], alsoCalled: alsoCalledFor(name, words), words, saidAs: [], count: 0 }));
     }
     const said = plain(g.name).toLowerCase();
-    if (said !== p.name.toLowerCase() && !p.alsoCalled.includes(said) && !p.saidAs.includes(said)) p.saidAs.push(said);
+    if (said !== p.name.toLowerCase() && !p.words.includes(said) && !p.saidAs.includes(said)) p.saidAs.push(said);
     return p;
   };
   for (const b of blends) for (const a of b.amounts) { const p = page(a.ingredient); if (p && !p.blends.includes(b)) p.blends.push(b); }
@@ -118,7 +122,10 @@ const claim = (slug: string | undefined, p: IngredientPage) => {
   claimOf.set(p, slug);
 };
 for (const p of ingredients) claim(MERGED.keys[nameKey(p.name)], p);
-for (const p of ingredients) if (p.fact.explorer) claim(keptSlug(p.fact.explorer), p);
+// Several pages can name the same globe item ("Bread flour", "00 pizza flour" and "All-purpose
+// flour" all name Wheat flour): the one used most across the reference claims it, so links to
+// "wheat flour" land on All-purpose flour, not on whichever comes first A to Z.
+for (const p of ingredients.filter((x) => x.fact.explorer).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))) claim(keptSlug(p.fact.explorer!), p);
 for (const p of ingredients) if (globeSlugs.has(keptSlug(p.id))) claim(keptSlug(p.id), p);
 /** The catalog page that shows this globe ingredient, if one does. */
 export const pageForExplorer = (slug: string): IngredientPage | undefined => claimed.get(keptSlug(slug));
@@ -149,14 +156,20 @@ export const PAIR_BANDS = { strong: 'Goes very well', good: 'Goes well' } as con
 export function pairsFor(p: Pick<IngredientPage, 'id'>) {
   return (PAIRS[p.id] || []).map((x) => {
     const page = bySlug.get(x.id);
+    const globe = page ? undefined : globePageFor(x.id, x.name);
     return {
       id: x.id,
       name: page ? page.name : sentenceCase(plain(x.name)),
-      href: page ? ingredientHref(page) : undefined,
+      href: page ? ingredientHref(page) : globe ? explorerIngredientHref(globe) : undefined,
       band: PAIR_BANDS[x.band],
       both: `https://recipeaha.com/?with=${encodeURIComponent(p.id)},${encodeURIComponent(x.id)}`,
     };
   });
+}
+/** The globe ingredient that is a partner with no catalog page here ("Oyster sauce"): by its name, else its facts' link. */
+function globePageFor(id: string, name: string): string | undefined {
+  const slug = MERGED.keys[nameKey(plain(name))] ?? (FACTS[id]?.explorer && globeSlugs.has(keptSlug(FACTS[id].explorer!)) ? keptSlug(FACTS[id].explorer!) : undefined);
+  return slug && !notAnIngredient(slug) ? slug : undefined;
 }
 /** Whether an ingredient's page here has a "Goes well with" list. */
 export const hasPairs = (id: string) => bySlug.has(id) && (PAIRS[id]?.length ?? 0) > 0;

@@ -534,19 +534,17 @@
    "tri tip"
   ],
   "section": "meat",
-  "title": "Beef tenderloin",
-  "url": "https://en.wikipedia.org/wiki/Beef_tenderloin",
-  "qid": "Q1639520",
+  "title": "Steak",
+  "url": "https://en.wikipedia.org/wiki/Steak",
   "linked_by": "explorer",
-  "desc": "cut from the loin of beef",
-  "explorer": "beef-tenderloin",
+  "explorer": "steak",
   "photo": {
-   "path": "thumb/b/b8/BeefCutTenderloin.png/500px-BeefCutTenderloin.png",
+   "path": "thumb/f/f4/Steak_with_shitaki_mushrooms.jpg/500px-Steak_with_shitaki_mushrooms.jpg",
    "w": 500,
-   "h": 295,
-   "by": "JoeSmack at English Wikipedia",
+   "h": 375,
+   "by": "Jon Sullivan",
    "lic": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:BeefCutTenderloin.png"
+   "page": "https://commons.wikimedia.org/wiki/File:Steak_with_shitaki_mushrooms.jpg"
   }
  },
  "beef-tripe": {
@@ -3332,19 +3330,17 @@
    "cream"
   ],
   "section": "dairy-eggs",
-  "title": "Chantilly cream",
-  "url": "https://en.wikipedia.org/wiki/Chantilly_cream",
-  "qid": "Q6384329",
+  "title": "Cream",
+  "url": "https://en.wikipedia.org/wiki/Cream",
   "linked_by": "explorer",
-  "desc": "sweet whipped cream",
-  "explorer": "chantilly-cream",
+  "explorer": "cream",
   "photo": {
-   "path": "thumb/a/a2/Hot_chocolate_%282%29.jpg/500px-Hot_chocolate_%282%29.jpg",
+   "path": "thumb/f/f7/01_Mmm..._Apple_Crisp_with_Whipped_Cream.jpg/500px-01_Mmm..._Apple_Crisp_with_Whipped_Cream.jpg",
    "w": 500,
-   "h": 334,
-   "by": "masatoshi_ from Kyoto, Japan",
+   "h": 345,
+   "by": "jeffreyw",
    "lic": "CC BY 2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Hot_chocolate_(2).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:01_Mmm..._Apple_Crisp_with_Whipped_Cream.jpg",
    "licUrl": "https://creativecommons.org/licenses/by/2.0"
   }
  },
@@ -3850,20 +3846,18 @@
    "lime zest"
   ],
   "section": "produce",
-  "title": "Kaffir lime",
-  "url": "https://en.wikipedia.org/wiki/Kaffir_lime",
-  "qid": "Q465934",
+  "title": "Lime (fruit)",
+  "url": "https://en.wikipedia.org/wiki/Lime_(fruit)",
   "linked_by": "explorer",
-  "desc": "species of plant",
-  "explorer": "kaffir-lime",
+  "explorer": "lime-fruit",
   "photo": {
-   "path": "thumb/e/e8/Citrus_hystrix_fruit.jpg/500px-Citrus_hystrix_fruit.jpg",
+   "path": "thumb/8/8b/Lime_Blossom.jpg/500px-Lime_Blossom.jpg",
    "w": 500,
-   "h": 589,
-   "by": "Robyn Jay from Sydney, Australia",
-   "lic": "CC BY-SA 2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Citrus_hystrix_fruit.jpg",
-   "licUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+   "h": 375,
+   "by": "Prosthetic Head",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lime_Blossom.jpg",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   }
  },
  "liquid-seasoning": {
@@ -4377,12 +4371,10 @@
    "prepared mustard"
   ],
   "section": "pantry",
-  "title": "Mustard",
-  "url": "https://en.wikipedia.org/wiki/Mustard",
-  "qid": "Q1339447",
+  "title": "Mustard (condiment)",
+  "url": "https://en.wikipedia.org/wiki/Mustard_(condiment)",
   "linked_by": "explorer",
-  "desc": "Wikimedia disambiguation page",
-  "explorer": "mustard",
+  "explorer": "mustard-condiment",
   "photo": {
    "path": "thumb/f/f4/Mustard.JPG/500px-Mustard.JPG",
    "w": 500,
@@ -4662,20 +4654,18 @@
    "orange"
   ],
   "section": "produce",
-  "title": "Mandarin orange",
-  "url": "https://en.wikipedia.org/wiki/Mandarin_orange",
-  "qid": "Q125337",
+  "title": "Orange (fruit)",
+  "url": "https://en.wikipedia.org/wiki/Orange_(fruit)",
   "linked_by": "explorer",
-  "desc": "species of plant",
-  "explorer": "mandarin-orange",
+  "explorer": "orange-fruit",
   "photo": {
-   "path": "thumb/1/10/Citrus_reticulata_April_2013_Nordbaden.JPG/500px-Citrus_reticulata_April_2013_Nordbaden.JPG",
+   "path": "thumb/e/e3/Oranges_-_whole-halved-segment.jpg/500px-Oranges_-_whole-halved-segment.jpg",
    "w": 500,
-   "h": 667,
-   "by": "4028mdk09",
-   "lic": "CC BY-SA 3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Citrus_reticulata_April_2013_Nordbaden.JPG",
-   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   "h": 333,
+   "by": "Ivar Leidus",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  },
  "oxtail": {
@@ -5993,21 +5983,10 @@
   "name": "Salt",
   "aliases": [],
   "section": "pantry",
-  "title": "Celery salt",
-  "url": "https://en.wikipedia.org/wiki/Celery_salt",
-  "qid": "Q5057832",
+  "title": "Edible salt",
+  "url": "https://en.wikipedia.org/wiki/Edible_salt",
   "linked_by": "explorer",
-  "desc": "mixture of table salt and ground celery seeds",
-  "explorer": "celery-salt",
-  "photo": {
-   "path": "thumb/1/14/Celery_Salt%2C_Penzeys_Spices%2C_Arlington_Heights_MA.jpg/500px-Celery_Salt%2C_Penzeys_Spices%2C_Arlington_Heights_MA.jpg",
-   "w": 500,
-   "h": 375,
-   "by": "John Phelan",
-   "lic": "CC BY-SA 3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Celery_Salt%2C_Penzeys_Spices%2C_Arlington_Heights_MA.jpg",
-   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  "explorer": "edible-salt"
  },
  "salted-black-beans": {
   "name": "Salted Black Beans",

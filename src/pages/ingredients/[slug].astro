@@ -5,7 +5,7 @@ import Page from '../../components/Page.astro';
 import IngredientArticle from '../../components/IngredientArticle.astro';
 import ExplorerArticle from '../../components/ExplorerArticle.astro';
 import { ingredients, ingredientDesc, type IngredientPage } from '../../data/ingredients';
-import { ownIngredients, plainName, type ExplorerPage } from '../../data/explorer';
+import { isThin, ownIngredients, plainName, type ExplorerPage } from '../../data/explorer';
 import { explorerData, ingredientData } from '../../lib/structured-data';
 
 export function getStaticPaths() {
@@ -29,6 +29,6 @@ if (p) {
 }
 ---
 
-<Page title={title} description={description} current="ingredients" image={image} imageAlt={imageAlt} noindex={!!x?.hidden} structuredData={p ? ingredientData(p) : explorerData(x!, `/ingredients/${x!.slug}/`, title, description)}>
+<Page title={title} description={description} current="ingredients" image={image} imageAlt={imageAlt} noindex={Boolean(x && (x.hidden || isThin(x)))} structuredData={p ? ingredientData(p) : explorerData(x!, `/ingredients/${x!.slug}/`, title, description)}>
   {p ? <IngredientArticle p={p} /> : <ExplorerArticle p={x!} />}
 </Page>

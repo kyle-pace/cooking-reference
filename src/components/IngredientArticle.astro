@@ -10,8 +10,8 @@ import Opener from './Opener.astro';
 import WikiIntro from './WikiIntro.astro';
 import { introFor } from '../data/intros';
 import ExplorerSections from './ExplorerSections.astro';
-import { explorerFor } from '../data/explorer';
-import { ingredientSource, ingredientDesc, globeHref, recipesHref, guideHref, ratioHref, pairsFor, pairingRecipes, lowerName, B, type IngredientPage } from '../data/ingredients';
+import { explorerFor, hasLists } from '../data/explorer';
+import { ingredientSource, ingredientDesc, globeHref, recipesHref, guideHref, ratioHref, pairsFor, lowerName, B, type IngredientPage } from '../data/ingredients';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -50,7 +50,7 @@ const lower = lowerName(p.name);
     {pairs.length > 0 && (
       <section aria-labelledby="pairs-h" id="pairs">
         <h2 id="pairs-h">Goes well with</h2>
-        <p>What shows up with {lower} far more often than chance, across {pairingRecipes.toLocaleString('en-US')} recipes. Strongest first.</p>
+        <p>What turns up with {lower} in recipes far more often than chance. Strongest first.</p>
         <ul class="pairs">
           {pairs.map((x) => (
             <li>
@@ -93,7 +93,7 @@ const lower = lowerName(p.name);
 
     {more && <ExplorerSections p={more} name={lower} noWith={pairs.length > 0} />}
 
-    <Sources sources={[ingredientSource(p)]} role="about" />
+    <Sources sources={[ingredientSource(p)]} role="about" quoted={Boolean(introFor(p.fact.title))} lists={Boolean(more && hasLists(more))} />
   </div>
 </article>
 
