@@ -6,6 +6,7 @@ export const sauces: Ratio[] = [
     kind: 'ratio',
     slug: 'vinaigrette',
     name: 'Vinaigrette',
+    aliases: ['Salad dressing'],
     summary: 'The everyday salad dressing: oil, acid, salt and something to hold them together.',
     group: 'sauces',
     measure: 'volume',
