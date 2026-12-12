@@ -31,7 +31,7 @@ import { courses } from '../data/courses';
 import { equipment, type Gear } from '../data/equipment';
 import { withPairs, pairsHref } from '../lib/findish';
 import { work, said, figures, perText, type Calc } from '../lib/ratio';
-import { toBase, UNITS, type Unit } from '../lib/amounts';
+import { MAX_AMOUNT, toBase, UNITS, type Unit } from '../lib/amounts';
 
 export const SITE = 'https://cookreference.com';
 const RECIPE_AHA = 'https://recipeaha.com';
@@ -410,7 +410,13 @@ export function getRatio(args: RatioArgs) {
       unit = args.unit ?? (base as Unit);
     }
   }
-  const baseAmount = toBase(amount, unit);
+  let baseAmount = toBase(amount, unit);
+  if (baseAmount > MAX_AMOUNT) {
+    baseAmount = MAX_AMOUNT;
+    amount = MAX_AMOUNT;
+    unit = base as Unit;
+    notes.push(`That is more than this page works out, so the amounts are for ${MAX_AMOUNT / 1000} ${r.measure === 'weight' ? 'kg' : 'litres'}.`);
+  }
   const known = Math.max(0, r.parts.findIndex((p) => p.key === of));
   const one = baseAmount / pers[known];
   const each = r.parts.map((_, i) => one * pers[i]);
@@ -429,7 +435,7 @@ export function getRatio(args: RatioArgs) {
     units: units,
     ratio: {
       figures: figures(calc, pers),
-      in_words: r.said ?? said(calc, pers),
+      in_words: r.said && pers.every((x, i) => x === r.parts[i].per) ? r.said : said(calc, pers),
       parts: r.parts.map((p, i) => ({
         key: p.key,
         name: p.name,
