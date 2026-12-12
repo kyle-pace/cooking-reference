@@ -196,7 +196,7 @@ const everyDish = `/dishes/?q=${encodeURIComponent(plain)}`;
       </section>
     )}
 
-    <Sources sources={[cuisineSource(c)]} role="about" quoted={Boolean(introFor(c.id))} lists={Boolean(more.dishes?.length || more.ingredients?.length)} />
+    <Sources sources={[cuisineSource(c)]} role="about" quoted={Boolean(intro)} lists={Boolean(allDishes.length || more.ingredients?.length)} />
   </div>
 </article>
 
