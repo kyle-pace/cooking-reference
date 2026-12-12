@@ -23,7 +23,7 @@ export const doughs: Ratio[] = [
     said: 'Bakers count everything against the flour: for every 100 g of flour, 65 g of water, 2 g of salt and 1 g of instant yeast',
     start: { amount: 500, unit: 'g', of: 'flour' },
     adjust: {
-      label: 'Water for every 100 of flour',
+      label: 'Grams of water for every 100 g of flour',
       hint: 'Less water is easier to shape and gives a tighter crumb. More gives bigger holes and a stickier dough.',
       presets: [
         { name: 'Bagels', per: 57 },
@@ -78,7 +78,7 @@ export const doughs: Ratio[] = [
     said: 'For every 100 g of flour: 63 g of water, 2.5 g of salt and half a gram of instant yeast',
     start: { amount: 500, unit: 'g', of: 'flour' },
     adjust: {
-      label: 'Water for every 100 of flour',
+      label: 'Grams of water for every 100 g of flour',
       hint: 'Drier doughs stretch thin and crisp up. Wetter doughs suit a pan, where they bake up thick and airy.',
       presets: [
         { name: 'Neapolitan-style', per: 60 },

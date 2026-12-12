@@ -461,3 +461,26 @@
     padding-bottom: var(--space-12);
   }
 }
+
+/* A cuisine page on a phone or tablet: its family (the side column, which can run to dozens of
+   regional cuisines) comes after the reading, so the dishes and the meal are reached first.
+   Wide screens keep it beside the reading. */
+@media (max-width: 63.99rem) {
+  .detail.cuisine > .side {
+    order: 1;
+    margin-top: var(--space-8);
+  }
+}
+
+/* The rest of a long family list, folded behind one line. */
+.family-rest > summary {
+  display: inline-block;
+  padding-block: var(--space-2);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+.family-rest > .family {
+  margin-top: 0;
+}

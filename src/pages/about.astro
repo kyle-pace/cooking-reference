@@ -1,15 +1,15 @@
 ---
 // About Cooking Reference. The title, headings, order and step format follow the about-page
-// skill (.agents/skills/about-page/SKILL.md). Numbers come from the data at build time.
+// skill (.agents/skills/about-page/SKILL.md). No running totals in the copy (Kyle's voice guide).
+// Text that runs onto a new line before a link needs {' '}, or the words join up.
 import Page from '../components/Page.astro';
-import { ratios, blends, guides } from '../data/foundations';
 import { ADD_TO_CLAUDE, MCP_ADDRESS } from '../lib/assistants';
 const steps = [
   {
     name: 'Write each guide, ratio and blend',
     where: 'This reference’s code, by hand',
     body: [
-      `Every page is written for this reference in our own words, from Kyle’s cooking notes and common kitchen knowledge. Less familiar blends were compared with several published versions, and every salt amount and safety sign on the fermentation pages was checked against tested sources. There are ${guides.length} guides, ${ratios.length} ratios and ${blends.length} blends, pastes and sauces so far.`,
+      'I write every page myself, from my cooking notes and common kitchen knowledge. Less familiar blends were checked against several published versions, and every salt amount and safety sign on the fermentation pages was checked against tested sources.',
     ],
   },
   {
@@ -27,10 +27,10 @@ const steps = [
     ],
   },
   {
-    name: 'Your browser runs the calculator and filters',
+    name: 'Your browser runs the search, the calculator and the filters',
     where: 'Your phone or computer',
     body: [
-      'The calculator on a ratio page, the ticked-off steps, Cook mode, the filters on the lists, the globe and the games all run in your browser, and the games keep your results there. Nothing you type is sent anywhere.',
+      'The search box on the home page, the calculator on a ratio page, the ticked-off steps, Cook mode, the filters on the lists, the globe and the games all run in your browser, and the games keep your results there. Nothing you type is sent anywhere.',
     ],
   },
   {
@@ -68,13 +68,13 @@ const asks = [
         what’s in garam masala and why.
       </p>
       <p>
-        Here’s what’s in it. <a href="/techniques/">Techniques</a> are step by step, with <a href="/coffee/">coffee</a> and
+        Here’s what’s in it. <a href="/techniques/">Techniques</a> are step by step, with <a href="/coffee/">coffee</a> and{' '}
         <a href="/fermentation/">fermentation</a> alongside. <a href="/cuisines/">Cuisines</a> list <a href="/dishes/">their dishes</a>,
-        and some have a guide to how <a href="/meals/">a meal</a> there comes together; you can also find them on
+        and some have a guide to how <a href="/meals/">a meal</a> there comes together; you can also find them on{' '}
         <a href="/globe/">a globe</a> or in <a href="/play/">two daily games</a>. <a href="/ingredients/">Ingredients</a> show what
-        each goes well with, counted from tens of thousands of recipes by independent cooks. <a href="/ratios/">Ratios</a> come with
+        each goes well with, counted from recipes by independent cooks. <a href="/ratios/">Ratios</a> come with
         a calculator, <a href="/blends/">blends and sauces</a> are for making yourself, and <a href="/equipment/">equipment</a> is what
-        I’d buy and what I’d skip. <a href="/learn/">Learn from</a> is the people I learn from, with the
+        I’d buy and what I’d skip. <a href="/learn/">Learn from</a> is the people I learn from, with the{' '}
         <a href="/learn/courses/">courses I’d pay for</a>.
       </p>
       <p>It’s for people who already cook a little and want the why behind it.</p>
@@ -83,9 +83,13 @@ const asks = [
     <section aria-labelledby="use-title">
       <h2 id="use-title">How to use it</h2>
       <p>
+        Start with the search box on the <a href="/">home page</a>. Type what you want to do, like “how do I braise” or “5% brine”,
+        and it finds the page. Most lists also have a box at the top that narrows them as you type.
+      </p>
+      <p>
         On a ratio page, type how much you have of any one part and the rest follows. Doughs, brines and cures are worked out by
         weight, sauces and grains by spoons and cups. Where a ratio has one part cooks adjust, like the water in bread, a slider
-        changes it. On the Ratios and the Blends and sauces lists, the box at the top narrows the list by name or ingredient.
+        changes it.
       </p>
       <p>
         A technique, coffee or fermentation page has the steps, a short list of what you need and how you know it’s going right (beside the
@@ -99,7 +103,7 @@ const asks = [
       <p>Most pages end with a few recipes to try, from cooks I trust, each with the cook’s own photo and opening on the cook’s own site. Each ingredient page shows what it goes well with and links to recipes that use it. Ratio, blend and technique pages link each of their ingredients to its page.</p>
       <p>
         An <a href="/equipment/">equipment</a> page says how to use it, what to look for and what to skip, with the short version beside it for
-        when you shop, and the best guide to watch first. Only gear Kyle recommends is listed, and there are no shop links.
+        when you shop, and the best guide to watch first. It’s only gear I’d buy, and there are no shop links.
       </p>
     </section>
 
@@ -122,28 +126,29 @@ const asks = [
       <h2 id="data-title">Where the data comes from</h2>
       <p>
         The techniques, coffee guides, ratios, blends and sauces are common
-        cooking knowledge, written up here in our own words, with the people who teach each one best credited and linked. Blends vary from kitchen to kitchen, so treat the amounts as a
+        cooking knowledge, written up here in my own words, with the people who teach each one best credited and linked. Blends vary from kitchen to kitchen, so treat the amounts as a
         place to start. Books that cover the same ground are listed on each page as further
         reading.
       </p>
       <p>
-        The cooking methods (braising, searing, stir-frying, tempering spices and the rest) and the meal guides take their facts from
+        The cooking methods (braising, searing, stir-frying, tempering spices and the rest) and the meal guides take their facts from{' '}
         <a href="https://en.wikipedia.org/">Wikipedia</a>.
-        Each page lists the articles it draws on under “Sources”, with links. The wording is ours: nothing is copied from the
-        articles, and anything they don’t back up (a time, a temperature, a tip) is left out. Wikipedia’s text is shared under
+        Each page lists the articles it draws on under “Sources”, with links. The wording is mine: nothing is copied from the
+        articles, and anything they don’t back up (a time, a temperature, a tip) is left out. Wikipedia’s text is shared under{' '}
         <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; thanks to the people who write and check it.
         The ratios, blends and knife pages name a Wikipedia article too, as background for what the thing is and where it comes
-        from; their amounts and steps are the reference’s own. Short descriptions on the lists come from
+        from; their amounts and steps are mine. Short descriptions on the lists come from{' '}
         <a href="https://www.wikidata.org/">Wikidata</a>, which is public domain.
       </p>
       <p>
         Cuisine and ingredient pages open with the first paragraph or so of their Wikipedia article, quoted word for word and
         set apart from the rest of the page, with a link to the article and its licence under it. That quotation is
-        Wikipedia’s text under CC BY-SA 4.0; everything around it is the reference’s own.
+        Wikipedia’s text under CC BY-SA 4.0; everything around it is mine.
       </p>
       <p>
-        Everything here is also in one file, <a href="/foundations.json">foundations.json</a>, so apps can answer cooking
-        questions from these pages instead of guessing.
+        The techniques, coffee and fermentation guides, meal guides, ratios and blends are also in one file,{' '}
+        <a href="/foundations.json">foundations.json</a>, so apps can answer cooking questions from these pages instead of
+        guessing.
       </p>
       <p>
         Fermentation is the exception to “common knowledge”: every salt amount, temperature and sign of spoilage on those pages

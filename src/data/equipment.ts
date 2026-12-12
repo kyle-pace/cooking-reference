@@ -6,6 +6,7 @@
 import { wp, type Resource, type Source } from './types';
 import { guides, ratios, guideHref, ratioHref } from './foundations';
 import { basics } from './equipment-basics';
+import { linkedFrom } from '../lib/related.mjs';
 
 /** One piece of gear: what to look for, what to skip, how to look after it, where to learn more. */
 export interface Gear {
@@ -119,3 +120,7 @@ for (const g of equipment) {
   if (!g.lookFor.length || !g.short.length) throw new Error(`Equipment "${g.slug}" needs what to look for and the short version.`);
   for (const r of g.related) if (!pages.has(r.href)) throw new Error(`Equipment "${g.slug}": related link ${r.href} isn't a page here.`);
 }
+
+/** The gear that lists a page among its related links: "Gear for this" on a guide page. */
+const gearBack = linkedFrom(equipment.map((g) => ({ href: gearHref(g), name: g.name, summary: g.summary, related: g.related })));
+export const gearFor = (href: string) => gearBack.get(href) ?? [];

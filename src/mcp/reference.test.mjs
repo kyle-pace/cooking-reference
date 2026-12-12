@@ -167,3 +167,10 @@ test('broken and odd input gets an answer, never a crash, and quickly', () => {
   assert.ok(r.notes.some((n) => /no part called/.test(n)));
   assert.equal(r.worked_out.in_grams.salt, 0);
 });
+
+test('related links run both ways: a guide lists the guides that link to it', () => {
+  const deglazing = R.getTechnique({ name: 'deglazing' });
+  const urls = deglazing.related.map((r) => r.url);
+  assert.ok(urls.includes(SITE + 'techniques/searing/'), 'Searing links to Deglazing, so Deglazing links back');
+  assert.equal(new Set(urls).size, urls.length, 'each link once');
+});

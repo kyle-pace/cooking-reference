@@ -29,6 +29,14 @@ export const quoteHtml = (dish: PlayDish) =>
     ? `<blockquote><p>${esc(dish.sum)}</p><footer>From <a href="${esc(dish.wiki)}">Wikipedia</a>, CC BY-SA 4.0</footer></blockquote>`
     : '';
 
+/** A dish on the check: its name linking to its page, and the cuisine it's from under it. Falls
+ * back to the saved name alone when the dish isn't in today's pool. */
+export function checkDishHtml(dish: PlayDish | undefined, pool: PlayPool, saved: string) {
+  if (!dish) return esc(saved);
+  const c = pool.cuisines[dish.c];
+  return `<a href="${esc(dish.href)}">${esc(dish.n)}</a>${c ? `<span class="from-line">from <a href="${esc(c.href)}">${esc(c.name)}</a></span>` : ''}`;
+}
+
 export const ticketTop = (title: string, mode: Mode, day: number) =>
   `<header class="ticket-top"><h2 id="ticket-title">${esc(title)}</h2><span>${mode === 'daily' ? `No. ${day}` : 'Practice'}</span></header>`;
 

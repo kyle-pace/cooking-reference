@@ -14,6 +14,7 @@ import {
   meals,
   ratioHref,
   guideHref,
+  guideRelated,
   mealHref,
   B,
   BLEND_REGIONS,
@@ -31,7 +32,7 @@ import { courses } from '../data/courses';
 import { equipment, type Gear } from '../data/equipment';
 import { withPairs, pairsHref } from '../lib/findish';
 import { work, said, figures, perText, type Calc } from '../lib/ratio';
-import { toBase, UNITS, type Unit } from '../lib/amounts';
+import { MAX_AMOUNT, toBase, UNITS, type Unit } from '../lib/amounts';
 
 export const SITE = 'https://cookreference.com';
 const RECIPE_AHA = 'https://recipeaha.com';
@@ -116,6 +117,19 @@ const ratioGroupName = (key: string) => RATIO_GROUPS.find((g) => g.key === key)?
 const regionName = (key: string) => BLEND_REGIONS.find((r) => r.key === key)?.name ?? key;
 const topicName = (key: string) => TOPICS.find((t) => t.key === key)?.name ?? key;
 
+// The section an entry sits in, as one more name it answers to, so "coffee" finds Pour over and
+// Espresso, and "rice ratio" finds Rice and water first.
+const SECTION_NAME: Partial<Record<Kind, string>> = {
+  technique: 'Technique',
+  coffee: 'Coffee',
+  fermentation: 'Fermentation',
+  meal: 'Meal',
+  ratio: 'Ratio',
+  blend: 'Blend',
+  equipment: 'Equipment',
+};
+const withSection = (kind: Kind, also: string[]) => [...also, ...(SECTION_NAME[kind] ? [SECTION_NAME[kind]!] : [])];
+
 export const ENTRIES: Entry[] = [
   ...guides.map((g) => ({
     kind: guideKind(g),
@@ -124,7 +138,7 @@ export const ENTRIES: Entry[] = [
     summary: g.summary,
     group: g.group,
     url: abs(guideHref(g)),
-    also: g.aliases ?? [],
+    also: withSection(guideKind(g), g.aliases ?? []),
     text: [g.group, ...g.about, ...(g.ingredients ?? []).map((i) => i.name), ...g.gear].join(' '),
   })),
   ...meals.map((m) => ({
@@ -134,7 +148,7 @@ export const ENTRIES: Entry[] = [
     summary: m.summary,
     group: m.region,
     url: abs(mealHref(m)),
-    also: [m.slug, ...(m.aliases ?? [])],
+    also: withSection('meal', [m.slug, ...(m.aliases ?? [])]),
     text: [m.region, ...m.about, ...m.parts.map((p) => `${p.name} ${p.what}`)].join(' '),
   })),
   ...ratios.map((r) => ({
@@ -144,7 +158,7 @@ export const ENTRIES: Entry[] = [
     summary: r.summary,
     group: ratioGroupName(r.group),
     url: abs(ratioHref(r)),
-    also: [],
+    also: [...withSection(r.group === 'coffee' ? 'coffee' : 'ratio', r.aliases ?? []), 'Ratio'].filter((a, i, xs) => xs.indexOf(a) === i),
     text: [ratioGroupName(r.group), ...r.parts.map((p) => p.name), ...r.extras.map((e) => e.name), ...r.why].join(' '),
   })),
   ...blends.map((b) => ({
@@ -154,8 +168,9 @@ export const ENTRIES: Entry[] = [
     summary: b.summary,
     group: regionName(b.region),
     url: abs(B + b.slug + '/'),
-    also: [b.cuisine.name],
-    text: [regionName(b.region), b.form, ...b.about, ...b.amounts.map((a) => a.ingredient.name), ...b.uses].join(' '),
+    also: withSection('blend', []),
+    // The cuisine is a word to match, not another name: "Thai" is Thai cuisine, not one Thai paste.
+    text: [b.cuisine.name, regionName(b.region), b.form, ...b.about, ...b.amounts.map((a) => a.ingredient.name), ...b.uses].join(' '),
   })),
   ...equipment.map((e) => ({
     kind: 'equipment' as const,
@@ -164,7 +179,7 @@ export const ENTRIES: Entry[] = [
     summary: e.summary,
     group: e.group,
     url: abs(`/equipment/${e.slug}/`),
-    also: e.aliases ?? [],
+    also: withSection('equipment', e.aliases ?? []),
     text: [...e.about, ...e.short].join(' '),
   })),
   ...creators.map((c) => ({
@@ -322,7 +337,7 @@ export function getTechnique({ name }: { name: string }) {
           },
         }
       : {}),
-    related: related(g.related),
+    related: related(guideRelated(g)),
     ...(g.ingredients?.length ? goesWith(g.ingredients) : {}),
     ...(g.findish ? { recipes: { label: g.findish.label.replace(/Findish|finDish/g, 'Recipe Aha'), url: `${RECIPE_AHA}/?${g.findish.query}` } } : {}),
     sources: wikiSources(g.sources),
@@ -410,7 +425,13 @@ export function getRatio(args: RatioArgs) {
       unit = args.unit ?? (base as Unit);
     }
   }
-  const baseAmount = toBase(amount, unit);
+  let baseAmount = toBase(amount, unit);
+  if (baseAmount > MAX_AMOUNT) {
+    baseAmount = MAX_AMOUNT;
+    amount = MAX_AMOUNT;
+    unit = base as Unit;
+    notes.push(`That is more than this page works out, so the amounts are for ${MAX_AMOUNT / 1000} ${r.measure === 'weight' ? 'kg' : 'litres'}.`);
+  }
   const known = Math.max(0, r.parts.findIndex((p) => p.key === of));
   const one = baseAmount / pers[known];
   const each = r.parts.map((_, i) => one * pers[i]);
@@ -429,7 +450,7 @@ export function getRatio(args: RatioArgs) {
     units: units,
     ratio: {
       figures: figures(calc, pers),
-      in_words: r.said ?? said(calc, pers),
+      in_words: r.said && pers.every((x, i) => x === r.parts[i].per) ? r.said : said(calc, pers),
       parts: r.parts.map((p, i) => ({
         key: p.key,
         name: p.name,

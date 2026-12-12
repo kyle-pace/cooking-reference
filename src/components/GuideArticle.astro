@@ -8,7 +8,8 @@ import Recipes from './Recipes.astro';
 import { pageRecipes } from '../data/recipe-picks';
 import { withPairs, pairsHref } from '../lib/findish';
 import type { Guide } from '../data/types';
-import { guideHref } from '../data/foundations';
+import { guideHref, guideRelated } from '../data/foundations';
+import { gearFor } from '../data/equipment';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -23,8 +24,14 @@ const watch = g.resources.find((r) => r.kind === 'Video');
 const goes = withPairs(g.ingredients ?? []);
 // A pull quote between the steps and the reading, the way a cookbook lifts one line out of the
 // text (2026-12-10): the first sentence of "Why it works", in our own words already. Hidden from
-// screen readers, which meet the same sentence a moment later.
-const pull = g.why[0]?.match(/^(.{40,180}?[.!?])(?=\s|$)/)?.[1];
+// screen readers, which meet the same sentence a moment later. Left out when that sentence is the
+// whole section, or the reader would meet it twice in a row.
+const first = g.why[0]?.match(/^(.{40,180}?[.!?])(?=\s|$)/)?.[1];
+const pull = first && g.why.join(' ').trim() !== first.trim() ? first : undefined;
+// Related both ways: the guide's own links, then the guides that link here (src/lib/related.mjs).
+const related = guideRelated(g);
+// The gear whose pages send people here, so the link runs both ways.
+const gear = gearFor(guideHref(g));
 ---
 
 <article class="detail guide" data-foundation={g.slug} data-kind={g.section === 'techniques' ? 'technique' : g.section} data-group={g.group}>
@@ -101,7 +108,7 @@ const pull = g.why[0]?.match(/^(.{40,180}?[.!?])(?=\s|$)/)?.[1];
     <section aria-labelledby="related-h">
       <h2 id="related-h">Related</h2>
       <ul class="ruled">
-        {g.related.map((x) => <li><h3><a href={x.href}>{x.name}</a></h3><p>{x.note}</p></li>)}
+        {related.map((x) => <li><h3><a href={x.href}>{x.name}</a></h3><p>{x.note}</p></li>)}
         {
           g.findish && (
             <li>
@@ -135,6 +142,13 @@ const pull = g.why[0]?.match(/^(.{40,180}?[.!?])(?=\s|$)/)?.[1];
         }
       </ul>
     </section>
+
+    {gear.length > 0 && <section aria-labelledby="gear-for-h">
+      <h2 id="gear-for-h">Gear for this</h2>
+      <ul class="ruled">
+        {gear.map((x) => <li><h3><a href={x.href}>{x.name}</a></h3><p>{x.note}</p></li>)}
+      </ul>
+    </section>}
 
     {g.sources && g.sources.length > 0 && <Sources sources={g.sources} />}
   </div>

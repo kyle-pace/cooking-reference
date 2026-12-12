@@ -34,7 +34,13 @@ export function norm(s: string): string {
     .trim();
 }
 
-const STOP = new Set(['a', 'an', 'the', 'to', 'how', 'do', 'i', 'of', 'and', 'for', 'make', 'making', 'what', 'is', 'in', 'my', 'with', 'about']);
+// Words that say nothing about which page is wanted. "Cook" and "make" are here because nearly
+// everything is cooked or made: "how to cook rice" is about rice, and left in they matched every
+// "Puerto Rican cooking" and "Clay pot cooking" ahead of Rice and water.
+const STOP = new Set([
+  'a', 'an', 'the', 'to', 'how', 'do', 'does', 'i', 'you', 'your', 'it', 'of', 'and', 'or', 'for', 'what', 'is', 'in', 'on', 'my', 'with', 'about', 'can', 'should',
+  'make', 'makes', 'making', 'made', 'cook', 'cooks', 'cooking', 'cooked', 'best', 'way',
+]);
 export const words = (s: string) => norm(s).split(' ').filter((w) => w.length > 0 && !STOP.has(w));
 
 /** A light trim so "dice", "dicing" and "diced", or "onion" and "onions", meet. Good enough here. */
@@ -78,31 +84,46 @@ export function oneOff(a: string, b: string): boolean {
   return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
 }
 
+/** Whether a mistyped word is close enough to a name's word to count. One letter added, dropped
+ * or changed, but for short words ("cook", "rice") never a letter added or dropped at the end:
+ * that makes a different word ("cooky" from "cookies" is not "cook"), and the stems already
+ * catch plurals. */
+export function typo(w: string, n: string): boolean {
+  if (w.length < 4 || n.length < 4 || !oneOff(w, n)) return false;
+  const [short, long] = w.length <= n.length ? [w, n] : [n, w];
+  return !(short.length <= 4 && short.length < long.length && long.startsWith(short));
+}
+
 /** A half-typed or slightly mistyped word still finds the name: "bra" finds Braising while the
  * word is being typed, and "garm masala" finds Garam masala. Only for words of three letters or
- * more, and only against names, so it never outranks a whole-word match. */
-function near(w: string, set: Set<string>): boolean {
+ * more, and only against names, so it never outranks a whole-word match. The half-typed match
+ * uses the word as typed, not its stem, so "rice" (stem "ric") doesn't find "Rican". */
+function near(w: string, raw: string, set: Set<string>): boolean {
   if (w.length < 3) return false;
   for (const n of set) {
-    if (n.length > w.length && n.startsWith(w)) return true;
-    if (w.length >= 4 && n.length >= 4 && oneOff(w, n)) return true;
+    if (n.startsWith(raw)) return true;
+    if (typo(w, n)) return true;
   }
   return false;
 }
 
-export function score(p: Prepared, q: string, qs: string[]): { s: number; all: boolean } {
-  if (!qs.length) return { s: 0, all: false };
+/** `raw` is the query's words as typed, before stemming, in the same order as `qs`. */
+export function score(p: Prepared, q: string, qs: string[], raw: string[] = qs): { s: number; all: boolean } {
   let s = 0;
+  if (!q) return { s: 0, all: false };
   if (p.name === q || p.e.slug === q.replace(/ /g, '-') || p.also.includes(q)) s += 100;
   else if (p.name.includes(q) || p.also.some((a) => a.includes(q))) s += 40;
+  // Only common words ("cooking"): match the name as typed, or nothing.
+  if (!qs.length) return { s: s ? s + (p.e.weight ?? 0) : 0, all: s > 0 };
   let hit = 0;
-  for (const w of qs) {
+  qs.forEach((w, i) => {
+    const r = raw[i] ?? w;
     if (p.nameWords.has(w)) (s += 30), hit++;
     else if (p.alsoWords.has(w)) (s += 20), hit++;
     else if (p.restWords.has(w)) (s += 4), hit++;
-    else if (near(w, p.nameWords)) (s += 18), hit++;
-    else if (near(w, p.alsoWords)) (s += 10), hit++;
-  }
+    else if (near(w, r, p.nameWords)) (s += 18), hit++;
+    else if (near(w, r, p.alsoWords)) (s += 10), hit++;
+  });
   const all = hit === qs.length;
   return { s: hit ? Math.max(1, s + (all ? 10 : 0) + (p.e.weight ?? 0)) : 0, all };
 }
@@ -110,10 +131,13 @@ export function score(p: Prepared, q: string, qs: string[]): { s: number; all: b
 /** Every entry that matches, best first; `all` says whether the best one matched every word. */
 export function rank<E extends SearchEntry>(pool: Prepared<E>[], query: string): { hits: { p: Prepared<E>; s: number; all: boolean }[]; all: boolean } {
   const q = norm(query ?? '');
-  const qs = words(query ?? '').map(stem);
+  const raw = words(query ?? '');
+  const qs = raw.map(stem);
   const hits = pool
-    .map((p) => ({ p, ...score(p, q, qs) }))
+    .map((p) => ({ p, ...score(p, q, qs, raw) }))
     .filter((x) => x.s > 0)
-    .sort((a, b) => b.s - a.s || a.p.e.name.localeCompare(b.p.e.name));
+    // A tie goes to the shorter name, the one most nearly what was asked: "cook rice" finds
+    // Rice and water before "A Korean meal: rice, soup and banchan".
+    .sort((a, b) => b.s - a.s || a.p.nameWords.size - b.p.nameWords.size || a.p.e.name.localeCompare(b.p.e.name));
   return { hits, all: hits.length > 0 && hits[0].all };
 }

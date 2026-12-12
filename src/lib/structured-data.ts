@@ -11,6 +11,7 @@ import type { Blend, Guide, Meal, Ratio, Source } from '../data/types';
 import { guideHref, mealHref, ratioHref, B } from '../data/foundations';
 import type { Gear } from '../data/equipment';
 import { cuisineSource, type Cuisine } from '../data/cuisines';
+import { cuisineDesc } from '../data/intros';
 import { ingredientSource, ingredientDesc, type IngredientPage } from '../data/ingredients';
 
 const SITE = 'https://cookreference.com';
@@ -82,7 +83,7 @@ export const gearData = (g: Gear) => ({
 
 /** A cuisine as an Article about it, tied to its Wikipedia article and Wikidata item. */
 export const cuisineData = (c: Cuisine) => ({
-  ...base(`/cuisines/${c.slug}/`, c.name, c.desc ? `${c.name}: ${c.desc}.` : c.name),
+  ...base(`/cuisines/${c.slug}/`, c.name, cuisineDesc(c.desc) ? `${c.name}: ${cuisineDesc(c.desc)}.` : c.name),
   '@type': 'Article',
   ...about(c.name, [cuisineSource(c)]),
   ...image(cuisinePhoto(c.slug)),

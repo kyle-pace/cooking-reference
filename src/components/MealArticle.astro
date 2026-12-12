@@ -6,6 +6,7 @@
 import Sources from './Sources.astro';
 import Recipes from './Recipes.astro';
 import type { Meal } from '../data/types';
+import { cuisineHref, dishesOfCuisine, mealCuisine } from '../data/cuisines';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -13,13 +14,35 @@ interface Props {
   m: Meal;
 }
 const { m } = Astro.props;
+const cuisine = mealCuisine(m);
+// A dish named in a part ("Most often miso soup.") links to its page, when the cuisine lists a
+// dish of exactly that name. Each dish links once, at its first mention; names under four letters
+// are left alone, being too easy to match by accident.
+const dishes = (cuisine ? dishesOfCuisine(cuisine.slug) : []).filter((d) => d.name.length >= 4 && !/[,(]/.test(d.name)).sort((a, b) => b.name.length - a.name.length);
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const linked = new Set<string>();
+const pattern = dishes.length ? new RegExp(`(?<![\\p{L}])(${dishes.map((d) => esc(d.name)).join('|')})(?![\\p{L}])`, 'giu') : undefined;
+const byName = new Map(dishes.map((d) => [d.name.toLowerCase(), d]));
+function withDishes(text: string): (string | { text: string; href: string })[] {
+  if (!pattern) return [text];
+  const out: (string | { text: string; href: string })[] = [];
+  let at = 0;
+  for (const hit of text.matchAll(pattern)) {
+    const d = byName.get(hit[0].toLowerCase());
+    if (!d || linked.has(d.slug)) continue;
+    linked.add(d.slug);
+    out.push(text.slice(at, hit.index), { text: hit[0], href: d.href });
+    at = hit.index! + hit[0].length;
+  }
+  out.push(text.slice(at));
+  return out;
+}
 ---
 
 <article class="detail guide meal" data-foundation={m.slug} data-kind="meal" data-region={m.region}>
   <h1 class="title">{m.name}</h1>
   <div class="intro">
     <p class="lead">{m.summary}</p>
-    {m.aliases && m.aliases.length > 0 && <p class="aka">Also called {m.aliases.join(', ')}.</p>}
     {m.about.map((t) => <p>{t}</p>)}
   </div>
 
@@ -28,6 +51,12 @@ const { m } = Astro.props;
       <h2 id="glance-h">On the table</h2>
       <ul class="ticks">{m.parts.map((p) => <li>{p.name}</li>)}</ul>
     </section>
+    {cuisine && (
+      <section aria-labelledby="cuisine-h">
+        <h2 id="cuisine-h">Explore more</h2>
+        <ul class="ticks"><li><a href={cuisineHref(cuisine)}>{cuisine.name}: its dishes and more</a></li></ul>
+      </section>
+    )}
   </aside>
 
   <div class="reading">
@@ -39,7 +68,7 @@ const { m } = Astro.props;
             <div>
               <dt>{p.name}</dt>
               <dd>
-                {p.what}
+                {withDishes(p.what).map((x) => (typeof x === 'string' ? x : <a href={x.href}>{x.text}</a>))}
                 {p.links && p.links.length > 0 && (
                   <span class="part-links">
                     {' '}See {p.links.map((l, i) => (

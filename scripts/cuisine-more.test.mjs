@@ -64,3 +64,37 @@ test('every cuisine of ours is gathered by slug; a thin result is refused', () =
   assert.throws(() => collectMore({ items, ours }, { minimum: 3, log: () => {} }), /Only 2 cuisines/);
   assert.throws(() => collectMore({ ours }), /no explorer items/);
 });
+
+test("a cuisine's own famous dishes lead, not the first in the alphabet or one shared with many", () => {
+  const japan = {
+    r: 'cuisine/japanese-cuisine',
+    n: 'Japanese cuisine',
+    sections: [
+      {
+        h: 'Dishes',
+        links: [
+          ['Chikuwa', 'dish/chikuwa'],
+          ['Curry bread', 'dish/curry-bread'],
+          ['Fish and chips', 'dish/fish-and-chips'],
+          ['List of Japanese restaurants', 'dish/list-of-japanese-restaurants'],
+          ['Japanese restaurant', 'dish/japanese-restaurant'],
+          ['Ramen', 'dish/ramen'],
+          ['Sushi', 'dish/sushi'],
+          ['Jiaozi', 'dish/jiaozi'],
+        ],
+      },
+    ],
+  };
+  const info = {
+    'dish/fish-and-chips': { cuisines: 10, recipes: 3, photo: true },
+    'dish/ramen': { cuisines: 1, recipes: 155, photo: true },
+    'dish/sushi': { cuisines: 1, recipes: 75, photo: true },
+    // Shared, popular, but its intro says it's another cuisine's: it goes to the back.
+    'dish/jiaozi': { cuisines: 2, recipes: 40, photo: true, from: ['Chinese cuisine', 'Japanese cuisine'], intro: 'Jiaozi are Chinese dumplings. They are eaten in Japan too.' },
+  };
+  const names = dishesOf(japan, { info, max: 4 }).map((d) => d.name);
+  assert.deepEqual(names, ['Ramen', 'Sushi', 'Chikuwa', 'Curry bread']);
+  const order = dishesOf(japan, { info }).map((d) => d.name);
+  assert.ok(order.indexOf('Jiaozi') > order.indexOf('Curry bread'), 'a dish whose intro calls it another cuisine\'s comes after this one\'s own');
+  assert.ok(!dishesOf(japan, { info }).some((d) => /restaurant/i.test(d.name)), 'lists and restaurants are not dishes');
+});

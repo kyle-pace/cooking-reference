@@ -52,3 +52,19 @@ test('Name the cuisine offers the right answer and three from other countries, n
   }
   for (let i = 0; i < 50; i++) assert.ok(!choicesFor(roman, withFam, rand).includes('italian-cuisine'));
 });
+
+test('Dish drop knows the names people type for a country', async () => {
+  const { countryNames, countryKey } = await import('../src/lib/play.ts');
+  const names = countryNames(drop.places);
+  const of = (s) => names.get(countryKey(s));
+  for (const s of ['USA', 'United States', 'america', 'United States of America']) assert.equal(of(s), 'USA', s);
+  for (const s of ['UK', 'Britain', 'England', 'Scotland', 'Wales', 'United Kingdom']) assert.equal(of(s), 'GBR', s);
+  assert.equal(of('Korea'), 'KOR');
+  assert.equal(of('North Korea'), 'PRK');
+  assert.equal(of('Russia'), 'RUS');
+  assert.equal(of('Czech Republic'), 'CZE');
+  assert.equal(of('Ivory Coast'), 'CIV');
+  assert.equal(of('Cote d’Ivoire'), 'CIV');
+  assert.equal(of('  france '), 'FRA');
+  assert.equal(of('Narnia'), undefined);
+});

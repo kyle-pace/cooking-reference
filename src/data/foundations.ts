@@ -25,6 +25,8 @@ import { prep, moreMethods } from './guides-techniques-2';
 import { meals as mealList } from './meals';
 import { ratioSources, blendSources } from './sources';
 
+import { bothWays } from '../lib/related.mjs';
+
 export * from './types';
 
 const byGroup = <T, K extends string>(items: T[], groups: readonly { key: K }[], key: (item: T) => K) =>
@@ -47,6 +49,9 @@ export const guides: Guide[] = [...techniques, ...prep, ...byMethodGroup(allMeth
 export const meals: Meal[] = mealList;
 export const mealHref = (m: Pick<Meal, 'slug'>) => M + m.slug + '/';
 export const guideHref = (g: Pick<Guide, 'section' | 'slug'>) => GUIDE_SECTIONS.find((s) => s.key === g.section)!.path + g.slug + '/';
+/** A guide's related links both ways: its own first, then the guides that link to it (src/lib/related.mjs). */
+const guideLinks = bothWays(guides.map((g) => ({ href: guideHref(g), name: g.name, summary: g.summary, related: g.related })));
+export const guideRelated = (g: Guide) => guideLinks.get(guideHref(g)) ?? g.related;
 export const blends: Blend[] = withSources(byGroup([...asia, ...middleEastAfrica, ...west], BLEND_REGIONS, (b) => b.region), blendSources);
 export const foundations: Foundation[] = [...ratios, ...blends];
 export { GUIDE_SECTIONS };

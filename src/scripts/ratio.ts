@@ -2,7 +2,7 @@
 // number of parts, by volume or weight; one of them may have a slider (and named settings).
 // Without this script the page still shows the amounts for the ratio's starting amount.
 import { track } from '../lib/track';
-import { toBase, type Unit } from '../lib/amounts';
+import { MAX_AMOUNT, toBase, type Unit } from '../lib/amounts';
 import { perText, said, work, type Calc } from '../lib/ratio';
 import './links';
 
@@ -20,6 +20,9 @@ if (box && controls) {
   const makes = document.querySelector<HTMLElement>('[data-makes]')!;
   const saidEl = document.querySelector<HTMLElement>('[data-said]');
   const ranged = per ? calc.parts.findIndex((p) => p.key === per.dataset.key) : -1;
+  // The page's own sentence holds only for the ratio's starting setting.
+  const fixedSaid = saidEl?.textContent ?? '';
+  const startPer = ranged >= 0 ? calc.parts[ranged].per : 0;
   controls.hidden = false;
   // The controls say these two things now.
   document.querySelector<HTMLElement>('[data-for]')?.setAttribute('hidden', '');
@@ -36,15 +39,27 @@ if (box && controls) {
       if (figure) figure.textContent = shown;
       if (perOut) perOut.textContent = shown;
       if (bar) bar.style.flexGrow = String(pers[ranged]);
-      if (saidEl && !calc.saidFixed) saidEl.textContent = said(calc, pers);
+      if (saidEl) saidEl.textContent = calc.saidFixed && pers[ranged] === startPer ? fixedSaid : said(calc, pers);
     }
-    const base = toBase(Math.max(0, Number(amount.value) || 0), unit.value as Unit);
+    const base = Math.min(MAX_AMOUNT, toBase(Math.max(0, Number(amount.value) || 0), unit.value as Unit));
     const result = work(calc, pers, base, of.value);
     out.innerHTML = result.rows.map((row) => `<li><span>${esc(row.name)}</span><span class="num">${esc(row.text)}</span></li>`).join('');
     makes.textContent = result.makes;
   }
 
+  // The most the box takes, in the unit picked: 100 kg or 100 litres. A bigger number is
+  // brought down to it once typing is done, so the box and the amounts agree.
+  const most = () => Math.floor(MAX_AMOUNT / toBase(1, unit.value as Unit));
+  const setMost = () => (amount.max = String(most()));
+  setMost();
   amount.addEventListener('input', draw);
+  amount.addEventListener('change', () => {
+    if (Number(amount.value) > most()) {
+      amount.value = String(most());
+      draw();
+    }
+  });
+  unit.addEventListener('change', setMost);
   unit.addEventListener('change', draw);
   of.addEventListener('change', draw);
   // The slider and the named settings move together: picking a setting moves the slider, and

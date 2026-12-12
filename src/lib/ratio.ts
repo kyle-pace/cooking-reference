@@ -29,7 +29,8 @@ export interface Calc {
   extras: CalcExtra[];
   /** What the total is, as in "Makes 840 g of dough". Left out when a total means nothing. */
   makes?: string;
-  /** True when the page wrote its own sentence for the ratio, so the calculator leaves it be. */
+  /** True when the page wrote its own sentence for the ratio. The calculator keeps it while the
+   * ratio is at its starting setting and switches to the worked-out sentence once it moves. */
   saidFixed?: boolean;
 }
 
@@ -51,6 +52,12 @@ export function said(calc: Pick<Calc, 'show' | 'parts' | 'measure'>, pers = calc
   if (calc.show === 'percent') {
     const unit = calc.measure === 'weight' ? 'g' : 'ml';
     return `${Number(pers[1].toFixed(2))} ${unit} of ${second.name} for every 100 ${unit} of ${first.name}`;
+  }
+  // A weight ratio counted against 100 of its first part reads as a baker says it.
+  if (calc.measure === 'weight' && pers[0] === 100 && calc.parts.length > 1) {
+    const rest = calc.parts.slice(1).map((p, i) => `${Number(pers[i + 1].toFixed(2))} g of ${p.name}`);
+    const list = rest.length === 1 ? rest[0] : `${rest.slice(0, -1).join(', ')} and ${rest[rest.length - 1]}`;
+    return `For every 100 g of ${first.name}, ${list}`;
   }
   const each = calc.parts.map((p, i) => `${perText(pers[i])} ${pers[i] > 1 ? 'parts' : 'part'} ${p.name}`);
   const how = calc.measure === 'weight' ? ', by weight' : ', by volume';

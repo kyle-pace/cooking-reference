@@ -8,7 +8,7 @@ import type { APIRoute } from 'astro';
 import { cuisines, cuisineHref } from '../data/cuisines';
 import { cleanDesc } from '../data/intros';
 import { ingredients, ingredientHref, ingredientDesc, explorerIngredientHref } from '../data/ingredients';
-import { dishes, dishHref, listedIngredients, plainName } from '../data/explorer';
+import { listedDishes, dishHref, listedIngredients, plainName } from '../data/explorer';
 
 type Row = [url: string, name: string, line: string, also?: string[], text?: string];
 
@@ -25,14 +25,14 @@ const cuisineRows = cuisines.map((c) => {
 });
 
 const ingredientRows = [
-  ...ingredients.map((p) => row(ingredientHref(p), p.name, short(cap(ingredientDesc(p) || '')), [...p.alsoCalled, ...p.saidAs])),
+  ...ingredients.map((p) => row(ingredientHref(p), p.name, short(cap(ingredientDesc(p) || '')), [...p.words, ...p.saidAs])),
   ...listedIngredients.map((p) => {
     const where = (p.cooked ?? []).slice(0, 2).map(([c]) => noCuisine(c));
     return row(explorerIngredientHref(p.slug), plainName(p.name), where.length ? `Cooked in ${list(where)} cooking.` : '', p.alsoNames ?? []);
   }),
 ];
 
-const dishRows = dishes.map((d) => {
+const dishRows = listedDishes.map((d) => {
   const from = (d.from ?? [])[0]?.[0];
   const made = (d.ingredients ?? []).slice(0, 3).map(([n]) => plainName(n).toLowerCase());
   const line = [from ? `${noCuisine(from)}.` : '', made.length ? `Made with ${list(made)}.` : ''].filter(Boolean).join(' ');

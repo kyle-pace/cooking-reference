@@ -311,7 +311,7 @@ export const moreMethods: Guide[] = [
   g({
     slug: 'creaming-butter-and-sugar',
     level: 'Start here',
-    group: 'Dough',
+    group: 'Dough and baking',
     name: 'Creaming butter and sugar',
     summary: 'Beat soft butter with sugar until it is pale and fluffy, so the cake rises.',
     aliases: ['creaming method'],

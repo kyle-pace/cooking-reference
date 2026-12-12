@@ -4,7 +4,7 @@
 // rest folded under one line.
 import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
-import { explorerIngredientHref, notAnIngredient, pageForExplorer, keptSlug } from '../../data/ingredients';
+import { explorerIngredientHref, notAnIngredient, pageForExplorer, keptSlug, ingredients, ingredientHref } from '../../data/ingredients';
 import { plainName, ingredientName } from '../../data/explorer';
 import data from '../../../vendor/explore/data/ingredient_groups.json';
 import '../../styles/index.css';
@@ -32,9 +32,20 @@ const groups = ((data as { groups: Group[] }).groups ?? [])
   .map((g) => {
     const entries = ok(g.lead).map(row);
     const more = ok(g.rest).map(row);
-    return { key: g.id, name: g.name, entries, more, moreLabel: `${more.length} more from ${g.name.replace(/^The /, 'the ')}` };
-  })
-  .filter((g) => g.entries.length + g.more.length > 0);
+    return { key: g.id, name: g.name, entries, more };
+  });
+// The reference's own ingredients the globe has no place for (All-purpose flour, Garlic powder,
+// Rice vinegar) are cooked everywhere: they join "All over the world".
+const unplaced = ingredients
+  .filter((p) => !placed.has(ingredientHref(p)))
+  .map((p) => ({ href: ingredientHref(p), name: p.name, summary: '', text: [p.name, ...p.words].join(' ') }));
+const everywhere = groups.find((g) => g.key === 'all-over-the-world');
+if (everywhere) everywhere.more = [...everywhere.more, ...unplaced].sort((a, b) => a.name.localeCompare(b.name));
+else if (unplaced.length) groups.unshift({ key: 'all-over-the-world', name: 'All over the world', entries: [], more: unplaced });
+// The folded tail's line: "56 more from West Asia", "103 more used all over the world".
+const moreLabel = (key: string, name: string, n: number) =>
+  key === 'all-over-the-world' ? `${n} more used all over the world` : key === 'not-in-a-dish-yet' || key === 'beyond-borders' ? `${n} more` : `${n} more from ${name.replace(/^(The|Across) /, (w) => w.toLowerCase())}`;
+const shown = groups.filter((g) => g.entries.length + g.more.length > 0).map((g) => ({ ...g, moreLabel: moreLabel(g.key, g.name, g.more.length) }));
 ---
 
 <Page
@@ -47,6 +58,6 @@ const groups = ((data as { groups: Group[] }).groups ?? [])
   <div class="page">
     <h1 class="title">Ingredients by part of the world</h1>
     <p class="section-lead">Each ingredient sits where most of the dishes it goes in come from. The most used come first. Or see them <a href="/ingredients/">A to Z</a>.</p>
-    <Index list="ingredients" label="Find an ingredient" groups={groups} dense />
+    <Index list="ingredients" label="Find an ingredient" groups={shown} dense />
   </div>
 </Page>

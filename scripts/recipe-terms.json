@@ -1,5 +1,5 @@
 {
-  "_about": "Which recipes each page shows (scripts/recipe-picks.mjs): words matched against recipe names (whole words, any case, accents and hyphens ignored, a plural s or es allowed), and/or ingredient ids (KitchenCatalog) a recipe lists. Pages left out have no recipes that fit (knife skills, coffee, measuring). Keyed by the page's address.",
+  "_about": "Which recipes each page shows (scripts/recipe-picks.mjs): words matched against recipe names (whole words, any case, accents and hyphens ignored, a plural s or es allowed), and/or ingredient ids (KitchenCatalog) a recipe lists. Pages left out have no recipes that fit (knife skills, coffee, measuring). Keyed by the page's address. \"not\" lists words or phrases (matched the same way) that keep a recipe off the page even when a word fits, like \"dry brined\" on the wet brine page; src/data/recipe-picks.ts applies them too, so they take effect before the next run.",
   "/techniques/dicing-an-onion/": {
     "words": [
       "caramelized onion",
@@ -392,11 +392,50 @@
       "bread",
       "loaf",
       "focaccia"
+    ],
+    "not": [
+      "bread vada",
+      "bread pudding",
+      "bread pakora",
+      "bread upma",
+      "bread sauce",
+      "bread salad",
+      "bread soup",
+      "banana bread",
+      "zucchini bread",
+      "pumpkin bread",
+      "corn bread",
+      "cornbread",
+      "quick bread",
+      "monkey bread",
+      "soda bread",
+      "garlic bread",
+      "bread crumb",
+      "breadcrumb",
+      "pandebono",
+      "pao de queijo",
+      "gingerbread",
+      "shortbread"
     ]
   },
   "/ratios/pizza-dough/": {
     "words": [
+      "pizza dough",
+      "pizza crust",
+      "neapolitan pizza",
       "pizza"
+    ],
+    "not": [
+      "pizza dip",
+      "penne pizza",
+      "pizza pasta",
+      "pizza casserole",
+      "pizza soup",
+      "pizza bites",
+      "pizza rolls",
+      "mexican pizza",
+      "pizza toast",
+      "pizza bagel"
     ]
   },
   "/ratios/fresh-pasta/": {
@@ -414,6 +453,20 @@
       "pie",
       "galette",
       "tart"
+    ],
+    "not": [
+      "shepherds pie",
+      "cottage pie",
+      "smores pie",
+      "fish pie",
+      "tamale pie",
+      "cornbread pie",
+      "corn bread pie",
+      "pie bars",
+      "pie smoothie",
+      "icebox pie",
+      "no bake",
+      "pizza pie"
     ]
   },
   "/ratios/biscuits/": {
@@ -425,6 +478,20 @@
   "/ratios/pancakes/": {
     "words": [
       "pancakes"
+    ],
+    "not": [
+      "scallion pancake",
+      "green onion pancake",
+      "potato pancake",
+      "kimchi pancake",
+      "seafood pancake",
+      "korean pancake",
+      "vegetable pancake",
+      "mango pancake",
+      "chinese pancake",
+      "mandarin pancake",
+      "moo shu",
+      "savory pancake"
     ]
   },
   "/ratios/crepes/": {
@@ -437,6 +504,12 @@
       "muffins",
       "quick bread",
       "banana bread"
+    ],
+    "not": [
+      "english muffin",
+      "egg muffin",
+      "muffin tin eggs",
+      "pizza muffin"
     ]
   },
   "/ratios/pound-cake/": {
@@ -453,6 +526,11 @@
     "words": [
       "brined",
       "brine"
+    ],
+    "not": [
+      "dry brine",
+      "dry brined",
+      "dry brining"
     ]
   },
   "/ratios/salt-for-meat/": {
@@ -484,11 +562,22 @@
   "/ratios/rice/": {
     "words": [
       "steamed rice",
+      "white rice",
       "jasmine rice",
       "basmati rice",
       "rice pilaf",
       "pilaf",
       "fried rice"
+    ],
+    "not": [
+      "rice cake",
+      "rice roll",
+      "rice ball",
+      "rice noodle",
+      "rice noodle sheet",
+      "rice flour",
+      "rice paper",
+      "rice pudding"
     ]
   },
   "/ratios/sushi-rice/": {
@@ -510,6 +599,16 @@
       "oatmeal",
       "porridge",
       "overnight oats"
+    ],
+    "not": [
+      "oatmeal pancake",
+      "oatmeal cake",
+      "oatmeal cookie",
+      "oatmeal bar",
+      "oatmeal muffin",
+      "oatmeal bread",
+      "oatmeal raisin",
+      "oatmeal cream pie"
     ]
   },
   "/ratios/congee/": {
@@ -789,6 +888,14 @@
       "quatre epices",
       "pate",
       "terrine"
+    ],
+    "not": [
+      "pate fermentee",
+      "pate a choux",
+      "pate brisee",
+      "pate sucree",
+      "pate feuilletee",
+      "pate a pizza"
     ]
   },
   "/blends/fines-herbes/": {

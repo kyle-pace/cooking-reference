@@ -2,7 +2,7 @@
 // from for each (src/lib/play.ts picks them). Dish drop's quieter sibling: no globe, so it is
 // light, and it works the same with a keyboard, a screen reader or a thumb.
 import { ROUNDS, choicesFor, dayNumber, pickDishes, rng, type PlayDish, type PlayPool } from '../lib/play';
-import { $, announce, completed, esc, loadPool, nudge, photoHtml, quoteHtml, savedFor, share, started, ticketTop, type Mode } from './play-common';
+import { $, announce, checkDishHtml, completed, esc, loadPool, nudge, photoHtml, quoteHtml, savedFor, share, started, ticketTop, type Mode } from './play-common';
 
 const FIRST_DAY = new Date(2026, 11, 6); // No. 1: December 6, 2026
 const ASK = 'Photo of the dish whose cuisine you’re naming';
@@ -107,7 +107,7 @@ function play(all: PlayPool) {
       ticketTop('Your check', state.mode, dayNo) +
       `${score === ROUNDS ? `<span class="stamp">CHEF'S KISS</span>` : score >= 3 ? `<span class="stamp">WELL TRAVELED</span>` : ''}
       <ul class="rows">
-        ${state.results.map((r) => `<li><span class="k"><span aria-hidden="true">${mark(r)}</span> ${esc(r.n)}</span><span class="v">${r.right ? 'Right' : 'Missed'}</span></li>`).join('')}
+        ${state.results.map((r, i) => `<li><span class="k"><span aria-hidden="true">${mark(r)}</span> ${checkDishHtml(state.dishes[i], pool, r.n)}</span><span class="v">${r.right ? 'Right' : 'Missed'}</span></li>`).join('')}
         <li class="total"><span class="k">Total</span><span class="v">${score} / ${ROUNDS}</span></li>
       </ul>
       ${streak}

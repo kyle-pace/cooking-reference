@@ -1,0 +1,39 @@
+---
+// The search box that ranks the whole reference, and the list its matches show in. While there
+// are matches, the script hides the page's [data-contents] block. Used on the
+// home page and the 404 page; src/scripts/home-search.ts runs it (the page imports that script).
+// The form stays hidden until the script shows it, so without JavaScript the page's own links
+// are the way on. `asks` are the "Try" examples (a fresh few drawn from the pool on each visit);
+// anything in the slot goes at the end of the Try line.
+interface Props {
+  asks?: string[];
+  shown?: number;
+  placeholder?: string;
+}
+const { asks = [], shown = 6, placeholder = 'Dish, cuisine or technique' } = Astro.props;
+const hasExtras = Astro.slots.has('default');
+---
+
+<form class="ask" data-search data-asks={asks.length ? JSON.stringify(asks) : undefined} role="search" hidden>
+  <label class="sr" for="q">Search the reference</label>
+  <div class="box">
+    <svg class="lens" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"></circle><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>
+    <input id="q" name="q" type="search" placeholder={placeholder} autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" />
+    <button type="submit">Search</button>
+  </div>
+  {
+    (asks.length > 0 || hasExtras) && (
+      <p class="asks">
+        {asks.length > 0 && <span>Try</span>}
+        {asks.slice(0, shown).map((a) => <button type="button" data-ask={a}>{a}</button>)}
+        <slot />
+      </p>
+    )
+  }
+</form>
+
+<section class="results" data-results aria-labelledby="results-h" hidden>
+  <h2 id="results-h" class="sr">Matches</h2>
+  <p class="status" role="status" data-status></p>
+  <ol class="hits"></ol>
+</section>

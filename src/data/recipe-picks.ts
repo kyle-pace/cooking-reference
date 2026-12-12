@@ -3,6 +3,7 @@
 // (scripts/recipe-picks-lib.mjs). Build-time only: the pages are prerendered.
 import data from './recipe-picks.json';
 import terms from '../../scripts/recipe-terms.json';
+import { fold, notMatcher } from '../../scripts/recipe-picks-lib.mjs';
 import { blends, guides, ratios, guideHref, ratioHref } from './foundations';
 import { equipment, gearHref } from './equipment';
 import { B } from './types';
@@ -27,12 +28,18 @@ export interface RecipePick {
 export function recipesFor(key: string): { list: RecipePick[]; more: boolean } | undefined {
   const p = D.picks[key];
   if (!p) return undefined;
-  const list = p.r.map((i) => {
-    const [s, name, href, minutes, photo = ''] = D.recipes[i];
-    // A photo on the recipe's own host is stored from "/".
-    return { name, href, site: D.sites[s], minutes, photo: photo.startsWith('/') ? new URL(href).origin + photo : photo };
-  });
-  return { list, more: p.more };
+  // A page's "not" words (recipe-terms.json) apply here too, so a fix there shows before the
+  // picks are made again.
+  const fits = key.startsWith('words:') ? notMatcher(TERMS[key.slice('words:'.length)]?.not) : () => true;
+  const list = p.r
+    .map((i) => {
+      const [s, name, href, minutes, photo = ''] = D.recipes[i];
+      // A photo on the recipe's own host is stored from "/".
+      return { name, href, site: D.sites[s], minutes, photo: photo.startsWith('/') ? new URL(href).origin + photo : photo };
+    })
+    .filter((r) => fits(fold(r.name)));
+  if (!list.length) return undefined;
+  return { list, more: p.more || list.length < p.r.length };
 }
 
 /** "45 minutes", "1 hour 30 minutes", or nothing when the site doesn't say. */
@@ -45,7 +52,7 @@ export function timeOf(min: number): string {
   return [hours, mins].filter(Boolean).join(' ');
 }
 
-const TERMS = terms as unknown as Record<string, { words?: string[]; with?: string[] }>;
+const TERMS = terms as unknown as Record<string, { words?: string[]; with?: string[]; not?: string[] }>;
 
 /** Recipes.astro's props for a technique, ratio, blend or equipment page, by its address
  *  (scripts/recipe-terms.json); "More recipes like these" searches the first word. */

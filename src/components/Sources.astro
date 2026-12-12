@@ -10,12 +10,23 @@ interface Props {
   /**
    * What the sources back. 'facts' (the default): the page's facts come from these articles.
    * 'background': the articles say what the thing is; the amounts are the reference's own.
-   * 'about': a cuisine page: the article and Wikidata item say what it is; the rest is ours.
+   * 'about': a cuisine, dish or ingredient page: the article says what it is.
    */
   role?: 'facts' | 'background' | 'about';
+  /** With 'about': whether the page opens with a quote from the article (WikiIntro, ExplorerQuote). */
+  quoted?: boolean;
+  /** With 'about': whether the page shows the globe's lists (ExplorerSections, a cuisine's dishes). */
+  lists?: boolean;
 }
-const { sources, role = 'facts' } = Astro.props;
+const { sources, role = 'facts', quoted = false, lists = false } = Astro.props;
 const one = sources.length === 1;
+const article = one ? 'this Wikipedia article' : 'these Wikipedia articles';
+const about = [
+  quoted ? `The opening of this page is quoted from ${article}.` : `To read more about it, see ${article}.`,
+  lists ? 'The lists of dishes, cuisines and ingredients come from the world cuisine globe on this site, gathered from Wikipedia and other open data.' : quoted ? 'The rest is written for this reference.' : '',
+]
+  .filter(Boolean)
+  .join(' ');
 ---
 
 <section class="sources" aria-labelledby="sources-h">
@@ -24,7 +35,7 @@ const one = sources.length === 1;
     {role === 'facts'
       ? `The facts on this page come from ${one ? 'this Wikipedia article' : 'these Wikipedia articles'}, written up here in our own words.`
       : role === 'about'
-        ? `The opening of this page is quoted from ${one ? 'this Wikipedia article' : 'these Wikipedia articles'}. The rest is written for this reference.`
+        ? about
         : `What it is and where it comes from: ${one ? 'this Wikipedia article' : 'these Wikipedia articles'}, written up here in our own words. The amounts and method are the reference’s own, common kitchen knowledge compared across published versions.`}
   </p>
   <ul class="ruled">

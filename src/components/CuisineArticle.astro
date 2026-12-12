@@ -9,11 +9,11 @@ import Recipes from './Recipes.astro';
 import { recipesFor } from '../data/recipe-picks';
 import Opener from './Opener.astro';
 import WikiIntro from './WikiIntro.astro';
-import { cleanDesc, introFor } from '../data/intros';
-import { cuisinePhoto, itemPhoto } from '../data/images';
+import { cuisineDesc, cuisineIntroFor } from '../data/intros';
+import { cuisinePhoto } from '../data/images';
 import Plates from './Plates.astro';
 import { refHref } from '../data/explorer';
-import { cuisineHref, cuisineById, contentOf, moreOf, cuisineSource, globeHref, guideHref, mealHref, ratioHref, B, type Cuisine } from '../data/cuisines';
+import { cuisineHref, cuisineById, contentOf, moreOf, dishesOfCuisine, cuisineSource, globeHref, guideHref, mealHref, ratioHref, B, type Cuisine } from '../data/cuisines';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -26,6 +26,8 @@ const more = moreOf(c);
 const learn = (more.sites?.length ?? 0) + (more.books?.length ?? 0);
 const parents = c.parents.map(cuisineById).filter(Boolean) as Cuisine[];
 const children = c.children.map(cuisineById).filter(Boolean) as Cuisine[];
+// A long family (Chinese cuisine has dozens of regional cuisines) shows its first few and folds the rest.
+const FOLD = 8;
 const KINDS: Record<string, string> = {
   national: 'A national cuisine',
   regional: 'A regional cuisine',
@@ -37,13 +39,16 @@ const KINDS: Record<string, string> = {
 };
 // The region line reads from the continent down, leaving out the cuisine itself.
 const where = c.region.filter((r) => r !== c.id);
-const desc = cleanDesc(c.desc);
+const desc = cuisineDesc(c.desc);
+const intro = cuisineIntroFor(c.id);
 const photo = cuisinePhoto(c.slug);
 // Dish and ingredient links straight to their pages here (cuisine-more.json still says /globe/dish/<slug>/).
 const direct = (h: string) => {
   const m = h.match(/^\/globe\/((?:dish|ingredient)\/[a-z0-9-]+)\/$/);
   return m ? (refHref(m[1]) ?? h) : h;
 };
+// Its dishes, best first (src/data/cuisine-dishes.ts): the famous ones before the obscure.
+const allDishes = dishesOfCuisine(c.slug);
 // A long page gets a row of links to its own sections under the opening, so someone who came
 // for the dishes or the cookbooks doesn't have to scroll past everything else to find them.
 // Its recipes, by the recipe search's own cuisine slug (from x.recipes, its page there).
@@ -52,7 +57,7 @@ const recipeSlug = x.recipes?.match(/\/cuisine\/([a-z0-9-]+)\/$/)?.[1];
 const recipePick = recipeSlug && recipesFor(`cuisine:${recipeSlug}`) ? `cuisine:${recipeSlug}` : recipesFor(`dishes-of:${c.slug}`) ? `dishes-of:${c.slug}` : undefined;
 const onPage = [
   x.meal && ['#meal-h', 'Meal'],
-  more.dishes && ['#dishes-h', 'Dishes'],
+  allDishes.length > 0 && ['#dishes-h', 'Dishes'],
   recipePick && ['#recipes-' + recipePick.replace(/[^a-z0-9]+/gi, '-'), 'Recipes'],
   learn > 0 && ['#learn-h', 'Learn to cook it'],
   x.guides.length > 0 && ['#techniques-h', 'Techniques'],
@@ -62,10 +67,14 @@ const onPage = [
 // The first few dishes with a photo are shown as plates above the list (2026-12-10), so the page
 // shows the food before it lists it; the list keeps the rest.
 const PLATES = 4;
-const dishRows = (more.dishes ?? []).map((d) => ({ ...d, href: direct(d.href), photo: itemPhoto(d.qid) }));
+const dishRows = allDishes.slice(0, 12);
 const plated = dishRows.filter((d) => d.photo).slice(0, PLATES) as (typeof dishRows[number] & { photo: NonNullable<typeof dishRows[number]['photo']> })[];
 const listed = dishRows.filter((d) => !plated.includes(d as never));
 const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '');
+// "a Thai version", "an Italian version" (and "a European", "a Ukrainian", where the vowel says "you").
+const aOrAn = (w: string) => (/^[aeiou]/i.test(w) && !/^(eu|uk|uni|uy|us)/i.test(w) ? 'an' : 'a');
+// Every dish from it: the Dishes index, filtered to this cuisine's name.
+const everyDish = `/dishes/?q=${encodeURIComponent(plain)}`;
 ---
 
 <article class="detail guide cuisine" data-foundation={c.slug} data-kind="cuisine" data-region={c.group}>
@@ -73,9 +82,9 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
     <p class="kicker">{KINDS[c.kind] ?? 'A cuisine'}{where.length > 0 && <>, in {where.join(', ')}</>}.</p>
   </Opener>
   <div class="intro">
-    {desc && !introFor(c.id) && <p class="lead">{desc}.</p>}
-    <WikiIntro title={c.id} url={c.url} />
-    {x.count === 0 && !more.dishes && !learn && <p>There’s nothing more about it here yet. See it on the globe, or read its Wikipedia article below.</p>}
+    {desc && !intro && <p class="lead">{desc}.</p>}
+    {intro && <WikiIntro title={c.id} url={c.url} />}
+    {x.count === 0 && allDishes.length === 0 && !learn && <p>There’s nothing more about it here yet. See it on the globe, or read about it on Wikipedia below.</p>}
     {onPage.length >= 2 && (
       <nav class="on-page" aria-label="On this page">
         <ul>{onPage.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
@@ -93,7 +102,13 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
     {children.length > 0 && (
       <section aria-labelledby="children-h">
         <h2 id="children-h">Within it</h2>
-        <p class="family">{children.map((p, i) => <><a href={cuisineHref(p)}>{p.name}</a>{i < children.length - 1 ? ', ' : ''}</>)}</p>
+        <p class="family">{children.slice(0, FOLD).map((p, i) => <><a href={cuisineHref(p)}>{p.name}</a>{i < Math.min(children.length, FOLD) - 1 ? ', ' : ''}</>)}</p>
+        {children.length > FOLD && (
+          <details class="family-rest">
+            <summary>Show all {children.length}</summary>
+            <p class="family">{children.slice(FOLD).map((p, i) => <><a href={cuisineHref(p)}>{p.name}</a>{i < children.length - FOLD - 1 ? ', ' : ''}</>)}</p>
+          </details>
+        )}
       </section>
     )}
     <section aria-labelledby="elsewhere-h">
@@ -117,7 +132,7 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
       </section>
     )}
 
-    {more.dishes && (
+    {allDishes.length > 0 && (
       <section aria-labelledby="dishes-h">
         <h2 id="dishes-h">Dishes</h2>
         <Plates items={plated} outLink="dish" />
@@ -132,7 +147,7 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
             {more.ingredients.map((i, n) => <><a href={direct(i.href)} data-out-link="ingredient">{i.name.toLowerCase()}</a>{n < more.ingredients!.length - 2 ? ', ' : n === more.ingredients!.length - 2 ? ' and ' : '.'}</>)}
           </p>
         )}
-        <p class="note">Each has where it’s from, what goes in it and where to learn to cook it. <a href="/dishes/">Every dish</a>.</p>
+        <p class="note">Each has where it’s cooked, what goes in it and where to learn to cook it.{allDishes.length > dishRows.length && <> <a href={everyDish}>Every {plain} dish</a>.</>}</p>
       </section>
     )}
 
@@ -173,7 +188,7 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
 
     {x.ratios.length > 0 && (
       <section aria-labelledby="ratios-h">
-        <h2 id="ratios-h">Ratios with a {plain} version</h2>
+        <h2 id="ratios-h">Ratios with {aOrAn(plain)} {plain} version</h2>
         <p class="note">Each page has the swaps for it.</p>
         <ul class="pairs">
           {x.ratios.map(({ ratio, style }) => <li><a href={ratioHref(ratio)}>{ratio.name}</a> <span>{style}</span></li>)}
@@ -181,7 +196,7 @@ const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '
       </section>
     )}
 
-    <Sources sources={[cuisineSource(c)]} role="about" />
+    <Sources sources={[cuisineSource(c)]} role="about" quoted={Boolean(intro)} lists={Boolean(allDishes.length || more.ingredients?.length)} />
   </div>
 </article>
 

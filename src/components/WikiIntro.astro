@@ -7,8 +7,10 @@ import { introFor } from '../data/intros';
 interface Props {
   title: string;
   url: string;
+  /** The article's name as shown, when the title has a section ("Hebei#Cuisine" reads "Hebei"). */
+  label?: string;
 }
-const { title, url } = Astro.props;
+const { title, url, label = title.replace(/#.*$/, '') } = Astro.props;
 const text = introFor(title);
 // A long opening shows its first sentences and folds the rest behind "Read the rest", so the
 // reference's own sections (the meal, the dishes) are on the first screen of a phone. The split
@@ -40,7 +42,7 @@ if (text && text.length > FOLD + 120) {
         )}
       </blockquote>
       <figcaption>
-        The opening of Wikipedia’s article <a href={url} data-source="wikipedia" rel="noopener">{title}</a>. Text under{' '}
+        The opening of Wikipedia’s article <a href={url} data-source="wikipedia" rel="noopener">{label}</a>. Text under{' '}
         <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">CC BY-SA 4.0</a>.
       </figcaption>
     </figure>

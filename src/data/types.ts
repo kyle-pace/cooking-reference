@@ -85,6 +85,8 @@ export interface Ratio {
   related: { name: string; note: string; href?: string }[];
   /** Recipes on Findish. Left out where recipes don't apply (coffee). */
   findish?: { label: string; query: string };
+  /** Other names it goes by ("salad dressing"), for search. */
+  aliases?: string[];
   reading: { title: string; author: string }[];
   /** The best outside places to learn it: videos, articles, classes. */
   resources?: Resource[];
@@ -133,7 +135,7 @@ export const GUIDE_SECTIONS = [
   { key: 'fermentation', name: 'Fermentation', path: '/fermentation/' },
 ] as const;
 /** How the cooking-method techniques are grouped on the Techniques index, after Knives and Prep. */
-export const METHOD_GROUPS = ['Wet heat', 'Dry heat', 'Frying', 'Sauces and finishing', 'Flavor', 'Dough', 'At the table', 'Pantry'] as const;
+export const METHOD_GROUPS = ['Wet heat', 'Dry heat', 'Frying', 'Sauces and finishing', 'Flavor', 'Dough and baking', 'At the table', 'Pantry'] as const;
 export type GuideSection = (typeof GUIDE_SECTIONS)[number]['key'];
 
 /** A technique or a coffee skill: what it is, the steps, how you know it's right, where to learn more. */

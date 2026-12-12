@@ -63,3 +63,49 @@ export function collectIntros(titles, sources, { minimum = 300, log = console.wa
   if (Object.keys(out).length < minimum) throw new Error(`Only ${Object.keys(out).length} intros found (need ${minimum}); nothing written.`);
   return out;
 }
+
+// ---- Is the quote about the page's subject? ----
+// Wikipedia sends some titles to another article (Torshi to Pickling, Kenyan cuisine to Culture of
+// Kenya), and the explorer saved that article's opening. Quoting it would be quoting the wrong
+// thing, so these checks say when to leave the quote off (2026-12-12).
+
+/** The first sentence of a text. */
+export const firstSentence = (t) => {
+  const m = /[.!?](?=\s+[A-Z"“(])/.exec(t ?? '');
+  return m ? t.slice(0, m.index + 1) : (t ?? '');
+};
+const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const PLACES = new Set(['restaurant', 'restaurants', 'shop', 'store', 'house', 'bar', 'company']);
+const GENERIC = new Set(['the', 'of', 'and', 'in', 'with', 'de', 'di', 'la', 'le', 'al', 'alla', 'du', 'des', 'food', 'dish', 'cuisine', 'style']);
+
+/**
+ * Whether a dish's intro is about the dish: some word of its name (brackets aside, three letters
+ * or more, not a word like "food" or "dish") is in the intro's first sentence, spaces ignored, so
+ * "Vangibath" finds "Vangi Bath". Makizushi's saved intro starts "Sushi is…": no word of the name,
+ * so it isn't. A word for a place ("restaurant", "shop") has to be there itself: Italian
+ * restaurant's saved intro is about Italian cuisine.
+ */
+export function introIsAbout(name, intro) {
+  if (typeof intro !== 'string' || !intro) return false;
+  const words = fold(String(name).replace(/\s*\(.*?\)/g, '')).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !GENERIC.has(w));
+  if (!words.length) return true;
+  const first = fold(firstSentence(intro));
+  const squashed = first.replace(/[^a-z0-9]+/g, '');
+  const stem = (w) => (w.length > 5 ? w.slice(0, -2) : w);
+  // "Italian restaurant" whose quote is about Italian cuisine: a place word in the name must be there.
+  if (words.some((w) => PLACES.has(w) && !first.includes(stem(w)))) return false;
+  return words.some((w) => first.includes(stem(w))) || squashed.includes(words.join(''));
+}
+
+const FOOD = /\b(cuisines?|culinary|cook(?:ing|ery|ed|s)?|foods?|foodways|dish(?:es)?|eat(?:s|ing|en)?|recipes?|gastronom\w*|diet\w*|meals?|ingredients?|beverages?|drinks?|vegetarian\w*|dinners?|fasting|meat|bread|rice|spic\w+|vegetables?)\b/gi;
+
+/**
+ * Whether a cuisine's intro is about food: its first sentence says so, or the intro comes back to
+ * it at least four times. "The culture of Chicago is known for… performing arts" doesn't; "Thai
+ * cuisine… places emphasis on lightly prepared dishes" does.
+ */
+export function introIsAboutFood(intro) {
+  if (typeof intro !== 'string' || !intro) return false;
+  if (new RegExp(FOOD.source, 'i').test(firstSentence(intro))) return true;
+  return (intro.match(FOOD) ?? []).length >= 4;
+}

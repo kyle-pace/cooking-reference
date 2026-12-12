@@ -19,7 +19,7 @@ export const coffee: Ratio[] = [
     said: 'For every gram of ground coffee, about 16.7 g of water: 60 g of coffee to a litre',
     start: { amount: 30, unit: 'g', of: 'coffee' },
     adjust: {
-      label: 'Water for every gram of coffee',
+      label: 'Grams of water for every gram of coffee',
       hint: 'Less water makes a stronger, heavier cup. More makes it lighter and easier to drink. Change the grind before you change this.',
       presets: [
         { name: 'Strong and heavy', per: 15 },
@@ -86,7 +86,7 @@ export const coffee: Ratio[] = [
     said: 'For every gram of ground coffee, 16 g of water',
     start: { amount: 30, unit: 'g', of: 'coffee' },
     adjust: {
-      label: 'Water for every gram of coffee',
+      label: 'Grams of water for every gram of coffee',
       hint: 'A press is forgiving: less water for a richer cup, more for a lighter one.',
       presets: [
         { name: 'Rich', per: 14 },
@@ -141,7 +141,7 @@ export const coffee: Ratio[] = [
     said: 'For every gram of ground coffee in the basket, 2 g of espresso in the cup',
     start: { amount: 18, unit: 'g', of: 'coffee' },
     adjust: {
-      label: 'Espresso out for every gram in',
+      label: 'Grams of espresso out for every gram in',
       hint: 'A shorter shot is thicker and more intense. A longer one is lighter, clearer and a little more bitter.',
       presets: [
         { name: 'Ristretto', per: 1.5 },

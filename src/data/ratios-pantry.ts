@@ -19,7 +19,7 @@ export const pantry: Ratio[] = [
     ],
     start: { amount: 1000, unit: 'g', of: 'water' },
     adjust: {
-      label: 'Salt for every 100 of water',
+      label: 'Grams of salt for every 100 g of water',
       hint: 'A weaker brine is safer for long soaks. A stronger one works faster and is easier to overdo.',
       presets: [
         { name: 'Shrimp, or an overnight soak', per: 2.5 },
@@ -68,7 +68,7 @@ export const pantry: Ratio[] = [
     ],
     start: { amount: 1000, unit: 'g', of: 'meat' },
     adjust: {
-      label: 'Salt for every 100 of meat',
+      label: 'Grams of salt for every 100 g of meat',
       hint: 'Use less for meat on the bone or with a salty sauce to come. Sausage needs more because fat dulls salt.',
       presets: [
         { name: 'Steaks, chops, roasts and whole birds', per: 1 },

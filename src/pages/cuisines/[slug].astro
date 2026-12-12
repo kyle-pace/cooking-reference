@@ -3,7 +3,8 @@
 // still a page (its family, the globe, its recipes, its article) but asks not to be indexed.
 import Page from '../../components/Page.astro';
 import CuisineArticle from '../../components/CuisineArticle.astro';
-import { cuisines, contentOf, moreOf, isIndexable, type Cuisine } from '../../data/cuisines';
+import { cuisines, contentOf, moreOf, isIndexable, dishesOfCuisine, type Cuisine } from '../../data/cuisines';
+import { recipesFor } from '../../data/recipe-picks';
 import { cuisineData } from '../../lib/structured-data';
 
 export function getStaticPaths() {
@@ -12,19 +13,24 @@ export function getStaticPaths() {
 const { c } = Astro.props as { c: Cuisine };
 const x = contentOf(c);
 const m = moreOf(c);
+// Recipes, picked the same way CuisineArticle picks them.
+const recipeSlug = x.recipes?.match(/\/cuisine\/([a-z0-9-]+)\/$/)?.[1];
+const hasRecipes = Boolean((recipeSlug && recipesFor(`cuisine:${recipeSlug}`)) || recipesFor(`dishes-of:${c.slug}`));
+// The description names only what the page shows.
 const parts = [
   x.meal && 'how a meal is put together',
   x.guides.length && 'its techniques',
   x.blends.length && 'blends and sauces',
   x.ratios.length && 'ratio versions',
-  m.dishes?.length && 'its dishes',
+  dishesOfCuisine(c.slug).length && 'its dishes',
   m.sites?.length && 'recipe sites',
   m.books?.length && 'cookbooks',
+  hasRecipes && 'recipes to try',
 ].filter(Boolean) as string[];
 const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0];
 const description = parts.length
   ? `${c.name}: ${list}.`
-  : `${c.name}: where it sits among the world's cuisines, with its place on the globe and recipes to cook.`;
+  : `${c.name}: where it sits among the world's cuisines, and its place on the globe.`;
 ---
 
 <Page title={c.name} description={description} current="cuisines" image="/og-cuisines.png" imageAlt="Cuisines, from Cooking Reference by Kyle Pace: the world's cuisines, their dishes, meals and techniques." structuredData={cuisineData(c)} noindex={!isIndexable(c)}>

@@ -4,7 +4,7 @@
 // copy. The shape is documented in README.md; bump VERSION whenever a field changes meaning or
 // goes away (adding a field doesn't need a bump).
 import type { APIRoute } from 'astro';
-import { ratios, blends, guides, meals, ratioHref, guideHref, mealHref, B, type Ingredient, type Source } from '../data/foundations';
+import { ratios, blends, guides, meals, ratioHref, guideHref, guideRelated, mealHref, B, type Ingredient, type Source } from '../data/foundations';
 import { formatPer } from '../lib/json-helpers';
 
 const VERSION = 1;
@@ -32,7 +32,7 @@ export const GET: APIRoute = () => {
       mistakes: g.mistakes.map((m) => ({ problem: m.problem, fix: m.fix })),
       why: g.why,
       ingredients: ing(g.ingredients ?? []),
-      related: rel(g.related),
+      related: rel(guideRelated(g)),
       sources: src(g.sources),
       sources_are: g.sources?.length ? 'facts' : 'none',
       url: abs(guideHref(g)),

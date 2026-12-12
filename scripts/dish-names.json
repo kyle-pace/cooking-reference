@@ -1,0 +1,54 @@
+{
+  "_about": "Hand list for the globe's dishes (scripts/explorer-pages-lib.mjs, curateDishes). notDishes: pages the globe files as dishes that are restaurants, buildings, shops, brands lists or people (\"List of...\" and \"... restaurant(s)\" are caught by name). same: one slug that is the other. introWrong: a saved intro about something else that the name check lets through. introRight: an intro that is about the dish under another name.",
+  "notDishes": [
+    "appetizing-store",
+    "bergh-stoutenburgh-house",
+    "brennan-s",
+    "cha-chaan-teng",
+    "city-tavern",
+    "cook-s-corner",
+    "el-adobe-de-capistrano",
+    "friterie",
+    "hobo-s",
+    "hovis-biscuit",
+    "itamae",
+    "izakaya",
+    "jewish-deli",
+    "karen-keygnaert",
+    "le-bistro-montage",
+    "martick-s-restaurant-francais",
+    "mexican-juice-bar",
+    "oasis-drive-in",
+    "ramen-shop",
+    "ramyeon",
+    "ryotei",
+    "taqueria",
+    "thomas-hynes-house",
+    "trattoria"
+  ],
+  "same": {
+    "speculoos": "speculaas"
+  },
+  "introWrong": [
+    "bear-paw",
+    "conch-fritter",
+    "grits-and-grunts",
+    "hovis-biscuit",
+    "ossetian-pie"
+  ],
+  "introRight": [
+    "akhuni",
+    "crocche",
+    "dre-si",
+    "flies-graveyard",
+    "lap-cheong",
+    "limpa",
+    "lohikeitto",
+    "nasi-ayam",
+    "ntolmas",
+    "sarmale",
+    "smetana-dairy-product",
+    "sopa-de-lima",
+    "suan-la-fen"
+  ]
+}

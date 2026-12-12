@@ -7,6 +7,8 @@
 // Pure functions, so they can be tested without the files. scripts/cuisine-more.mjs reads the
 // explorer's copy (vendor/explore/ here) and writes src/data/cuisine-more.json.
 
+import { namedIn, rankDishes } from '../src/lib/dish-rank.mjs';
+
 const RA = 'https://recipeaha.com';
 
 /** An https link, or '' (a row with a bad link is skipped, never fatal). */
@@ -93,22 +95,32 @@ export function madeWith(line) {
 
 /**
  * A cuisine's dishes: the explorer's "Dishes" links, keeping only those `isDish` says are
- * dishes (Recipe Aha's own rules leave out sauces, restaurants and "List of…" articles), each
- * with a line in our words when there is one and its Wikidata id (for a photo).
+ * dishes (Recipe Aha's own rules leave out sauces, restaurants and "List of…" articles; a "List
+ * of…" or "… restaurant" title is left out here too), each with a line in our words when there is
+ * one and its Wikidata id (for a photo). Best first, by src/lib/dish-rank.mjs: `info` may give a
+ * dish's `cuisines` (how many it's listed under), `recipes` (recipes named for it), `photo`, and its
+ * `intro` and `from` (its cuisines' names, to see whether the intro calls it another's), so
+ * sushi and ramen lead Japanese cooking instead of whatever comes first in the alphabet.
  */
 export function dishesOf(item, { isDish = () => true, info = {}, max = 12 } = {}) {
   const links = item?.sections?.find((s) => s.h === 'Dishes')?.links ?? [];
   const out = [];
   for (const l of links) {
     if (!Array.isArray(l) || typeof l[0] !== 'string' || typeof l[1] !== 'string' || !l[1].startsWith('dish/')) continue;
-    if (!isDish(l[1])) continue;
+    if (!isDish(l[1]) || /^list of /i.test(l[0]) || /\brestaurants?$/i.test(l[0].replace(/\s*\(.*?\)/g, ''))) continue;
     const d = info[l[1]] ?? {};
     const line = madeWith(d.line);
-    out.push({ name: l[0].replace(/\s*\((?:food|dish|cuisine)\)$/i, ''), href: exploreHref(l[1]), ...(line ? { line } : {}), ...(d.qid ? { qid: d.qid } : {}) });
+    out.push({
+      name: l[0].replace(/\s*\((?:food|dish|cuisine)\)$/i, ''),
+      href: exploreHref(l[1]),
+      ...(line ? { line } : {}),
+      ...(d.qid ? { qid: d.qid } : {}),
+      rank: { cuisines: d.cuisines ?? 1, recipes: d.recipes ?? 0, photo: Boolean(d.photo), made: Boolean(line), named: namedIn(d.intro, item?.n ?? '', d.from ?? []) },
+    });
   }
-  // Dishes with a line first (there's more to say about them), then by name
-  out.sort((a, b) => Number(Boolean(b.line)) - Number(Boolean(a.line)) || a.name.localeCompare(b.name));
-  return out.slice(0, max);
+  return rankDishes(out.map((d) => ({ ...d, ...d.rank })))
+    .slice(0, max)
+    .map(({ name, href, line, qid }) => ({ name, href, ...(line ? { line } : {}), ...(qid ? { qid } : {}) }));
 }
 
 /**
