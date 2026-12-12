@@ -53,6 +53,16 @@ test('everyday questions find the page that answers them first', () => {
     'thai': '/meals/thai/',
     'sichuan': '/cuisines/sichuan-cuisine/',
     'fennel': '/ingredients/fennel-seed/',
+    'roasting times': '/charts/#roasting-meat',
+    'how long to roast a chicken': '/charts/#roasting-poultry',
+    'roasted vegetables': '/charts/#roasting-vegetables',
+    'cups to grams': '/charts/#cup-weights',
+    'buttermilk substitute': '/charts/#swaps',
+    'medium rare': '/charts/#doneness',
+    'oven temperatures': '/charts/#oven-temperatures',
+    'soft ball': '/charts/#sugar-stages',
+    'pan size conversion': '/charts/#pan-sizes',
+    'steaming times': '/charts/#steaming',
   };
   for (const [q, url] of Object.entries(cases)) assert.equal(top(q), url, `"${q}"`);
 });
