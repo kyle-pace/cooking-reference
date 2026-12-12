@@ -43,6 +43,10 @@ export const methods2: Guide[] = [
       { name: 'Cassia bark', id: 'cassia-bark' },
       { name: 'Eggs', id: 'eggs' },
     ],
+    resources: [
+      { title: 'Homestyle Red Braised Pork Belly', by: 'Chinese Cooking Demystified', url: 'https://chinesecookingdemystified.substack.com/p/homestyle-red-braised-pork-belly', kind: 'Article', note: 'Hong shao rou the way it’s made at home, with notes on how it changes from region to region.' },
+      { title: 'Chairman Mao’s Red Braised Pork Belly', by: 'The Woks of Life', url: 'https://thewoksoflife.com/red-braised-pork-belly/', kind: 'Guide', note: 'Caramelize the sugar, then braise in soy and spices: the method with photos at each step.' },
+    ],
     related: [
       { name: 'Braising', note: 'The method it’s a version of.', href: `${T}braising/` },
       { name: 'Five-spice powder', note: 'An easy way to spice the pot.', href: `${B}five-spice/` },
@@ -77,6 +81,10 @@ export const methods2: Guide[] = [
       { name: 'Ginger', id: 'ginger' },
       { name: 'Green onion', id: 'green-onion' },
       { name: 'Salt', id: 'salt' },
+    ],
+    resources: [
+      { title: 'White Cut Chicken with Ginger Scallion Sauce', by: 'Made With Lau', url: 'https://www.madewithlau.com/recipes/white-cut-chicken', kind: 'Guide', note: 'A retired Cantonese chef poaches a whole bird, chills it in ice water and carves it, with a video.' },
+      { title: 'Cantonese Poached Chicken (Bai Qie Ji)', by: 'The Woks of Life', url: 'https://thewoksoflife.com/cantonese-poached-chicken-w-ginger-scallion-oil-bai-qie-ji/', kind: 'Guide', note: 'The same dish from a family kitchen, and the ginger scallion oil that goes with it.' },
     ],
     related: [
       { name: 'Poaching', note: 'The gentle method behind it.', href: `${T}poaching/` },
@@ -154,6 +162,9 @@ export const methods2: Guide[] = [
     why: ['Dense food that would burn outside before it cooks through gets a head start in water, so the second method only has to finish it.'],
     mistakes: [{ problem: 'Cooking it all the way.', fix: 'Take it out while it’s still firm in the center.' }],
     ingredients: [{ name: 'Potatoes', id: 'potatoes-russet' }, { name: 'Carrots', id: 'carrots' }],
+    resources: [
+      { title: 'Cooking Methods Used in Chinese Cuisine', by: 'The Woks of Life', url: 'https://thewoksoflife.com/how-to/cooking-methods-used-in-chinese-cuisine/', kind: 'Article', note: 'Its blanching section shows why so many Chinese dishes boil things briefly before the wok.' },
+    ],
     related: [
       { name: 'Blanching', note: 'Briefer, and shocked in ice water.', href: `${T}blanching/` },
       { name: 'Roasting', note: 'The usual way to finish.', href: `${T}roasting/` },
@@ -212,6 +223,9 @@ export const methods2: Guide[] = [
     mistakes: [
       { problem: 'Sudden heat or cold.', fix: 'Clay cracks with quick temperature changes. Start low and raise the heat slowly.' },
       { problem: 'Skipping the soak.', fix: 'An unsoaked unglazed pot can crack.' },
+    ],
+    resources: [
+      { title: 'Hong Kong Style Clay Pot Rice', by: 'The Woks of Life', url: 'https://thewoksoflife.com/hong-kong-style-clay-pot-rice/', kind: 'Guide', note: 'Rice cooked in the pot until a crisp crust forms on the bottom, which a rice cooker can’t give you.' },
     ],
     related: [
       { name: 'Dum pukht', note: 'Slow cooking sealed in a clay handi.', href: `${T}dum-pukht/` },
@@ -273,6 +287,9 @@ export const methods2: Guide[] = [
       { problem: 'Serving it pale.', fix: 'Sear it afterward for color and flavor.' },
     ],
     ingredients: [{ name: 'Beef steak', id: 'beef-steak' }, { name: 'Chicken', id: 'chicken' }, { name: 'Eggs', id: 'eggs' }, { name: 'Salmon', id: 'salmon' }],
+    resources: [
+      { title: 'Intro to Sous Vide Cooking', by: 'ChefSteps', url: 'https://www.chefsteps.com/classes/sous-vide-getting-started', kind: 'Class', note: 'A free class: steak, salmon and pork chops, plus the food safety basics.' },
+    ],
     related: [
       { name: 'Searing', note: 'How sous vide food gets its crust.', href: `${T}searing/` },
       { name: 'Poaching', note: 'Low heat in liquid, without the bag.', href: `${T}poaching/` },
@@ -307,6 +324,9 @@ export const methods2: Guide[] = [
       { problem: 'Using liquid smoke to preserve.', fix: 'It’s a flavoring only.' },
     ],
     ingredients: [{ name: 'Pork shoulder', id: 'pork-shoulder' }, { name: 'Salmon', id: 'salmon' }, { name: 'Salt', id: 'salt' }],
+    resources: [
+      { title: 'Set Up Your Charcoal Grill Like a Barbecue Champion', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/articles/3507-set-up-charcoal-grill-charcoal-snake', kind: 'Article', note: 'The charcoal snake: a ring of briquettes and wood chunks that smolders for hours in an ordinary kettle.' },
+    ],
     related: [
       { name: 'Barbecue', note: 'Low, slow heat with smoke.', href: `${T}barbecue/` },
       { name: 'Curing', note: 'What cold-smoked meat needs first.', href: `${T}curing/` },
@@ -336,6 +356,9 @@ export const methods2: Guide[] = [
     why: ['Low heat for a long time gives tough cuts like spare ribs time to cook through while the smoke flavors them.'],
     mistakes: [{ problem: 'Cooking it over the fire.', fix: 'That’s grilling. Keep the meat away from direct heat.' }],
     ingredients: [{ name: 'Pork shoulder', id: 'pork-shoulder' }, { name: 'Brown sugar', id: 'brown-sugar' }, { name: 'Paprika', id: 'paprika' }],
+    resources: [
+      { title: 'Smoke Texas-Style Barbecue in a Kettle Grill', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/articles/7708-how-to-smoke-barbecue-in-a-kettle-grill', kind: 'Article', note: 'Low and slow without a smoker: the setup, the water pan and where the wood goes.' },
+    ],
     related: [
       { name: 'Smoking', note: 'Hot and cold smoking explained.', href: `${T}smoking/` },
       { name: 'Grilling and broiling', note: 'The fast, direct-heat cousin.', href: `${T}grilling-and-broiling/` },
@@ -390,6 +413,9 @@ export const methods2: Guide[] = [
     why: ['Dry heat changes the food’s chemistry and brings out its aroma, which is why toasted spices and nuts taste deeper.'],
     mistakes: [{ problem: 'Leaving the pan.', fix: 'Stay and stir, so they brown evenly instead of burning in spots.' }],
     ingredients: [{ name: 'Cumin', id: 'cumin' }, { name: 'Coriander seed', id: 'coriander-seed' }, { name: 'Peanuts', id: 'peanuts' }, { name: 'Sesame seeds', id: 'toasted-sesame-seeds' }],
+    resources: [
+      { title: 'Toasted Rice Powder (Khao Khua)', by: 'Hot Thai Kitchen', url: 'https://hot-thai-kitchen.com/how-to-make-toasted-rice-powder', kind: 'Guide', note: 'Pailin toasts raw rice in a dry pan until deep brown, then grinds it. Good practice for the color cue.' },
+    ],
     related: [
       { name: 'Garam masala', note: 'Whole spices, toasted then ground.', href: `${B}garam-masala/` },
       { name: 'Dukkah', note: 'Toasted nuts and seeds.', href: `${B}dukkah/` },
@@ -455,6 +481,9 @@ export const methods2: Guide[] = [
       { problem: 'Using breadcrumbs.', fix: 'That’s furai, a different dish.' },
     ],
     ingredients: [{ name: 'Shrimp', id: 'shrimp' }, { name: 'Flour', id: 'all-purpose-flour' }, { name: 'Eggs', id: 'eggs' }, { name: 'Sweet potatoes', id: 'sweet-potatoes' }, { name: 'Eggplant', id: 'eggplant' }],
+    resources: [
+      { title: 'How to Make Vegetable Tempura', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/how-tos/5523-how-to-make-vegetable-tempura', kind: 'Article', note: 'A test kitchen’s take on a light, crisp batter for vegetables.' },
+    ],
     related: [
       { name: 'Deep frying', note: 'Oil temperature and safety.', href: `${T}deep-frying/` },
       { name: 'Dashi', note: 'The base of the dipping sauce.', href: `${R}dashi/` },
@@ -541,6 +570,9 @@ export const methods2: Guide[] = [
     why: ['Heat breaks sugar down into new compounds, the brown color and caramel flavor among them. Brown sugar goes faster because of its molasses.'],
     mistakes: [{ problem: 'Rushing caramelized onions.', fix: 'Give them the time.' }],
     ingredients: [{ name: 'Sugar', id: 'sugar' }, { name: 'Brown sugar', id: 'brown-sugar' }, { name: 'Onion', id: 'onion' }],
+    resources: [
+      { title: 'How to Make Caramel', by: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/blog/2022/12/12/how-to-make-caramel', kind: 'Article', note: 'Dry caramel against wet, and why to pull it off the heat a shade early.' },
+    ],
     related: [
       { name: 'Searing', note: 'Browning meat is the Maillard reaction instead.', href: `${T}searing/` },
       { name: 'Simple syrup', note: 'Sugar and water before it browns.', href: `${R}simple-syrup/` },
@@ -567,6 +599,9 @@ export const methods2: Guide[] = [
     cues: ['A flame that dies down by itself.'],
     why: ['Warming the spirit raises its vapor so it can light. Only part of the alcohol burns off (about a quarter in one experiment), and most people can’t taste a difference; it’s mostly theater.'],
     mistakes: [{ problem: 'Very high-proof spirits.', fix: 'Too flammable; professional cooks avoid them.' }],
+    resources: [
+      { title: 'How to Flambé Safely', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/articles/7397-how-to-flambe-safely', kind: 'Article', note: 'The safety list: measure away from the bottle, gas off first, a lid within reach.' },
+    ],
     related: [
       { name: 'Crêpes', note: 'For crêpes Suzette.', href: `${R}crepes/` },
       { name: 'Deglazing', note: 'Spirits deglaze a pan too.', href: `${T}deglazing/` },
@@ -595,6 +630,9 @@ export const methods2: Guide[] = [
     why: ['Salt moves into the meat and changes its proteins so they hold onto water while it cooks, so less is squeezed out.'],
     mistakes: [],
     ingredients: [{ name: 'Kosher salt', id: 'kosher-salt' }, { name: 'Chicken', id: 'chicken' }, { name: 'Pork chops', id: 'pork-chops' }, { name: 'Sugar', id: 'sugar' }],
+    resources: [
+      { title: 'Brine Poultry and Meat for Tender, Juicy Results', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/articles/7592-how-to-brine-poultry-and-meat', kind: 'Article', note: 'Which meats gain from a brine and which don’t need one, step by step.' },
+    ],
     related: [
       { name: 'Wet brine', note: 'The ratio, with a calculator.', href: `${R}wet-brine/` },
       { name: 'Salt for meat', note: 'How much for a dry brine.', href: `${R}salt-for-meat/` },
@@ -627,6 +665,9 @@ export const methods2: Guide[] = [
       { problem: 'Freezing meat in its marinade.', fix: 'The outside can turn mushy.' },
     ],
     ingredients: [{ name: 'Soy sauce', id: 'soy-sauce' }, { name: 'Lemons', id: 'lemons' }, { name: 'Olive oil', id: 'olive-oil' }, { name: 'Garlic', id: 'garlic' }, { name: 'Ginger', id: 'ginger' }],
+    resources: [
+      { title: 'Marinate in a Way That Actually Works', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/articles/7546-how-to-marinate-effectively', kind: 'Article', note: 'Why a marinade mostly flavors the surface, and why salt and soy do more than acid.' },
+    ],
     related: [
       { name: 'Jerk', note: 'A marinade with a lot of character.', href: `${B}jerk/` },
       { name: 'Grilling and broiling', note: 'Marinating may cut charring compounds.', href: `${T}grilling-and-broiling/` },
@@ -689,6 +730,9 @@ export const methods2: Guide[] = [
       { problem: 'Watery vegetables diluting the vinegar.', fix: 'Soak them in brine first.' },
     ],
     ingredients: [{ name: 'Vinegar', id: 'vinegar' }, { name: 'Salt', id: 'salt' }, { name: 'Mustard seeds', id: 'mustard-seeds' }, { name: 'Cabbage', id: 'cabbage' }, { name: 'Garlic', id: 'garlic' }],
+    resources: [
+      { title: 'General Information on Pickling', by: 'National Center for Home Food Preservation', url: 'https://nchfp.uga.edu/how/pickle/general-information-pickling/general-information-on-pickling', kind: 'Guide', note: 'The tested basics: kinds of pickles, the acid and salt rules and how to stop spoilage.' },
+    ],
     related: [
       { name: 'Quick pickles', note: 'The vinegar ratio, with a calculator.', href: `${R}quick-pickle/` },
       { name: 'Fermenting vegetables', note: 'Brine pickles, with tested salt amounts.', href: `${F}fermenting-vegetables/` },
@@ -719,6 +763,9 @@ export const methods2: Guide[] = [
     why: ['Stretching and folding builds the gluten into a strong, elastic web that can hold gas.'],
     mistakes: [{ problem: 'Kneading muffins, scones or biscuits.', fix: 'Don’t. Gluten makes them tough and rubbery.' }],
     ingredients: [{ name: 'Bread flour', id: 'bread-flour' }, { name: 'Yeast', id: 'yeast' }, { name: 'Salt', id: 'salt' }],
+    resources: [
+      { title: 'How to Knead Bread Dough', by: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/videos/baking-skills/how-to-knead-bread-dough', kind: 'Video', note: 'A short video of the push, fold and turn, with the finished dough to compare against.' },
+    ],
     related: [
       { name: 'Bread dough', note: 'The ratio, with a calculator.', href: `${R}bread-dough/` },
       { name: 'Proofing', note: 'What comes after.', href: `${T}proofing/` },
@@ -750,6 +797,9 @@ export const methods2: Guide[] = [
       { problem: 'Overproofing.', fix: 'The bubbles burst and the loaf can collapse in the oven. Check it sooner next time.' },
     ],
     ingredients: [{ name: 'Yeast', id: 'yeast' }, { name: 'Bread flour', id: 'bread-flour' }],
+    resources: [
+      { title: 'How to Tell if Bread Dough Has Risen Enough', by: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/blog/2022/08/22/how-to-tell-if-bread-dough-has-risen-enough', kind: 'Article', note: 'Why the time in a recipe is only a guide, and how to read the dough instead, poke test included.' },
+    ],
     related: [
       { name: 'Kneading', note: 'Builds the gluten that holds the gas.', href: `${T}kneading/` },
       { name: 'Pizza dough', note: 'Rises well in the fridge.', href: `${R}pizza-dough/` },
@@ -777,6 +827,9 @@ export const methods2: Guide[] = [
     why: ['In the oven the water in the butter becomes steam and pushes the layers apart, while the fat crisps them.'],
     mistakes: [],
     ingredients: [{ name: 'Butter', id: 'butter' }, { name: 'Flour', id: 'all-purpose-flour' }],
+    resources: [
+      { title: 'Laminated Dough', by: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/blog/2014/07/29/laminated-dough', kind: 'Article', note: 'Croissant dough start to finish: cold butter, the folds and how the layers puff.' },
+    ],
     related: [
       { name: 'Pie dough', note: 'Flaky in a simpler way.', href: `${R}pie-dough/` },
       { name: 'Biscuits', note: 'A quick, folded flakiness.', href: `${R}biscuits/` },
@@ -806,6 +859,10 @@ export const methods2: Guide[] = [
     why: ['Thin slices cook in moments in simmering broth, and the broth grows richer as everything cooks in it.'],
     mistakes: [{ problem: 'Thick pieces.', fix: 'Slice thin so they cook quickly in the pot.' }],
     ingredients: [{ name: 'Beef', id: 'beef' }, { name: 'Tofu', id: 'tofu' }, { name: 'Cabbage', id: 'cabbage' }, { name: 'Mushrooms', id: 'mushrooms' }, { name: 'Chili oil', id: 'chili-oil' }, { name: 'Sesame paste', id: 'sesame-paste' }],
+    resources: [
+      { title: 'Chinese Hot Pot How-to at Home', by: 'The Woks of Life', url: 'https://thewoksoflife.com/hot-pot-how-to/', kind: 'Guide', note: 'What to buy and how to set the table: the pot, broths, meats, vegetables and sauces.' },
+      { title: 'Hot Pot at Home', by: 'Made With Lau', url: 'https://www.madewithlau.com/recipes/ultimate-guide-to-hot-pot', kind: 'Guide', note: 'A chef dad’s version, with the mistakes to avoid and a rice cooker standing in for the burner.' },
+    ],
     related: [
       { name: 'Nabemono', note: 'Japan’s one-pot dishes.', href: `${T}nabemono/` },
       { name: 'Chili oil', note: 'For the dipping bowl.', href: `${B}chili-oil/` },
