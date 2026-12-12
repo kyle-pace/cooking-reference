@@ -21,6 +21,8 @@ How to cook well without a recipe, for home cooks, at [cookreference.com](https:
 
 - **For AI assistants**: an MCP server at `https://cookreference.com/mcp` answers from the same entries (see "The MCP server" below), with an Add to Claude button on the [About page](https://cookreference.com/about/#assistants).
 
+- **Privacy and Accessibility** (`/privacy/` and `/accessibility/`, since 2026-12-12; the footer linked kylepace.dev's pages before): what the site counts and keeps in your browser, what loads from other sites, a switch that turns counting off (kp-design's own opt-out, `src/scripts/privacy.ts`), the accessibility goal, the display settings, where it falls short (the globe) and how to report a problem. Change them when what the site collects or loads changes.
+
 It started as a lab in November 2026 at kylepace.dev/cooking-reference/ and became its own site at cooking.kylepace.net on 2026-11-29. Since 2026-12-10 its address is cookreference.com; the old address was turned off with no redirects.
 
 ## Working on it
@@ -38,7 +40,7 @@ npm run findish-pages # refresh which ingredients have a finDish page (needs ../
 npm run ingredients  # refresh the Ingredients facts (needs a recipe-aha clone and KitchenCatalog beside this repo)
 ```
 
-Adding a ratio is an entry in one of the `src/data/ratios-*.ts` files (coffee in `ratios-coffee.ts`) plus its background source in `sources.ts`, a blend or sauce in one of the `blends-*.ts` files (source in `sources.ts` too), a knife or prep technique or coffee skill in `guides-techniques.ts` or `guides-techniques-2.ts`, a cooking method in `guides-methods.ts` or `guides-methods-2.ts` (facts from Wikipedia, cited in `sources`), a meal in `meals.ts`, a ferment in `guides-fermentation.ts` (check its numbers against a tested source first), a teacher in `creators.ts`, a course in `courses.ts` (only ones Kyle picks), and a piece of equipment in `equipment.ts` or `equipment-basics.ts` (only gear Kyle picks); its page, index line and links are built from that. `src/data/types.ts` says what an entry holds, and the build fails if one is put together wrong.
+Adding a ratio is an entry in one of the `src/data/ratios-*.ts` files (coffee in `ratios-coffee.ts`) plus its background source in `sources.ts`, a blend or sauce in one of the `blends-*.ts` files (source in `sources.ts` too), a knife or prep technique or coffee skill in `guides-techniques.ts` or `guides-techniques-2.ts`, a cooking method in `guides-methods.ts`, `guides-methods-2.ts` or `guides-methods-3.ts` (facts from Wikipedia, cited in `sources`), a meal in `meals.ts`, a ferment in `guides-fermentation.ts` (check its numbers against a tested source first), a teacher in `creators.ts`, a course in `courses.ts` (only ones Kyle picks), and a piece of equipment in `equipment.ts` or `equipment-basics.ts` (only gear Kyle picks); its page, index line and links are built from that. `src/data/types.ts` says what an entry holds, and the build fails if one is put together wrong.
 
 ## The MCP server
 

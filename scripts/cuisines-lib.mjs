@@ -34,7 +34,11 @@ export function seedCuisines(raw, { minimum = 300, log = console.warn } = {}) {
   if (!Array.isArray(list)) throw new Error('cuisines.json has no cuisines list');
   const out = [];
   const seen = new Set();
-  for (const c of list) {
+  // When two records are one Wikidata item, the whole article wins over a section of another
+  // ("German cuisine" over "German cuisine#Thuringia", which carries German cuisine's item), so
+  // records with no section in their title go first.
+  const ordered = [...list].sort((a, b) => Number(String(a?.id ?? '').includes('#')) - Number(String(b?.id ?? '').includes('#')));
+  for (const c of ordered) {
     // The list has had the same cuisine twice (two spellings of one Wikidata item); keep the first.
     if (c?.id && (seen.has(c.id) || seen.has(slug(c.id)) || seen.has(c.qid))) {
       log(`skipped a second ${JSON.stringify(c.id)}`);

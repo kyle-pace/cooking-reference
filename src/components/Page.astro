@@ -1,8 +1,7 @@
 ---
 // The shell for every page of Cooking Reference at cookreference.com/: kp-design's
-// LabLayout (the lab bar with "More labs by Kyle" and "About this project", the footer, display
-// settings and analytics), then the reference's own header: the proportion-bar mark, the
-// wordmark and the sections.
+// LabLayout (with its lab bar off: the footer, display settings and analytics), then the
+// reference's own header: the wordmark and the sections.
 // The look is src/styles/theme.css; the plan is design/PLAN.md.
 import LabLayout from 'kp-design/layouts/LabLayout.astro';
 import { DEV_ANALYTICS } from 'kp-design/kylepace-dev';
@@ -42,10 +41,12 @@ const site = {
   // Pace" line stays as the one credit.
   footer: [
     { href: '/about/', label: 'About this reference' },
-    { href: 'https://kylepace.dev/privacy/', label: 'Privacy' },
-    { href: 'https://kylepace.dev/accessibility/', label: 'Accessibility' },
+    { href: '/privacy/', label: 'Privacy' },
+    { href: '/accessibility/', label: 'Accessibility' },
   ],
-  accessibilityHref: 'https://kylepace.dev/accessibility/',
+  // Its own Privacy and Accessibility pages since 2026-12-12 (Kyle: it should have its own).
+  // The display settings panel's "Accessibility statement" link goes there too.
+  accessibilityHref: '/accessibility/',
 };
 
 

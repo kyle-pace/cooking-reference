@@ -1,0 +1,70 @@
+---
+// Accessibility for Cooking Reference (since 2026-12-12; the footer linked kylepace.dev's page
+// before). Keep the known gaps honest: change them when the globe or the games change.
+import Page from '../components/Page.astro';
+---
+
+<Page
+  title="Accessibility"
+  description="How Cooking Reference is built to work for everyone, the display settings, what still falls short, and how to tell me about a problem."
+  current="about"
+  image="/og-about.png"
+  imageAlt="About Cooking Reference by Kyle Pace: what it is and how it works."
+>
+  <article class="page about-page prose">
+    <h1 class="title">Accessibility</h1>
+    <p class="section-lead">
+      I want anyone to be able to use this reference, whatever they cook with: a mouse, a keyboard, a screen reader, a zoomed-in phone.
+    </p>
+
+    <section aria-labelledby="aim-title">
+      <h2 id="aim-title">What I aim for</h2>
+      <p>The goal is WCAG 2.2 AA, the usual standard for websites. In practice that means:</p>
+      <ul>
+        <li>everything works with a keyboard, with a clear outline on whatever has focus, and a link to skip straight to the page</li>
+        <li>text is easy to read against its background in both light and dark mode, and color is never the only clue</li>
+        <li>pages follow your device's light or dark setting and its reduced motion setting</li>
+        <li>pages still work with text zoomed to 200% and on a screen 320 pixels wide</li>
+        <li>headings, lists and buttons are the real thing, so a screen reader can move through them</li>
+        <li>photos say what they show, and the reading text is set in Atkinson Hyperlegible, a typeface made to tell letters apart</li>
+      </ul>
+      <p>Every change is checked with an automated tool in light and dark mode, at phone and desktop sizes, before it goes up. Tools only catch part of it, so I also try new controls with a keyboard.</p>
+    </section>
+
+    <section aria-labelledby="settings-title">
+      <h2 id="settings-title">Display settings</h2>
+      <p>
+        The round button with a person on it, at the right edge of every page, opens the display settings. You can pick light or dark, make
+        text larger, raise the contrast, switch to your device's own font, add space between lines, cut motion and underline every link.
+        The settings are saved in this browser only.
+      </p>
+      <p>Cook mode on a technique page makes the steps bigger and keeps your screen on while you cook, where your browser allows it.</p>
+    </section>
+
+    <section aria-labelledby="gaps-title">
+      <h2 id="gaps-title">Where it falls short</h2>
+      <p>
+        The <a href="/globe/">globe</a> is a 3D picture you spin with a mouse or a finger. It's hard to use with a keyboard and says little to
+        a screen reader. Everything on it is also on ordinary pages: the <a href="/cuisines/">list of cuisines</a>, the{' '}
+        <a href="/dishes/">dishes</a> and the <a href="/ingredients/">ingredients</a>, and the globe page links to a version of it as plain
+        pages.
+      </p>
+      <p>
+        <a href="/play/dish-drop/">Dish drop</a> asks you to drop a pin on a globe. You can type the country into the box instead and
+        play the whole game that way. <a href="/play/name-the-cuisine/">Name the cuisine</a> is four buttons and works by keyboard.
+      </p>
+      <p>
+        Recipe photos come from each cook's own site, and I can't describe them, so the recipe's name beside each photo is what a screen
+        reader hears. Links to videos and recipes go to other sites, which have their own accessibility.
+      </p>
+    </section>
+
+    <section aria-labelledby="tell-title">
+      <h2 id="tell-title">Tell me what's not working</h2>
+      <p>
+        If something is hard to use, email me at <a href="mailto:mail@kylepace.net">mail@kylepace.net</a>. Say which page and what
+        happened, and what you were using if you like (a screen reader, zoom, a keyboard). I'll aim to reply within a week.
+      </p>
+    </section>
+  </article>
+</Page>

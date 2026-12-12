@@ -42,3 +42,9 @@ test('slugs match the explorer: accents dropped, punctuation to dashes', () => {
   assert.equal(slug('Ichijū-sansai'), 'ichiju-sansai');
 });
 
+
+test('when a section of another article shares a cuisine\'s item, the whole article wins', () => {
+  const rec = (id, qid) => ({ id, name: id, url: `https://en.wikipedia.org/wiki/${id.replace(/ /g, '_')}`, qid, kind: 'national', region: ['European cuisine'] });
+  const out = seedCuisines({ cuisines: [rec('German cuisine#Thuringia', 'Q47629'), rec('German cuisine', 'Q47629')] }, { minimum: 1, log: () => {} });
+  assert.deepEqual(out.map((c) => c.id), ['German cuisine']);
+});
