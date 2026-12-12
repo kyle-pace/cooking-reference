@@ -405,3 +405,50 @@ Followed up the same evening (Kyle): the numbered "New to cooking? Start here" r
 page, which didn't have room for it beside the contents and the plates; the same five pages are
 now one sentence under the Techniques lead. The "Try" asks under the search box change on each
 visit (six from a pool of 32). The name is written "Cooking Reference", both words capitalized.
+
+## Spice drawer (2026-12-12): a color for each section
+
+Kyle: "the whole site is pretty plain and not very colorful." Three directions were mocked up on
+the home page, Japanese cuisine and Braising, in light, dark and on a phone: A, a food color for
+each section; B, one tomato-red band across the top of every page with saffron; C, the page
+itself painted butter yellow (aubergine at night). Kyle picked A. Mockups are in the project's
+files, `color-2026-12-12/`.
+
+The idea comes from cookbooks with colored chapter tabs: you can tell where you are at a glance,
+and the colors teach themselves because the header and the home page's contents are the key.
+
+- **Where the color goes.** Each section's pages set its color as `--accent` and `--accent-ink`
+  and its pale tint as `--beet-wash` and `--sec-wash` (on `.cr[data-section]`, set from `current`
+  in `Page.astro`). So the bars, ratio figures, step numbers, link underlines, focus ring, pull
+  quote, the opener's rule, the rules over section headings and the page title all follow. The
+  header sits on the section's pale band, full width, ruled in its color.
+- **Where it doesn't.** Reading text and links stay ink, so long pages stay calm. Home, About
+  and Play keep bay; the home page gets paprika for its search button and links, with a saffron
+  offset behind the box.
+- **The key.** Every section word in the header sits on its own colored rule; the current one is
+  bold and in its color. The home page's contents gives each row its color on the left, a wash
+  fading out behind it, and the name in that color. Color is never the only signal: the current
+  section is also bold, and every row is named.
+- **Phones.** When the header's sections wrap, each keeps a thinner rule of its own above the
+  band's rule.
+
+| Section | Color | Light | Dark | Wash light | Wash dark |
+| --- | --- | --- | --- | --- | --- |
+| Techniques (coffee, fermentation) | Paprika | #A3401F | #F2A07F | #F6DFD2 | #3A2219 |
+| Cuisines (meals, dishes) | Saffron | #8A5600 | #F0C35C | #F6E6C2 | #362A12 |
+| Ingredients | Herb | #2E6A39 | #8FD19B | #DCEBD8 | #1D2F20 |
+| Ratios | Beet | #7D2B5C | #E8A4CC | #F1DBE7 | #341D2B |
+| Charts | Enamel blue | #1E5A8C | #9CC7EF | #D9E6F2 | #172636 |
+| Blends and sauces | Chili | #A02A2C | #F39B97 | #F5D9D6 | #3A1B1B |
+| Equipment | Verdigris | #28625F | #8BD0CC | #D6EAE8 | #162D2C |
+| Learn from | Aubergine | #5B3C8C | #C4AEF0 | #E5DDF2 | #271F37 |
+
+Contrast, every section: its color on the page 5.4 to 7.8 light, 8.3 to 10.6 dark; on its own
+wash 5.0 to 6.8 light, 7.1 to 8.7 dark; ink on the wash 12.3 or more; the page color on the
+color (filled buttons) the same as the color on the page. All AA for text.
+
+### Checked against the generated defaults
+
+- Eight colors, but each spends itself in the same few places (band, rules, title, figures), so
+  no page has more than its own color plus the header's key.
+- No colored dots or squares: the color sits on rules and words that already carry meaning.

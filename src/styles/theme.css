@@ -28,6 +28,78 @@
   --font-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
 }
 
+
+/* ---------- Spice drawer (2026-12-12) ----------
+   Kyle: the site was "pretty plain and not very colorful". Each section now has its own food
+   color, like the colored chapter tabs of a cookbook. A section's pages set it as --accent (so
+   the bars, figures, step numbers, link underlines and focus ring follow), --accent-ink and
+   --beet-wash (the pale part of a bar), plus --sec-wash, the pale band behind the header.
+   Reading text and links stay ink. Pages outside a section (home, About, Play) keep bay.
+   Every color is AA on the page and on its own wash in both modes (design/PLAN.md, "Spice drawer"). */
+:root {
+  --sec-wash: light-dark(#e3ecdf, #1f2b23);
+}
+
+[data-section='techniques'],
+[data-key='techniques'] {
+  --accent: light-dark(#a3401f, #f2a07f); /* Paprika */
+  --sec-wash: light-dark(#f6dfd2, #3a2219);
+}
+
+[data-section='cuisines'],
+[data-key='cuisines'] {
+  --accent: light-dark(#8a5600, #f0c35c); /* Saffron */
+  --sec-wash: light-dark(#f6e6c2, #362a12);
+}
+
+[data-section='ingredients'],
+[data-key='ingredients'] {
+  --accent: light-dark(#2e6a39, #8fd19b); /* Herb */
+  --sec-wash: light-dark(#dcebd8, #1d2f20);
+}
+
+[data-section='ratios'],
+[data-key='ratios'] {
+  --accent: light-dark(#7d2b5c, #e8a4cc); /* Beet */
+  --sec-wash: light-dark(#f1dbe7, #341d2b);
+}
+
+[data-section='charts'],
+[data-key='charts'] {
+  --accent: light-dark(#1e5a8c, #9cc7ef); /* Enamel blue */
+  --sec-wash: light-dark(#d9e6f2, #172636);
+}
+
+[data-section='blends'],
+[data-key='blends'] {
+  --accent: light-dark(#a02a2c, #f39b97); /* Chili */
+  --sec-wash: light-dark(#f5d9d6, #3a1b1b);
+}
+
+[data-section='equipment'],
+[data-key='equipment'] {
+  --accent: light-dark(#28625f, #8bd0cc); /* Verdigris */
+  --sec-wash: light-dark(#d6eae8, #162d2c);
+}
+
+[data-section='learn'],
+[data-key='learn'] {
+  --accent: light-dark(#5b3c8c, #c4aef0); /* Aubergine */
+  --sec-wash: light-dark(#e5ddf2, #271f37);
+}
+
+/* Inside a section, links, focus and the pale part of a bar take the section's color too. */
+.cr[data-section]:not([data-section='home'], [data-section='about'], [data-section='play']) {
+  --accent-ink: var(--accent);
+  --beet-wash: var(--sec-wash);
+}
+
+/* The home page is a bit of everything: paprika for its search button and links. */
+.cr[data-section='home'] {
+  --accent: light-dark(#a3401f, #f2a07f);
+  --accent-ink: light-dark(#a3401f, #f2a07f);
+}
+
 /* Headings below h2 stay in Atkinson: they label things rather than open a section. */
 h3,
 h4,
@@ -95,6 +167,18 @@ a:hover {
   gap: 0 var(--space-8);
   padding-block: var(--space-4) 0;
   margin-bottom: var(--space-8);
+  /* The section's pale band runs the full width of the window; the section's color rules it. */
+  background: var(--sec-wash);
+  box-shadow: 0 0 0 100vmax var(--sec-wash);
+  clip-path: inset(0 -100vmax);
+  border-bottom: 4px solid var(--accent);
+}
+
+.cr[data-section='home'] .cr-head,
+.cr[data-section='about'] .cr-head,
+.cr[data-section='play'] .cr-head {
+  background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -118,29 +202,42 @@ a:hover {
   list-style: none;
 }
 
+/* Each section word sits on its own color, so the header is the color key. The current one
+   is bold, in its color, and its rule joins the band's rule. */
 .cr-nav a {
   display: inline-block;
   padding-block: var(--space-3);
-  color: var(--ink-muted);
+  margin-bottom: -4px;
+  color: var(--ink);
   font-weight: 500;
   text-decoration: none;
-  border-bottom: 2px solid transparent;
+  border-bottom: 4px solid var(--accent);
 }
 
 .cr-nav a:hover {
-  color: var(--ink);
-  border-bottom-color: var(--line);
+  color: var(--accent);
 }
 
 .cr-nav a[aria-current] {
-  color: var(--ink);
-  font-weight: 600;
-  border-bottom-color: var(--ink);
+  color: var(--accent);
+  font-weight: 700;
 }
 
 @media (max-width: 63.99rem) {
   .cr-head nav {
     flex-basis: 100%;
+  }
+
+  /* When the sections wrap onto several lines, each keeps a thinner rule of its own instead of
+     the last line's rules running into the band's. */
+  .cr-head {
+    padding-bottom: var(--space-3);
+  }
+
+  .cr-nav a {
+    margin-bottom: 0;
+    padding-block: var(--space-2);
+    border-bottom-width: 3px;
   }
 }
 
@@ -251,7 +348,7 @@ select {
 .detail .reading > section.sources > h2,
 .about-page h2 {
   padding-top: var(--space-3);
-  border-top: 1px solid var(--ink);
+  border-top: 2px solid var(--accent);
   font-size: var(--step-2);
   font-weight: 560;
 }
@@ -341,4 +438,9 @@ select {
 
 .plates-feature .plate:first-child .plate-name {
   font-size: var(--step-2);
+}
+
+/* Spice drawer: a section's page title is set in its color (large text, AA in both modes). */
+.cr:not([data-section='home'], [data-section='about'], [data-section='play']) .title {
+  color: var(--accent);
 }

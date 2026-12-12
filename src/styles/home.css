@@ -24,6 +24,8 @@
   background: var(--bg-raised);
   border: 1.5px solid var(--ink);
   border-radius: var(--radius-sm);
+  /* A saffron offset, like a printed block slightly off register (Spice drawer, 2026-12-12). */
+  box-shadow: 6px 6px 0 light-dark(#e0a93a, #8a5600);
   cursor: text;
 }
 
@@ -311,4 +313,17 @@
   .contents .what {
     grid-column: 2;
   }
+}
+
+/* Spice drawer (2026-12-12): the contents is the color key. Each section's row carries its own
+   color on the left, a wash fading out behind it, and its name in that color. */
+.contents li[data-key] {
+  padding-inline-start: var(--space-4);
+  border-left: 6px solid var(--accent);
+  background: linear-gradient(90deg, var(--sec-wash), transparent 70%);
+}
+
+.contents li[data-key] > a {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
