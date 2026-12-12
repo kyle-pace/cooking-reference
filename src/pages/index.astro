@@ -20,14 +20,14 @@ import '../styles/home.css';
 
 const count = (section: string) => guides.filter((g) => g.section === section).length;
 const sections = [
-  { name: 'Techniques', href: '/techniques/', n: count('techniques') + count('coffee') + count('fermentation') + coffeeRatios.length, what: 'Knife work, braising, rice, coffee, fermenting. Step by step.' },
-  { name: 'Cuisines', href: '/cuisines/', n: cuisines.length, what: 'Dishes from around the world, and how a meal comes together.' },
-  { name: 'Ingredients', href: '/ingredients/', n: ingredients.length, what: 'What goes with what, and recipes that use it.' },
-  { name: 'Ratios', href: '/ratios/', n: cookingRatios.length, what: 'Brines, doughs and sauces as proportions, with a calculator.' },
-  { name: 'Charts', href: '/charts/', n: 0, what: 'Roasting and braising times, safe temperatures, cups to grams, pan sizes and swaps.' },
-  { name: 'Blends and sauces', href: '/blends/', n: blends.length, what: 'Spice mixes, pastes and sauces to make yourself.' },
-  { name: 'Equipment', href: '/equipment/', n: equipment.length, what: 'What I’d buy, and what I’d skip.' },
-  { name: 'Learn from', href: '/learn/', n: creators.length + courses.length, what: 'The people I learn from, and the courses I’d pay for.' },
+  { key: 'techniques', name: 'Techniques', href: '/techniques/', n: count('techniques') + count('coffee') + count('fermentation') + coffeeRatios.length, what: 'Knife work, braising, rice, coffee, fermenting. Step by step.' },
+  { key: 'cuisines', name: 'Cuisines', href: '/cuisines/', n: cuisines.length, what: 'Dishes from around the world, and how a meal comes together.' },
+  { key: 'ingredients', name: 'Ingredients', href: '/ingredients/', n: ingredients.length, what: 'What goes with what, and recipes that use it.' },
+  { key: 'ratios', name: 'Ratios', href: '/ratios/', n: cookingRatios.length, what: 'Brines, doughs and sauces as proportions, with a calculator.' },
+  { key: 'charts', name: 'Charts', href: '/charts/', n: 0, what: 'Roasting and braising times, safe temperatures, cups to grams, pan sizes and swaps.' },
+  { key: 'blends', name: 'Blends and sauces', href: '/blends/', n: blends.length, what: 'Spice mixes, pastes and sauces to make yourself.' },
+  { key: 'equipment', name: 'Equipment', href: '/equipment/', n: equipment.length, what: 'What I’d buy, and what I’d skip.' },
+  { key: 'learn', name: 'Learn from', href: '/learn/', n: creators.length + courses.length, what: 'The people I learn from, and the courses I’d pay for.' },
 ];
 // No counts on the home page since 2026-12-08 (Kyle: the site "feels very AI generated", and big totals like "916 entries" were part of it).
 
@@ -101,7 +101,7 @@ const structuredData = {
         <h2 id="contents-h">Contents</h2>
         <ul>
           {sections.map((s) => (
-            <li>
+            <li data-key={s.key}>
               <a href={s.href}>{s.name}</a>
               <span class="what">{s.what}</span>
             </li>

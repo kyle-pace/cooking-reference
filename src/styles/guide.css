@@ -222,7 +222,7 @@
 .wiki-intro blockquote {
   margin: 0;
   padding-left: 1rem;
-  border-left: 3px solid var(--line);
+  border-left: 3px solid var(--accent);
 }
 .wiki-intro blockquote p {
   margin: 0;
@@ -287,7 +287,7 @@
   font-size: var(--step-2);
   font-weight: 450;
   line-height: 1.25;
-  color: var(--ink);
+  color: var(--accent);
 }
 
 @media (max-width: 40rem) {
