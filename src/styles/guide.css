@@ -77,6 +77,11 @@
   border-color: var(--accent);
 }
 
+/* On is marked by a tick, not only the color. The name stays "Cook mode"; aria-pressed says it's on. */
+.cook-button[aria-pressed='true']::before {
+  content: '\2713\00a0' / '';
+}
+
 .guide .watch {
   margin: 0;
 }

@@ -1,6 +1,8 @@
 // Cook mode on technique and coffee pages: bigger steps, the reading set aside, and the screen
 // kept awake where the browser allows it (the Screen Wake Lock API). Steps can be ticked off in
-// any mode; nothing is saved. Without JavaScript the button stays hidden.
+// any mode; nothing is saved. Without JavaScript the button stays hidden. The button is a toggle:
+// its name stays "Cook mode" and aria-pressed says whether it's on (guide.css marks the on state
+// with a tick as well as the color).
 import { track } from '../lib/track';
 
 const button = document.querySelector<HTMLButtonElement>('[data-cook-mode]');
@@ -22,7 +24,6 @@ if (button && page) {
   button.addEventListener('click', () => {
     const on = button.getAttribute('aria-pressed') !== 'true';
     button.setAttribute('aria-pressed', String(on));
-    button.textContent = on ? 'Leave cook mode' : 'Cook mode';
     document.documentElement.classList.toggle('cook-mode', on);
     keepAwake(on);
     if (on) {
