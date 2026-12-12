@@ -49,6 +49,9 @@ const prepUnordered: Guide[] = [
       { problem: 'Stacking too many planks, so the stack slides.', fix: 'Two or three at a time, edges lined up, fingertips curled back.' },
       { problem: 'The sticks come out as flat ribbons.', fix: 'Your planks are thinner than your strips are wide. Match the two.' },
     ],
+    resources: [
+      { title: 'How to Julienne Carrots Like a Pro', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/articles/6754-how-to-julienne-carrots-like-a-pro', kind: 'Article', note: 'A quicker route to matchsticks: slice on the bias, fan the slices out, cut across.' },
+    ],
     related: [
       { name: 'Dicing an onion', note: 'The same idea, using the onion’s own layers.', href: `${T}dicing-an-onion/` },
       { name: 'Holding a knife', note: 'The grip and the claw that keep this safe.', href: `${T}holding-a-knife/` },
@@ -128,6 +131,9 @@ const prepUnordered: Guide[] = [
       { problem: 'Forgetting the slow starters.', fix: 'Oven, water and rice first, every time, before the knife comes out.' },
       { problem: 'A bowl for every single item, so the counter fills up.', fix: 'Group what goes in together. Garlic and ginger that hit the pan at the same time share a bowl.' },
     ],
+    resources: [
+      { title: 'A Messy Cook’s Guide to Staying Organized in the Kitchen', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/articles/1589-a-messy-cook-s-guide-to-staying-organized-in-the-kitchen', kind: 'Article', note: 'Mise en place for people who aren’t tidy by nature: sheet pans, bowls and a bench scraper.' },
+    ],
     related: [
       { name: 'Stir-frying', note: 'The cooking that most needs everything ready first.', href: `${T}stir-frying/` },
       { name: 'Dicing an onion', note: 'Usually the first job on the board.', href: `${T}dicing-an-onion/` },
@@ -169,6 +175,9 @@ const prepUnordered: Guide[] = [
       { problem: 'The knife drifts down, so one half is thick and the other is a flap.', fix: 'Keep the blade level with the board and go slowly. Your flat hand on top is the guide.' },
       { problem: 'The bird will not lie flat.', fix: 'Press harder on the breastbone, right between the two breasts, until it cracks.' },
     ],
+    resources: [
+      { title: 'Butterfly a Chicken to Roast It Over the Rest of the Meal', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/articles/7691-how-to-butterfly-a-chicken-to-roast-it-over-the-rest-of-the-meal', kind: 'Article', note: 'Snip out the backbone, press it flat, then roast it over potatoes or bread that catch the drippings.' },
+    ],
     related: [
       { name: 'Roasting', note: 'The usual next step for a spatchcocked bird.', href: `${T}roasting/` },
       { name: 'Grilling and broiling', note: 'Where a flat bird shines.', href: `${T}grilling-and-broiling/` },
@@ -209,6 +218,10 @@ const prepUnordered: Guide[] = [
       { problem: 'Grating into the white.', fix: 'Keep turning the fruit so each stroke hits fresh color, and stop at the first white.' },
       { problem: 'Zest that tastes of nothing.', fix: 'It was done too early, or the fruit was waxed. Zest last, onto washed fruit.' },
       { problem: 'Grated knuckles.', fix: 'Grate away from your fingers and stop before the fruit gets small.' },
+    ],
+    resources: [
+      { title: 'The Right Way to Zest a Lemon', by: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/blog/2025/04/16/how-to-zest-a-lemon', kind: 'Article', note: 'Hold the rasp teeth-down on the fruit so you can see when you reach the pith.' },
+      { title: 'Why You Should Zest Your Citrus Upside-Down', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/articles/6347-why-you-should-zest-your-citrus-upside-down', kind: 'Article', note: 'Keep the fruit still and move the grater, and the zest piles up where you can measure it.' },
     ],
     related: [
       { name: 'Gremolata', note: 'Zest, garlic and parsley over a braise.', href: '/blends/gremolata/' },
@@ -259,6 +272,9 @@ export const moreMethods: Guide[] = [
       { problem: 'Basting a raw surface, so it steams instead of browning.', fix: 'Brown first, then baste.' },
       { problem: 'Butter in the skillet goes black.', fix: 'Lower the heat before the butter goes in, and keep it moving with the spoon.' },
     ],
+    resources: [
+      { title: 'How to Butter-Baste Steak', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/cooksillustrated/articles/6721-how-to-butter-baste-steak', kind: 'Article', note: 'Tilting the pan and spooning foaming butter over a steak.' },
+    ],
     related: [
       { name: 'Roasting', note: 'Where basting most often happens.', href: `${T}roasting/` },
       { name: 'Searing', note: 'Brown first; a butter baste finishes it.', href: `${T}searing/` },
@@ -299,6 +315,9 @@ export const moreMethods: Guide[] = [
       { problem: 'Cooking to the final temperature in the oven, then resting.', fix: 'Pull it early. The rest finishes it.' },
       { problem: 'Wrapping it tightly in foil.', fix: 'Loose tent or nothing. A tight wrap steams the crust soft.' },
       { problem: 'Resting on the hot pan.', fix: 'Move it to a board; the pan is still cooking it.' },
+    ],
+    resources: [
+      { title: 'Resting Meat Is Worth It', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/articles/5710-resting-meat-is-worth-it-and-we-ve-got-the-data-to-prove-it', kind: 'Article', note: 'They weighed what ran onto the board from pork loins cut straight away and after a rest.' },
     ],
     related: [
       { name: 'Roasting', note: 'Where carryover is biggest.', href: `${T}roasting/` },
@@ -341,6 +360,9 @@ export const moreMethods: Guide[] = [
       { problem: 'Butter that has melted, so the mix is glossy and slack.', fix: 'Chill the bowl ten minutes and beat again; if it is truly melted, start over.' },
       { problem: 'Stopping after a minute because it looks mixed.', fix: 'Mixed is not creamed. Go until it is pale and has grown.' },
     ],
+    resources: [
+      { title: 'Creaming Butter and Sugar: How to Get It Right', by: 'King Arthur Baking', url: 'https://www.kingarthurbaking.com/blog/2015/04/27/creaming-butter-and-sugar', kind: 'Article', note: 'Photos of under-, well- and over-creamed butter, and what butter that’s too cold or too warm does.' },
+    ],
     related: [
       { name: 'Pound cake', note: 'The classic creamed cake.', href: `${R}pound-cake/` },
       { name: 'Shortbread', note: 'Creaming, then flour, then nothing else.', href: `${R}shortbread/` },
@@ -380,6 +402,9 @@ export const moreMethods: Guide[] = [
       { problem: 'Heat too high, so the solids scorch black and the fat tastes bitter.', fix: 'Low heat, a pale pan so you can see, and pull it at light brown.' },
       { problem: 'Pouring off before the water is gone, so it spits in the pan later and spoils sooner.', fix: 'Wait for the foam to settle and the bubbles to slow.' },
       { problem: 'A wet jar.', fix: 'Dry it completely. Water in the jar is what lets it spoil.' },
+    ],
+    resources: [
+      { title: 'How to Make Clarified Butter', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/how-tos/9430-how-to-make-clarified-butter', kind: 'Article', note: 'Melt, skim, then chill so the fat sets and the water underneath pours off.' },
     ],
     related: [
       { name: 'Searing', note: 'Where a fat that takes heat earns its place.', href: `${T}searing/` },
@@ -421,6 +446,9 @@ export const moreMethods: Guide[] = [
       { problem: 'Heat too high, so the fat smokes and tastes burnt.', fix: 'Low heat and patience. Rendering is slow by design.' },
       { problem: 'Pieces too big, so the middles never give up their fat.', fix: 'Cut small and even, from cold.' },
       { problem: 'Leaving bits in the jar.', fix: 'Strain through cheesecloth. Solids are what go off.' },
+    ],
+    resources: [
+      { title: 'Schmaltz and Cracklings', by: 'America’s Test Kitchen', url: 'https://www.americastestkitchen.com/recipes/15478-schmaltz-and-cracklings', kind: 'Guide', note: 'Chicken skin and fat rendered slowly over medium-low heat, with crisp cracklings left at the end.' },
     ],
     related: [
       { name: 'Clarified butter and ghee', note: 'Rendering, for butter.', href: `${T}clarified-butter-and-ghee/` },
