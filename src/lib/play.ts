@@ -147,3 +147,34 @@ export function choicesFor(dish: PlayDish, pool: Pick<PlayPool, 'cuisines' | 'pl
   if (picked.length < count - 1) throw new Error(`Only ${picked.length} wrong answers for ${dish.n}.`);
   return shuffle([dish.c, ...picked], rand);
 }
+
+// --- Typing a country in Dish drop ------------------------------------------------------------
+
+/** Names people type for a country that the map's own short names don't match. */
+const ALSO_CALLED: Record<string, string> = {
+  usa: 'USA', us: 'USA', 'u.s.': 'USA', 'u.s.a.': 'USA', 'united states': 'USA', america: 'USA', 'the united states': 'USA',
+  uk: 'GBR', 'u.k.': 'GBR', britain: 'GBR', 'great britain': 'GBR', england: 'GBR', scotland: 'GBR', wales: 'GBR', 'northern ireland': 'GBR',
+  korea: 'KOR', 'south korea': 'KOR', 'republic of korea': 'KOR', 'north korea': 'PRK',
+  'russian federation': 'RUS', 'czech republic': 'CZE', 'ivory coast': 'CIV', "cote d'ivoire": 'CIV',
+  uae: 'ARE', emirates: 'ARE', holland: 'NLD', 'the netherlands': 'NLD', burma: 'MMR', persia: 'IRN',
+  'east timor': 'TLS', 'cape verde': 'CPV', swaziland: 'SWZ', eswatini: 'SWZ', macedonia: 'MKD', turkiye: 'TUR',
+  'democratic republic of the congo': 'COD', 'dr congo': 'COD', drc: 'COD', 'republic of the congo': 'COG',
+  'dominican republic': 'DOM', 'central african republic': 'CAF', 'bosnia and herzegovina': 'BIH', bosnia: 'BIH',
+  'trinidad': 'TTO', 'antigua and barbuda': 'ATG', 'saint kitts and nevis': 'KNA', 'st kitts and nevis': 'KNA',
+  'saint vincent and the grenadines': 'VCT', 'st vincent and the grenadines': 'VCT', 'st lucia': 'LCA',
+  'equatorial guinea': 'GNQ', 'south sudan': 'SSD', 'western sahara': 'ESH', 'french polynesia': 'PYF',
+  'solomon islands': 'SLB', 'marshall islands': 'MHL', 'cook islands': 'COK', 'faroe islands': 'FRO', 'faroe': 'FRO',
+  'cayman islands': 'CYM', 'falkland islands': 'FLK', 'sao tome and principe': 'STP', 'vatican city': 'VAT',
+  'hong kong': 'CHN', macau: 'CHN', 'viet nam': 'VNM', 'lao pdr': 'LAO',
+};
+
+/** A typed country name made plain: lower case, no accents, curly quotes straightened, no "St." dot. */
+export const countryKey = (s: string) =>
+  s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
+
+/** A lookup from what someone types to a country code: the map's own names, then the common ones. */
+export function countryNames(places: Record<string, { n: string }>): Map<string, string> {
+  const names = new Map(Object.entries(places).map(([iso, p]) => [countryKey(p.n), iso]));
+  for (const [name, iso] of Object.entries(ALSO_CALLED)) if (places[iso] && !names.has(countryKey(name))) names.set(countryKey(name), iso);
+  return names;
+}
