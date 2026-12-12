@@ -315,15 +315,12 @@
   }
 }
 
-/* Spice drawer (2026-12-12): the contents is the color key. Each section's row carries its own
-   color on the left, a wash fading out behind it, and its name in that color. */
-.contents li[data-key] {
-  padding-inline-start: var(--space-4);
-  border-left: 6px solid var(--accent);
-  background: linear-gradient(90deg, var(--sec-wash), transparent 70%);
-}
-
+/* Spice drawer (2026-12-12): the contents is the color key, quietly. Kyle found tinted rows,
+   colored bars and colored names hard to read, so the rows stay plain and ink, the names a size
+   down so each fits one line, and the only color is each name's underline, in its section's color. */
 .contents li[data-key] > a {
-  color: var(--accent);
+  font-size: var(--step-1);
   text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
 }

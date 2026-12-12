@@ -426,8 +426,9 @@ and the colors teach themselves because the header and the home page's contents 
   and Play keep bay; the home page gets paprika for its search button and links, with a saffron
   offset behind the box.
 - **The key.** Every section word in the header sits on its own colored rule; the current one is
-  bold and in its color. The home page's contents gives each row its color on the left, a wash
-  fading out behind it, and the name in that color. Color is never the only signal: the current
+  bold and in its color. The home page's contents keeps plain ink rows with
+  each name underlined in its section's color (it first had a colored bar, a wash and colored
+  names; Kyle found that hard to read, so the underline is the only color left). Color is never the only signal: the current
   section is also bold, and every row is named.
 - **Phones.** When the header's sections wrap, each keeps a thinner rule of its own above the
   band's rule.
