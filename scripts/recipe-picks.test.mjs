@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { fold, matcher, pickRecipes } from './recipe-picks-lib.mjs';
+import { fold, matcher, notMatcher, pickRecipes } from './recipe-picks-lib.mjs';
 
 const sample = JSON.parse(readFileSync(new URL('./fixtures/recipe-index-sample.json', import.meta.url), 'utf8'));
 const terms = { _about: 'x', '/techniques/confit/': { words: ['confit'] } };
@@ -28,6 +28,19 @@ test('picks recipes for each kind of page, at most six and two per site', () => 
   }
   for (const i of out.picks['words:/techniques/confit/'].r) assert.match(out.recipes[i][1], /confit/i);
   for (const i of out.picks['dish:bibimbap'].r) assert.match(out.recipes[i][1], /bibimbap/i);
+});
+
+test('a page’s "not" words keep a recipe off it', () => {
+  const fits = notMatcher(['dry brine', 'dry brined']);
+  assert.ok(!fits(fold('Dry-Brined Turkey with Roasted Onions')));
+  assert.ok(fits(fold('Brined Roast Beef')));
+  assert.ok(notMatcher(undefined)(fold('Anything')));
+  const all = pickRecipes(sample, terms, wants, { ...opts, per: 50, perSite: 50 });
+  const names = (out) => out.picks['words:/techniques/confit/'].r.map((i) => out.recipes[i][1]);
+  assert.ok(names(all).some((n) => /duck/i.test(n)));
+  const out = pickRecipes(sample, { ...terms, '/techniques/confit/': { words: ['confit'], not: ['duck'] } }, wants, { ...opts, per: 50, perSite: 50 });
+  assert.ok(names(out).length > 0);
+  for (const n of names(out)) assert.doesNotMatch(n, /duck/i);
 });
 
 test('a cuisine with no label gets recipes for its dishes, not everyday ones from elsewhere', () => {
