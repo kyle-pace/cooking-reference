@@ -38,7 +38,7 @@ export const cuisineBySlug = (slug: string) => bySlug.get(slug);
 export const cuisineById = (id: string) => byId.get(id);
 
 /** Which cuisine each meal guide describes, by meal slug and cuisine id. */
-const MEAL_CUISINES: Record<string, string> = {
+export const MEAL_CUISINES: Record<string, string> = {
   japanese: 'Japanese cuisine',
   korean: 'Korean cuisine',
   chinese: 'Chinese cuisine',
@@ -124,12 +124,14 @@ for (const [slug, v] of Object.entries((recipeLinks as { cuisines: Record<string
 for (const x of content.values()) x.count = (x.meal ? 1 : 0) + x.guides.length + x.blends.length + x.ratios.length;
 for (const id of Object.keys(GUIDE_CUISINES)) if (!guides.some((g) => g.slug === id)) throw new Error(`GUIDE_CUISINES names a guide that doesn't exist: ${id}`);
 
+/** The cuisine a meal guide describes. */
+export const mealCuisine = (m: Pick<Meal, 'slug'>): Cuisine | undefined => byId.get(MEAL_CUISINES[m.slug] ?? '');
 export const contentOf = (c: Pick<Cuisine, 'id'>): CuisineContent => content.get(c.id) ?? { guides: [], blends: [], ratios: [], count: 0 };
 /** Cuisines the reference has something about, most first. */
 export const cuisinesWithContent = cuisines.filter((c) => contentOf(c).count > 0);
 
 /** The cuisine's Wikipedia article and Wikidata item, as a background source. */
-export const cuisineSource = (c: Cuisine): Source => ({ title: c.id, url: c.url, wikidata: c.qid });
+export const cuisineSource = (c: Cuisine): Source => ({ title: c.id.replace(/#.*$/, ''), url: c.url, wikidata: c.qid });
 /** Where it sits on Recipe Aha's globe. */
 export const globeHref = (c: Pick<Cuisine, 'slug'>) => `/globe/#${c.slug}`;
 
@@ -140,6 +142,8 @@ export { guideHref, mealHref, ratioHref, B };
 // cuisine (Kyle's own data, on Recipe Aha), written by `npm run cuisine-more` into
 // cuisine-more.json. The notes are the explorer's own words; dish lines come from its links.
 import more from './cuisine-more.json';
+import { dishesOfCuisine } from './cuisine-dishes';
+export { dishesOfCuisine };
 
 export interface CuisineMore {
   sites?: { name: string; url: string; note: string; kind?: string }[];
@@ -155,5 +159,5 @@ export const moreOf = (c: Pick<Cuisine, 'slug'>): CuisineMore => (more as Record
 export const isIndexable = (c: Pick<Cuisine, 'id' | 'slug'>): boolean => {
   if (contentOf(c).count > 0) return true;
   const m = moreOf(c);
-  return Boolean(m.dishes?.length || m.sites?.length || m.books?.length);
+  return Boolean(dishesOfCuisine(c.slug).length || m.sites?.length || m.books?.length);
 };
