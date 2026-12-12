@@ -14,6 +14,7 @@ import {
   meals,
   ratioHref,
   guideHref,
+  guideRelated,
   mealHref,
   B,
   BLEND_REGIONS,
@@ -322,7 +323,7 @@ export function getTechnique({ name }: { name: string }) {
           },
         }
       : {}),
-    related: related(g.related),
+    related: related(guideRelated(g)),
     ...(g.ingredients?.length ? goesWith(g.ingredients) : {}),
     ...(g.findish ? { recipes: { label: g.findish.label.replace(/Findish|finDish/g, 'Recipe Aha'), url: `${RECIPE_AHA}/?${g.findish.query}` } } : {}),
     sources: wikiSources(g.sources),

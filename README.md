@@ -92,7 +92,7 @@ Every technique, coffee and fermentation guide, meal guide, ratio and blend, in 
       "amounts": [{ "amount": "2 tbsp", "name": "Cumin", "id": "cumin" }], "makes": "…", "uses": ["…"], "form": "dry", // blends
       "parts": [{ "name": "Rice", "what": "…", "links": [] }], "balance": ["…"], "recipes": "https://findish.now/cuisine/japanese/", // meals
       "ingredients": [{ "name": "Beef chuck", "id": "beef-chuck" }],   // id is a KitchenCatalog id, left off when the catalog has none
-      "related": [{ "name": "Searing", "url": "https://cookreference.com/techniques/searing/" }],
+      "related": [{ "name": "Searing", "url": "https://cookreference.com/techniques/searing/" }],   // a guide's own links, then the guides that link to it (up to 8)
       "sources": [{ "title": "Braising", "url": "https://en.wikipedia.org/wiki/Braising", "wikidata": "Q784148" }],
       "sources_are": "facts",   // facts: the facts come from the sources (methods, meals) | background: the sources say what it is, the amounts are ours (ratios, blends) | none
       "url": "https://cookreference.com/techniques/braising/"
