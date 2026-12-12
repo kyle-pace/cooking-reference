@@ -101,7 +101,7 @@ export const ingredientById = (id: string) => bySlug.get(id);
 export const ingredientSource = (p: IngredientPage): Source => wp(p.fact.title, p.fact.qid);
 export const ingredientDesc = (p: IngredientPage) => cleanDesc(p.fact.desc);
 /** Its place on the globe. */
-export const globeHref = (p: IngredientPage) => (p.fact.explorer ? `/globe/#ingredient-${p.fact.explorer}` : undefined);
+export const globeHref = (p: IngredientPage) => (p.fact.explorer ? `/globe/app/#ingredient-${p.fact.explorer}` : undefined);
 // The globe's ingredients (src/data/explorer.ts) and these pages are one list at /ingredients/.
 // The build merges the globe's own duplicates first (scripts/explorer-pages-lib.mjs,
 // mergeIngredients): src/data/ingredient-aliases.json maps each merged slug to the one kept, and

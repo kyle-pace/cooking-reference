@@ -76,6 +76,9 @@ const structuredData = {
     <SearchBox asks={ASKS} shown={SHOWN}>
       <!-- The way over to Recipe Aha (Kyle, 2026-12-10: an easy way back and forth that blends
            in). Recipe Aha's home page links back the same way, beside Browse, Watch and Creators. -->
+      <!-- On a line of their own: the Try examples are drawn fresh on each visit, so beside them
+           these two landed somewhere different every refresh (Kyle, 2026-12-11). -->
+      <span class="what-break" aria-hidden="true"></span>
       <a class="what" href="https://recipeaha.com/" data-switch="recipe_aha">Find recipes</a>
       <button type="button" class="what" data-what aria-haspopup="dialog" aria-controls="what-dialog">What is this?</button>
     </SearchBox>
