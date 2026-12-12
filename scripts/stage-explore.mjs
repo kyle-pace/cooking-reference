@@ -23,6 +23,9 @@ import { fileURLToPath } from 'node:url';
 // Order matters: the specific rules run before the general /world-cuisine/ one.
 export const RULES = [
   ['<span aria-hidden="true">‹</span> Back to World cuisine', '<span aria-hidden="true">‹</span> Back to Cooking Reference', 'html'],
+  // "See it on the globe" opens the globe full screen (2026-12-11, Kyle: the links "don't work
+  // well and the embed is weird"), so Back goes back to the page you came from, when it's ours.
+  ['<a class="exit" href="/world-cuisine/">', '<a class="exit" href="/world-cuisine/" onclick="if(document.referrer.indexOf(location.origin+\'/\')===0&&history.length>1){history.back();return false}">', 'html'],
   ['https://kylepace.dev/world-cuisine/', 'https://cookreference.com/globe/', 'html'],
   ['/world-cuisine/', '/globe/', 'html'],
   ['hostname.endsWith("kylepace.dev")', 'hostname.endsWith("cookreference.com")', 'html'],
