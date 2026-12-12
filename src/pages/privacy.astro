@@ -1,0 +1,121 @@
+---
+// Privacy for Cooking Reference (since 2026-12-12; the footer linked kylepace.dev's page before).
+// Keep it true to what the site does: kp-design's startAnalytics (Amplitude, the live hosts in
+// Page.astro), the keys this site keeps in localStorage, the outside hosts in
+// .agents/allowed-hosts.txt and the MCP server in src/pages/mcp.ts. Change this page when any of
+// those change. No product names in the copy (AGENTS.md, "Copy is for visitors").
+import Page from '../components/Page.astro';
+---
+
+<Page
+  title="Privacy"
+  description="What Cooking Reference counts, what it keeps in your browser, what loads from other sites, and how to turn the counting off."
+  current="about"
+  image="/og-about.png"
+  imageAlt="About Cooking Reference by Kyle Pace: what it is and how it works."
+>
+  <article class="page about-page prose">
+    <h1 class="title">Privacy</h1>
+    <p class="section-lead">
+      I count visits so I know which pages people use. I don't know who you are, and I don't want to.
+    </p>
+
+    <section aria-labelledby="count-title">
+      <h2 id="count-title">What I count</h2>
+      <p>
+        This site uses Amplitude to count page views and clicks, plus a few things the pages tell it: which guide or game you opened,
+        which outside site a link went to, a game's score. It never sends anything you type. Searches and filters send how many results
+        came back, not the words, and addresses are cut down to the page before they're sent.
+      </p>
+      <p>
+        There are no cookies. Amplitude keeps a random ID in your browser so a second visit counts as the same person, and IP addresses
+        are switched off. About one visit in twenty is recorded as a replay of clicks and scrolling, with all text and form fields
+        hidden, so I can see where a page is confusing.
+      </p>
+      <p>
+        Nothing is counted if your browser sends Global Privacy Control or Do Not Track, if you turn it off below, or anywhere but
+        cookreference.com. Nothing is sold or shared, and there are no ads.
+      </p>
+    </section>
+
+    <section aria-labelledby="off-title">
+      <h2 id="off-title">Turn it off</h2>
+      <div class="opt" data-opt hidden>
+        <label>
+          <input type="checkbox" data-opt-box />
+          Count my visits on this site
+        </label>
+        <p class="opt-status" role="status" data-opt-status></p>
+      </div>
+      <p data-opt-nojs>With JavaScript off, nothing is counted at all.</p>
+      <p>The choice is saved in this browser only, so set it again on another phone or computer.</p>
+    </section>
+
+    <section aria-labelledby="browser-title">
+      <h2 id="browser-title">What stays in your browser</h2>
+      <p>A few things are saved in your browser's storage and never sent to me:</p>
+      <ul>
+        <li>your display settings (theme, text size and the rest)</li>
+        <li>that you've seen the welcome note on the home page, so it doesn't open again</li>
+        <li>your daily game results, for your streak</li>
+        <li>whether you turned counting off, and, when it's on, the random ID and the current visit</li>
+      </ul>
+      <p>Ticked-off steps and Cook mode aren't saved. Clearing your browser's data for this site removes all of it.</p>
+    </section>
+
+    <section aria-labelledby="hosts-title">
+      <h2 id="hosts-title">What loads from other sites</h2>
+      <p>
+        Almost everything comes from this site, including the photos of dishes and ingredients. Two things don't. The recipe photos under
+        “Recipes to try” load from each cook's own site when they come on screen, without telling it which page you were on. That
+        site can still see your IP address, the way any site you visit can. The cookbook covers on the globe load from another site I
+        run.
+      </p>
+      <p>Links to videos, articles and recipes take you to those sites, and their own privacy rules apply there. Nothing from them is embedded here.</p>
+    </section>
+
+    <section aria-labelledby="server-title">
+      <h2 id="server-title">The server and AI assistants</h2>
+      <p>
+        The site runs on Cloudflare, which keeps a short log of requests for a few days so I can find errors. I don't use it to follow
+        anyone. The <a href="/about/#assistants">server for AI assistants</a> answers from the same pages and keeps no record of what
+        it's asked.
+      </p>
+    </section>
+
+    <section aria-labelledby="ask-title">
+      <h2 id="ask-title">Questions</h2>
+      <p>Email me at <a href="mailto:mail@kylepace.net">mail@kylepace.net</a>.</p>
+    </section>
+  </article>
+</Page>
+
+<script>
+  import '../scripts/privacy';
+</script>
+
+<style>
+  .opt {
+    margin-block: 0 var(--space-4);
+  }
+
+  .opt label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .opt input {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+
+  .opt-status {
+    color: var(--ink-muted);
+  }
+</style>

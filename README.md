@@ -21,6 +21,8 @@ How to cook well without a recipe, for home cooks, at [cookreference.com](https:
 
 - **For AI assistants**: an MCP server at `https://cookreference.com/mcp` answers from the same entries (see "The MCP server" below), with an Add to Claude button on the [About page](https://cookreference.com/about/#assistants).
 
+- **Privacy and Accessibility** (`/privacy/` and `/accessibility/`, since 2026-12-12; the footer linked kylepace.dev's pages before): what the site counts and keeps in your browser, what loads from other sites, a switch that turns counting off (kp-design's own opt-out, `src/scripts/privacy.ts`), the accessibility goal, the display settings, where it falls short (the globe) and how to report a problem. Change them when what the site collects or loads changes.
+
 It started as a lab in November 2026 at kylepace.dev/cooking-reference/ and became its own site at cooking.kylepace.net on 2026-11-29. Since 2026-12-10 its address is cookreference.com; the old address was turned off with no redirects.
 
 ## Working on it
