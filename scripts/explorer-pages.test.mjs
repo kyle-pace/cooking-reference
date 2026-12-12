@@ -129,3 +129,58 @@ test('the hand list names only real slugs', () => {
   assert.ok(Array.isArray(curation.notIngredients));
   for (const [a, b] of Object.entries(curation.same)) assert.notEqual(a, b);
 });
+
+test('restaurants and lists come off the dish lists, duplicates merge, and wrong quotes go', async () => {
+  const { curateDishes } = await import('./explorer-pages-lib.mjs');
+  const dish = (slug, name, extra = {}) => ({ kind: 'dish', slug, name, ...extra });
+  const raw = {
+    dishes: [
+      dish('pizza', 'Pizza', { intro: 'Pizza is an Italian dish typically consisting of a flat base of dough.', from: [['Italian cuisine', 'cuisine/italian-cuisine']], more: { h: 'More from Italian cuisine', links: [['Italian restaurant', 'dish/italian-restaurant'], ['Panini (sandwich)', 'dish/panini-sandwich'], ['Pizza', 'dish/pizza']] } }),
+      dish('italian-restaurant', 'Italian restaurant', { intro: 'Italian cuisine is a Mediterranean cuisine consisting of ingredients and recipes.' }),
+      dish('list-of-italian-restaurants', 'List of Italian restaurants'),
+      dish('izakaya', 'Izakaya'),
+      dish('torshi', 'Torshi', { intro: 'Pickling is the process of preserving or extending the shelf life of food.' }),
+      dish('lohikeitto', 'Lohikeitto', { intro: 'Salmon chowder is a common dish in Finland and other Nordic countries.' }),
+      dish('vangibath', 'Vangibath', { intro: 'Vangi Bath is a vegetarian South Indian dish from Karnataka.' }),
+      dish('panini-sandwich', 'Panini (sandwich)', { from: [['Italian cuisine', 'cuisine/italian-cuisine']] }),
+      dish('stracciatella-soup', 'Stracciatella (soup)', { from: [['Italian cuisine', 'cuisine/italian-cuisine']] }),
+      dish('stracciatella-ice-cream', 'Stracciatella (ice cream)', { from: [['Italian cuisine', 'cuisine/italian-cuisine']] }),
+      dish('kasha-a', 'Kasha (porridge)', { from: [['Russian cuisine', 'cuisine/russian-cuisine']] }),
+      dish('kasha-b', 'Kasha (dish)', { from: [['Polish cuisine', 'cuisine/polish-cuisine']] }),
+      dish('speculaas', 'Speculaas', { from: [['Dutch cuisine', 'cuisine/dutch-cuisine']] }),
+      dish('speculoos', 'Speculoos', { from: [['Belgian cuisine', 'cuisine/belgian-cuisine']], cook: [{ name: 'A site', url: 'https://a.example/', shape: 'site' }] }),
+    ],
+    ingredients: [{ kind: 'ingredient', slug: 'flour', name: 'Flour', cooked: [['Italian cuisine', 'cuisine/italian-cuisine', [['Italian restaurant', 'dish/italian-restaurant'], ['Speculoos', 'dish/speculoos'], ['Pizza', 'dish/pizza']]]] }],
+  };
+  const logged = [];
+  const out = curateDishes(raw, { notDishes: ['izakaya', 'ghost'], same: { speculoos: 'speculaas' }, introRight: ['lohikeitto'] }, { log: (m) => logged.push(m) });
+  const by = Object.fromEntries(out.dishes.map((d) => [d.slug, d]));
+  for (const s of ['italian-restaurant', 'list-of-italian-restaurants', 'izakaya']) assert.equal(by[s].hidden, true, s);
+  assert.ok(!by.pizza.hidden);
+  // Quotes: the right article stays, a redirect's goes, a hand override keeps a translation.
+  assert.ok(by.pizza.intro);
+  assert.equal(by.torshi.intro, undefined);
+  assert.equal(by['italian-restaurant'].intro, undefined);
+  assert.ok(by.lohikeitto.intro);
+  assert.ok(by.vangibath.intro, 'spaces in the name are ignored');
+  // Names: no bracket; a shared name told apart by cuisine, or by its bracket when the cuisine is shared too.
+  assert.equal(by['panini-sandwich'].name, 'Panini');
+  assert.equal(by['kasha-a'].name, 'Kasha, Russian');
+  assert.equal(by['kasha-b'].name, 'Kasha, Polish');
+  assert.equal(by['stracciatella-soup'].name, 'Stracciatella (soup)');
+  // Merged: one page, both cuisines, the other's places to cook it.
+  assert.equal(by.speculoos, undefined);
+  assert.equal(out.aliases.speculoos, 'speculaas');
+  assert.deepEqual(by.speculaas.from.map((f) => f[1]), ['cuisine/belgian-cuisine', 'cuisine/dutch-cuisine']);
+  assert.equal(by.speculaas.cook.length, 1);
+  // Links: hidden dishes off, merged ones pointed at the kept page, renamed, never the page itself.
+  assert.deepEqual(by.pizza.more.links, [['Panini', 'dish/panini-sandwich']]);
+  assert.deepEqual(out.ingredients[0].cooked[0][2], [['Speculaas', 'dish/speculaas'], ['Pizza', 'dish/pizza']]);
+  assert.ok(logged.some((m) => m.includes('ghost')));
+});
+
+test('the dish hand list is well formed', () => {
+  const curation = JSON.parse(readFileSync(new URL('./dish-names.json', import.meta.url), 'utf8'));
+  for (const k of ['notDishes', 'introWrong', 'introRight']) assert.ok(Array.isArray(curation[k]), k);
+  for (const [a, b] of Object.entries(curation.same)) assert.notEqual(a, b);
+});

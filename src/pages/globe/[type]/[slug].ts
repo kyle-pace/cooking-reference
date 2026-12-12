@@ -5,6 +5,9 @@
 import type { APIRoute } from 'astro';
 import { cuisineBySlug, cuisineHref } from '../../../data/cuisines';
 import { explorerIngredientHref } from '../../../data/ingredients';
+import aliasData from '../../../data/ingredient-aliases.json';
+
+const DISH_ALIASES = (aliasData as { dishAliases?: Record<string, string> }).dishAliases ?? {};
 
 export const prerender = false;
 
@@ -16,7 +19,7 @@ export function targetFor(type: string, slug: string): string | undefined {
   if (!TYPES.has(type) || !SLUG.test(slug)) return undefined;
   const cuisine = type === 'cuisine' ? cuisineBySlug(slug) : undefined;
   if (cuisine) return cuisineHref(cuisine);
-  if (type === 'dish') return `/dishes/${slug}/`;
+  if (type === 'dish') return `/dishes/${DISH_ALIASES[slug] ?? slug}/`;
   if (type === 'ingredient') return explorerIngredientHref(slug);
   return `/globe/app/web.html#/${type}/${slug}`;
 }
