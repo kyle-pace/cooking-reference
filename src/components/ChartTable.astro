@@ -1,0 +1,27 @@
+---
+// One kitchen chart as a plain table (src/data/charts.ts). "325 °F (163 °C)" shows the °C
+// quieter, on its own line, so the column reads as one figure each.
+import type { Chart } from '../data/charts';
+interface Props { chart: Chart }
+const { chart: c } = Astro.props;
+const split = (t: string) => {
+  const m = t.match(/^(.*?) \(([^)]*)\)(.*)$/);
+  return m ? { main: m[1] + m[3], alt: m[2] } : { main: t, alt: '' };
+};
+---
+<table class="chart-table" aria-labelledby={`${c.id}-h`}>
+  <thead>
+    <tr>{c.columns.map((x) => <th scope="col">{x}</th>)}</tr>
+  </thead>
+  <tbody>
+    {c.rows.map((r) => (
+      <tr>
+        <th scope="row">{r.what}{r.size && <span class="size">{r.size}</span>}</th>
+        {r.cells.map((cell) => {
+          const p = split(cell);
+          return <td class={/°[FC]/.test(p.main) ? 'temp' : undefined}>{p.main}{p.alt && <span class="alt">{p.alt}</span>}</td>;
+        })}
+      </tr>
+    ))}
+  </tbody>
+</table>

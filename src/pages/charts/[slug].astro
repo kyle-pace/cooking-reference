@@ -1,0 +1,90 @@
+---
+// One page of kitchen charts: a few plain tables, the sources once at the foot, and the other
+// chart pages. The temperature converter sits under Oven temperatures and the pan switcher under
+// Pan sizes (src/scripts/charts.ts); both stay hidden without JavaScript.
+import Page from '../../components/Page.astro';
+import ChartTable from '../../components/ChartTable.astro';
+import { CHART_PAGES, PANS, chartPageHref, type ChartPage } from '../../data/charts';
+import '../../styles/charts.css';
+
+export const getStaticPaths = () => CHART_PAGES.map((p) => ({ params: { slug: p.slug }, props: { page: p } }));
+interface Props { page: ChartPage }
+const { page } = Astro.props;
+const many = page.charts.length > 1;
+const others = CHART_PAGES.filter((p) => p.slug !== page.slug);
+const title = page.slug === 'swaps' ? 'Ingredient swaps' : `${page.name} charts`;
+const url = `https://cookreference.com${chartPageHref(page.slug)}`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: page.lead,
+  url,
+  author: { '@id': 'https://kylepace.net/#kyle' },
+  inLanguage: 'en',
+};
+---
+
+<Page
+  title={`${title}: kitchen charts`}
+  description={`${page.lead} With sources.`}
+  current="charts"
+  image="/og-charts.png"
+  imageAlt="Kitchen charts: how long, how hot and how much."
+  structuredData={structuredData}
+>
+  <div class="page charts chart-page">
+    <p class="up"><a href="/charts/">Kitchen charts</a></p>
+    <h1 class="title">{title}</h1>
+    <p class="section-lead">{page.lead}</p>
+    {many && (
+      <nav class="on-page" aria-label="On this page">
+        <ul>{page.charts.map((c) => <li><a href={`#${c.id}`}>{c.name}</a></li>)}</ul>
+      </nav>
+    )}
+
+    {page.charts.map((c) => (
+      <section class="chart" id={c.id} aria-labelledby={`${c.id}-h`}>
+        {many ? <h2 id={`${c.id}-h`}>{c.name}</h2> : <h2 id={`${c.id}-h`} class="visually-hidden">{c.name}</h2>}
+        {c.lead && <p class="chart-lead">{c.lead}</p>}
+
+        {c.id === 'oven' && (
+          <form class="tool" data-temp hidden aria-label="Convert a temperature">
+            <label>°F <input type="number" inputmode="decimal" step="any" name="f" data-unit="f" /></label>
+            <label>°C <input type="number" inputmode="decimal" step="any" name="c" data-unit="c" /></label>
+          </form>
+        )}
+        {c.id === 'pans' && (
+          <form class="tool" data-pans hidden aria-label="Move a recipe to another pan">
+            <label>Recipe’s pan
+              <select name="from">{PANS.map((p) => <option value={String(p.area)} data-pan={p.id} selected={p.id === 'round-9'}>{p.name}</option>)}</select>
+            </label>
+            <label>Your pan
+              <select name="to">{PANS.map((p) => <option value={String(p.area)} data-pan={p.id} selected={p.id === 'rect-13x9'}>{p.name}</option>)}</select>
+            </label>
+            <p class="answer" aria-live="polite" data-pans-answer></p>
+          </form>
+        )}
+
+        <ChartTable chart={c} />
+      </section>
+    ))}
+
+    <section class="chart-foot" aria-labelledby="sources-h">
+      <h2 id="sources-h">Sources</h2>
+      <ul>
+        {page.sources.map((s) => <li><a href={s.url} rel="noopener" data-chart-source={page.slug}>{s.title}</a>, {s.by}</li>)}
+        {page.slug === 'conversions' && <li>Pan areas are worked out from each pan’s inside measure.</li>}
+      </ul>
+    </section>
+
+    <nav class="chart-foot" aria-labelledby="more-h">
+      <h2 id="more-h">More charts</h2>
+      <ul class="more">{others.map((p) => <li><a href={chartPageHref(p.slug)}>{p.name}</a></li>)}</ul>
+    </nav>
+  </div>
+</Page>
+
+<script>
+  import '../../scripts/charts';
+</script>
