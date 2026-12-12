@@ -1,4 +1,4 @@
-// The two small tools on /charts/: a temperature converter (type in either box) and a pan
+// The two small tools on /charts/conversions/: a temperature converter (type in either box) and a pan
 // switcher (the recipe's pan and yours, and how much to scale by). Both stay hidden without
 // JavaScript; the tables around them say the same thing.
 import { track } from '../lib/track';
