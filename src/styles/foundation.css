@@ -408,7 +408,7 @@
 .opener {
   margin-bottom: var(--space-8);
   padding-bottom: var(--space-4);
-  border-bottom: 3px solid var(--ink);
+  border-bottom: 3px solid var(--accent);
 }
 
 .opener .title {
