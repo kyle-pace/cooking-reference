@@ -15,6 +15,7 @@ import { cuisines } from '../data/cuisines';
 import { ingredients } from '../data/ingredients';
 import { dishesOfTheWeek, dishHref, plainName } from '../data/explorer';
 import Plates from '../components/Plates.astro';
+import SearchBox from '../components/SearchBox.astro';
 import '../styles/home.css';
 
 const count = (section: string) => guides.filter((g) => g.section === section).length;
@@ -72,22 +73,12 @@ const structuredData = {
   <div class="page home">
     <h1 class="title">What do you want to cook, make or do?</h1>
 
-    <form class="ask" data-search data-asks={JSON.stringify(ASKS)} role="search" hidden>
-      <label class="sr" for="q">Search the reference</label>
-      <div class="box">
-        <svg class="lens" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"></circle><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>
-        <input id="q" name="q" type="search" placeholder="Dish, cuisine or technique" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" />
-        <button type="submit">Search</button>
-      </div>
-      <p class="asks">
-        <span>Try</span>
-        {ASKS.slice(0, SHOWN).map((a) => <button type="button" data-ask={a}>{a}</button>)}
-        <!-- The way over to Recipe Aha (Kyle, 2026-12-10: an easy way back and forth that blends
-             in). Recipe Aha's home page links back the same way, beside Browse, Watch and Creators. -->
-        <a class="what" href="https://recipeaha.com/" data-switch="recipe_aha">Find recipes</a>
-        <button type="button" class="what" data-what aria-haspopup="dialog" aria-controls="what-dialog">What is this?</button>
-      </p>
-    </form>
+    <SearchBox asks={ASKS} shown={SHOWN}>
+      <!-- The way over to Recipe Aha (Kyle, 2026-12-10: an easy way back and forth that blends
+           in). Recipe Aha's home page links back the same way, beside Browse, Watch and Creators. -->
+      <a class="what" href="https://recipeaha.com/" data-switch="recipe_aha">Find recipes</a>
+      <button type="button" class="what" data-what aria-haspopup="dialog" aria-controls="what-dialog">What is this?</button>
+    </SearchBox>
 
     <dialog id="what-dialog" class="what-dialog" data-what-dialog aria-labelledby="what-h">
       <form method="dialog">
@@ -97,12 +88,6 @@ const structuredData = {
         <button type="submit" autofocus>Start exploring</button>
       </form>
     </dialog>
-
-    <section class="results" data-results aria-labelledby="results-h" hidden>
-      <h2 id="results-h" class="sr">Matches</h2>
-      <p class="status" role="status" data-status></p>
-      <ol class="hits"></ol>
-    </section>
 
     <div data-contents>
 
@@ -117,7 +102,7 @@ const structuredData = {
             </li>
           ))}
         </ul>
-        <p class="aside">Looking for something to make tonight? <a href="https://recipeaha.com/" data-out-link="findish">Find recipes</a>, or start from an ingredient.</p>
+        <p class="aside">Looking for something to make tonight? <a href="https://recipeaha.com/" data-out-link="findish">Find recipes</a>, or start from <a href="/ingredients/">an ingredient</a>.</p>
         <p class="aside">Want a game? See five dishes a day and guess where they’re from in <a href="/play/name-the-cuisine/">Name the cuisine</a> or <a href="/play/dish-drop/">Dish drop</a>.</p>
       </section>
 

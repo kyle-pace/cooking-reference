@@ -1,11 +1,32 @@
 ---
-// Not found. The Worker serves this for any address with no page (not_found_handling).
+// Not found. The Worker serves this for any address with no page (not_found_handling). It has
+// the home page's search box (same component and script) and the sections, so someone who
+// followed a broken link can still get to what they wanted.
 import Page from '../components/Page.astro';
+import SearchBox from '../components/SearchBox.astro';
+import { SECTIONS } from '../lib/sections';
+import '../styles/home.css';
 ---
 
 <Page title="Page not found" description="That page isn’t in the Cooking Reference." current="home" noindex>
-  <div class="page">
-    <h1 class="title">That page isn’t here</h1>
-    <p class="section-lead">It may have moved when the reference got its own address. The <a href="/">contents page</a> lists everything.</p>
+  <div class="page home not-found">
+    <h1 class="title">That page isn’t here.</h1>
+    <p class="section-lead">Search for what you were after, or pick a section.</p>
+
+    <SearchBox />
+
+    <div data-contents>
+      <section class="contents" aria-labelledby="sections-h">
+        <h2 id="sections-h" class="sr">Sections</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          {SECTIONS.map((s) => <li><a href={s.href}>{s.name}</a></li>)}
+        </ul>
+      </section>
+    </div>
   </div>
 </Page>
+
+<script>
+  import '../scripts/home-search';
+</script>
