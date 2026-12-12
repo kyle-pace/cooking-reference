@@ -10,15 +10,15 @@ import { charts, chartHref } from '../data/charts';
 const CHARTS = charts.map((c) => ({
   kind: 'chart',
   slug: c.id,
-  name: c.name,
-  summary: c.lead,
+  name: c.long,
+  summary: c.lead ?? c.page.lead,
   group: 'Charts',
   url: chartHref(c.id),
   also: [...c.also, 'Chart', 'Charts'],
   // A little below the guides, so "how do I braise short ribs" still opens Braising first.
   weight: -5,
-  // Group names only: every cut's name would pull "how do I braise short ribs" off the guide.
-  text: c.groups.map((g) => g.name ?? '').join(' '),
+  // No row names: every cut's name would pull "how do I braise short ribs" off the guide.
+  text: c.page.name,
 }));
 
 export const GET: APIRoute = () =>
