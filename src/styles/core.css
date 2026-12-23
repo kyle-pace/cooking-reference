@@ -1,0 +1,264 @@
+/* Core recipe pages (CoreArticle.astro) and the small ratios on cuisine pages (RatioBar.astro). */
+.core-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4) var(--space-8);
+  margin-top: var(--space-6);
+  max-width: 48rem;
+}
+
+.core-controls p {
+  margin: 0;
+}
+
+.core-controls label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: 600;
+}
+
+.core-controls select,
+.core-pick {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-1) var(--space-2);
+  background: var(--bg-raised);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.core-slide input {
+  width: 100%;
+  min-height: 2.75rem;
+  accent-color: var(--accent);
+}
+
+.core-controls .hint {
+  color: var(--ink-muted);
+}
+
+@media (min-width: 40rem) {
+  .core-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .core-slide {
+    grid-column: 1 / -1;
+  }
+}
+
+.core .reading > section {
+  margin-bottom: var(--space-12);
+}
+
+.core .side p {
+  margin: 0 0 var(--space-3);
+}
+
+/* On a phone or tablet the recipe comes before the notes beside it. */
+@media (max-width: 63.99rem) {
+  .core > .side {
+    order: 1;
+    margin-top: var(--space-8);
+  }
+}
+
+/* Each part of the recipe: its name and share, the menu, then what goes in. */
+.core-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  max-width: 44rem;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.core-parts {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.core-part-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+}
+
+.core-part h3 {
+  margin: 0;
+  font-size: var(--step-1);
+}
+
+.core-per {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.core-does {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 40rem) {
+  .core-part {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    column-gap: var(--space-4);
+  }
+  .core-part-head {
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .core-part > :not(.core-part-head) {
+    grid-column: 2;
+  }
+}
+
+.core-items {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.core-items li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  padding-block: var(--space-1);
+}
+
+.core-items li > span:last-child {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.core-amt {
+  flex: 0 0 6.5rem;
+  font-weight: 700;
+}
+
+.core-g {
+  margin-left: 0.5em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.core-steps-h {
+  margin: var(--space-8) 0 0;
+  font-size: var(--step-1);
+}
+
+/* The same dish in other cuisines. */
+.core-world {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.core-world > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 40rem) {
+  .core-world > li:has(img:not([hidden])) {
+    grid-template-columns: minmax(0, 12rem) minmax(min(100%, 15rem), 1fr);
+  }
+}
+
+.core-world img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  background: var(--line);
+}
+
+@media (min-width: 40rem) {
+  .core-world img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.core-world h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 560;
+}
+
+.core-world p {
+  margin: var(--space-2) 0 0;
+}
+
+.core-world .core-in {
+  color: var(--ink-muted);
+}
+
+.core-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+
+.core-links a {
+  display: inline-block;
+  padding-block: var(--space-2);
+}
+
+.core-cook {
+  font-weight: 700;
+}
+
+/* A small ratio: figures, words, and the bar. */
+.mini-ratio {
+  max-width: 32rem;
+  margin-top: var(--space-1);
+}
+
+.mini-ratio .mini-figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  margin: 0 0 var(--space-1);
+  color: var(--accent);
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.mini-ratio .mini-said {
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+  font-weight: 400;
+}
+
+.mini-bar {
+  display: flex;
+  gap: 2px;
+  height: 0.75rem;
+}
+
+.mini-bar span {
+  flex-basis: 0;
+  background: var(--sec-wash);
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.mini-bar span:first-child {
+  background: var(--accent);
+}
+
+/* Cook mode keeps the recipe and drops the menus' notes. */
+.cook-mode .core .core-pick,
+.cook-mode .core .core-does,
+.cook-mode .core .core-controls,
+.cook-mode .core .core-watch {
+  display: none;
+}

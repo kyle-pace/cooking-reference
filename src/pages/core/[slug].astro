@@ -1,0 +1,16 @@
+---
+// One core recipe: a dish as a ratio, the simple version of it, and everywhere it can go.
+import Page from '../../components/Page.astro';
+import CoreArticle from '../../components/CoreArticle.astro';
+import { coreRecipes, type CoreRecipe } from '../../data/core-recipes';
+import { coreData } from '../../lib/structured-data';
+
+export function getStaticPaths() {
+  return coreRecipes.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+const { r } = Astro.props as { r: CoreRecipe };
+---
+
+<Page title={`How to make ${r.name.toLowerCase()}`} description={`${r.summary} Start simple, swap any part, and see how it changes around the world.`} current="core" structuredData={coreData(r)}>
+  <CoreArticle r={r} />
+</Page>

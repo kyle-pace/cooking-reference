@@ -1,0 +1,16 @@
+---
+// A core recipe's ratio at a glance: the figures, the bar split into its parts, and the same
+// thing in words for everyone, screen readers included. Small on a cuisine page and in the list
+// of versions; the big one at the top of the recipe is drawn in CoreArticle.
+import { figure, inWords } from '../lib/core';
+interface Props {
+  pers: number[];
+  names: string[];
+}
+const { pers, names } = Astro.props;
+---
+
+<div class="mini-ratio">
+  <p class="mini-figure num"><span>{figure(pers)}</span> <span class="mini-said">{inWords(pers, names)}</span></p>
+  <div class="mini-bar" aria-hidden="true">{pers.map((p) => p > 0 && <span style={`flex-grow:${p}`} />)}</div>
+</div>

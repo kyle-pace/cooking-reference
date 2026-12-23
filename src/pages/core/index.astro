@@ -1,0 +1,23 @@
+---
+// The core recipes, each with its ratio.
+import Page from '../../components/Page.astro';
+import RatioBar from '../../components/RatioBar.astro';
+import { coreRecipes, coreHref, persOf, ratioParts } from '../../data/core-recipes';
+import '../../styles/core.css';
+---
+
+<Page title="Core recipes" description="Dishes worth knowing by heart, each as a ratio you can change." current="core">
+  <div class="page">
+    <h1 class="title">Core recipes</h1>
+    <p class="section-lead">Learn the ratio, cook the simple one, then change it.</p>
+    <ul class="ruled">
+      {coreRecipes.map((r) => (
+        <li>
+          <h2><a href={coreHref(r)}>{r.name}</a></h2>
+          <p>{r.summary}</p>
+          <RatioBar pers={persOf(r, r.versions[0])} names={ratioParts(r).map((p) => p.ratioName!)} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</Page>

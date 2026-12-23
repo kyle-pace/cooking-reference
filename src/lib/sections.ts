@@ -1,8 +1,10 @@
 // The reference's sections, in the order the header and the home page list them. Coffee and
 // Fermentation are groups inside Techniques (their own index pages stay at /coffee/ and
 // /fermentation/), and the meal guides sit under Cuisines (their index stays at /meals/). Ingredients (step 3 of design/IA.md) joined on 2026-12-06,
+// Core recipes (a dish as a ratio, with swaps and versions from other cuisines) on 2026-12-23,
 // Charts (cooking times, temperatures and conversions on one page) on 2026-12-12.
 export const SECTIONS = [
+  { key: 'core', name: 'Core recipes', href: '/core/' },
   { key: 'techniques', name: 'Techniques', href: '/techniques/' },
   { key: 'cuisines', name: 'Cuisines', href: '/cuisines/' },
   { key: 'ingredients', name: 'Ingredients', href: '/ingredients/' },

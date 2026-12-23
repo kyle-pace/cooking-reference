@@ -9,6 +9,8 @@ import type { ExplorerPage } from '../data/explorer';
 import { cuisinePhoto, photoFor, photoSrc, type Photo } from '../data/images';
 import type { Blend, Guide, Meal, Ratio, Source } from '../data/types';
 import { guideHref, mealHref, ratioHref, B } from '../data/foundations';
+import { coreHref, picksOf, type CoreRecipe } from '../data/core-recipes';
+import { amount } from './core';
 import type { Gear } from '../data/equipment';
 import { cuisineSource, type Cuisine } from '../data/cuisines';
 import { cuisineDesc } from '../data/intros';
@@ -47,6 +49,21 @@ export const guideData = (g: Guide) => ({
   step: g.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.lead, text: `${s.lead} ${s.text}` })),
   ...about(g.name, g.sources),
 });
+
+/** A core recipe as a HowTo: the simple version's shopping list and steps. */
+export const coreData = (r: CoreRecipe) => {
+  const picks = picksOf(r, r.versions[0]).map((x) => x.option);
+  // In cooking order, the way the page lists them: the base goes in before the liquid.
+  const steps = [...picksOf(r, r.versions[0])].sort((a, b) => Number(b.part.key === 'base') - Number(a.part.key === 'base')).flatMap((x) => (x.option.step ? [x.option.step] : []));
+  return {
+    ...base(coreHref(r), `How to make ${r.name.toLowerCase()}`, r.summary),
+    '@type': 'HowTo',
+    yield: `Serves ${r.serves}`,
+    supply: picks.flatMap((o) => o.items).map((it) => ({ '@type': 'HowToSupply', name: it.name, requiredQuantity: amount(it, 1) })),
+    step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.lead, text: `${s.lead} ${s.text}` })),
+    ...about(r.name, r.sources),
+  };
+};
 
 /** A ratio as an Article about the dish, with its parts in the description. */
 export const ratioData = (r: Ratio) => ({

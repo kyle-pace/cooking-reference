@@ -7,6 +7,7 @@ import { fold, notMatcher } from '../../scripts/recipe-picks-lib.mjs';
 import { blends, guides, ratios, guideHref, ratioHref } from './foundations';
 import { equipment, gearHref } from './equipment';
 import { B } from './types';
+import { coreRecipes, coreHref } from './core-recipes';
 
 const D = data as {
   sites: string[];
@@ -63,6 +64,6 @@ export function pageRecipes(path: string) {
 
 // Every address recipe-terms.json names must be a page here, so a renamed page fails the build
 // instead of quietly losing its recipes.
-const real = new Set([...guides.map(guideHref), ...ratios.map(ratioHref), ...blends.map((b) => `${B}${b.slug}/`), ...equipment.map(gearHref)]);
+const real = new Set([...guides.map(guideHref), ...ratios.map(ratioHref), ...blends.map((b) => `${B}${b.slug}/`), ...equipment.map(gearHref), ...coreRecipes.map((r) => coreHref(r))]);
 const unknown = Object.keys(TERMS).filter((k) => !k.startsWith('_') && !real.has(k));
 if (unknown.length) throw new Error(`scripts/recipe-terms.json names pages that don't exist: ${unknown.join(', ')}`);

@@ -1,5 +1,10 @@
 {
   "_about": "Which recipes each page shows (scripts/recipe-picks.mjs): words matched against recipe names (whole words, any case, accents and hyphens ignored, a plural s or es allowed), and/or ingredient ids (KitchenCatalog) a recipe lists. Pages left out have no recipes that fit (knife skills, coffee, measuring). Keyed by the page's address. \"not\" lists words or phrases (matched the same way) that keep a recipe off the page even when a word fits, like \"dry brined\" on the wet brine page; src/data/recipe-picks.ts applies them too, so they take effect before the next run.",
+  "/core/soup/": {
+    "words": [
+      "soup"
+    ]
+  },
   "/techniques/dicing-an-onion/": {
     "words": [
       "caramelized onion",

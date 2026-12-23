@@ -1,0 +1,208 @@
+---
+// One core recipe (/core/soup/), built on its ratio: the ratio and its bar, a few controls, the
+// recipe worked out from it with a menu on every part, then the same dish around the world, what
+// each part does, fixes, recipes and videos. Every option is in the page, with the ones not
+// picked hidden, so the simple recipe reads fine without JavaScript and src/scripts/core.ts only
+// has to show, hide and re-measure.
+import RatioBar from './RatioBar.astro';
+import Recipes from './Recipes.astro';
+import Sources from './Sources.astro';
+import { cuisineBySlug, cuisineHref } from '../data/cuisines';
+import { dishes, dishHref } from '../data/explorer';
+import { photoSrc, licenceName } from '../data/images';
+import { coreHref, persOf, picksOf, ratioParts, type CoreRecipe } from '../data/core-recipes';
+import { about, amount, figure, inWords, sum, weighed } from '../lib/core';
+import { fraction } from '../lib/amounts';
+import '../styles/foundation.css';
+import '../styles/guide.css';
+import '../styles/core.css';
+
+interface Props {
+  r: CoreRecipe;
+}
+const { r } = Astro.props;
+const [simple, ...world] = r.versions;
+const counted = ratioParts(r);
+const names = counted.map((p) => p.ratioName!);
+const pers = persOf(r, simple);
+const per = Object.fromEntries(counted.map((p, n) => [p.key, pers[n]]));
+const slideStart = per[r.slide.part];
+const minutes = r.prep + picksOf(r, simple).reduce((t, x) => t + x.option.min, 0);
+// The steps run in cooking order, not ratio order: the base goes in the pot before the liquid.
+const cooking = [r.parts.find((p) => p.key === 'base'), ...r.parts.filter((p) => p.key !== 'base')].filter(Boolean) as typeof r.parts;
+const sizes = [2, 4, 6, 8];
+const parts = (n: number) => `${fraction(n)} ${n > 1 ? 'parts' : 'part'}`;
+// What the browser needs: the versions' picks, and which parts count toward the ratio.
+const data = {
+  slug: r.slug,
+  serves: r.serves,
+  prep: r.prep,
+  whole: r.whole,
+  against: r.against,
+  slide: r.slide.part,
+  names: counted.map((p) => [p.key, p.ratioName]),
+  versions: r.versions.map((v) => ({ id: v.id, name: v.name, picks: v.picks })),
+  options: Object.fromEntries(r.parts.map((p) => [p.key, Object.fromEntries(p.options.map((o) => [o.id, { g: sum(o.items), min: o.min }]))])),
+};
+const rows = world.map((v) => {
+  const dish = dishes.find((d) => d.slug === v.dish);
+  return { v, dish, photo: dish?.photo, cuisines: v.cuisines.map((c) => cuisineBySlug(c)!), picks: picksOf(r, v) };
+});
+const shot = rows.filter((x) => x.photo);
+---
+
+<article class="detail guide core" data-foundation={r.slug} data-kind="core" data-core={JSON.stringify(data)}>
+  <h1 class="title">{r.name}</h1>
+  <div class="intro">
+    <section aria-labelledby="ratio-h">
+      <h2 id="ratio-h" class="sr">The ratio</h2>
+      <p class="lead">{r.summary}</p>
+      <p class="big num">
+        <span class="figure" data-figure>{figure(pers)}</span>
+        <span class="said" data-said>{inWords(pers, names)}</span>
+      </p>
+      <div class="bar-parts" aria-hidden="true">
+        {counted.map((p) => <span class="part" data-bar={p.key} style={`flex-grow:${per[p.key]}`} hidden={!per[p.key]}><span>{p.ratioName}</span></span>)}
+      </div>
+    </section>
+    <div class="core-controls" data-controls hidden>
+      <p>
+        <label for="as">Start from</label>
+        <select id="as" autocomplete="off">
+          {r.versions.map((v) => <option value={v.id}>{v.name}</option>)}
+          <option value="own" hidden disabled>My own mix</option>
+        </select>
+      </p>
+      <p>
+        <label for="serves">Make it for</label>
+        <select id="serves" autocomplete="off">{sizes.map((n) => <option value={n} selected={n === r.serves}>{n} people</option>)}</select>
+      </p>
+      <div class="core-slide">
+        <label for="slide">{r.slide.label}: <output id="slide-out" for="slide" class="num">{fraction(slideStart)}</output></label>
+        <input id="slide" type="range" min={r.slide.range[0]} max={r.slide.range[1]} step="0.5" value={slideStart} aria-describedby="slide-hint" autocomplete="off" />
+        <p id="slide-hint" class="hint">{r.slide.hint}</p>
+      </div>
+    </div>
+    <p class="sr" role="status" data-status></p>
+  </div>
+
+  <aside class="side" aria-label="At a glance">
+    <section aria-labelledby="why-h">
+      <h2 id="why-h">Why this ratio</h2>
+      {r.why.map((t) => <p>{t}</p>)}
+    </section>
+    <section aria-labelledby="cues-h">
+      <h2 id="cues-h">How you know it’s right</h2>
+      <ul class="ticks">{r.cues.map((x) => <li>{x}</li>)}</ul>
+    </section>
+  </aside>
+
+  <div class="reading">
+    <section class="the-recipe" aria-labelledby="steps-h">
+      <h2 id="steps-h" data-name>{simple.name}</h2>
+      <p class="meta"><span data-serves>Serves {r.serves}</span>. <span data-time>{about(minutes)}</span>.</p>
+      <button type="button" class="cook-button" data-cook-mode hidden aria-pressed="false">Cook mode</button>
+      <div class="core-parts">
+        {r.parts.map((p) => (
+          <div class="core-part" data-part={p.key}>
+            <div class="core-part-head">
+              <h3 id={`part-${p.key}`}>{p.name}</h3>
+              {p.ratioName && <span class="core-per num" data-per={p.key}>{per[p.key] ? parts(per[p.key]) : 'no parts'}</span>}
+            </div>
+            <select class="core-pick" data-pick={p.key} aria-labelledby={`part-${p.key}`} hidden autocomplete="off">
+              {p.options.map((o) => <option value={o.id} selected={o.id === simple.picks[p.key]}>{o.name}</option>)}
+            </select>
+            {p.options.map((o) => (
+              <div data-option={o.id} hidden={o.id !== simple.picks[p.key]}>
+                <p class="core-does"><span data-plain>{o.name}. </span>{o.does}{o.link && <> <a href={o.link.href}>{o.link.name}</a>.</>}</p>
+                {o.items.length > 0 && (
+                  <ul class="core-items">
+                    {o.items.map((it) => (
+                      <li data-item={JSON.stringify(it)}>
+                        <span class="core-amt num" data-amt>{amount(it, 1)}</span>
+                        <span>{it.name}{it.g && <span class="core-g num" data-g>{weighed(it, 1)}</span>}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <h3 class="core-steps-h">Steps</h3>
+      <ol class="method steps-list">
+        {cooking.flatMap((p) => p.options.filter((o) => o.step).map((o) => (
+          <li data-step={`${p.key}:${o.id}`} hidden={o.id !== simple.picks[p.key]}>
+            <label><input type="checkbox" name={`${p.key}-${o.id}`} autocomplete="off" /><span><strong>{o.step!.lead}</strong> {o.step!.text}</span></label>
+          </li>
+        )))}
+        <li>
+          <label><input type="checkbox" name="taste" autocomplete="off" /><span><strong>Taste it.</strong> If it’s dull, try something sour before more salt. Then a pinch of salt at a time until it tastes like itself.</span></label>
+        </li>
+      </ol>
+      <p class="core-watch" data-learn>
+        {r.versions.map((v) => (
+          <span data-version={v.id} hidden={v.id !== simple.id}>
+            {v.video && <>Rather watch? <a href={v.video.url} data-resource="video" rel="noopener">{v.video.title}</a>, by {v.video.by}. </>}
+            A full recipe: <a href={v.recipe.url} data-recipe rel="noopener">{v.recipe.title}</a>, from {v.recipe.by}.
+          </span>
+        ))}
+      </p>
+    </section>
+
+    <section aria-labelledby="world-h">
+      <h2 id="world-h">{r.name} around the world</h2>
+      <p>The same parts, in different amounts. Cook one and the recipe above changes to match.</p>
+      <ul class="core-world">
+        {rows.map(({ v, dish, photo, cuisines, picks }) => (
+          <li id={v.id}>
+            {photo && <img src={photoSrc(photo)} width={photo.w} height={photo.h} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true" />}
+            <div>
+              <h3>{v.name}</h3>
+              <RatioBar pers={persOf(r, v)} names={names} />
+              <p>{v.about}</p>
+              <p class="core-in">{picks.filter((x) => x.option.id !== 'none').map((x) => x.option.name).join('; ')}.</p>
+              <p class="core-links">
+                <a class="core-cook" href={coreHref(r, v)} data-cook={v.id}>Cook this one<span class="sr">: {v.name}</span></a>
+                {cuisines.map((c) => <a href={cuisineHref(c)}>{c.name}</a>)}
+                {dish && <a href={dishHref(dish.slug)} data-out-link="dish">About {v.name.charAt(0).toLowerCase() + v.name.slice(1)}</a>}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {shot.length > 0 && (
+        <p class="plate-credits">
+          Photos from Wikimedia Commons:{' '}
+          {shot.map(({ v, photo }, n) => <><a href={photo!.page} data-source="commons" rel="noopener">{v.name}</a> by {photo!.by} ({photo!.licUrl ? <a href={photo!.licUrl} rel="license noopener">{licenceName(photo!)}</a> : licenceName(photo!)}){n < shot.length - 1 ? '; ' : '.'}</>)}
+        </p>
+      )}
+    </section>
+
+    <section aria-labelledby="parts-h">
+      <h2 id="parts-h">What each part does</h2>
+      <dl class="mistakes">{r.parts.map((p) => <div><dt>{p.name}</dt><dd>{p.what}</dd></div>)}</dl>
+    </section>
+
+    <section aria-labelledby="fix-h">
+      <h2 id="fix-h">Fix it</h2>
+      <dl class="mistakes">{r.fixes.map((f) => <div><dt>{f.problem}</dt><dd>{f.fix}</dd></div>)}</dl>
+    </section>
+
+    <Recipes pick={`words:${coreHref(r)}`} more={`https://recipeaha.com/?q=${encodeURIComponent(r.slug)}`} moreLabel={`for ${r.name.toLowerCase()}`} />
+
+    <section aria-labelledby="related-h">
+      <h2 id="related-h">Related</h2>
+      <ul class="ruled">{r.related.map((x) => <li><h3><a href={x.href}>{x.name}</a></h3><p>{x.note}</p></li>)}</ul>
+    </section>
+
+    <Sources sources={r.sources} role="background" />
+  </div>
+</article>
+
+<script>
+  import '../scripts/links';
+  import '../scripts/cook-mode';
+  import '../scripts/core';
+</script>
