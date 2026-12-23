@@ -5,6 +5,46 @@
       "soup"
     ]
   },
+  "/core/stew/": {
+    "words": [
+      "stew",
+      "goulash",
+      "bourguignon"
+    ],
+    "not": [
+      "tacos"
+    ]
+  },
+  "/core/curry/": {
+    "words": [
+      "curry"
+    ],
+    "not": [
+      "curry powder",
+      "curry paste",
+      "curry leaves",
+      "curry leaf"
+    ]
+  },
+  "/core/fried-rice/": {
+    "words": [
+      "fried rice",
+      "nasi goreng",
+      "chahan"
+    ],
+    "not": [
+      "vermicelli"
+    ]
+  },
+  "/core/grain-bowl/": {
+    "words": [
+      "grain bowl",
+      "rice bowl",
+      "burrito bowl",
+      "poke bowl",
+      "bibimbap"
+    ]
+  },
   "/core/stir-fry/": {
     "words": [
       "stir fry",

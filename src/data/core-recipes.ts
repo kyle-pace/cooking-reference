@@ -7,14 +7,18 @@
 // A version names its cuisine, so the cuisine's own page shows it too (coreOf). Amounts are for
 // `serves`, compared with several published recipes for each version, in our own words.
 import { fits, partsOf, sum } from '../lib/core';
+import { curry } from './core-curry';
+import { friedRice } from './core-fried-rice';
+import { grainBowl } from './core-grain-bowl';
 import { quiche } from './core-quiche';
 import { soup } from './core-soup';
+import { stew } from './core-stew';
 import { stirFry } from './core-stir-fry';
 import type { CoreRecipe, CoreVersion } from './core-types';
 
 export type { CoreRecipe, CoreVersion, CorePart, CoreOption } from './core-types';
 
-export const coreRecipes: CoreRecipe[] = [soup, stirFry, quiche];
+export const coreRecipes: CoreRecipe[] = [soup, stew, curry, stirFry, friedRice, grainBowl, quiche];
 export const CORE = '/core/';
 /** A core recipe's page, opened on one of its versions when one is named. */
 export const coreHref = (r: Pick<CoreRecipe, 'slug'>, v?: Pick<CoreVersion, 'id'>) => `${CORE}${r.slug}/${v ? `?as=${v.id}` : ''}`;
