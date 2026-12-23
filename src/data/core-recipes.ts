@@ -6,8 +6,8 @@
 //
 // A version names its cuisine, so the cuisine's own page shows it too (coreOf). Amounts are for
 // `serves`, compared with several published recipes for each version, in our own words.
-import type { CoreItem } from '../lib/core';
-import { partsOf, sum } from '../lib/core';
+import type { CoreItem, Picks, Pairing } from '../lib/core';
+import { fits, partsOf, sum } from '../lib/core';
 import { R, T, wp, type Source } from './types';
 
 export interface CoreOption {
@@ -37,7 +37,7 @@ export interface CoreVersion {
   /** The dish's page here (/dishes/<slug>/) and the cuisines whose pages show it. */
   dish?: string;
   cuisines: string[];
-  picks: Record<string, string>;
+  picks: Picks;
   /** How it differs from the simple one. */
   about: string;
   recipe: { title: string; by: string; url: string };
@@ -57,6 +57,8 @@ export interface CoreRecipe {
   slide: { part: string; label: string; hint: string; range: [number, number] };
   why: string[];
   parts: CorePart[];
+  /** Which options go together (src/lib/core.ts). A menu can't leave the page on a mix outside it. */
+  goes: Pairing;
   /** The first is the simple one. */
   versions: CoreVersion[];
   cues: string[];
@@ -111,6 +113,9 @@ const soup: CoreRecipe = {
         { id: 'rice-chicken', name: 'Rice and cooked chicken', does: 'The rice thickens the broth as it cooks. Good for leftovers.', items: [i('White rice', 0.5, 'cup', 100), i('Cooked chicken, shredded', 3, 'cup', 400)], step: { lead: 'Add the rice.', text: 'Simmer with the lid on until it’s tender, about 20 minutes, then stir in the chicken to warm through.' }, min: 25 },
         { id: 'lentils', name: 'Lentils and chickpeas', does: 'Thick and filling. The lentils drink up liquid, so keep some water nearby.', items: [i('Brown or green lentils, rinsed', 0.67, 'cup', 130), i('Chickpeas, 15 oz can, drained', 1, 'can', 250, 'cans')], step: { lead: 'Add the lentils.', text: 'Simmer with the lid on until they’re tender, about 40 minutes. Add the chickpeas for the last 10.' }, min: 40 },
         { id: 'cabbage', name: 'Potatoes and cabbage', does: 'Cheap and sweet. The cabbage melts into the broth.', items: [i('Potatoes, in small dice', 1.5, 'medium', 300), i('Green cabbage, sliced thin', 4, 'cup', 300)], step: { lead: 'Add the potatoes and cabbage.', text: 'Simmer with the lid on until everything is tender, about 30 minutes.' }, min: 30 },
+        { id: 'shrimp', name: 'Shrimp and mushrooms', does: 'Quick and sweet. The shrimp go in last, since they toughen fast.', items: [i('Shrimp, peeled', 1, 'lb', 450), i('Oyster mushrooms, torn', 3, 'cup', 225)], step: { lead: 'Add the mushrooms, then the shrimp.', text: 'Simmer the mushrooms until soft, about 5 minutes. Add the shrimp and cook until they’re pink and no longer see-through, 2 or 3 minutes.' }, min: 10 },
+        { id: 'tofu-mushroom', name: 'Tofu and mushrooms', does: 'No meat, and it soaks up whatever the broth tastes of.', items: [i('Firm tofu, in cubes', 14, 'oz', 400), i('Oyster mushrooms, torn', 3, 'cup', 225)], step: { lead: 'Add the mushrooms, then the tofu.', text: 'Simmer the mushrooms until soft, about 5 minutes, then warm the tofu through.' }, min: 10 },
+        { id: 'black-beans', name: 'Black beans and corn', does: 'Filling, a little sweet, and ready fast.', items: [i('Black beans, 15 oz can, drained', 1, 'can', 250, 'cans'), i('Corn kernels, fresh or frozen', 1.5, 'cup', 220)], step: { lead: 'Add the beans and corn.', text: 'Simmer until they’re hot and taste of the broth, about 10 minutes.' }, min: 10 },
         { id: 'tofu', name: 'Tofu and wakame', does: 'Barely there. It’s a soup to have beside a meal.', items: [i('Silken or soft tofu, in small cubes', 10, 'oz', 285), i('Dried wakame', 1, 'tbsp')], step: { lead: 'Slide in the tofu and wakame.', text: 'Warm them through for 2 or 3 minutes, until the wakame opens up.' }, min: 5 },
       ],
     },
@@ -153,6 +158,7 @@ const soup: CoreRecipe = {
         { id: 'parmesan', name: 'Parmesan and olive oil', does: 'Salty and rich. Good on beans.', items: [i('Parmesan, grated', 0.5, 'cup'), i('Olive oil, to drizzle', 1, 'tbsp'), i('Salt, to start', 0.25, 'tsp')], step: { lead: 'Finish it.', text: 'Season the pot lightly, since the cheese is salty, then top each bowl.' }, min: 2 },
         { id: 'dill', name: 'Dill and black pepper', does: 'Fresh and grassy.', items: [i('Dill, chopped', 0.25, 'cup'), i('Black pepper', 0.5, 'tsp'), i('Salt, to start', 0.5, 'tsp')], step: { lead: 'Finish it.', text: 'Stir in the salt and pepper and top with the dill.' }, min: 2 },
         { id: 'thai', name: 'Fish sauce, lime and cilantro', does: 'Salty, sour and a little sweet. The fish sauce is the salt.', items: [i('Fish sauce', 2, 'tbsp'), i('Lime juice', 3, 'tbsp'), i('Sugar', 1, 'tsp'), i('Cilantro, chopped', 0.25, 'cup')], step: { lead: 'Finish it off the heat.', text: 'Stir in the fish sauce and sugar, then the lime. Top with the cilantro.' }, min: 2 },
+        { id: 'lime', name: 'Lime and cilantro', does: 'Sharp and fresh. It cuts through anything rich.', items: [i('Lime juice', 2, 'tbsp'), i('Cilantro, chopped', 0.25, 'cup'), i('Salt, to start', 0.5, 'tsp')], step: { lead: 'Finish it.', text: 'Off the heat, stir in the lime and salt. Top with the cilantro.' }, min: 2 },
         { id: 'moroccan', name: 'Lemon, parsley and cilantro', does: 'A lot of herbs, stirred in rather than sprinkled.', items: [i('Parsley, chopped', 0.5, 'cup'), i('Cilantro, chopped', 0.5, 'cup'), i('Lemon juice', 2, 'tbsp'), i('Salt, to start', 1, 'tsp')], step: { lead: 'Finish it.', text: 'Stir in the herbs, salt and lemon, and put more lemon on the table.' }, min: 2 },
         { id: 'miso', name: 'Miso and scallion', does: 'The miso is the salt and most of the flavor. Boiling dulls it.', items: [i('Miso, white or yellow', 4, 'tbsp'), i('Scallion, sliced thin', 1, '')], step: { lead: 'Turn off the heat and add the miso.', text: 'Thin it with a ladle of the broth first so it doesn’t clump, then stir it in. Top with the scallion.' }, min: 2 },
         { id: 'mexican', name: 'Avocado, queso fresco and lime', does: 'Cool, creamy and sour against a dark broth.', items: [i('Avocado, diced', 1, ''), i('Queso fresco, diced', 5, 'oz'), i('Mexican crema or sour cream', 0.33, 'cup'), i('Lime, in wedges', 1, ''), i('Salt, to start', 0.5, 'tsp')], step: { lead: 'Finish it in the bowl.', text: 'Salt the pot, then let everyone add avocado, cheese, crema and lime.' }, min: 3 },
@@ -160,6 +166,32 @@ const soup: CoreRecipe = {
       ],
     },
   ],
+  goes: {
+    // Read each kind as "any of these with any of those": every mix inside one has to be a soup
+    // you'd want to eat. An option can be in several.
+    kinds: [
+      // The everyday pot: onion and friends, then nearly anything.
+      { liquid: ['stock', 'water'], filling: ['veg', 'beans', 'chicken-mushroom', 'chicken', 'rice-chicken', 'lentils', 'cabbage'], base: ['classic', 'leek', 'onion-garlic'], body: ['mash', 'none', 'blend', 'flour'], finish: ['lemon', 'parmesan', 'dill'] },
+      // The same with cream. No lentils: they're heavy enough.
+      { liquid: ['stock', 'water'], filling: ['veg', 'beans', 'chicken-mushroom', 'chicken', 'rice-chicken', 'cabbage'], base: ['classic', 'leek', 'onion-garlic'], body: ['cream'], finish: ['lemon', 'parmesan', 'dill'] },
+      // Coconut milk on an ordinary base, sharpened with lime. It's already the creamy part.
+      { liquid: ['coconut'], filling: ['veg', 'lentils', 'chicken-mushroom', 'chicken'], base: ['classic', 'onion-garlic'], body: ['mash', 'none', 'blend'], finish: ['lime'] },
+      // Thai: steeped aromatics, thin, salty and sour.
+      { liquid: ['coconut', 'stock'], filling: ['chicken-mushroom', 'chicken', 'shrimp', 'tofu-mushroom'], base: ['lemongrass'], body: ['none'], finish: ['thai', 'lime'] },
+      // Japanese: dashi and miso, and nothing that would cover them.
+      { liquid: ['dashi'], filling: ['tofu', 'veg', 'cabbage'], base: ['none'], body: ['none'], finish: ['miso'] },
+      // Moroccan: tomato and warm spices.
+      { liquid: ['stock', 'water'], filling: ['lentils', 'veg', 'beans', 'chicken'], base: ['harira'], body: ['flour', 'none', 'mash', 'blend'], finish: ['moroccan', 'lemon'] },
+      // Mexican: fried chile purée.
+      { liquid: ['stock'], filling: ['chicken', 'rice-chicken', 'black-beans'], base: ['chile'], body: ['tortilla', 'none'], finish: ['mexican', 'lime'] },
+      // Greek: egg and lemon need a mild soup under them.
+      { liquid: ['stock'], filling: ['rice-chicken', 'chicken'], base: ['onion-garlic', 'classic', 'leek'], body: ['egg-lemon'], finish: ['dill'] },
+      // Ukrainian: beets, which need the vinegar.
+      { liquid: ['stock', 'water'], filling: ['cabbage', 'veg', 'beans'], base: ['beet'], body: ['none', 'mash', 'blend'], finish: ['sour-cream'] },
+    ],
+    // Mashing and blending want vegetables or beans, not pieces of meat.
+    not: ['mash', 'blend'].flatMap((body) => ['chicken-mushroom', 'chicken', 'rice-chicken'].map((filling) => ({ body, filling }))),
+  },
   versions: [
     { id: 'simple', name: 'Simple vegetable soup', cuisines: [], picks: { liquid: 'stock', filling: 'veg', base: 'classic', body: 'mash', finish: 'lemon' }, about: 'The one to learn first.', recipe: { title: 'Vegetable Soup', by: 'Preppy Kitchen', url: 'https://preppykitchen.com/vegetable-soup/' }, video: { title: 'Easy Vegetable Soup', by: 'Preppy Kitchen', url: 'https://www.youtube.com/watch?v=SE-DptWxDKw' } },
     { id: 'tom-kha', name: 'Tom kha', dish: 'tom-kha-kai', cuisines: ['thai-cuisine'], picks: { liquid: 'coconut', filling: 'chicken-mushroom', base: 'lemongrass', body: 'none', finish: 'thai' }, about: 'There’s no fried base. The aromatics steep in the pot, coconut milk does the thickening, and lime and fish sauce go in at the end.', recipe: { title: 'Authentic Tom Kha Gai', by: 'Hot Thai Kitchen', url: 'https://hot-thai-kitchen.com/tom-ka-gai/' }, video: { title: 'Authentic Tom Kha Gai', by: 'Hot Thai Kitchen', url: 'https://www.youtube.com/watch?v=9RNxC6w7ERg' } },
@@ -209,5 +241,10 @@ for (const r of coreRecipes) {
   const say = (what: string) => { throw new Error(`core recipe ${r.slug}: ${what}`); };
   for (const p of r.parts) if (new Set(p.options.map((o) => o.id)).size !== p.options.length) say(`${p.key} has two options with the same id`);
   for (const v of r.versions) for (const p of r.parts) if (!p.options.some((o) => o.id === v.picks[p.key])) say(`${v.id} picks a ${p.key} that doesn't exist (${v.picks[p.key]})`);
+  const real = (key: string, id: string) => r.parts.find((p) => p.key === key)?.options.some((o) => o.id === id);
+  for (const k of r.goes.kinds) for (const p of r.parts) if (!k[p.key]?.length) say(`a kind of ${r.slug} says nothing about ${p.key}`);
+  for (const [key, id] of [...r.goes.kinds.flatMap((k) => Object.entries(k).flatMap(([key, ids]) => ids.map((id) => [key, id]))), ...r.goes.not.flatMap((n) => Object.entries(n))]) if (!real(key, id)) say(`goes names a ${key} that doesn't exist (${id})`);
+  for (const p of r.parts) for (const o of p.options) if (!r.goes.kinds.some((k) => k[p.key].includes(o.id))) say(`${o.id} (${p.key}) goes with nothing`);
+  for (const v of r.versions) if (!fits(r.goes, v.picks)) say(`${v.id} is a mix that goes doesn't allow`);
   for (const o of r.parts.find((p) => p.key === r.against)!.options) if (!sum(o.items)) say(`${o.id} needs a weight: the ratio is counted against it`);
 }

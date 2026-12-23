@@ -41,6 +41,7 @@ const data = {
   against: r.against,
   slide: r.slide.part,
   names: counted.map((p) => [p.key, p.ratioName]),
+  goes: r.goes,
   versions: r.versions.map((v) => ({ id: v.id, name: v.name, picks: v.picks })),
   options: Object.fromEntries(r.parts.map((p) => [p.key, Object.fromEntries(p.options.map((o) => [o.id, { g: sum(o.items), min: o.min }]))])),
 };
@@ -112,6 +113,7 @@ const shot = rows.filter((x) => x.photo);
             <select class="core-pick" data-pick={p.key} aria-labelledby={`part-${p.key}`} hidden autocomplete="off">
               {p.options.map((o) => <option value={o.id} selected={o.id === simple.picks[p.key]}>{o.name}</option>)}
             </select>
+            <p class="core-note" data-note={p.key} hidden></p>
             {p.options.map((o) => (
               <div data-option={o.id} hidden={o.id !== simple.picks[p.key]}>
                 <p class="core-does"><span data-plain>{o.name}. </span>{o.does}{o.link && <> <a href={o.link.href}>{o.link.name}</a>.</>}</p>

@@ -56,3 +56,43 @@ export function about(min: number): string {
   const rest = m % 60;
   return `About ${[h ? `${h} hour${h > 1 ? 's' : ''}` : '', rest ? `${rest} minutes` : ''].filter(Boolean).join(' ')}`;
 }
+
+// ---------- What goes with what ----------
+
+/** One option's id for every part. */
+export type Picks = Record<string, string>;
+/** The mixes that make sense: any one `kind` lists what can be combined with what, part by part. */
+export interface Pairing {
+  kinds: Record<string, string[]>[];
+  /** Pairs that don't work even inside a kind. */
+  not: Picks[];
+}
+
+/** Whether a whole recipe holds together: one kind covers every part, and no pair in it clashes. */
+export const fits = (g: Pairing, picks: Picks) =>
+  g.kinds.some((k) => Object.entries(picks).every(([key, id]) => k[key].includes(id))) &&
+  !g.not.some((n) => Object.entries(n).every(([key, id]) => picks[key] === id));
+
+/**
+ * The recipe after picking `id` for `key`: the picks as they were when they still go together,
+ * otherwise with as few other parts changed as it takes. Between equal answers, the one closest
+ * to a version people already cook, then the one listed first.
+ */
+export function settle(g: Pairing, picks: Picks, key: string, id: string, versions: Picks[]): Picks {
+  const want = { ...picks, [key]: id };
+  if (fits(g, want)) return want;
+  const same = (a: Picks, b: Picks) => Object.keys(a).filter((k) => a[k] === b[k]).length;
+  const known = versions.filter((v) => v[key] === id);
+  let best = want;
+  let score = -1;
+  for (const kind of g.kinds) {
+    if (!kind[key].includes(id)) continue;
+    let mixes: Picks[] = [{}];
+    for (const k of Object.keys(picks)) mixes = mixes.flatMap((m) => (k === key ? [id] : kind[k]).map((o) => ({ ...m, [k]: o })));
+    for (const m of mixes) {
+      const s = same(m, want) * 100 + Math.max(0, ...known.map((v) => same(m, v)));
+      if (s > score && fits(g, m)) [best, score] = [m, s];
+    }
+  }
+  return best;
+}

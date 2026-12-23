@@ -94,6 +94,25 @@
   font-weight: 700;
 }
 
+/* Says when picking one part changed another. */
+.core-note {
+  margin: 0;
+  font-weight: 600;
+}
+
+.core-note button {
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
 .core-does {
   margin: 0;
   color: var(--ink-muted);
@@ -258,6 +277,7 @@
 /* Cook mode keeps the recipe and drops the menus' notes. */
 .cook-mode .core .core-pick,
 .cook-mode .core .core-does,
+.cook-mode .core .core-note,
 .cook-mode .core .core-controls,
 .cook-mode .core .core-watch {
   display: none;
