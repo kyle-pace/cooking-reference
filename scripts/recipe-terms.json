@@ -1,5 +1,62 @@
 {
   "_about": "Which recipes each page shows (scripts/recipe-picks.mjs): words matched against recipe names (whole words, any case, accents and hyphens ignored, a plural s or es allowed), and/or ingredient ids (KitchenCatalog) a recipe lists. Pages left out have no recipes that fit (knife skills, coffee, measuring). Keyed by the page's address. \"not\" lists words or phrases (matched the same way) that keep a recipe off the page even when a word fits, like \"dry brined\" on the wet brine page; src/data/recipe-picks.ts applies them too, so they take effect before the next run.",
+  "/core/soup/": {
+    "words": [
+      "soup"
+    ]
+  },
+  "/core/stew/": {
+    "words": [
+      "stew",
+      "goulash",
+      "bourguignon"
+    ],
+    "not": [
+      "tacos"
+    ]
+  },
+  "/core/curry/": {
+    "words": [
+      "curry"
+    ],
+    "not": [
+      "curry powder",
+      "curry paste",
+      "curry leaves",
+      "curry leaf"
+    ]
+  },
+  "/core/fried-rice/": {
+    "words": [
+      "fried rice",
+      "nasi goreng",
+      "chahan"
+    ],
+    "not": [
+      "vermicelli"
+    ]
+  },
+  "/core/grain-bowl/": {
+    "words": [
+      "grain bowl",
+      "rice bowl",
+      "burrito bowl",
+      "poke bowl",
+      "bibimbap"
+    ]
+  },
+  "/core/stir-fry/": {
+    "words": [
+      "stir fry",
+      "stir-fry"
+    ]
+  },
+  "/core/quiche/": {
+    "words": [
+      "quiche",
+      "frittata"
+    ]
+  },
   "/techniques/dicing-an-onion/": {
     "words": [
       "caramelized onion",

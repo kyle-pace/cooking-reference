@@ -11,11 +11,14 @@ import Opener from './Opener.astro';
 import WikiIntro from './WikiIntro.astro';
 import { cuisineDesc, cuisineIntroFor } from '../data/intros';
 import { cuisinePhoto } from '../data/images';
+import RatioBar from './RatioBar.astro';
+import { coreHref, coreOf, persOf, picksOf, ratioParts } from '../data/core-recipes';
 import Plates from './Plates.astro';
 import { refHref } from '../data/explorer';
 import { cuisineHref, cuisineById, contentOf, moreOf, dishesOfCuisine, cuisineSource, globeHref, guideHref, mealHref, ratioHref, B, type Cuisine } from '../data/cuisines';
 import '../styles/foundation.css';
 import '../styles/guide.css';
+import '../styles/core.css';
 
 interface Props {
   c: Cuisine;
@@ -23,6 +26,9 @@ interface Props {
 const { c } = Astro.props;
 const x = contentOf(c);
 const more = moreOf(c);
+// Its versions of the core recipes, each as a ratio (Kyle, 2026-12-23: "id like to do this with
+// global cuisine pages too"), above the ratios that have a version from it.
+const core = coreOf(c.slug);
 const learn = (more.sites?.length ?? 0) + (more.books?.length ?? 0);
 const parents = c.parents.map(cuisineById).filter(Boolean) as Cuisine[];
 const children = c.children.map(cuisineById).filter(Boolean) as Cuisine[];
@@ -58,11 +64,11 @@ const recipePick = recipeSlug && recipesFor(`cuisine:${recipeSlug}`) ? `cuisine:
 const onPage = [
   x.meal && ['#meal-h', 'Meal'],
   allDishes.length > 0 && ['#dishes-h', 'Dishes'],
+  (core.length > 0 || x.ratios.length > 0) && ['#ratios-h', 'Ratios'],
   recipePick && ['#recipes-' + recipePick.replace(/[^a-z0-9]+/gi, '-'), 'Recipes'],
   learn > 0 && ['#learn-h', 'Learn to cook it'],
   x.guides.length > 0 && ['#techniques-h', 'Techniques'],
   x.blends.length > 0 && ['#blends-h', 'Blends and sauces'],
-  x.ratios.length > 0 && ['#ratios-h', 'Ratios'],
 ].filter(Boolean) as [string, string][];
 // The first few dishes with a photo are shown as plates above the list (2026-12-10), so the page
 // shows the food before it lists it; the list keeps the rest.
@@ -71,8 +77,6 @@ const dishRows = allDishes.slice(0, 12);
 const plated = dishRows.filter((d) => d.photo).slice(0, PLATES) as (typeof dishRows[number] & { photo: NonNullable<typeof dishRows[number]['photo']> })[];
 const listed = dishRows.filter((d) => !plated.includes(d as never));
 const plain = c.name.replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '');
-// "a Thai version", "an Italian version" (and "a European", "a Ukrainian", where the vowel says "you").
-const aOrAn = (w: string) => (/^[aeiou]/i.test(w) && !/^(eu|uk|uni|uy|us)/i.test(w) ? 'an' : 'a');
 // Every dish from it: the Dishes index, filtered to this cuisine's name.
 const everyDish = `/dishes/?q=${encodeURIComponent(plain)}`;
 ---
@@ -151,6 +155,28 @@ const everyDish = `/dishes/?q=${encodeURIComponent(plain)}`;
       </section>
     )}
 
+    {(core.length > 0 || x.ratios.length > 0) && (
+      <section aria-labelledby="ratios-h">
+        <h2 id="ratios-h">Cook it by ratio</h2>
+        <ul class="ruled cuisine-core">
+          {core.map(({ recipe, version }) => (
+            <li>
+              <h3><a href={coreHref(recipe, version)}>{version.name}</a></h3>
+              <RatioBar pers={persOf(recipe, version)} names={ratioParts(recipe).map((p) => p.ratioName!)} />
+              <p>{version.about}</p>
+              <p>{picksOf(recipe, version).filter((k) => k.option.id !== 'none').map((k) => `${k.part.name}: ${k.option.name.charAt(0).toLowerCase()}${k.option.name.slice(1)}`).join('. ')}.</p>
+            </li>
+          ))}
+          {x.ratios.map(({ ratio, style }) => (
+            <li>
+              <h3><a href={ratioHref(ratio)}>{ratio.name}</a></h3>
+              <p>{style}. {ratio.swapRows.map((row, n) => `${row}: ${ratio.swaps.find((s) => s.style === style)!.values[n]}`).join('. ')}.</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     {recipePick && <Recipes pick={recipePick} more={recipePick.startsWith('cuisine:') ? x.recipes : undefined} moreLabel={`from ${plain} cooking`} />}
 
     {learn > 0 && (
@@ -182,16 +208,6 @@ const everyDish = `/dishes/?q=${encodeURIComponent(plain)}`;
         <h2 id="blends-h">Blends and sauces</h2>
         <ul class="ruled">
           {x.blends.map((b) => <li><h3><a href={B + b.slug + '/'}>{b.name}</a></h3><p>{b.summary}</p></li>)}
-        </ul>
-      </section>
-    )}
-
-    {x.ratios.length > 0 && (
-      <section aria-labelledby="ratios-h">
-        <h2 id="ratios-h">Ratios with {aOrAn(plain)} {plain} version</h2>
-        <p class="note">Each page has the swaps for it.</p>
-        <ul class="pairs">
-          {x.ratios.map(({ ratio, style }) => <li><a href={ratioHref(ratio)}>{ratio.name}</a> <span>{style}</span></li>)}
         </ul>
       </section>
     )}

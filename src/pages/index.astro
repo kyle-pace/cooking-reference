@@ -20,6 +20,7 @@ import '../styles/home.css';
 
 const count = (section: string) => guides.filter((g) => g.section === section).length;
 const sections = [
+  { key: 'core', name: 'Core recipes', href: '/core/', n: 0, what: 'Soup, stir fry and quiche: cook the simple one, then change it until it’s yours.' },
   { key: 'techniques', name: 'Techniques', href: '/techniques/', n: count('techniques') + count('coffee') + count('fermentation') + coffeeRatios.length, what: 'Knife work, braising, rice, coffee, fermenting. Step by step.' },
   { key: 'cuisines', name: 'Cuisines', href: '/cuisines/', n: cuisines.length, what: 'Dishes from around the world, and how a meal comes together.' },
   { key: 'ingredients', name: 'Ingredients', href: '/ingredients/', n: ingredients.length, what: 'What goes with what, and recipes that use it.' },

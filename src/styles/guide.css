@@ -135,6 +135,7 @@
 
 .steps-list label > span {
   grid-column: 3;
+  overflow-wrap: anywhere;
 }
 
 /* A ticked step fades back but stays easy to re-read. */

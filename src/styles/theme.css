@@ -40,6 +40,12 @@
   --sec-wash: light-dark(#e3ecdf, #1f2b23);
 }
 
+[data-section='core'],
+[data-key='core'] {
+  --accent: light-dark(#6e4a24, #dcb38a); /* Roasted onion */
+  --sec-wash: light-dark(#ecdfce, #30251a);
+}
+
 [data-section='techniques'],
 [data-key='techniques'] {
   --accent: light-dark(#a3401f, #f2a07f); /* Paprika */
