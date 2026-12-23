@@ -5,6 +5,18 @@
       "soup"
     ]
   },
+  "/core/stir-fry/": {
+    "words": [
+      "stir fry",
+      "stir-fry"
+    ]
+  },
+  "/core/quiche/": {
+    "words": [
+      "quiche",
+      "frittata"
+    ]
+  },
   "/techniques/dicing-an-onion/": {
     "words": [
       "caramelized onion",

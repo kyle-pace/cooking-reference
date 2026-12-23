@@ -10,7 +10,7 @@ import Sources from './Sources.astro';
 import { cuisineBySlug, cuisineHref } from '../data/cuisines';
 import { dishes, dishHref } from '../data/explorer';
 import { photoSrc, licenceName } from '../data/images';
-import { coreHref, persOf, picksOf, ratioParts, type CoreRecipe } from '../data/core-recipes';
+import { coreHref, persOf, picksOf, ratioParts, stepsOf, type CoreRecipe } from '../data/core-recipes';
 import { about, amount, figure, inWords, sum, weighed } from '../lib/core';
 import { fraction } from '../lib/amounts';
 import '../styles/foundation.css';
@@ -28,9 +28,6 @@ const pers = persOf(r, simple);
 const per = Object.fromEntries(counted.map((p, n) => [p.key, pers[n]]));
 const slideStart = per[r.slide.part];
 const minutes = r.prep + picksOf(r, simple).reduce((t, x) => t + x.option.min, 0);
-// The steps run in cooking order, not ratio order: the base goes in the pot before the liquid.
-const cooking = [r.parts.find((p) => p.key === 'base'), ...r.parts.filter((p) => p.key !== 'base')].filter(Boolean) as typeof r.parts;
-const sizes = [2, 4, 6, 8];
 const parts = (n: number) => `${fraction(n)} ${n > 1 ? 'parts' : 'part'}`;
 // What the browser needs: the versions' picks, and which parts count toward the ratio.
 const data = {
@@ -76,7 +73,7 @@ const shot = rows.filter((x) => x.photo);
       </p>
       <p>
         <label for="serves">Make it for</label>
-        <select id="serves" autocomplete="off">{sizes.map((n) => <option value={n} selected={n === r.serves}>{n} people</option>)}</select>
+        <select id="serves" autocomplete="off">{r.sizes.map((n) => <option value={n} selected={n === r.serves}>{n} people</option>)}</select>
       </p>
       <div class="core-slide">
         <label for="slide">{r.slide.label}: <output id="slide-out" for="slide" class="num">{fraction(slideStart)}</output></label>
@@ -134,14 +131,13 @@ const shot = rows.filter((x) => x.photo);
       </div>
       <h3 class="core-steps-h">Steps</h3>
       <ol class="method steps-list">
-        {cooking.flatMap((p) => p.options.filter((o) => o.step).map((o) => (
-          <li data-step={`${p.key}:${o.id}`} hidden={o.id !== simple.picks[p.key]}>
-            <label><input type="checkbox" name={`${p.key}-${o.id}`} autocomplete="off" /><span><strong>{o.step!.lead}</strong> {o.step!.text}</span></label>
+        {r.first && <li><label><input type="checkbox" name="first" autocomplete="off" /><span><strong>{r.first.lead}</strong> {r.first.text}</span></label></li>}
+        {stepsOf(r).map(({ part, option, step }) => (
+          <li data-step={`${part.key}:${option.id}`} hidden={option.id !== simple.picks[part.key]}>
+            <label><input type="checkbox" name={`${part.key}-${option.id}`} autocomplete="off" /><span><strong>{step.lead}</strong> {step.text}</span></label>
           </li>
-        )))}
-        <li>
-          <label><input type="checkbox" name="taste" autocomplete="off" /><span><strong>Taste it.</strong> If it’s dull, try something sour before more salt. Then a pinch of salt at a time until it tastes like itself.</span></label>
-        </li>
+        ))}
+        <li><label><input type="checkbox" name="last" autocomplete="off" /><span><strong>{r.last.lead}</strong> {r.last.text}</span></label></li>
       </ol>
       <p class="core-watch" data-learn>
         {r.versions.map((v) => (

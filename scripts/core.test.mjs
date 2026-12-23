@@ -40,7 +40,7 @@ test('the simple soup is the ratio its page teaches', () => {
 test('a cuisine finds its version', () => {
   const [thai] = coreOf('thai-cuisine');
   assert.equal(coreHref(thai.recipe, thai.version), '/core/soup/?as=tom-kha');
-  assert.deepEqual(coreOf('french-cuisine'), []);
+  assert.deepEqual(coreOf('german-cuisine'), []);
 });
 
 test('things that clash don\'t go together', () => {
