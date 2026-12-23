@@ -19,7 +19,7 @@ interface Data {
   names: [string, string][];
   goes: Pairing;
   versions: { id: string; name: string; picks: Picks }[];
-  options: Record<string, Record<string, { name: string; g: number; min: number }>>;
+  options: Record<string, Record<string, { name: string; g: number; some: boolean; min: number }>>;
 }
 
 const page = document.querySelector<HTMLElement>('[data-core]');
@@ -74,7 +74,7 @@ if (page) {
     $('[data-said]').textContent = inWords(pers, d.names.map(([, name]) => name));
     d.names.forEach(([key], n) => {
       $(`[data-open="${key}"]`).style.flexGrow = String(pers[n] || 0.01);
-      for (const x of all(`[data-per="${key}"]`)) x.textContent = partsWord(pers[n]);
+      for (const x of all(`[data-per="${key}"]`)) x.textContent = partsWord(pers[n], d.options[key][picks[key]].some);
     });
     for (const [key, id] of Object.entries(picks)) $(`[data-now="${key}"]`).textContent = d.options[key][id].name;
     for (const part of all('[data-part]')) {

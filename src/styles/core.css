@@ -30,6 +30,7 @@
 
 .core-tool {
   min-width: 0;
+  overflow-wrap: anywhere;
   margin-bottom: var(--space-12);
 }
 
@@ -93,7 +94,7 @@
   flex: 1 1 0;
   flex-direction: column;
   align-items: flex-start;
-  min-width: 5rem;
+  min-width: 5.6rem;
   min-height: 7.5rem;
   padding: var(--space-2);
   background: var(--sec-wash);
@@ -102,7 +103,7 @@
   color: var(--ink);
   font: inherit;
   text-align: left;
-  overflow-wrap: anywhere;
+  hyphens: auto;
   cursor: pointer;
 }
 
@@ -156,6 +157,7 @@
 
 @media (min-width: 40rem) {
   .core-tap button {
+    min-width: 9rem;
     padding: var(--space-3);
   }
   .core-tap:not(.small) b {

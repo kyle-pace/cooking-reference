@@ -26,6 +26,7 @@ const counted = ratioParts(r);
 const names = counted.map((p) => p.ratioName!);
 const pers = persOf(r, simple);
 const per = Object.fromEntries(counted.map((p, n) => [p.key, pers[n]]));
+const share = (key: string) => partsWord(per[key], picksOf(r, simple).find((x) => x.part.key === key)!.option.items.length > 0);
 const minutes = r.prep + picksOf(r, simple).reduce((t, x) => t + x.option.min, 0);
 const blocks = [...counted, ...r.parts.filter((p) => !p.ratioName)];
 const known = r.versions.map((v) => v.picks);
@@ -48,7 +49,7 @@ const data = {
   names: counted.map((p) => [p.key, p.ratioName]),
   goes: r.goes,
   versions: r.versions.map((v) => ({ id: v.id, name: v.name, picks: v.picks })),
-  options: Object.fromEntries(r.parts.map((p) => [p.key, Object.fromEntries(p.options.map((o) => [o.id, { name: o.name, g: sum(o.items), min: o.min }]))])),
+  options: Object.fromEntries(r.parts.map((p) => [p.key, Object.fromEntries(p.options.map((o) => [o.id, { name: o.name, g: sum(o.items), some: o.items.length > 0, min: o.min }]))])),
 };
 const rows = world.map((v) => {
   const dish = dishes.find((d) => d.slug === v.dish);
@@ -80,7 +81,7 @@ const shot = rows.filter((x) => x.photo);
             {row.map((p) => (
               <button type="button" data-open={p.key} aria-pressed={String(p.key === r.slide.part)} style={p.ratioName && `flex-grow:${per[p.key] || 0.01}`}>
                 <b>{p.name}</b>
-                {p.ratioName && <span class="num" data-per={p.key}>{partsWord(per[p.key])}</span>}
+                {p.ratioName && <span class="num" data-per={p.key}>{share(p.key)}</span>}
                 <span class="core-now" data-now={p.key}>{picksOf(r, simple).find((x) => x.part === p)!.option.name}</span>
               </button>
             ))}
@@ -94,7 +95,7 @@ const shot = rows.filter((x) => x.photo);
               {p.key === r.slide.part && (
                 <span class="core-step">
                   <button type="button" data-slide="-0.5" aria-label={`Less ${lower(p.name)}`}>−</button>
-                  <span class="num" data-per={p.key}>{partsWord(per[p.key])}</span>
+                  <span class="num" data-per={p.key}>{share(p.key)}</span>
                   <button type="button" data-slide="0.5" aria-label={`More ${lower(p.name)}`}>+</button>
                 </span>
               )}
@@ -136,7 +137,7 @@ const shot = rows.filter((x) => x.photo);
         <button type="button" class="cook-button" data-cook-mode hidden aria-pressed="false">Cook mode</button>
         {r.parts.map((p) => (
           <div class="core-part" data-part={p.key} hidden={!picksOf(r, simple).find((x) => x.part === p)!.option.items.length}>
-            <h3>{p.name}{p.ratioName && <> <span class="core-per num" data-per={p.key}>{partsWord(per[p.key])}</span></>}</h3>
+            <h3>{p.name}{p.ratioName && <> <span class="core-per num" data-per={p.key}>{share(p.key)}</span></>}</h3>
             {p.options.map((o) => (
               <div data-option={o.id} hidden={o.id !== simple.picks[p.key]}>
                 {o.items.length > 0 && (

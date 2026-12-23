@@ -49,8 +49,8 @@ export function inWords(pers: number[], names: string[]): string {
   return `${bits.length === 2 ? bits.join(' to ') : bits.join(', ')}, by weight`;
 }
 
-/** "2 parts", "1 part", "none". */
-export const partsWord = (n: number) => (n ? `${fraction(n)} ${n > 1 ? 'parts' : 'part'}` : 'none');
+/** "2 parts", "1 part", or for a part that comes to nothing by weight, "a little" when something goes in and "none" when nothing does. */
+export const partsWord = (n: number, some = false) => (n ? `${fraction(n)} ${n > 1 ? 'parts' : 'part'}` : some ? 'a little' : 'none');
 
 /** A name inside a sentence: "Lemon and parsley" to "lemon and parsley", leaving names of places alone. */
 export const lower = (s: string) => (/^(Gruyère|Parmesan)/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
