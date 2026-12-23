@@ -1,49 +1,36 @@
 /* Core recipe pages (CoreArticle.astro) and the small ratios on cuisine pages (RatioBar.astro). */
-.core-controls {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4) var(--space-8);
-  margin-top: var(--space-6);
-  max-width: 48rem;
+
+/* The controls need JavaScript. They're in the page from the first paint where scripts run, so
+   nothing moves when core.ts starts; without scripts the plain bar and the notes stand in. */
+.core-js {
+  display: none;
 }
 
-.core-controls p {
-  margin: 0;
-}
-
-.core-controls label {
-  display: block;
-  margin-bottom: var(--space-1);
-  font-weight: 600;
-}
-
-.core-controls select,
-.core-pick {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: var(--space-1) var(--space-2);
-  background: var(--bg-raised);
-  border: 1px solid var(--ink);
-  border-radius: var(--radius);
-}
-
-.core-slide input {
-  width: 100%;
-  min-height: 2.75rem;
-  accent-color: var(--accent);
-}
-
-.core-controls .hint {
-  color: var(--ink-muted);
-}
-
-@media (min-width: 40rem) {
-  .core-controls {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (scripting: enabled) {
+  .core-js {
+    display: revert;
   }
-  .core-slide {
-    grid-column: 1 / -1;
+  .core-nojs {
+    display: none;
   }
+}
+
+/* The ratio and the recipe run the full width; the reading and its side column come after. */
+@media (min-width: 64rem) {
+  .detail.core {
+    grid-template-areas:
+      'title title'
+      'tool tool'
+      'reading side';
+  }
+  .core-tool {
+    grid-area: tool;
+  }
+}
+
+.core-tool {
+  min-width: 0;
+  margin-bottom: var(--space-12);
 }
 
 .core .reading > section {
@@ -54,7 +41,7 @@
   margin: 0 0 var(--space-3);
 }
 
-/* On a phone or tablet the recipe comes before the notes beside it. */
+/* On a phone or tablet the other versions come before the notes. */
 @media (max-width: 63.99rem) {
   .core > .side {
     order: 1;
@@ -62,47 +49,141 @@
   }
 }
 
-/* Each part of the recipe: its name and share, the menu, then what goes in. */
-.core-part {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-2);
-  max-width: 44rem;
-  padding-block: var(--space-4);
-  border-bottom: 1px solid var(--line);
+/* The versions to start from, as a row of words. */
+.core-from button {
+  min-height: 2.75rem;
+  margin-right: var(--space-6);
+  padding: var(--space-2) 0;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.core-parts {
-  margin-top: var(--space-4);
-  border-top: 1px solid var(--line);
+.core-from button:hover {
+  border-color: var(--line);
 }
 
-.core-part-head {
+.core-from button[aria-pressed='true'] {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.core-ratio {
+  margin-top: var(--space-6);
+}
+
+.core-hint {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-muted);
+}
+
+/* The bar as buttons: each block as wide as its share, never too thin to tap. */
+.core-tap {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--space-3);
+  gap: 3px;
 }
 
-.core-part h3 {
-  margin: 0;
-  font-size: var(--step-1);
+.core-tap button {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 5rem;
+  min-height: 7.5rem;
+  padding: var(--space-2);
+  background: var(--sec-wash);
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
 }
 
-.core-per {
+.core-tap b {
+  font-size: var(--step-0);
+}
+
+.core-tap .num {
   color: var(--accent);
   font-weight: 700;
 }
 
-/* Says when picking one part changed another. */
+.core-tap .core-now {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  line-height: 1.3;
+}
+
+.core-tap.small {
+  margin-top: 3px;
+}
+
+.core-tap.small button {
+  min-height: 4.5rem;
+  background: none;
+  border-color: var(--ink-muted);
+}
+
+.core-tap.small .core-now {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* The open one is filled and underlined, so it doesn't rest on color alone. */
+.core-tap button[aria-pressed='true'],
+.core-tap.small button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.core-tap button[aria-pressed='true'] b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.core-tap button[aria-pressed='true'] .num {
+  color: var(--bg);
+}
+
+@media (min-width: 40rem) {
+  .core-tap button {
+    padding: var(--space-3);
+  }
+  .core-tap:not(.small) b {
+    font-size: var(--step-1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .core-tap button {
+    transition: flex-grow 200ms var(--ease-out);
+  }
+}
+
+/* Says when picking one part changed another. Its line is always kept, so nothing jumps. */
 .core-note {
+  min-height: 2.75rem;
+  margin-block: var(--space-2);
+}
+
+.core-note p {
+  max-width: none;
   margin: 0;
   font-weight: 600;
 }
 
 .core-note button {
   min-height: 2.75rem;
-  padding: 0;
+  padding: 0 var(--space-1);
   background: none;
   border: 0;
   color: inherit;
@@ -113,28 +194,184 @@
   cursor: pointer;
 }
 
-.core-does {
+/* The open part: what it's for, and everything that could go in it. */
+.core-panel {
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.core-panel header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+  min-height: 2.75rem;
+}
+
+.core-panel h3 {
   margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 560;
+}
+
+.core-panel h4 {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) calc(var(--space-3) + 4px) 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--step-0);
+}
+
+.core-what {
+  margin: var(--space-1) 0 0;
+  max-width: var(--measure);
   color: var(--ink-muted);
 }
 
-@media (min-width: 40rem) {
-  .core-part {
-    grid-template-columns: 9rem minmax(0, 1fr);
-    column-gap: var(--space-4);
-  }
-  .core-part-head {
-    grid-row: 1 / span 2;
-    flex-direction: column;
-    flex-wrap: nowrap;
-  }
-  .core-part > :not(.core-part-head) {
-    grid-column: 2;
+.core-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.core-choices button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  background: none;
+  border: 0;
+  border-left: 4px solid transparent;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.core-choices b {
+  font-weight: 600;
+}
+
+.core-choices span {
+  color: var(--ink-muted);
+}
+
+.core-choices button:hover {
+  background: var(--sec-wash);
+}
+
+.core-choices button[aria-pressed='true'] {
+  background: var(--sec-wash);
+  border-color: var(--accent);
+}
+
+.core-choices button[aria-pressed='true'] span {
+  color: var(--ink);
+}
+
+.core-choices button[aria-pressed='true'] b::after {
+  content: '\00a0\2713' / '';
+}
+
+/* Less and more, for a part and for how many it feeds. */
+.core-step {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink);
+}
+
+.core-step,
+.core-step.core-js {
+  display: inline-flex;
+}
+
+.core-step button {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: var(--bg-raised);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  font-size: var(--step-1);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.core-step button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.core-step .num {
+  min-width: 4.5rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (scripting: none) {
+  .core-step.core-js {
+    display: none;
   }
 }
 
+/* The recipe: ingredients beside the steps when there's room. */
+.core-recipe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8) var(--space-12);
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 60rem) {
+  .core-recipe {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+}
+
+.core-recipe .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+}
+
+.core-part {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.core-part h3 {
+  margin: 0;
+  font-size: var(--step-0);
+}
+
+.core-per {
+  margin-left: var(--space-2);
+  color: var(--accent);
+}
+
+.core-how {
+  margin: 0;
+}
+
+.core-how a {
+  display: inline-block;
+  padding-block: var(--space-1);
+}
+
 .core-items {
-  margin: var(--space-3) 0 0;
+  margin: var(--space-1) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -152,7 +389,7 @@
 }
 
 .core-amt {
-  flex: 0 0 6.5rem;
+  flex: 0 0 6rem;
   font-weight: 700;
 }
 
@@ -160,11 +397,6 @@
   margin-left: 0.5em;
   color: var(--ink-muted);
   white-space: nowrap;
-}
-
-.core-steps-h {
-  margin: var(--space-8) 0 0;
-  font-size: var(--step-1);
 }
 
 /* The same dish in other cuisines. */
@@ -274,11 +506,10 @@
   background: var(--accent);
 }
 
-/* Cook mode keeps the recipe and drops the menus' notes. */
-.cook-mode .core .core-pick,
-.cook-mode .core .core-does,
-.cook-mode .core .core-note,
-.cook-mode .core .core-controls,
-.cook-mode .core .core-watch {
+/* Cook mode keeps the recipe and puts the choosing away. */
+.cook-mode .core .core-from,
+.cook-mode .core .core-ratio,
+.cook-mode .core .core-watch,
+.cook-mode .core .reading {
   display: none;
 }

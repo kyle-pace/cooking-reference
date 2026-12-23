@@ -49,6 +49,15 @@ export function inWords(pers: number[], names: string[]): string {
   return `${bits.length === 2 ? bits.join(' to ') : bits.join(', ')}, by weight`;
 }
 
+/** "2 parts", "1 part", "none". */
+export const partsWord = (n: number) => (n ? `${fraction(n)} ${n > 1 ? 'parts' : 'part'}` : 'none');
+
+/** A name inside a sentence: "Lemon and parsley" to "lemon and parsley", leaving names of places alone. */
+export const lower = (s: string) => (/^(Gruyère|Parmesan)/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+
+/** "a, b and c". */
+export const listed = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words.at(-1)}` : words[0]);
+
 /** Minutes, rounded to five: "About 50 minutes", "About 1 hour 15 minutes". */
 export function about(min: number): string {
   const m = Math.round(min / 5) * 5;
@@ -95,4 +104,10 @@ export function settle(g: Pairing, picks: Picks, key: string, id: string, versio
     }
   }
   return best;
+}
+
+/** The other parts that have to change for `id` to go in, as `settle` would change them. */
+export function alsoChanged(g: Pairing, picks: Picks, key: string, id: string, versions: Picks[]): string[] {
+  const next = settle(g, picks, key, id, versions);
+  return Object.keys(next).filter((k) => k !== key && next[k] !== picks[k]);
 }
