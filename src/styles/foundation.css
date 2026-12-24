@@ -412,6 +412,7 @@
 }
 
 .opener .title {
+  overflow-wrap: break-word;
   margin-bottom: var(--space-2);
 }
 
@@ -448,7 +449,8 @@
 @media (min-width: 48rem) {
   .opener.has-photo {
     display: grid;
-    grid-template-columns: minmax(0, 31.25rem) minmax(0, 1fr);
+    /* Never more than half the row, so a long name ("Butterflying") fits beside it on a tablet. */
+    grid-template-columns: minmax(0, min(31.25rem, 50%)) minmax(0, 1fr);
     gap: var(--space-8);
     align-items: end;
   }
