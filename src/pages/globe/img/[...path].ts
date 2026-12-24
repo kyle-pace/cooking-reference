@@ -39,11 +39,11 @@ function allowList(origin: string, assets?: Bindings['ASSETS']) {
   return allowed;
 }
 
-const image = (body: BodyInit, type: string) =>
+const image = (body: BodyInit, type: string, age = YEAR) =>
   new Response(body, {
     headers: {
       'content-type': type,
-      'cache-control': `public, max-age=${YEAR}, immutable`,
+      'cache-control': age === YEAR ? `public, max-age=${YEAR}, immutable` : `public, max-age=${age}`,
       'x-content-type-options': 'nosniff',
       // Kept out of image search, like the explorer's pages
       'x-robots-tag': 'noindex',
@@ -65,8 +65,12 @@ export const GET: APIRoute = async ({ params, request, locals }) => {
   }
 
   const bindings = env as unknown as Bindings;
-  const path = (await allowList(request.url, bindings.ASSETS)).get(asked);
-  if (!path) return new Response('Not found', { status: 404 });
+  // A list row asks for a listed photo at Wikimedia's 250 px step (thumbSrc in src/data/images.ts);
+  // the listed size is what it falls back to.
+  const small = /\/250px-[^/]+$/.test(asked);
+  const listed = (await allowList(request.url, bindings.ASSETS)).get(small ? asked.replace(/\/250px-([^/]+)$/, '/500px-$1') : asked);
+  const path = small ? listed?.replace(/\/500px-([^/]+)$/, '/250px-$1') : listed;
+  if (!path || !listed) return new Response('Not found', { status: 404 });
   const ctx = (locals as { cfContext?: { waitUntil(p: Promise<unknown>): void } }).cfContext;
   const keep = (res: Response) => { if (cache && ctx) ctx.waitUntil(cache.put(cacheKey, res.clone())); return res; };
 
@@ -78,6 +82,11 @@ export const GET: APIRoute = async ({ params, request, locals }) => {
   // Thumbnails come from thumb.wikimedia.org, small originals from upload.wikimedia.org
   const host = path.startsWith('thumb/') ? 'thumb.wikimedia.org' : 'upload.wikimedia.org';
   const upstream = await fetch(`https://${host}/wikipedia/commons/${path}`, { headers: { 'user-agent': UA } }).catch(() => null);
+  if (small && !upstream?.ok) {
+    // Not kept, so the small one is asked for again next time.
+    const full = await bindings.CUISINE_IMAGES?.get(listed).catch(() => null);
+    if (full) return image(full.body, full.httpMetadata?.contentType || 'image/jpeg', 3600);
+  }
   if (!upstream || !upstream.ok) return new Response('Photo unavailable', { status: 502, headers: { 'cache-control': 'no-store' } });
   const type = upstream.headers.get('content-type') || 'image/jpeg';
   if (!type.startsWith('image/')) return new Response('Not found', { status: 404 });

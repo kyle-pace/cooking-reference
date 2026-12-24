@@ -8,7 +8,7 @@ import Sources from './Sources.astro';
 import Recipes from './Recipes.astro';
 import { pageRecipes } from '../data/recipe-picks';
 import Photo from './Photo.astro';
-import { photoFor } from '../data/images';
+import { pagePhoto } from '../data/page-photos';
 import { ratios, ratioHref, type Ratio } from '../data/foundations';
 import { UNITS, toBase, fraction } from '../lib/amounts';
 import { perText, said, work, type Calc } from '../lib/ratio';
@@ -35,7 +35,7 @@ const startUnit = UNITS[r.measure].find((u) => u.value === r.start.unit)!;
 const first = work(calc, pers, toBase(r.start.amount, r.start.unit), r.start.of);
 const startOf = r.parts.find((p) => p.key === r.start.of)!;
 const cuisines = r.swaps.filter((s) => s.cuisine);
-const photo = photoFor(r.sources);
+const photo = pagePhoto(ratioHref(r));
 const percent = r.show === 'percent';
 ---
 

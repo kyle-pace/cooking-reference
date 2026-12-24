@@ -3,9 +3,12 @@
 // at a glance; the reading column says what goes in each and links to the techniques, ratios
 // and blends here that make them, then how it balances, related pages, recipes on Findish and
 // the Wikipedia articles the facts come from.
+import Opener from './Opener.astro';
+import { pagePhoto } from '../data/page-photos';
 import Sources from './Sources.astro';
 import Recipes from './Recipes.astro';
 import type { Meal } from '../data/types';
+import { mealHref } from '../data/foundations';
 import { cuisineHref, dishesOfCuisine, mealCuisine } from '../data/cuisines';
 import '../styles/foundation.css';
 import '../styles/guide.css';
@@ -14,6 +17,7 @@ interface Props {
   m: Meal;
 }
 const { m } = Astro.props;
+const photo = pagePhoto(mealHref(m));
 const cuisine = mealCuisine(m);
 // A dish named in a part ("Most often miso soup.") links to its page, when the cuisine lists a
 // dish of exactly that name. Each dish links once, at its first mention; names under four letters
@@ -40,9 +44,10 @@ function withDishes(text: string): (string | { text: string; href: string })[] {
 ---
 
 <article class="detail guide meal" data-foundation={m.slug} data-kind="meal" data-region={m.region}>
-  <h1 class="title">{m.name}</h1>
-  <div class="intro">
+  <Opener name={m.name} photo={photo}>
     <p class="lead">{m.summary}</p>
+  </Opener>
+  <div class="intro">
     {m.about.map((t) => <p>{t}</p>)}
   </div>
 

@@ -5,8 +5,8 @@ import Further from '../../components/Further.astro';
 import Sources from '../../components/Sources.astro';
 import Recipes from '../../components/Recipes.astro';
 import { pageRecipes } from '../../data/recipe-picks';
-import Photo from '../../components/Photo.astro';
-import { photoFor } from '../../data/images';
+import Opener from '../../components/Opener.astro';
+import { pagePhoto } from '../../data/page-photos';
 import { blendData } from '../../lib/structured-data';
 import { blends, type Blend } from '../../data/foundations';
 import { B } from '../../data/types';
@@ -17,8 +17,8 @@ export function getStaticPaths() {
   return blends.map((b) => ({ params: { slug: b.slug }, props: { b } }));
 }
 const { b } = Astro.props as { b: Blend };
+const photo = pagePhoto(B + b.slug + '/');
 // The name as it reads mid-sentence: without its aside, and lower case unless it starts with a place.
-const photo = photoFor(b.sources);
 const plain = b.name.replace(/, .*| \(.*/, '');
 const lower = /^(Chinese|Thai|Sichuan|Chesapeake|Cajun)/.test(plain) ? plain : plain.charAt(0).toLowerCase() + plain.slice(1);
 // The blend itself first, when finDish has a page for it, then what's in it.
@@ -34,13 +34,13 @@ const AMOUNTS_NOTE = { dry: 'Whole spices unless it says ground.', herbs: '', pa
   structuredData={blendData(b)}
 >
   <article class="page foundation" data-foundation={b.slug} data-kind="blend">
-    <h1 class="title">{b.name}</h1>
+    <Opener name={b.name} photo={photo}>
+      <p class="lead">{b.summary}</p>
+    </Opener>
 
     <section aria-labelledby="what-h">
       <h2 id="what-h" class="sr">What it is</h2>
-      <p class="summary">{b.summary}</p>
       {b.about.map((t) => <p>{t}</p>)}
-      {photo && <Photo photo={photo} name={b.name} />}
       <p>More about <a href={b.cuisine.href}>{b.cuisine.name} cooking</a>.</p>
     </section>
 

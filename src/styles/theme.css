@@ -380,6 +380,13 @@ select {
   list-style: none;
 }
 
+/* Two across on a phone, so a shelf of them doesn't push the page's list far down. */
+@media (max-width: 29.99rem) {
+  .plates ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  }
+}
+
 .plate a {
   display: block;
   text-decoration: none;

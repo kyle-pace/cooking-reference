@@ -27,6 +27,13 @@ export interface Photo {
 export const IMAGE_HOST = '/globe/img/';
 export const photoSrc = (p: Photo) => IMAGE_HOST + p.path;
 
+/**
+ * The small size of a photo, for a row in a list: Wikimedia's 250 px step in place of the stored
+ * 500 (the image route takes any listed photo at this size too, and falls back to the 500). A
+ * photo kept at its original size has no smaller one.
+ */
+export const thumbSrc = (p: Photo) => IMAGE_HOST + p.path.replace(/\/500px-([^/]+)$/, '/250px-$1');
+
 const cuisinePhotos = data.cuisines as Record<string, Photo>;
 const itemPhotos = data.items as Record<string, Photo>;
 

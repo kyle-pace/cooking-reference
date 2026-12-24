@@ -1,6 +1,8 @@
 ---
 // One row of a section index: the entry's name, an optional figure (said in full for screen
 // readers) and its summary. data-text is what the filter matches.
+import { thumbSrc, type Photo } from '../data/images';
+
 export interface Entry {
   href: string;
   name: string;
@@ -11,15 +13,18 @@ export interface Entry {
   figureSaid?: string;
   /** Everything the filter should match: the name, the summary, the ingredients. */
   text: string;
+  /** A small photo at the end of the row (its credit is in the list at the foot of the index). */
+  photo?: Photo;
 }
 const { e } = Astro.props as { e: Entry };
 ---
 
-<li data-text={e.text.toLowerCase()}>
+<li data-text={e.text.toLowerCase()} class:list={[e.photo && 'with-photo']}>
   <h3>
     <a href={e.href}>{e.name}</a>
   </h3>
   {e.figure && <span class="figure num" aria-hidden={e.figureSaid ? 'true' : undefined}>{e.figure}</span>}
   {e.figureSaid && <span class="sr">{e.figureSaid}.</span>}
   {e.summary && <p>{e.summary}</p>}
+  {e.photo && <img class="thumb" src={thumbSrc(e.photo)} width="96" height="72" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('li').classList.remove('with-photo');this.remove()" />}
 </li>

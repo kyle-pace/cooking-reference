@@ -6,6 +6,7 @@
 // still feed the filter. /ingredients/world/ has the same list by part of the world.
 import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
+import Plates from '../../components/Plates.astro';
 import { ingredients, ingredientById, ingredientHref, ingredientDesc, nameKey } from '../../data/ingredients';
 import { listedIngredients } from '../../data/explorer';
 import { byLetter } from '../../lib/letters';
@@ -28,7 +29,12 @@ const groups = byLetter(rows, (r) => r.name).map(({ letter, items }) => ({ key: 
 // The A to Z opens on Abomasum and Acetic acid, so the everyday ones come first: a short plain
 // list, like the staples page at the front of a cookbook (2026-12-12). An id with no page is skipped.
 const EVERYDAY = ['all-purpose-flour', 'basil', 'beef', 'black-pepper', 'butter', 'carrots', 'celery', 'cheese', 'chicken', 'chili-peppers', 'cilantro', 'cumin', 'eggs', 'garlic', 'ginger', 'green-onion', 'lemons', 'limes', 'mushrooms', 'olive-oil', 'onion', 'parsley', 'rice', 'salt', 'soy-sauce', 'sugar', 'tofu', 'tomatoes', 'vinegar', 'yogurt'];
-const everyday = EVERYDAY.map((id) => ingredientById(id)).filter((p) => p !== undefined).sort((a, b) => a.name.localeCompare(b.name));
+const everydayAll = EVERYDAY.map((id) => ingredientById(id)).filter((p) => p !== undefined).sort((a, b) => a.name.localeCompare(b.name));
+// The ones whose photo shows the food as you'd buy it lead as plates (2026-12-24). The rest have
+// botanical drawings, blossoms or live animals for photos, so they stay names.
+const SHOWN = ['beef', 'carrots', 'celery', 'cheese', 'chili-peppers', 'mushrooms', 'onion', 'soy-sauce', 'sugar', 'tofu', 'tomatoes', 'yogurt'];
+const plates = everydayAll.filter((p) => SHOWN.includes(p.id) && p.fact.photo).map((p) => ({ name: p.name, href: ingredientHref(p), photo: p.fact.photo! }));
+const everyday = everydayAll.filter((p) => !plates.some((x) => x.name === p.name));
 ---
 
 <Page
@@ -45,9 +51,12 @@ const everyday = EVERYDAY.map((id) => ingredientById(id)).filter((p) => p !== un
     </p>
     <section class="group everyday" aria-labelledby="everyday-h">
       <h2 id="everyday-h">Everyday</h2>
-      <ul class="ruled entries dense">
-        {everyday.map((p) => <li><a href={ingredientHref(p)}>{p.name}</a></li>)}
-      </ul>
+      <div>
+        <Plates items={plates} />
+        <ul class="ruled entries dense">
+          {everyday.map((p) => <li><a href={ingredientHref(p)}>{p.name}</a></li>)}
+        </ul>
+      </div>
     </section>
     <Index list="ingredients" label="Find an ingredient" groups={groups} dense />
   </div>

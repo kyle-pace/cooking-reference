@@ -31,8 +31,8 @@ const sections = [
 ];
 // No counts on the home page since 2026-12-08 (Kyle: the site "feels very AI generated", and big totals like "916 entries" were part of it).
 
-// Three dishes with photos, a different three each week, so the first screen shows food.
-const plates = dishesOfTheWeek(3).map(({ page, cuisine }) => ({ name: plainName(page.name), href: dishHref(page.slug), photo: page.photo!, line: cuisine }));
+// Five dishes with photos, a different five each week, so the first screen shows food.
+const plates = dishesOfTheWeek(5).map(({ page, cuisine }) => ({ name: plainName(page.name), href: dishHref(page.slug), photo: page.photo!, line: cuisine }));
 
 // Example asks, in the words someone would type. Each is a button that fills the box. Six show
 // at a time, a fresh six on each visit (Kyle, 2026-12-10), picked in the browser from this pool

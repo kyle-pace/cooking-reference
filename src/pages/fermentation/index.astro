@@ -3,6 +3,7 @@
 import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
 import { guides } from '../../data/foundations';
+import { pagePhoto } from '../../data/page-photos';
 import '../../styles/index.css';
 
 const list = guides.filter((g) => g.section === 'fermentation');
@@ -13,7 +14,7 @@ const groups = names.map((name) => ({
   name,
   entries: list
     .filter((g) => g.group === name)
-    .map((g) => ({ href: `/fermentation/${g.slug}/`, name: g.name, summary: g.summary, text: [g.name, g.summary, ...g.gear].join(' ') })),
+    .map((g) => ({ href: `/fermentation/${g.slug}/`, name: g.name, summary: g.summary, photo: pagePhoto(`/fermentation/${g.slug}/`), text: [g.name, g.summary, ...g.gear].join(' ') })),
 }));
 ---
 

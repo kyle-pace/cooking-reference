@@ -4,6 +4,7 @@
 // the rest fold under a line. A cuisine the reference has something about shows its count
 // in the strong color, so the ones with pages worth reading stand out.
 import { cuisineDesc } from '../../data/intros';
+import { cuisinePhoto } from '../../data/images';
 import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
 import { cuisines, cuisinesWithContent, contentOf, cuisineHref } from '../../data/cuisines';
@@ -20,6 +21,7 @@ const row = (c: Cuisine) => {
     name: c.name,
     // Only a cuisine with something here gets its line of description; the rest are names, so the list stays short.
     summary: n ? cuisineDesc(c.desc) : '',
+    photo: n ? cuisinePhoto(c.slug) : undefined,
     text: [c.name, c.desc ?? '', ...c.region, ...c.parents].join(' '),
   };
 };

@@ -454,3 +454,18 @@ color (filled buttons) the same as the color on the page. All AA for text.
 - Eight colors, but each spends itself in the same few places (band, rules, title, figures), so
   no page has more than its own color plus the header's key.
 - No colored dots or squares: the color sits on rules and words that already carry meaning.
+
+## More photos (2026-12-24)
+
+Kyle: the site is "lacking visuals like images right now". The credited photos were already here
+(about 2,470 dishes and ingredients) but only showed on their own pages.
+
+- Technique, blend, meal and equipment pages open like the cuisine pages: photo left, name and
+  summary beside it, the rule in the section's color. On a phone the photo runs edge to edge
+  first. Ratios keep their figures and bar first, with the photo under them.
+- List rows carry one small photo at the end, never at the start: names keep one straight left
+  edge, and a row without a photo just runs wider instead of leaving a hole.
+- Long A to Z lists stay names. Dishes and Ingredients get a short shelf of plates above them.
+- The home page's contents stay plain ink (Kyle's call on 2026-12-12); its photos stay in one
+  place, "Dishes this week", now five instead of three.
+- No generic food photos: a photo is of a dish made this way and says which one it is.
