@@ -3,6 +3,8 @@
 // and the mistakes; the side column holds what you glance at while doing it: the gear and the
 // cues. Then where to learn it from, and related pages.
 import Resources from './Resources.astro';
+import Opener from './Opener.astro';
+import { pagePhoto } from '../data/page-photos';
 import Sources from './Sources.astro';
 import Recipes from './Recipes.astro';
 import { pageRecipes } from '../data/recipe-picks';
@@ -18,6 +20,7 @@ interface Props {
   g: Guide;
 }
 const { g } = Astro.props;
+const photo = pagePhoto(guideHref(g));
 const recipes = pageRecipes(guideHref(g));
 // The first video among the resources, offered up top for people who'd rather watch first.
 const watch = g.resources.find((r) => r.kind === 'Video');
@@ -38,9 +41,10 @@ const timeCharts = (CHARTS_FOR_GUIDE[g.slug] ?? []).map((id) => charts.find((c) 
 ---
 
 <article class="detail guide" data-foundation={g.slug} data-kind={g.section === 'techniques' ? 'technique' : g.section} data-group={g.group}>
-  <h1 class="title">{g.name}</h1>
-  <div class="intro">
+  <Opener name={g.name} photo={photo}>
     <p class="lead">{g.summary}</p>
+  </Opener>
+  <div class="intro">
     <p class="meta"><strong>{g.level}</strong>{g.time && <span>. {g.time}</span>}</p>
     {g.aliases && g.aliases.length > 0 && <p class="aka">Also called {g.aliases.join(', ')}.</p>}
     {g.about.map((t) => <p>{t}</p>)}

@@ -10,15 +10,19 @@ interface Props {
   /** What the page is about, for the alt text when the photo has no note of its own. */
   name: string;
   class?: string;
+  /** At the top of a page: load it with the page instead of when scrolled to. */
+  eager?: boolean;
 }
-const { photo: p, name, class: cls } = Astro.props;
+const { photo: p, name, class: cls, eager = false } = Astro.props;
 const lic = /^cc0/i.test(p.lic) ? 'CC0' : /^(pd|public domain)/i.test(p.lic) ? 'Public domain' : p.lic;
+// Say what's pictured only when it isn't the page's own subject.
+const pictured = p.of && p.of.toLowerCase() !== name.toLowerCase() ? p.of : undefined;
 const alt = `Photo of ${p.of ?? name}`;
 ---
 
 <figure class:list={['photo', cls]}>
-  <img src={photoSrc(p)} width={p.w} height={p.h} loading="lazy" decoding="async" referrerpolicy="no-referrer" alt={alt} onerror="this.closest('figure').hidden=true" />
+  <img src={photoSrc(p)} width={p.w} height={p.h} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" referrerpolicy="no-referrer" alt={alt} onerror="this.closest('figure').hidden=true" />
   <figcaption>
-    {p.of && <>Pictured: {p.of}. </>}Photo: {p.by}, {p.licUrl ? <a href={p.licUrl} rel="license noopener">{lic}</a> : lic}, via <a href={p.page} data-source="commons" rel="noopener">Wikimedia Commons</a>
+    {pictured && <>Pictured: {pictured}. </>}Photo: {p.by}, {p.licUrl ? <a href={p.licUrl} rel="license noopener">{lic}</a> : lic}, via <a href={p.page} data-source="commons" rel="noopener">Wikimedia Commons</a>
   </figcaption>
 </figure>

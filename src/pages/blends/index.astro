@@ -3,6 +3,7 @@
 import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
 import { blends, BLEND_REGIONS } from '../../data/foundations';
+import { pagePhoto } from '../../data/page-photos';
 import '../../styles/index.css';
 
 const FORM = { dry: 'spice blend', herbs: 'herb mix', paste: 'paste', sauce: 'sauce' };
@@ -15,6 +16,7 @@ const groups = BLEND_REGIONS.map((g) => ({
       href: `/blends/${b.slug}/`,
       name: b.name,
       summary: b.summary,
+      photo: pagePhoto(`/blends/${b.slug}/`),
       text: [b.name, b.summary, b.cuisine.name, FORM[b.form], ...b.amounts.map((a) => a.ingredient.name)].join(' '),
     })),
 }));

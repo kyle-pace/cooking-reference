@@ -4,6 +4,8 @@
 // Then where to learn it from (the pick first), related pages and sources. Shares the detail
 // layout (foundation.css) and the guide styles (guide.css) with the technique pages.
 import Resources from './Resources.astro';
+import Opener from './Opener.astro';
+import { pagePhoto } from '../data/page-photos';
 import Sources from './Sources.astro';
 import Recipes from './Recipes.astro';
 import { pageRecipes } from '../data/recipe-picks';
@@ -15,14 +17,16 @@ interface Props {
   g: Gear;
 }
 const { g } = Astro.props;
+const photo = pagePhoto(gearHref(g));
 const recipes = pageRecipes(gearHref(g));
 const watch = g.resources.find((r) => r.kind === 'Video');
 ---
 
 <article class="detail guide gear" data-foundation={g.slug} data-kind="equipment" data-group={g.group}>
-  <h1 class="title">{g.name}</h1>
-  <div class="intro">
+  <Opener name={g.name} photo={photo}>
     <p class="lead">{g.summary}</p>
+  </Opener>
+  <div class="intro">
     {g.about.map((t) => <p>{t}</p>)}
     {
       watch && (

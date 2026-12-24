@@ -3,6 +3,7 @@
 // list. Used by the Ratios page and the Blends and sauces page. Without JavaScript the filter
 // stays hidden and the page is a plain grouped list.
 import IndexRow, { type Entry } from './IndexRow.astro';
+import PhotoCredits from './PhotoCredits.astro';
 interface Props {
   /** Which list it is, sent with "Changed List Filter": ratios, blends, techniques or coffee. */
   list: string;
@@ -20,6 +21,7 @@ const total = groups.reduce((n, g) => n + g.entries.length + (g.more?.length ?? 
 // always in the same place (2026-12-12: showing it only after groups of five or more rows looked
 // random), and never on the wide two-column layout (src/styles/index.css), where it read as out of place.
 const long = groups.length > 4;
+const pictured = groups.flatMap((g) => g.entries).filter((e) => e.photo).map((e) => ({ name: e.name, photo: e.photo! }));
 ---
 
 <div class="index" data-index={list}>
@@ -56,6 +58,7 @@ const long = groups.length > 4;
     ))
   }
   <p class="none" data-none hidden>Nothing here matches. <button type="button" data-clear>Show everything</button></p>
+  {pictured.length > 0 && <PhotoCredits items={pictured} />}
 </div>
 
 <script>

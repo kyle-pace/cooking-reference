@@ -7,6 +7,7 @@ import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
 import { guides, coffeeRatios, guideHref, ratioHref } from '../../data/foundations';
 import { figures, said } from '../../lib/ratio';
+import { pagePhoto } from '../../data/page-photos';
 import '../../styles/index.css';
 
 const list = guides.filter((g) => g.section === 'techniques');
@@ -16,6 +17,7 @@ const row = (g: (typeof guides)[number], extra: string[] = []) => ({
   href: guideHref(g),
   name: g.name,
   summary: g.summary,
+  photo: pagePhoto(guideHref(g)),
   text: [g.name, g.summary, ...(g.aliases ?? []), ...g.gear, ...extra].join(' '),
 });
 // Where someone new should start (on the home page until 2026-12-10, when Kyle found the big
@@ -34,7 +36,7 @@ const groups = [
     entries: [
       ...coffeeRatios.map((r) => {
         const calc = { show: r.show ?? ('parts' as const), parts: r.parts, measure: r.measure };
-        return { href: ratioHref(r), name: r.name, summary: r.summary, figure: figures(calc), figureSaid: r.said ?? said(calc), text: [r.name, r.summary, 'coffee', ...r.swaps.map((s) => s.style)].join(' ') };
+        return { href: ratioHref(r), name: r.name, summary: r.summary, photo: pagePhoto(ratioHref(r)), figure: figures(calc), figureSaid: r.said ?? said(calc), text: [r.name, r.summary, 'coffee', ...r.swaps.map((s) => s.style)].join(' ') };
       }),
       ...guides.filter((g) => g.section === 'coffee').map((g) => row(g, ['coffee'])),
     ],

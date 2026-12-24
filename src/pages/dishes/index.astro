@@ -3,12 +3,15 @@
 // from for the filter. Lights the Cuisines tab.
 import Page from '../../components/Page.astro';
 import Index from '../../components/Index.astro';
-import { listedDishes, dishHref, plainName } from '../../data/explorer';
+import Plates from '../../components/Plates.astro';
+import { listedDishes, dishHref, plainName, dishesOfTheWeek } from '../../data/explorer';
 import { byLetter } from '../../lib/letters';
 import '../../styles/index.css';
 
 const rows = listedDishes.map((d) => ({ href: dishHref(d.slug), name: plainName(d.name), summary: '', text: [d.name, ...(d.from ?? []).map(([n]) => n)].join(' ') }));
 const groups = byLetter(rows, (r) => r.name).map(({ letter, items }) => ({ key: letter === '#' ? 'other' : letter.toLowerCase(), name: letter, entries: items }));
+// A shelf of six with photos before the A to Z, changing each week (the first few are the home page's).
+const plates = dishesOfTheWeek(6).map(({ page, cuisine }) => ({ name: plainName(page.name), href: dishHref(page.slug), photo: page.photo!, line: cuisine }));
 ---
 
 <Page
@@ -21,6 +24,8 @@ const groups = byLetter(rows, (r) => r.name).map(({ letter, items }) => ({ key: 
   <div class="page">
     <h1 class="title">Dishes</h1>
     <p class="section-lead">Dishes from the world’s <a href="/cuisines/">cuisines</a>, with where each is cooked, what goes in it and where to learn to cook it. Type a cuisine to see its dishes. Know them already? Test yourself in <a href="/play/">two daily games</a>.</p>
+    <h2 class="sr">Dishes this week</h2>
+    <Plates items={plates} outLink="dish" />
     <Index list="dishes" label="Find a dish" groups={groups} dense />
   </div>
 </Page>
