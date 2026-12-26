@@ -1,0 +1,657 @@
+{
+ "/blends/berbere/": {
+  "path": "thumb/d/dc/Berberespice.jpg/500px-Berberespice.jpg",
+  "w": 500,
+  "h": 355,
+  "by": "Badagnani",
+  "lic": "CC BY 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Berberespice.jpg",
+  "of": "berbere"
+ },
+ "/blends/chermoula/": {
+  "path": "thumb/b/b8/Chermula.JPG/500px-Chermula.JPG",
+  "w": 500,
+  "h": 375,
+  "by": "Tatiana Yalovaya",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Chermula.JPG",
+  "of": "chermoula"
+ },
+ "/blends/dukkah/": {
+  "path": "thumb/7/74/Duqqa.jpg/500px-Duqqa.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "Sheri Wetherell",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Duqqa.jpg",
+  "of": "dukkah being pounded"
+ },
+ "/blends/hawaij/": {
+  "path": "thumb/0/00/Hawaij_for_sale_in_Tel_Aviv.jpg/500px-Hawaij_for_sale_in_Tel_Aviv.jpg",
+  "w": 500,
+  "h": 336,
+  "by": "Mx. Granger",
+  "lic": "CC0",
+  "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Hawaij_for_sale_in_Tel_Aviv.jpg",
+  "of": "hawaij on a market stall in Tel Aviv"
+ },
+ "/blends/jerk/": {
+  "path": "thumb/8/82/Jerk_chicken-1001.jpg/500px-Jerk_chicken-1001.jpg",
+  "w": 500,
+  "h": 316,
+  "by": "Grahampurse",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Jerk_chicken-1001.jpg",
+  "of": "jerk chicken in Montego Bay, Jamaica"
+ },
+ "/blends/panch-phoron/": {
+  "path": "thumb/d/d0/Panch_phoron_in_West_Bengal%2C_India.jpg/500px-Panch_phoron_in_West_Bengal%2C_India.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "Billjones94",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Panch_phoron_in_West_Bengal,_India.jpg",
+  "of": "panch phoron"
+ },
+ "/blends/persillade/": {
+  "path": "thumb/1/12/Oysters_Persillade.jpg/500px-Oysters_Persillade.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "michael clarke stuff",
+  "lic": "CC BY-SA 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Oysters_Persillade.jpg",
+  "of": "oysters with persillade"
+ },
+ "/blends/pesto/": {
+  "path": "thumb/c/c9/BasilPesto.JPG/500px-BasilPesto.JPG",
+  "w": 500,
+  "h": 394,
+  "by": "Ɱ",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:BasilPesto.JPG",
+  "of": "basil pesto"
+ },
+ "/blends/red-curry-paste/": {
+  "path": "thumb/1/10/Thai_red_curry_%2849692016398%29.jpg/500px-Thai_red_curry_%2849692016398%29.jpg",
+  "w": 500,
+  "h": 333,
+  "by": "spurekar",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Thai_red_curry_(49692016398).jpg",
+  "of": "Thai red curry with vegetables"
+ },
+ "/blends/ssamjang/": {
+  "path": "thumb/b/be/Ssamjang_2.jpg/500px-Ssamjang_2.jpg",
+  "w": 500,
+  "h": 338,
+  "by": "wizdata",
+  "lic": "CC0",
+  "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Ssamjang_2.jpg",
+  "of": "ssamjang"
+ },
+ "/blends/toum/": {
+  "path": "thumb/b/bf/Toum_%28Lebanese_Garlic_Sauce%29.JPG/500px-Toum_%28Lebanese_Garlic_Sauce%29.JPG",
+  "w": 500,
+  "h": 375,
+  "by": "Miansari66",
+  "lic": "CC0",
+  "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Toum_(Lebanese_Garlic_Sauce).JPG",
+  "of": "toum"
+ },
+ "/blends/zaatar/": {
+  "path": "thumb/8/8b/Closeup_image_of_za%27atar%2C_a_blend_of_origanum_syriacum_%28hyssop%2C_sumac%2C_sesame_seeds_and_salt.jpg/500px-Closeup_image_of_za%27atar%2C_a_blend_of_origanum_syriacum_%28hyssop%2C_sumac%2C_sesame_seeds_and_salt.jpg",
+  "w": 500,
+  "h": 385,
+  "by": "Fshadid",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Closeup_image_of_za%27atar,_a_blend_of_origanum_syriacum_(hyssop,_sumac,_sesame_seeds_and_salt.jpg",
+  "of": "za’atar"
+ },
+ "/blends/shichimi-togarashi/": {
+  "path": "thumb/7/79/Shichimi_tougarashi_by_june29.jpg/500px-Shichimi_tougarashi_by_june29.jpg",
+  "w": 500,
+  "h": 333,
+  "by": "june29",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Shichimi_tougarashi_by_june29.jpg",
+  "of": "shichimi togarashi"
+ },
+ "/blends/chimichurri/": {
+  "path": "thumb/6/6e/Chimichurri_Sauce_Recipe_%2813294574784%29.jpg/500px-Chimichurri_Sauce_Recipe_%2813294574784%29.jpg",
+  "w": 500,
+  "h": 500,
+  "by": "Dominic Lockyer",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Chimichurri_Sauce_Recipe_(13294574784).jpg",
+  "of": "chimichurri"
+ },
+ "/coffee/espresso/": {
+  "path": "thumb/4/41/Espresso_BW_1.jpg/500px-Espresso_BW_1.jpg",
+  "w": 500,
+  "h": 335,
+  "by": "Berthold Werner",
+  "lic": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Espresso_BW_1.jpg",
+  "of": "espresso"
+ },
+ "/coffee/french-press/": {
+  "path": "thumb/8/83/Frenchpress-wiki.jpg/500px-Frenchpress-wiki.jpg",
+  "w": 500,
+  "h": 400,
+  "by": "Yongbin",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Frenchpress-wiki.jpg",
+  "of": "a French press and two cups"
+ },
+ "/coffee/pour-over/": {
+  "path": "thumb/5/58/Coffee_in_Kenya_164.jpg/500px-Coffee_in_Kenya_164.jpg",
+  "w": 500,
+  "h": 333,
+  "by": "Antony Trivet",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Coffee_in_Kenya_164.jpg",
+  "of": "pour over coffee being made in Kenya"
+ },
+ "/coffee/steaming-milk/": {
+  "path": "thumb/5/5b/Steamed_milk.jpg/500px-Steamed_milk.jpg",
+  "w": 500,
+  "h": 333,
+  "by": "Tijuana Brass",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Steamed_milk.jpg",
+  "of": "milk being steamed, with a thermometer in the jug"
+ },
+ "/equipment/chefs-knife/": {
+  "path": "thumb/7/74/Chopping_Board.jpg/500px-Chopping_Board.jpg",
+  "w": 500,
+  "h": 350,
+  "by": "Donovan Govan",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Chopping_Board.jpg",
+  "of": "a chef’s knife on a board"
+ },
+ "/equipment/instant-read-thermometer/": {
+  "path": "thumb/9/9a/Proper_Food_Safety_Behaviors-Appliences_and_Thermometers_%2820120106-OC-AMW-0080%29.jpg/500px-Proper_Food_Safety_Behaviors-Appliences_and_Thermometers_%2820120106-OC-AMW-0080%29.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "USDA",
+  "lic": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Proper_Food_Safety_Behaviors-Appliences_and_Thermometers_(20120106-OC-AMW-0080).jpg",
+  "of": "checking chicken with a thermometer"
+ },
+ "/equipment/kitchen-scale/": {
+  "path": "thumb/c/c7/Kitchen_Scale_%284108662942%29.jpg/500px-Kitchen_Scale_%284108662942%29.jpg",
+  "w": 500,
+  "h": 333,
+  "by": "Veganbaking.net",
+  "lic": "CC BY-SA 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Kitchen_Scale_(4108662942).jpg",
+  "of": "chocolate on a kitchen scale"
+ },
+ "/equipment/stainless-steel-skillet/": {
+  "path": "thumb/e/e4/Stainless_Steel_Frying_Pan.jpg/500px-Stainless_Steel_Frying_Pan.jpg",
+  "w": 500,
+  "h": 333,
+  "by": "Jim Stonos",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Stainless_Steel_Frying_Pan.jpg",
+  "of": "a stainless-steel frying pan"
+ },
+ "/equipment/cast-iron-skillet/": {
+  "path": "thumb/f/f7/Griswold_cast_iron_skillet.jpg/500px-Griswold_cast_iron_skillet.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "NMorales (WMF)",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Griswold_cast_iron_skillet.jpg",
+  "of": "a cast-iron skillet"
+ },
+ "/equipment/wok/": {
+  "path": "thumb/c/cd/Cooking_with_a_wok_on_an_outdoor_stove_5.jpg/500px-Cooking_with_a_wok_on_an_outdoor_stove_5.jpg",
+  "w": 500,
+  "h": 358,
+  "by": "Mx. Granger",
+  "lic": "CC0",
+  "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Cooking_with_a_wok_on_an_outdoor_stove_5.jpg",
+  "of": "tomato and eggs in a wok, in Shenzhen"
+ },
+ "/ratios/biscuits/": {
+  "path": "thumb/d/de/Homemade_Southern_Buttermilk_Biscuit_with_Sorghum_Syrup.jpg/500px-Homemade_Southern_Buttermilk_Biscuit_with_Sorghum_Syrup.jpg",
+  "w": 500,
+  "h": 243,
+  "by": "Georgiabrown24",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Homemade_Southern_Buttermilk_Biscuit_with_Sorghum_Syrup.jpg",
+  "of": "buttermilk biscuits with sorghum syrup"
+ },
+ "/ratios/muffins/": {
+  "path": "thumb/1/1c/Blueberry_muffins%2C_whole_and_partial.jpg/500px-Blueberry_muffins%2C_whole_and_partial.jpg",
+  "w": 500,
+  "h": 350,
+  "by": "SKopp",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Blueberry_muffins,_whole_and_partial.jpg",
+  "of": "blueberry muffins"
+ },
+ "/ratios/oats/": {
+  "path": "thumb/d/d8/Oatmeal_porridge_1-minute_with_additional_ingredients.jpg/500px-Oatmeal_porridge_1-minute_with_additional_ingredients.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "UserTwoSix",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Oatmeal_porridge_1-minute_with_additional_ingredients.jpg",
+  "of": "a bowl of oatmeal with toppings"
+ },
+ "/ratios/pound-cake/": {
+  "path": "thumb/a/ac/Pound_cake_3.jpg/500px-Pound_cake_3.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "Douglas Paul Perkins",
+  "lic": "CC BY 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Pound_cake_3.jpg",
+  "of": "pound cake"
+ },
+ "/ratios/teriyaki/": {
+  "path": "thumb/c/c3/Chicken_teriyaki.jpg/500px-Chicken_teriyaki.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "Blue Lotus",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_teriyaki.jpg",
+  "of": "chicken teriyaki"
+ },
+ "/ratios/fresh-pasta/": {
+  "path": "thumb/d/d9/Making_a_better_homemade_pasta_-_16670047286.jpg/500px-Making_a_better_homemade_pasta_-_16670047286.jpg",
+  "w": 500,
+  "h": 500,
+  "by": "Joy",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Making_a_better_homemade_pasta_-_16670047286.jpg",
+  "of": "homemade pasta, cut and floured"
+ },
+ "/ratios/sushi-rice/": {
+  "path": "thumb/c/c5/Nigiri_Sushi_%2825966163204%29.jpg/500px-Nigiri_Sushi_%2825966163204%29.jpg",
+  "w": 500,
+  "h": 333,
+  "by": "Tim Reckmann",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Nigiri_Sushi_(25966163204).jpg",
+  "of": "salmon nigiri"
+ },
+ "/ratios/bechamel/": {
+  "path": "thumb/8/8a/2021_Sos_beszamelowy.jpg/500px-2021_Sos_beszamelowy.jpg",
+  "w": 500,
+  "h": 352,
+  "by": "Jacek Halicki",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:2021_Sos_beszamelowy.jpg",
+  "of": "béchamel"
+ },
+ "/techniques/basting/": {
+  "path": "thumb/d/d6/Basting_Turkeys_-_NARA_-_5729292_%28page_2%29.jpg/500px-Basting_Turkeys_-_NARA_-_5729292_%28page_2%29.jpg",
+  "w": 500,
+  "h": 500,
+  "by": "unknown author, U.S. National Archives",
+  "lic": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Basting_Turkeys_-_NARA_-_5729292_(page_2).jpg",
+  "of": "a cook basting a turkey"
+ },
+ "/techniques/blanching/": {
+  "path": "thumb/f/f3/Shock_blanched_vegetables_in_cold_water_%281041479893%29.jpg/500px-Shock_blanched_vegetables_in_cold_water_%281041479893%29.jpg",
+  "w": 500,
+  "h": 331,
+  "by": "ilovebutter",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Shock_blanched_vegetables_in_cold_water_(1041479893).jpg",
+  "of": "blanched vegetables going into cold water"
+ },
+ "/techniques/brining/": {
+  "path": "thumb/d/d2/Oven_roasted_brine-soaked_turkey.jpg/500px-Oven_roasted_brine-soaked_turkey.jpg",
+  "w": 500,
+  "h": 324,
+  "by": "TheKohser",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Oven_roasted_brine-soaked_turkey.jpg",
+  "of": "a roast turkey that was brined first"
+ },
+ "/techniques/butterflying-and-spatchcocking/": {
+  "path": "thumb/7/7e/Spatchcocking.jpg/500px-Spatchcocking.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "Foodista",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Spatchcocking.jpg",
+  "of": "a spatchcocked chicken on the grill"
+ },
+ "/techniques/chiffonade/": {
+  "path": "thumb/d/db/BasilChiffonade.jpg/500px-BasilChiffonade.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "Cesdeva",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:BasilChiffonade.jpg",
+  "of": "a basil leaf cut in chiffonade"
+ },
+ "/techniques/coddling/": {
+  "path": "thumb/5/5d/Coddled_Egg_on_hash.jpg/500px-Coddled_Egg_on_hash.jpg",
+  "w": 500,
+  "h": 572,
+  "by": "John Herschell",
+  "lic": "CC BY-SA 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Coddled_Egg_on_hash.jpg",
+  "of": "a coddled egg on potato hash"
+ },
+ "/techniques/confit/": {
+  "path": "thumb/4/4a/Duck_Confit_%283375036024%29.jpg/500px-Duck_Confit_%283375036024%29.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "Mack Male",
+  "lic": "CC BY-SA 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Duck_Confit_(3375036024).jpg",
+  "of": "duck confit"
+ },
+ "/techniques/dicing-an-onion/": {
+  "path": "thumb/6/61/Chopped_red_onion.jpg/500px-Chopped_red_onion.jpg",
+  "w": 500,
+  "h": 281,
+  "by": "Robert Loescher",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Chopped_red_onion.jpg",
+  "of": "a chopped red onion"
+ },
+ "/techniques/holding-a-knife/": {
+  "path": "thumb/b/bd/Chroma_type_301.jpg/500px-Chroma_type_301.jpg",
+  "w": 500,
+  "h": 439,
+  "by": "M. Brandt",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Chroma_type_301.jpg",
+  "of": "a chef slicing a vegetable"
+ },
+ "/techniques/honing-a-knife/": {
+  "path": "thumb/5/57/Cucina_009_retouched.jpg/500px-Cucina_009_retouched.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "Kagor, retouched by Zinnmann",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Cucina_009_retouched.jpg",
+  "of": "a honing steel"
+ },
+ "/techniques/marinating/": {
+  "path": "thumb/7/78/Lamb_marinated_in_Cabernet_Sauvignon.jpg/500px-Lamb_marinated_in_Cabernet_Sauvignon.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "Dplanet::",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Lamb_marinated_in_Cabernet_Sauvignon.jpg",
+  "of": "lamb marinating in red wine and orange juice"
+ },
+ "/techniques/mincing-garlic/": {
+  "path": "thumb/2/29/Minced_garlic_at_a_culinary_class_in_Baozhong_Junior_High_School_2014-11-07.jpg/500px-Minced_garlic_at_a_culinary_class_in_Baozhong_Junior_High_School_2014-11-07.jpg",
+  "w": 500,
+  "h": 335,
+  "by": "褒忠國中 雲端網",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Minced_garlic_at_a_culinary_class_in_Baozhong_Junior_High_School_2014-11-07.jpg",
+  "of": "minced garlic"
+ },
+ "/techniques/mise-en-place/": {
+  "path": "thumb/b/b9/Mise_En_Place_Bowls.jpg/500px-Mise_En_Place_Bowls.jpg",
+  "w": 500,
+  "h": 333,
+  "by": "PilotChicago",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Mise_En_Place_Bowls.jpg",
+  "of": "ingredients measured into bowls"
+ },
+ "/techniques/parboiling/": {
+  "path": "thumb/4/49/Making_potato_wedges.jpg/500px-Making_potato_wedges.jpg",
+  "w": 500,
+  "h": 360,
+  "by": "W.carter",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Making_potato_wedges.jpg",
+  "of": "potato wedges, parboiled and ready to roast"
+ },
+ "/techniques/pressure-cooking/": {
+  "path": "thumb/3/37/Pressure_cooker_oval_lid.jpg/500px-Pressure_cooker_oval_lid.jpg",
+  "w": 500,
+  "h": 527,
+  "by": "Hustvedt",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Pressure_cooker_oval_lid.jpg",
+  "of": "a stovetop pressure cooker"
+ },
+ "/techniques/reducing/": {
+  "path": "thumb/b/b5/Red_wine_jus_December_13_2026_Makati_Shangri-La%2C_Manila_Hotel_foods_04.jpg/500px-Red_wine_jus_December_13_2026_Makati_Shangri-La%2C_Manila_Hotel_foods_04.jpg",
+  "w": 500,
+  "h": 413,
+  "by": "P1898",
+  "lic": "CC BY 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_wine_jus_December_13_2026_Makati_Shangri-La,_Manila_Hotel_foods_04.jpg",
+  "of": "red wine jus"
+ },
+ "/techniques/resting-meat/": {
+  "path": "thumb/e/e7/Grilled_flank_steak.jpg/500px-Grilled_flank_steak.jpg",
+  "w": 500,
+  "h": 351,
+  "by": "Wikiuser100",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Grilled_flank_steak.jpg",
+  "of": "grilled flank steak, partly sliced"
+ },
+ "/techniques/sauteing/": {
+  "path": "thumb/3/3c/Frying_onion_and_tomatoes.JPG/500px-Frying_onion_and_tomatoes.JPG",
+  "w": 500,
+  "h": 375,
+  "by": "Dnor",
+  "lic": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Frying_onion_and_tomatoes.JPG",
+  "of": "onions and tomatoes cooking in a pan"
+ },
+ "/techniques/sharpening-a-knife/": {
+  "path": "thumb/8/85/Whetstone_Knife_Sharpening%2C_2015-%2801%29.jpg/500px-Whetstone_Knife_Sharpening%2C_2015-%2801%29.jpg",
+  "w": 500,
+  "h": 333,
+  "by": "Didriks",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Whetstone_Knife_Sharpening,_2015-(01).jpg",
+  "of": "a knife on a whetstone"
+ },
+ "/techniques/sous-vide/": {
+  "path": "thumb/5/5e/Sous-vide_Stick_WI-FI.jpg/500px-Sous-vide_Stick_WI-FI.jpg",
+  "w": 500,
+  "h": 500,
+  "by": "Anova Culinary",
+  "lic": "CC BY-SA 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Sous-vide_Stick_WI-FI.jpg",
+  "of": "a steak going into a sous vide bath"
+ },
+ "/techniques/sweating/": {
+  "path": "thumb/6/68/Frying_onion.JPG/500px-Frying_onion.JPG",
+  "w": 500,
+  "h": 375,
+  "by": "Dnor",
+  "lic": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Frying_onion.JPG",
+  "of": "chopped onions cooking in a pan"
+ },
+ "/techniques/zesting-citrus/": {
+  "path": "thumb/c/c3/Zesting_an_orange.jpg/500px-Zesting_an_orange.jpg",
+  "w": 500,
+  "h": 412,
+  "by": "Dvortygirl",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Zesting_an_orange.jpg",
+  "of": "an orange being zested"
+ },
+ "/techniques/en-papillote/": {
+  "path": "thumb/8/83/Orata_al_Cartoccio.jpg/500px-Orata_al_Cartoccio.jpg",
+  "w": 500,
+  "h": 381,
+  "by": "Blue Lotus",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Orata_al_Cartoccio.jpg",
+  "of": "sea bream cooked in paper"
+ },
+ "/techniques/dry-roasting/": {
+  "path": "thumb/a/aa/Add_remaining_spices_to_roast_for_Du%27ah.JPG/500px-Add_remaining_spices_to_roast_for_Du%27ah.JPG",
+  "w": 500,
+  "h": 332,
+  "by": "Abissada",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Add_remaining_spices_to_roast_for_Du%27ah.JPG",
+  "of": "spices toasting in a dry pan, for dukkah"
+ },
+ "/techniques/clarified-butter-and-ghee/": {
+  "path": "thumb/f/f8/Butterschmalz-3.jpg/500px-Butterschmalz-3.jpg",
+  "w": 500,
+  "h": 500,
+  "by": "Rainer Z ...",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Butterschmalz-3.jpg",
+  "of": "clarified butter"
+ },
+ "/techniques/caramelizing/": {
+  "path": "thumb/e/e4/Caramelizing_onions.jpg/500px-Caramelizing_onions.jpg",
+  "w": 500,
+  "h": 281,
+  "by": "ccbarr",
+  "lic": "CC BY-SA 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Caramelizing_onions.jpg",
+  "of": "onions starting to caramelize"
+ },
+ "/techniques/flambe/": {
+  "path": "thumb/9/98/Flamb%C3%A9ing_pork_in_the_kitchen_of_a_restaurant_in_Canada.jpg/500px-Flamb%C3%A9ing_pork_in_the_kitchen_of_a_restaurant_in_Canada.jpg",
+  "w": 500,
+  "h": 337,
+  "by": "Marc-Lautenbacher",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Flamb%C3%A9ing_pork_in_the_kitchen_of_a_restaurant_in_Canada.jpg",
+  "of": "a cook flambéing pork"
+ },
+ "/techniques/kneading/": {
+  "path": "thumb/5/5c/Baker_woman%27s_hands_kneading_bread_dough.jpg/500px-Baker_woman%27s_hands_kneading_bread_dough.jpg",
+  "w": 500,
+  "h": 334,
+  "by": "Shixart1985",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg",
+  "of": "a baker kneading bread dough"
+ },
+ "/techniques/proofing/": {
+  "path": "thumb/0/0c/Craisin_bread_dough.jpg/500px-Craisin_bread_dough.jpg",
+  "w": 500,
+  "h": 366,
+  "by": "Ruth Hartnup",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Craisin_bread_dough.jpg",
+  "of": "cranberry bread dough, risen"
+ },
+ "/techniques/whipping-cream/": {
+  "path": "thumb/7/77/Whipped_Cream.jpg/500px-Whipped_Cream.jpg",
+  "w": 500,
+  "h": 332,
+  "by": "Rhett Sutphin",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Whipped_Cream.jpg",
+  "of": "whipped cream on the whisk"
+ },
+ "/techniques/curing/": {
+  "path": "thumb/2/21/Prosciutto_di_Parma%2C_Tagliere%2C_Italia.jpg/500px-Prosciutto_di_Parma%2C_Tagliere%2C_Italia.jpg",
+  "w": 500,
+  "h": 400,
+  "by": "Luca Dea",
+  "lic": "CC BY 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Prosciutto_di_Parma,_Tagliere,_Italia.jpg",
+  "of": "prosciutto di Parma"
+ },
+ "/techniques/searing/": {
+  "path": "thumb/6/60/Crowd_Cow_seared_steak_in_a_cast_iron_pan.jpg/500px-Crowd_Cow_seared_steak_in_a_cast_iron_pan.jpg",
+  "w": 500,
+  "h": 321,
+  "by": "sousvideguy",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Crowd_Cow_seared_steak_in_a_cast_iron_pan.jpg",
+  "of": "a steak searing in a cast-iron pan"
+ },
+ "/techniques/tempering-spices/": {
+  "path": "thumb/0/09/Chaunkphoto.jpg/500px-Chaunkphoto.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "Badagnani",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Chaunkphoto.jpg",
+  "of": "whole spices tempering in oil"
+ },
+ "/techniques/creaming-butter-and-sugar/": {
+  "path": "thumb/c/ca/Cream_butter_and_sugar_%284675061295%29.jpg/500px-Cream_butter_and_sugar_%284675061295%29.jpg",
+  "w": 500,
+  "h": 375,
+  "by": "F_A",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Cream_butter_and_sugar_(4675061295).jpg",
+  "of": "butter and sugar, creamed"
+ }
+}

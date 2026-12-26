@@ -4,11 +4,13 @@
 // Every photo is a freely licensed file on Wikimedia Commons (credited where it's shown).
 // The explorer's weekly rebuild lists the ones we use, at one of Wikimedia's standard thumbnail widths
 // (data/web/images.json, served at /globe/app/data/web/images.json); anything else is refused, so this
-// can't be used to fetch arbitrary files. Each photo is fetched from Wikimedia once, with a
+// can't be used to fetch arbitrary files. The photos picked for one page (src/data/page-photos.json) are
+// allowed too. Each photo is fetched from Wikimedia once, with a
 // User-Agent naming this site as Wikimedia's policy asks, then kept: in the R2 bucket when
 // one is bound (CUISINE_IMAGES in wrangler.jsonc), and in Cloudflare's edge cache.
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
+import pagePhotos from '../../../data/page-photos.json';
 
 export const prerender = false;
 
@@ -23,6 +25,7 @@ type R2 = {
 type Bindings = { ASSETS?: { fetch(r: Request): Promise<Response> }; CUISINE_IMAGES?: R2 };
 
 // Decoded path -> the path as Wikimedia writes it (percent-encoded)
+const ownPaths = Object.values(pagePhotos).map((p) => p.path);
 let allowed: Promise<Map<string, string>> | null = null;
 const decode = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } };
 function allowList(origin: string, assets?: Bindings['ASSETS']) {
@@ -30,10 +33,10 @@ function allowList(origin: string, assets?: Bindings['ASSETS']) {
     const req = new Request(new URL('/globe/app/data/web/images.json', origin));
     allowed = (assets ? assets.fetch(req) : fetch(req))
       .then((r) => (r.ok ? r.json() : []))
-      .then((list) => new Map((list as string[]).map((p) => [decode(p), p])))
+      .then((list) => new Map([...(list as string[]), ...ownPaths].map((p) => [decode(p), p])))
       .catch(() => {
         allowed = null;
-        return new Map<string, string>();
+        return new Map(ownPaths.map((p) => [decode(p), p]));
       });
   }
   return allowed;

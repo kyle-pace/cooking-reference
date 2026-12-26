@@ -468,4 +468,6 @@ Kyle: the site is "lacking visuals like images right now". The credited photos w
 - Long A to Z lists stay names. Dishes and Ingredients get a short shelf of plates above them.
 - The home page's contents stay plain ink (Kyle's call on 2026-12-12); its photos stay in one
   place, "Dishes this week", now five instead of three.
-- No generic food photos: a photo is of a dish made this way and says which one it is.
+- No generic food photos: a photo is of a dish made this way and says which one it is. Since
+  2026-12-26 technique and equipment pages show the step or the tool itself where Commons has a
+  good picture of it (kneading hands, a knife on a whetstone, a cast-iron pan).
