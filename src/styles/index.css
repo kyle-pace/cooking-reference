@@ -103,34 +103,6 @@
   grid-column: 1 / 3;
 }
 
-.photo-credits {
-  margin-top: var(--space-8);
-  color: var(--ink-muted);
-  font-size: var(--step--1);
-}
-
-.photo-credits > summary {
-  cursor: pointer;
-  padding-block: var(--space-2);
-}
-
-.photo-credits > summary:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.photo-credits ul {
-  max-width: var(--measure);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.photo-credits li {
-  padding-block: var(--space-1);
-  overflow-wrap: anywhere;
-}
-
 .entries h3 {
   font-size: var(--step-0);
 }

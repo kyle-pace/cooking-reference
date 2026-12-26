@@ -1,10 +1,11 @@
 ---
 // A row of photos, like the plates section of a cookbook (2026-12-10): each one a link, the
-// dish's name set under it in the serif's italic, and the photo credits gathered in one line
-// underneath, in order, the way a printed book credits its plates. Every photo is from
+// dish's name set under it in the serif's italic, and the photo credits folded under one small
+// line (2026-12-26, Kyle: they "dont need to be so big"). Every photo is from
 // Wikimedia Commons through this site's own image route. A photo the route no longer has takes
 // its plate away with it.
-import { photoSrc, licenceName, type Photo } from '../data/images';
+import PhotoCredits from './PhotoCredits.astro';
+import { photoSrc, type Photo } from '../data/images';
 
 interface Props {
   items: { name: string; href: string; photo: Photo; line?: string }[];
@@ -29,11 +30,6 @@ const { items, shape = 'row', outLink } = Astro.props;
         </li>
       ))}
     </ul>
-    <p class="plate-credits">
-      Photos from Wikimedia Commons:{' '}
-      {items.map((d, i) => (
-        <><a href={d.photo.page} data-source="commons" rel="noopener">{d.name}</a> by {d.photo.by} ({d.photo.licUrl ? <a href={d.photo.licUrl} rel="license noopener">{licenceName(d.photo)}</a> : licenceName(d.photo)}){i < items.length - 1 ? '; ' : '.'}</>
-      ))}
-    </p>
+    <PhotoCredits items={items} />
   </div>
 )}

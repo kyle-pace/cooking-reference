@@ -1,6 +1,6 @@
 ---
-// Who took the small photos on an index, folded under one line at its foot, the way a cookbook
-// keeps its picture credits on a back page. Each photo's own page also credits it in full.
+// Who took the photos on an index or a shelf of plates, folded under one small line, the way a
+// cookbook keeps its picture credits on a back page. Each photo's own page also credits it in full.
 import { licenceName, type Photo } from '../data/images';
 
 interface Props {
@@ -14,7 +14,7 @@ const { items } = Astro.props;
   <p>All from Wikimedia Commons.</p>
   <ul>
     {items.map(({ name, photo: p }) => (
-      <li>{name}: <a href={p.page} data-source="commons" rel="noopener">{p.of ?? 'photo'}</a> by {p.by}, {p.licUrl ? <a href={p.licUrl} rel="license noopener">{licenceName(p)}</a> : licenceName(p)}</li>
+      <li>{name}: <a href={p.page} data-source="commons" rel="noopener">{p.of && p.of.toLowerCase() !== name.toLowerCase() ? p.of : 'photo'}</a> by {p.by}, {p.licUrl ? <a href={p.licUrl} rel="license noopener">{licenceName(p)}</a> : licenceName(p)}</li>
     ))}
   </ul>
 </details>

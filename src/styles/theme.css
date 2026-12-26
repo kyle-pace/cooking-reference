@@ -366,12 +366,12 @@ select {
 
 /* ---------- Plates (Plates.astro) ----------
    Photos of dishes in a row, square-cornered, each name under its photo in the serif's italic,
-   the credits in one small line underneath. Not cards: no box, no shadow, just the plate. */
+   the credits folded under one small line. Not cards: no box, no shadow, just the plate. */
 .plates {
   margin: 0 0 var(--space-6);
 }
 
-.plates ul {
+.plates > ul {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
   gap: var(--space-6) var(--space-4);
@@ -382,7 +382,7 @@ select {
 
 /* Two across on a phone, so a shelf of them doesn't push the page's list far down. */
 @media (max-width: 29.99rem) {
-  .plates ul {
+  .plates > ul {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
   }
 }
@@ -429,15 +429,53 @@ select {
   font-size: var(--step--1);
 }
 
-.plate-credits {
-  max-width: var(--measure);
-  margin: var(--space-3) 0 0;
+/* Photo credits (PhotoCredits.astro): one small line that opens, under a shelf or a list. */
+.photo-credits {
+  margin-top: var(--space-8);
   color: var(--ink-muted);
-  font-size: var(--step--1);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.plates > .photo-credits {
+  margin-top: var(--space-2);
+}
+
+.photo-credits > summary {
+  width: fit-content;
+  cursor: pointer;
+  padding-block: var(--space-2);
+}
+
+.photo-credits > summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.photo-credits > p {
+  margin: 0;
+}
+
+.photo-credits ul {
+  max-width: var(--measure);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-credits li {
+  padding-block: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.photo-credits a,
+.photo figcaption a {
+  color: inherit;
+  font-weight: inherit;
 }
 
 /* 'feature': the first plate across the whole width, the others in pairs under it. */
-.plates-feature ul {
+.plates-feature > ul {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 

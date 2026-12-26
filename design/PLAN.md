@@ -368,8 +368,9 @@ accent, ruled lists); this pass is about type, photos and a few breaks in the gr
   italic name, the "Made with" line), the rest as the list. The home page has "Dishes this
   week": three dishes with photos, one large and two under it, picked by the week's number
   (`dishesOfTheWeek()` in `src/data/explorer.ts`) from dishes with a cuisine page here and
-  recipes to find. Credits are gathered in one line under the plates, the way a book credits
-  its plates, each naming the photographer and licence and linking the Commons file.
+  recipes to find. Credits fold under one small "Photo credits" line below the plates (since 2026-12-26,
+  Kyle: they "dont need to be so big"), each naming the photographer and licence and linking
+  the Commons file.
 - **Recipe plates.** "Recipes to try" uses the same plate (added later on 2026-12-10, Kyle:
   richer previews): the recipe site's own photo at 4:3, square, the recipe's name in the serif
   (upright, not italic: recipe names run long) with the bay underline, and the site and time
