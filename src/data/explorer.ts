@@ -7,7 +7,7 @@
 import data from './explorer-pages.json';
 import recipeLinks from './recipe-links.json';
 import { cuisineBySlug, cuisineHref } from './cuisines';
-import { explorerIngredientHref, explorerSlugOf, notAnIngredient, pageForExplorer, type IngredientPage } from './ingredients';
+import { articleFits, explorerIngredientHref, explorerSlugOf, notAnIngredient, pageForExplorer, type IngredientPage } from './ingredients';
 import type { Photo } from './images';
 
 export type Link = [name: string, ref: string];
@@ -68,6 +68,13 @@ export const listedIngredients: ExplorerPage[] = ownIngredients.filter((p) => !p
 export { notAnIngredient };
 /** The globe's page for an ingredient a catalog page here is about. */
 export const explorerFor = (p: IngredientPage): ExplorerPage | undefined => ingredientItems.get(explorerSlugOf(p));
+
+/** Its photo: ours, else the globe's. A photo that came with a wrong article is wrong too, wherever we got it from (Duck showed a wild bufflehead). */
+export function ingredientPhoto(p: IngredientPage): Photo | undefined {
+  const globe = explorerFor(p)?.photo;
+  if (articleFits(p)) return p.fact.photo ?? globe;
+  return globe?.path === p.fact.photo?.path ? undefined : globe;
+}
 
 /** A dish's page; a merged duplicate (speculoos) goes to the one it was merged into. */
 export const dishHref = (slug: string) => `/dishes/${PAGES.dishAliases?.[slug] ?? slug}/`;

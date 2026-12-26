@@ -22,8 +22,8 @@ const { sources, role = 'facts', quoted = false, lists = false } = Astro.props;
 const one = sources.length === 1;
 const article = one ? 'this Wikipedia article' : 'these Wikipedia articles';
 const about = [
-  quoted ? `The opening of this page is quoted from ${article}.` : `To read more about it, see ${article}.`,
-  lists ? 'The lists of dishes, cuisines and ingredients come from the world cuisine globe on this site, gathered from Wikipedia and other open data.' : quoted ? 'The rest is written for this reference.' : '',
+  !sources.length ? '' : quoted ? `The opening of this page is quoted from ${article}.` : `To read more about it, see ${article}.`,
+  lists ? 'The lists of dishes, cuisines and ingredients come from the world cuisine globe on this site, gathered from Wikipedia and other open data.' : !sources.length ? 'This page is written for this reference.' : quoted ? 'The rest is written for this reference.' : '',
 ]
   .filter(Boolean)
   .join(' ');
@@ -38,7 +38,7 @@ const about = [
         ? about
         : `What it is and where it comes from: ${one ? 'this Wikipedia article' : 'these Wikipedia articles'}, written up here in our own words. The amounts and method are the reference’s own, common kitchen knowledge compared across published versions.`}
   </p>
-  <ul class="ruled">
+  {sources.length > 0 && <ul class="ruled">
     {
       sources.map((s) => (
         <li>
@@ -48,8 +48,8 @@ const about = [
         </li>
       ))
     }
-  </ul>
-  <p class="license">
+  </ul>}
+  {sources.length > 0 && <p class="license">
     Wikipedia text is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">CC BY-SA 4.0</a>.
-  </p>
+  </p>}
 </section>

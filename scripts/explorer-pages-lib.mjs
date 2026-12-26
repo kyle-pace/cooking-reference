@@ -151,6 +151,24 @@ export function collectPages(items, { minimum = 500, log = console.warn } = {}) 
 }
 
 /**
+ * An ingredient with too little for a page of its own: one dish at most, no recipes and no growing
+ * figures (Kyle, 2026-12-26: "obscure things like intestine also probably don't need a whole
+ * ingredient page").
+ */
+export const isObscure = (p) => !p.catalog && !p.grown && (p.cooked ?? []).reduce((n, g) => n + g[2].length, 0) <= 1;
+
+/** Two "Where it's cooked" lists as one: each cuisine once, each of its dishes once. */
+function joinCooked(a = [], b = []) {
+  const cooked = a.map((g) => [g[0], g[1], [...g[2]]]);
+  for (const g of b) {
+    const had = cooked.find((c) => c[1] === g[1]);
+    if (!had) cooked.push([g[0], g[1], [...g[2]]]);
+    else for (const d of g[2]) if (!had[2].some((x) => x[1] === d[1])) had[2].push(d);
+  }
+  return cooked;
+}
+
+/**
  * The globe's ingredients as a cook's list (Kyle, 2026-12-08: the A to Z "is chaotic"). The globe
  * has one item per Wikipedia article, so one ingredient can turn up as "Apple" and "Apples",
  * "Anchovy" and "Anchovies as food", "Dill" and "Anethum", and some items aren't ingredients at
@@ -165,15 +183,28 @@ export function collectPages(items, { minimum = 500, log = console.warn } = {}) 
  * - marks the items that aren't ingredients `hidden` (their pages stay, off the lists),
  * - points every ingredient link (a dish's ingredients, "Often cooked with") at the kept slug,
  *   names each once and leaves out the ones that aren't ingredients.
+ * - takes a wrong article off each page before merging (dropWrongArticle),
+ * - folds obscure ones into the broader page that covers them (`foldInto`: Intestine into Offal;
+ *   Kyle, 2026-12-26). The broader page gathers their dishes and answers a search for their
+ *   names, but not their article, photo or recipes, and a dish still names them ("intestine"),
+ * - takes off the pages of the rest that are obscure and near empty (isObscure, unless `keepPage`
+ *   lists it or one of the reference's own pages shows it: `claimed`, slugs and name keys) and of
+ *   the ones that aren't ingredients: `gone`, whose names are plain text where a list has them.
  * Returns the pages plus `aliases` (merged slug to kept slug) and `keys` (name key to kept slug).
  * A hand entry naming a slug that isn't there is logged and skipped.
  */
-export function mergeIngredients({ dishes, ingredients }, curation = {}, { log = console.warn } = {}) {
+export function mergeIngredients({ dishes, ingredients: raw }, curation = {}, { log = console.warn, claimed = new Set() } = {}) {
   const names = curation.names ?? {};
-  const same = curation.same ?? {};
+  const foldInto = curation.foldInto ?? {};
+  const keepPage = new Set(curation.keepPage ?? []);
+  const same = { ...(curation.same ?? {}) };
+  const ingredients = raw.map((p) => {
+    const named = { ...p, name: names[p.slug] ?? p.name };
+    return { ...dropWrongArticle(named, curation), name: p.name };
+  });
   const notIngredients = new Set(curation.notIngredients ?? []);
   const bySlug = new Map(ingredients.map((p) => [p.slug, p]));
-  for (const s of [...Object.keys(names), ...Object.keys(same), ...Object.values(same), ...notIngredients]) if (!bySlug.has(s)) log(`ingredient-names: no ingredient ${s}`);
+  for (const s of [...Object.keys(names), ...Object.keys(same), ...Object.values(same), ...Object.keys(foldInto), ...Object.values(foldInto), ...keepPage, ...(curation.introWrong ?? []), ...(curation.introRight ?? []), ...notIngredients]) if (!bySlug.has(s)) log(`ingredient-names: no ingredient ${s}`);
 
   const parent = new Map(ingredients.map((p) => [p.slug, p.slug]));
   const find = (s) => {
@@ -215,17 +246,14 @@ export function mergeIngredients({ dishes, ingredients }, curation = {}, { log =
     const keep = { ...members[0], name };
     for (const m of members.slice(1)) {
       aliases[m.slug] = keep.slug;
-      if (!keep.intro && m.intro) Object.assign(keep, { intro: m.intro, wiki: m.wiki });
-      for (const f of ['wiki', 'photo', 'globe', 'catalog', 'grown']) if (!keep[f] && m[f]) keep[f] = m[f];
-      if (m.cooked) {
-        const cooked = (keep.cooked ?? []).map((g) => [g[0], g[1], [...g[2]]]);
-        for (const g of m.cooked) {
-          const had = cooked.find((c) => c[1] === g[1]);
-          if (had) for (const d of g[2]) { if (!had[2].some((x) => x[1] === d[1])) had[2].push(d); }
-          else cooked.push([g[0], g[1], [...g[2]]]);
-        }
-        keep.cooked = cooked;
+      // A page whose own article was wrong takes a duplicate's only when that one names it.
+      const fits = !keep.articleWrong || (m.intro && introIsAbout(name, m.intro));
+      if (!keep.intro && m.intro && fits) {
+        Object.assign(keep, { intro: m.intro, wiki: m.wiki });
+        delete keep.articleWrong;
       }
+      for (const f of ['globe', 'catalog', 'grown', ...(fits ? ['wiki', 'photo'] : [])]) if (!keep[f] && m[f]) keep[f] = m[f];
+      if (m.cooked) keep.cooked = joinCooked(keep.cooked, m.cooked);
       for (const f of ['with', 'mentioned']) if (m[f]) keep[f] = [...(keep[f] ?? []), ...m[f]];
     }
     if (members.length > 1) keep.also = members.slice(1).map((m) => m.slug).sort();
@@ -240,12 +268,36 @@ export function mergeIngredients({ dishes, ingredients }, curation = {}, { log =
     kept.push(keep);
   }
 
+  const mergedInto = new Map(Object.entries(aliases));
+  // Fold the obscure ones into the broader page that covers them.
+  const foldedName = new Map();
+  for (const [from, to] of Object.entries(foldInto)) {
+    const i = kept.findIndex((p) => p.slug === (aliases[from] ?? from));
+    const broad = kept.find((p) => p.slug === (aliases[to] ?? to));
+    if (i < 0 || !broad || kept[i] === broad) continue;
+    const [p] = kept.splice(i, 1);
+    foldedName.set(p.slug, p.name);
+    for (const s of [p.slug, ...(p.also ?? [])]) aliases[s] = broad.slug;
+    for (const [k, s] of Object.entries(keys)) if (s === p.slug) keys[k] = broad.slug;
+    broad.cooked = joinCooked(broad.cooked, p.cooked);
+    if (!broad.cooked.length) delete broad.cooked;
+    if (p.mentioned) broad.mentioned = [...(broad.mentioned ?? []), ...p.mentioned];
+    broad.alsoNames = [...new Set([...(broad.alsoNames ?? []), p.name, ...(p.alsoNames ?? [])])];
+  }
+  const goneNow = kept.filter((p) => !claimed.has(p.slug) && !claimed.has(nameKey(p.name)) && !(p.also ?? []).some((s) => claimed.has(s)) && (p.hidden || (isObscure(p) && !keepPage.has(p.slug))));
+  const gone = goneNow.map((p) => p.slug).sort();
+
   // Every ingredient link to the kept slug, under the kept name, each once.
   const keptName = new Map(kept.map((p) => [`ingredient/${p.slug}`, p.name]));
   const canon = (ref) => {
     if (!ref.startsWith('ingredient/')) return ref;
     const s = ref.slice('ingredient/'.length);
     return `ingredient/${aliases[s] ?? s}`;
+  };
+  const foldedRef = (ref) => {
+    if (!ref.startsWith('ingredient/')) return undefined;
+    const s = ref.slice('ingredient/'.length);
+    return foldedName.has(s) ? s : mergedInto.get(s);
   };
   // Things that aren't ingredients ("Goldfish", "Barrel") stay off "Often cooked with" and a
   // dish's "What goes in it": their pages are out of search engines, and they aren't cooked with.
@@ -255,9 +307,12 @@ export function mergeIngredients({ dishes, ingredients }, curation = {}, { log =
     const out = [];
     for (const [n, ref] of list) {
       const r = canon(ref);
-      if (seen.has(r) || (food && notFood.has(r))) continue;
-      seen.add(r);
-      out.push([keptName.get(r) ?? n, r]);
+      // A folded ingredient keeps its own name in a list, linked to the broader page.
+      const name = foldedName.get(foldedRef(ref)) ?? keptName.get(r) ?? n;
+      const key = foldedName.has(foldedRef(ref)) ? `${r} ${name}` : r;
+      if (r === self || seen.has(key) || (food && notFood.has(r))) continue;
+      seen.add(key);
+      out.push([name, r]);
     }
     return out;
   };
@@ -273,7 +328,27 @@ export function mergeIngredients({ dishes, ingredients }, curation = {}, { log =
     return ingredients.length ? { ...d, ingredients } : rest;
   });
   kept.sort((a, b) => a.name.localeCompare(b.name, 'en'));
-  return { dishes: outDishes, ingredients: kept, aliases, keys };
+  return { dishes: outDishes, ingredients: kept.filter((p) => !goneNow.includes(p)), aliases, keys, gone, folded: [...foldedName.keys()].sort() };
+}
+
+/** Whether a photo's file is named for the thing ("Makizushi_roll.jpg" on Makizushi). */
+const photoNames = (name, photo) => introIsAbout(name, decodeURIComponent(photo.path.split('/').at(-1)).replace(/^\d+px-/, '').replace(/[^\p{L}\p{N}]+/gu, ' '));
+
+/**
+ * Takes the wrong article off a page (Kyle, 2026-12-26: Intestine opened on Wikipedia's digestive
+ * tract; "leave it out if in doubt"). Wikipedia sends some titles to another article, and some
+ * articles share the word but not the meaning. When the saved opening isn't about the page's
+ * thing (introIsAbout, or the hand list's `introWrong`, unless `introRight` says it is), the
+ * quote goes, and with it the link to the article and the photo the article gave, unless the
+ * photo's own file name says it shows the thing.
+ */
+export function dropWrongArticle(page, { introWrong = [], introRight = [], photoWrong = [] } = {}) {
+  if (!page.intro && !introWrong.includes(page.slug)) return page;
+  // The article is judged by its own title when that is what the page is called, brackets and all.
+  const about = introRight.includes(page.slug) || (!introWrong.includes(page.slug) && introIsAbout(page.wiki?.title.includes('(architecture)') ? page.wiki.title : page.name, page.intro));
+  if (about) return page;
+  const { intro: _i, wiki: _w, photo, ...rest } = page;
+  return { ...rest, ...(photo && !photoWrong.includes(page.slug) && photoNames(page.name, photo) ? { photo } : {}), articleWrong: true };
 }
 
 /** A dish's name without Wikipedia's bracket: "Panini (sandwich)" reads "Panini". */
@@ -290,8 +365,8 @@ export const notADishByName = (name) => /^list of /i.test(name) || /\brestaurant
  *   stays, off the lists, the cuisine pages and the games, and out of search engines,
  * - merges a `same` pair into one page (the kept one gathers the other's cuisines and places to
  *   cook it from) and returns `aliases` (merged slug to kept slug),
- * - drops a quoted intro that is about something else (a title Wikipedia redirects: Torshi's
- *   saved intro is Pickling's), by introIsAbout, unless `introRight` says it's fine,
+ * - takes off an article that is about something else (a title Wikipedia redirects: Torshi's
+ *   saved intro is Pickling's), by dropWrongArticle,
  * - names each dish without Wikipedia's bracket ("Panini"), and when two dishes would then share
  *   a name, tells them apart by cuisine ("Stracciatella, Italian"), or keeps the bracket when
  *   they share that too ("Stracciatella (soup)"),
@@ -302,10 +377,8 @@ export const notADishByName = (name) => /^list of /i.test(name) || /\brestaurant
 export function curateDishes({ dishes, ingredients }, curation = {}, { log = console.warn } = {}) {
   const notDishes = new Set(curation.notDishes ?? []);
   const same = curation.same ?? {};
-  const wrong = new Set(curation.introWrong ?? []);
-  const right = new Set(curation.introRight ?? []);
   const bySlug = new Map(dishes.map((d) => [d.slug, d]));
-  for (const s of [...notDishes, ...Object.keys(same), ...Object.values(same), ...wrong, ...right]) if (!bySlug.has(s)) log(`dish-names: no dish ${s}`);
+  for (const s of [...notDishes, ...Object.keys(same), ...Object.values(same), ...(curation.introWrong ?? []), ...(curation.introRight ?? [])]) if (!bySlug.has(s)) log(`dish-names: no dish ${s}`);
 
   const aliases = {};
   const merged = new Map(dishes.map((d) => [d.slug, { ...d }]));
@@ -321,11 +394,8 @@ export function curateDishes({ dishes, ingredients }, curation = {}, { log = con
     for (const f of ['photo', 'intro', 'wiki', 'globe', 'ingredients']) if (!b[f] && a[f]) b[f] = a[f];
   }
 
-  const out = [...merged.values()];
-  for (const d of out) {
-    if (notDishes.has(d.slug) || notADishByName(d.name)) d.hidden = true;
-    if (d.intro && (wrong.has(d.slug) || (!right.has(d.slug) && !introIsAbout(d.name, d.intro)))) delete d.intro;
-  }
+  const out = [...merged.values()].map((d) => dropWrongArticle(d, curation));
+  for (const d of out) if (notDishes.has(d.slug) || notADishByName(d.name)) d.hidden = true;
 
   // Names: no bracket, unless two dishes would share one.
   const cuisineOf = (d) => (d.from?.length === 1 ? d.from[0][0].replace(/ cuisine$/i, '').replace(/^Cuisine of (the )?/i, '') : '');

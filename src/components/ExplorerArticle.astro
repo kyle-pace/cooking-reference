@@ -43,7 +43,7 @@ const globe = globeFor(p);
     <ExplorerSections p={p} name={lower} />
     {p.kind === 'dish' && <Recipes pick={`dish:${p.slug}`} more={recipes} moreLabel={`for ${lower}`} />}
     {p.kind === 'ingredient' && p.catalog && <Recipes pick={`with:${p.catalog}`} more={recipes} moreLabel={`with ${lower}`} />}
-    {p.wiki && <Sources sources={[{ title: p.wiki.title, url: p.wiki.url }]} role="about" quoted={Boolean(p.intro)} lists={hasLists(p)} />}
+    {(p.wiki || hasLists(p)) && <Sources sources={p.wiki ? [{ title: p.wiki.title, url: p.wiki.url }] : []} role="about" quoted={Boolean(p.intro)} lists={hasLists(p)} />}
   </div>
 </article>
 

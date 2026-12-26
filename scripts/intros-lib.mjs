@@ -75,37 +75,43 @@ export const firstSentence = (t) => {
   return m ? t.slice(0, m.index + 1) : (t ?? '');
 };
 const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const PLACES = new Set(['restaurant', 'restaurants', 'shop', 'store', 'house', 'bar', 'company']);
-const GENERIC = new Set(['the', 'of', 'and', 'in', 'with', 'de', 'di', 'la', 'le', 'al', 'alla', 'du', 'des', 'food', 'dish', 'cuisine', 'style']);
+const GENERIC = new Set(['the', 'as', 'of', 'and', 'in', 'with', 'de', 'di', 'la', 'le', 'al', 'alla', 'du', 'des', 'food', 'dish', 'cuisine', 'style']);
+const stem = (w) => {
+  const s = w.replace(/ies?$|y$/, 'i').replace(/(?:ves?|f)$/, '').replace(/s$/, '');
+  return s.length > 6 ? s.slice(0, -2) : s;
+};
+const wordsOf = (t) => fold(t).split(/[^a-z0-9]+/).filter(Boolean);
+// "Cutlet … refers to:" and "Red bean … may refer to:" are lists of articles, not an article.
+const POINTER = /\brefers? to:|^this is a list of|^this article (?:provides|is) a list/i;
 
 /**
- * Whether a dish's intro is about the dish: some word of its name (brackets aside, three letters
- * or more, not a word like "food" or "dish") is in the intro's first sentence, spaces ignored, so
- * "Vangibath" finds "Vangi Bath". Makizushi's saved intro starts "Sushi is…": no word of the name,
- * so it isn't. A word for a place ("restaurant", "shop") has to be there itself: Italian
- * restaurant's saved intro is about Italian cuisine.
+ * Whether an article's opening is about the thing a page names: every word of the name (brackets
+ * and words like "food" aside) is a word of the first sentence, singular or plural, so "Refined
+ * flour" isn't answered by "Flour is a powder…" nor "Makizushi" by "Sushi is…". A name written
+ * as one word matches two ("Vangibath", "Vangi Bath"). Kyle, 2026-12-26: "leave it out if in
+ * doubt", so a right article that opens with another name ("Solanum melongena is…" for Eggplant)
+ * has to be let through by hand (`introRight` in the name lists), and one that shares the word
+ * but not the meaning (Kidney, Rib) is stopped by hand (`introWrong`).
  */
 export function introIsAbout(name, intro) {
-  if (typeof intro !== 'string' || !intro) return false;
-  const words = fold(String(name).replace(/\s*\(.*?\)/g, '')).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !GENERIC.has(w));
+  if (typeof intro !== 'string' || !intro || POINTER.test(intro)) return false;
+  // Architecture, a town, a person: the bracket says which article was picked.
+  if (/\((?:architecture|disambiguation|surname|company|band|film)\)/i.test(String(name))) return false;
+  const words = wordsOf(String(name).replace(/\s*\(.*?\)/g, '').replace(/['’]s\b/g, '')).filter((w) => !GENERIC.has(w));
   if (!words.length) return true;
-  const first = fold(firstSentence(intro));
-  const squashed = first.replace(/[^a-z0-9]+/g, '');
-  const stem = (w) => (w.length > 5 ? w.slice(0, -2) : w);
-  // "Italian restaurant" whose quote is about Italian cuisine: a place word in the name must be there.
-  if (words.some((w) => PLACES.has(w) && !first.includes(stem(w)))) return false;
-  return words.some((w) => first.includes(stem(w))) || squashed.includes(words.join(''));
+  const first = wordsOf(firstSentence(intro));
+  if (words.every((w) => first.some((f) => stem(f).startsWith(stem(w))))) return true;
+  const whole = words.join('');
+  return whole.length >= 6 && first.some((_, i) => [1, 2, 3].some((n) => first.slice(i, i + n).join('') === whole));
 }
 
-const FOOD = /\b(cuisines?|culinary|cook(?:ing|ery|ed|s)?|foods?|foodways|dish(?:es)?|eat(?:s|ing|en)?|recipes?|gastronom\w*|diet\w*|meals?|ingredients?|beverages?|drinks?|vegetarian\w*|dinners?|fasting|meat|bread|rice|spic\w+|vegetables?)\b/gi;
+const FOOD = /\b(cuisines?|culinary|cook(?:ing|ery|ed|s)?|foods?|foodways|dish(?:es)?|eat(?:s|ing|en)?|recipes?|gastronom\w*|diet\w*|meals?|ingredients?|beverages?|drinks?|vegetarian\w*|dinners?|fasting|meat|pork|bread|rice|spic\w+|vegetables?)\b/gi;
 
 /**
- * Whether a cuisine's intro is about food: its first sentence says so, or the intro comes back to
- * it at least four times. "The culture of Chicago is known for… performing arts" doesn't; "Thai
- * cuisine… places emphasis on lightly prepared dishes" does.
+ * Whether a cuisine's intro is about food: its first sentence says so. "The culture of Chicago is
+ * known for… performing arts" doesn't, nor does "South Korea is a country in East Asia".
  */
 export function introIsAboutFood(intro) {
-  if (typeof intro !== 'string' || !intro) return false;
-  if (new RegExp(FOOD.source, 'i').test(firstSentence(intro))) return true;
-  return (intro.match(FOOD) ?? []).length >= 4;
+  if (typeof intro !== 'string' || !intro || POINTER.test(intro)) return false;
+  return new RegExp(FOOD.source, 'i').test(firstSentence(intro));
 }

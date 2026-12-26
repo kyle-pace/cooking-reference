@@ -22,5 +22,10 @@ export function cuisineDesc(desc: string | undefined): string {
 /** A cuisine's quoted intro, only when it's about food (a redirected title can bring "The culture of Chicago…"). */
 export const cuisineIntroFor = (title: string): string | undefined => {
   const t = byTitle[title];
-  return t && introIsAboutFood(t) ? t : undefined;
+  return t && !OTHER_CUISINE.has(title) && introIsAboutFood(t) ? t : undefined;
 };
+// Titles Wikipedia sends to another cuisine's article (Karachi's, Uyghur): read by hand, 2026-12-26.
+const OTHER_CUISINE = new Set(['Muhajir cuisine', 'Xinjiang cuisine']);
+
+/** Whether to link the cuisine's article: not when its opening showed it's about something else. A title with a section ("Hebei#Cuisine") goes to the right part. */
+export const cuisineArticleFits = (title: string) => title.includes('#') || !byTitle[title] || Boolean(cuisineIntroFor(title));

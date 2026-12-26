@@ -132,8 +132,8 @@ const PICKS: Record<string, string | [ref: string, of: string]> = {
 };
 
 interface Item { kind: string; slug: string; name: string; photo?: Photo }
-const all = data as unknown as { dishes: Item[]; ingredients: Item[] };
-const items = new Map([...all.dishes, ...all.ingredients].map((p) => [`${p.kind}/${p.slug}`, p]));
+const all = data as unknown as { dishes: Item[]; ingredients: Item[]; spare: Item[] };
+const items = new Map([...all.dishes, ...all.ingredients, ...all.spare].map((p) => [`${p.kind}/${p.slug}`, p]));
 
 const photos = new Map<string, Photo>();
 const problems: string[] = [];
