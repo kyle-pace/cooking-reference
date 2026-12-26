@@ -1,17 +1,22 @@
 // Which photo each technique, ratio, blend, meal and piece of equipment shows, by hand
-// (2026-12-24; Kyle: the site is "lacking visuals like images"). The photos are the ones the
-// globe already credits and keeps (dish and ingredient pages show the same files), so nothing new
-// is fetched: each entry names a globe page by its ref ("dish/coq-au-vin").
+// (2026-12-24; Kyle: the site is "lacking visuals like images"). Two sources, each photo a page's
+// own choice:
+// - page-photos.json: photos picked from Wikimedia Commons for one page (since 2026-12-26), each
+//   looked at before it was added, with its author, licence and file page. The image route
+//   (src/pages/globe/img/) serves the paths listed there.
+// - PICKS below: photos the globe already credits and keeps, named by the globe page that shows
+//   them ("dish/coq-au-vin").
 //
 // Rules for adding one:
 // - The dish has to be made with the technique, ratio or blend the page teaches (coq au vin on
 //   Braising), or be the thing itself. The caption names what's pictured, so it's never passed
 //   off as a step of the method.
-// - No match, no photo. Holding a knife or resting meat can't be shown by a dish, so those pages
-//   have none until there's a real picture of it.
-// A key that isn't a page, or a ref with no photo, fails the build (the check at the
-// bottom).
+// - No match, no photo. Look at the picture itself, not only its title, before adding it.
+// - From Commons, only public domain, CC0, CC BY and CC BY-SA, at the 500 px size.
+// A key that isn't a page, a page in both lists, or a ref with no photo fails the build (the check
+// at the bottom).
 import data from './explorer-pages.json';
+import own from './page-photos.json';
 import { foundations, guides, meals, guideHref, mealHref, ratioHref, type Source } from './foundations';
 import { equipment, gearHref } from './equipment';
 import { photoFor, type Photo } from './images';
@@ -20,7 +25,6 @@ import { photoFor, type Photo } from './images';
 const PICKS: Record<string, string | [ref: string, of: string]> = {
   // Techniques: prep and heat
   '/techniques/julienne-and-brunoise/': 'ingredient/mirepoix',
-  '/techniques/clarified-butter-and-ghee/': 'ingredient/ghee',
   '/techniques/rendering-fat/': 'ingredient/lard',
   '/techniques/boiling-and-simmering/': ['ingredient/bone-broth', 'stock on the stove, for pho'],
   '/techniques/poaching/': 'dish/poached-egg',
@@ -40,7 +44,6 @@ const PICKS: Record<string, string | [ref: string, of: string]> = {
   '/techniques/barbecue/': 'dish/pulled-pork',
   '/techniques/smoking/': 'ingredient/smoked-meat',
   '/techniques/tandoor/': 'dish/tandoori-chicken',
-  '/techniques/searing/': 'ingredient/steak',
   '/techniques/pan-frying/': 'dish/wiener-schnitzel',
   '/techniques/deep-frying/': 'ingredient/fried-chicken',
   '/techniques/tempura/': 'dish/tempura',
@@ -48,39 +51,28 @@ const PICKS: Record<string, string | [ref: string, of: string]> = {
   '/techniques/stir-frying/': 'dish/kung-pao-chicken',
   '/techniques/velveting/': 'dish/beef-and-broccoli',
   '/techniques/bhuna/': 'ingredient/rogan-josh',
-  '/techniques/tempering-spices/': 'dish/dal',
-  '/techniques/caramelizing/': 'dish/french-onion-soup',
-  '/techniques/flambe/': 'dish/crepes-suzette',
   '/techniques/emulsifying/': 'ingredient/hollandaise-sauce',
   '/techniques/making-a-roux/': 'ingredient/roux',
   '/techniques/deglazing/': 'ingredient/gravy',
   '/techniques/pickling/': 'ingredient/pickling',
-  '/techniques/curing/': ['ingredient/curing-food-preservation', 'prosciutto curing in sea salt'],
   '/techniques/nut-butter/': 'ingredient/tahini',
   // Eggs
   '/techniques/boiling-eggs/': 'dish/tea-egg',
   '/techniques/scrambling-eggs/': 'ingredient/scrambled-egg',
   '/techniques/frying-eggs/': 'ingredient/fried-egg',
   // Dough and baking
-  '/techniques/kneading/': 'ingredient/baguette',
-  '/techniques/proofing/': 'dish/brioche',
   '/techniques/laminating/': 'dish/croissant',
-  '/techniques/creaming-butter-and-sugar/': 'ingredient/sponge-cake',
-  '/techniques/whipping-cream/': 'dish/pavlova',
   '/techniques/whipping-egg-whites/': 'ingredient/meringue',
   // Fermentation and coffee
   '/fermentation/sauerkraut/': 'dish/sauerkraut',
   '/fermentation/fermenting-vegetables/': 'dish/kimchi',
-  '/coffee/steaming-milk/': ['ingredient/coffee', 'a latte beside a black coffee'],
   // Ratios
   '/ratios/bread-dough/': 'dish/ciabatta',
   '/ratios/crepes/': 'ingredient/crepe',
-  '/ratios/fresh-pasta/': 'dish/lasagna',
   '/ratios/pancakes/': ['ingredient/batter-cooking', 'pancake batter'],
   '/ratios/pie-dough/': 'dish/pumpkin-pie',
   '/ratios/shortbread/': 'ingredient/shortbread',
   '/ratios/rice/': 'ingredient/steamed-rice',
-  '/ratios/sushi-rice/': 'dish/rainbow-roll',
   '/ratios/congee/': 'ingredient/congee',
   '/ratios/stock/': ['ingredient/bone-broth', 'stock on the stove, for pho'],
   '/ratios/dashi/': 'dish/miso-soup',
@@ -89,7 +81,6 @@ const PICKS: Record<string, string | [ref: string, of: string]> = {
   '/ratios/salt-for-meat/': 'ingredient/beefsteak',
   '/ratios/wet-brine/': 'ingredient/roast-chicken',
   '/ratios/quick-pickle/': 'ingredient/pickling',
-  '/ratios/bechamel/': 'dish/moussaka',
   '/ratios/cornstarch-slurry/': 'ingredient/cornstarch',
   '/ratios/mayonnaise/': 'ingredient/mayonnaise',
   '/ratios/nuoc-cham/': 'dish/nuoc-cham',
@@ -108,7 +99,6 @@ const PICKS: Record<string, string | [ref: string, of: string]> = {
   '/blends/sambar-powder/': ['dish/idli', 'idli with sambar'],
   '/blends/furikake/': 'dish/onigiri',
   '/blends/ponzu/': 'dish/sashimi',
-  '/blends/shichimi-togarashi/': 'dish/udon',
   '/blends/sambal-oelek/': 'dish/sambal',
   '/blends/chili-oil/': 'dish/mapo-tofu',
   '/blends/harissa/': 'ingredient/harissa',
@@ -116,7 +106,6 @@ const PICKS: Record<string, string | [ref: string, of: string]> = {
   '/blends/suya-spice/': 'dish/suya',
   '/blends/khmeli-suneli/': 'dish/kharcho',
   '/blends/baharat/': 'dish/shawarma',
-  '/blends/chimichurri/': 'dish/asado',
   '/blends/gremolata/': 'dish/gremolata',
   '/blends/chili-powder/': 'dish/chili-con-carne',
   '/blends/taco-seasoning/': 'dish/taco',
@@ -136,10 +125,8 @@ const PICKS: Record<string, string | [ref: string, of: string]> = {
   '/meals/italian/': 'dish/risotto',
   '/meals/french/': 'dish/blanquette-de-veau',
   '/meals/mezze/': 'dish/hummus',
-  // Equipment: something it cooks
-  '/equipment/wok/': 'dish/kung-pao-chicken',
-  '/equipment/cast-iron-skillet/': 'dish/dutch-baby-pancake',
-  '/equipment/dutch-oven/': 'dish/coq-au-vin',
+  // Equipment
+  '/equipment/dutch-oven/': ['dish/flemish-stew', 'Flemish stew in an enameled pot'],
   '/equipment/sheet-pan/': 'ingredient/meringue',
   '/equipment/cutting-board/': 'ingredient/mirepoix',
 };
@@ -162,6 +149,11 @@ for (const [href, pick] of Object.entries(PICKS)) {
   if (!pages.has(href)) problems.push(`${href} isn't a page`);
   else if (!item?.photo) problems.push(`${href}: ${ref} has no photo`);
   else photos.set(href, { ...item.photo, of: of ?? item.photo.of ?? item.name.replace(/\s*\([^)]*\)$/, '') });
+}
+for (const [href, photo] of Object.entries(own as Record<string, Photo>)) {
+  if (!pages.has(href)) problems.push(`${href} isn't a page (page-photos.json)`);
+  else if (photos.has(href)) problems.push(`${href} is in both lists`);
+  else photos.set(href, photo);
 }
 if (problems.length) throw new Error('page-photos.ts:\n  ' + problems.join('\n  '));
 
