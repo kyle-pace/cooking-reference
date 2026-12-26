@@ -10,6 +10,7 @@
 // techniques by their `ingredients`. Wikipedia's text is never copied in.
 import { cleanDesc } from './intros';
 import facts from './ingredient-facts.json';
+import articleCheck from './ingredient-article-check.json';
 import merged from './ingredient-aliases.json';
 import { nameKey } from '../lib/name-key.mjs';
 import { alsoCalled as alsoCalledFor } from '../lib/also-called.mjs';
@@ -98,8 +99,11 @@ export const ingredients: IngredientPage[] = gather();
 const bySlug = new Map(ingredients.map((p) => [p.id, p]));
 export const ingredientHref = (p: Pick<IngredientPage, 'id'>) => `/ingredients/${p.id}/`;
 export const ingredientById = (id: string) => bySlug.get(id);
-export const ingredientSource = (p: IngredientPage): Source => wp(p.fact.title, p.fact.qid);
-export const ingredientDesc = (p: IngredientPage) => cleanDesc(p.fact.desc);
+/** Whether its Wikipedia article is about it (Kyle, 2026-12-26: "leave it out if in doubt"): when not, no quote, link, line or photo from it. */
+const WRONG_ARTICLE = new Set(articleCheck.wrong);
+export const articleFits = (p: Pick<IngredientPage, 'id'>) => !WRONG_ARTICLE.has(p.id);
+export const ingredientSources = (p: IngredientPage): Source[] => (articleFits(p) ? [wp(p.fact.title, p.fact.qid)] : []);
+export const ingredientDesc = (p: IngredientPage) => (articleFits(p) ? cleanDesc(p.fact.desc) : '');
 /** Its place on the globe. */
 export const globeHref = (p: IngredientPage) => (p.fact.explorer ? `/globe/app/#ingredient-${p.fact.explorer}` : undefined);
 // The globe's ingredients (src/data/explorer.ts) and these pages are one list at /ingredients/.
@@ -110,7 +114,7 @@ export const globeHref = (p: IngredientPage) => (p.fact.explorer ? `/globe/app/#
 // page whose facts name it, else the page with its slug as id. Otherwise it gets a page of its
 // own at /ingredients/<slug>/. No big data here, so the Worker's /globe/<type>/<slug>/ route can
 // use it too.
-const MERGED = merged as { aliases: Record<string, string>; keys: Record<string, string>; hidden: string[] };
+const MERGED = merged as { aliases: Record<string, string>; keys: Record<string, string>; hidden: string[]; gone: string[]; folded: string[] };
 /** The slug a globe ingredient is kept under, after its duplicates are merged. */
 export const keptSlug = (slug: string) => MERGED.aliases[slug] ?? slug;
 const globeSlugs = new Set(Object.values(MERGED.keys));
@@ -131,11 +135,18 @@ for (const p of ingredients) if (globeSlugs.has(keptSlug(p.id))) claim(keptSlug(
 export const pageForExplorer = (slug: string): IngredientPage | undefined => claimed.get(keptSlug(slug));
 /** The globe ingredient a catalog page shows: the one it claimed, else the one its facts name, else its own id. */
 export const explorerSlugOf = (p: IngredientPage): string => claimOf.get(p) ?? keptSlug(p.fact.explorer ?? p.id);
-/** Where a globe ingredient's page is here. */
-export const explorerIngredientHref = (slug: string) => {
+const GONE = new Set(MERGED.gone);
+/** Where a globe ingredient's page is here: a folded one's is the broader page (Intestine is on Offal). Undefined for one with too little for a page. */
+export const explorerIngredientHref = (slug: string): string | undefined => {
   const p = pageForExplorer(slug);
-  return p ? ingredientHref(p) : `/ingredients/${keptSlug(slug)}/`;
+  if (p) return ingredientHref(p);
+  return GONE.has(keptSlug(slug)) ? undefined : `/ingredients/${keptSlug(slug)}/`;
 };
+/** The pages taken down on 2026-12-26, old address to new: a folded ingredient to its broader page, the rest to the dish of that name or the A to Z. */
+export const movedIngredients = (isDish: (slug: string) => boolean): [string, string][] =>
+  [...MERGED.folded, ...MERGED.gone]
+    .filter((s) => !bySlug.has(s))
+    .map((s) => [`/ingredients/${s}/`, explorerIngredientHref(s) ?? (isDish(s) ? `/dishes/${s}/` : '/ingredients/')]);
 /** Globe items that aren't ingredients ("Charcoal"): their pages stay, off the lists and out of search engines. */
 export const notAnIngredient = (slug: string) => MERGED.hidden.includes(keptSlug(slug));
 /** The key that says two names are one ingredient. */
@@ -169,7 +180,7 @@ export function pairsFor(p: Pick<IngredientPage, 'id'>) {
 /** The globe ingredient that is a partner with no catalog page here ("Oyster sauce"): by its name, else its facts' link. */
 function globePageFor(id: string, name: string): string | undefined {
   const slug = MERGED.keys[nameKey(plain(name))] ?? (FACTS[id]?.explorer && globeSlugs.has(keptSlug(FACTS[id].explorer!)) ? keptSlug(FACTS[id].explorer!) : undefined);
-  return slug && !notAnIngredient(slug) ? slug : undefined;
+  return slug && !notAnIngredient(slug) && explorerIngredientHref(slug) ? slug : undefined;
 }
 /** Whether an ingredient's page here has a "Goes well with" list. */
 export const hasPairs = (id: string) => bySlug.has(id) && (PAIRS[id]?.length ?? 0) > 0;

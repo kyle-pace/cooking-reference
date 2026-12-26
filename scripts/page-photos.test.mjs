@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const pages = JSON.parse(read('../src/data/explorer-pages.json'));
-const items = new Map([...pages.dishes, ...pages.ingredients].map((p) => [`${p.kind}/${p.slug}`, p]));
+const items = new Map([...pages.dishes, ...pages.ingredients, ...pages.spare].map((p) => [`${p.kind}/${p.slug}`, p]));
 const listed = new Set(JSON.parse(read('../vendor/explore/data/web/images.json')).map(decodeURIComponent));
 const picks = [...read('../src/data/page-photos.ts').matchAll(/^ {2}'(\/[^']+\/)': \[?'([^']+)'/gm)].map((m) => [m[1], m[2]]);
 

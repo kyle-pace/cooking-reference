@@ -20,7 +20,7 @@ export function targetFor(type: string, slug: string): string | undefined {
   const cuisine = type === 'cuisine' ? cuisineBySlug(slug) : undefined;
   if (cuisine) return cuisineHref(cuisine);
   if (type === 'dish') return `/dishes/${DISH_ALIASES[slug] ?? slug}/`;
-  if (type === 'ingredient') return explorerIngredientHref(slug);
+  if (type === 'ingredient') return explorerIngredientHref(slug) ?? '/ingredients/';
   return `/globe/app/web.html#/${type}/${slug}`;
 }
 

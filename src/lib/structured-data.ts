@@ -5,15 +5,15 @@
 //
 // Only what the page already shows goes in: no ratings, no made-up times, no author photos.
 // Page.astro turns the object into a <script type="application/ld+json">.
-import type { ExplorerPage } from '../data/explorer';
+import { ingredientPhoto, type ExplorerPage } from '../data/explorer';
 import { pagePhoto } from '../data/page-photos';
 import { cuisinePhoto, photoSrc, type Photo } from '../data/images';
 import type { Blend, Guide, Meal, Ratio, Source } from '../data/types';
 import { guideHref, mealHref, ratioHref, B } from '../data/foundations';
 import type { Gear } from '../data/equipment';
-import { cuisineSource, type Cuisine } from '../data/cuisines';
+import { cuisineSources, type Cuisine } from '../data/cuisines';
 import { cuisineDesc } from '../data/intros';
-import { ingredientSource, ingredientDesc, type IngredientPage } from '../data/ingredients';
+import { ingredientSources, ingredientDesc, type IngredientPage } from '../data/ingredients';
 
 const SITE = 'https://cookreference.com';
 const KYLE = { '@id': 'https://kylepace.net/#kyle' };
@@ -88,7 +88,7 @@ export const gearData = (g: Gear) => ({
 export const cuisineData = (c: Cuisine) => ({
   ...base(`/cuisines/${c.slug}/`, c.name, cuisineDesc(c.desc) ? `${c.name}: ${cuisineDesc(c.desc)}.` : c.name),
   '@type': 'Article',
-  ...about(c.name, [cuisineSource(c)]),
+  ...about(c.name, cuisineSources(c)),
   ...image(cuisinePhoto(c.slug)),
 });
 
@@ -96,8 +96,8 @@ export const cuisineData = (c: Cuisine) => ({
 export const ingredientData = (p: IngredientPage) => ({
   ...base(`/ingredients/${p.id}/`, p.name, ingredientDesc(p) ? `${p.name}: ${ingredientDesc(p)}.` : p.name),
   '@type': 'Article',
-  ...about(p.name, [ingredientSource(p)]),
-  ...image(p.fact.photo),
+  ...about(p.name, ingredientSources(p)),
+  ...image(ingredientPhoto(p)),
 });
 
 /** A dish, or an ingredient with a page of its own from the globe's data: an Article about the thing. */

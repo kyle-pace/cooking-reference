@@ -13,7 +13,7 @@ import { cuisineDesc, cuisineIntroFor } from '../data/intros';
 import { cuisinePhoto } from '../data/images';
 import Plates from './Plates.astro';
 import { refHref } from '../data/explorer';
-import { cuisineHref, cuisineById, contentOf, moreOf, dishesOfCuisine, cuisineSource, globeHref, guideHref, mealHref, ratioHref, B, type Cuisine } from '../data/cuisines';
+import { cuisineHref, cuisineById, contentOf, moreOf, dishesOfCuisine, cuisineSources, globeHref, guideHref, mealHref, ratioHref, B, type Cuisine } from '../data/cuisines';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -45,7 +45,7 @@ const photo = cuisinePhoto(c.slug);
 // Dish and ingredient links straight to their pages here (cuisine-more.json still says /globe/dish/<slug>/).
 const direct = (h: string) => {
   const m = h.match(/^\/globe\/((?:dish|ingredient)\/[a-z0-9-]+)\/$/);
-  return m ? (refHref(m[1]) ?? h) : h;
+  return m ? refHref(m[1]) : h;
 };
 // Its dishes, best first (src/data/cuisine-dishes.ts): the famous ones before the obscure.
 const allDishes = dishesOfCuisine(c.slug);
@@ -84,7 +84,7 @@ const everyDish = `/dishes/?q=${encodeURIComponent(plain)}`;
   <div class="intro">
     {desc && !intro && <p class="lead">{desc}.</p>}
     {intro && <WikiIntro title={c.id} url={c.url} />}
-    {x.count === 0 && allDishes.length === 0 && !learn && <p>There’s nothing more about it here yet. See it on the globe, or read about it on Wikipedia below.</p>}
+    {x.count === 0 && allDishes.length === 0 && !learn && <p>There’s nothing more about it here yet. See it on the globe{cuisineSources(c).length > 0 && ', or read about it on Wikipedia below'}.</p>}
     {onPage.length >= 2 && (
       <nav class="on-page" aria-label="On this page">
         <ul>{onPage.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
@@ -144,7 +144,7 @@ const everyDish = `/dishes/?q=${encodeURIComponent(plain)}`;
         {more.ingredients && (
           <p>
             <strong>What they lean on:</strong>{' '}
-            {more.ingredients.map((i, n) => <><a href={direct(i.href)} data-out-link="ingredient">{i.name.toLowerCase()}</a>{n < more.ingredients!.length - 2 ? ', ' : n === more.ingredients!.length - 2 ? ' and ' : '.'}</>)}
+            {more.ingredients.map((i, n) => <>{direct(i.href) ? <a href={direct(i.href)} data-out-link="ingredient">{i.name.toLowerCase()}</a> : i.name.toLowerCase()}{n < more.ingredients!.length - 2 ? ', ' : n === more.ingredients!.length - 2 ? ' and ' : '.'}</>)}
           </p>
         )}
         <p class="note">Each has where it’s cooked, what goes in it and where to learn to cook it.{allDishes.length > dishRows.length && <> <a href={everyDish}>Every {plain} dish</a>.</>}</p>
@@ -196,7 +196,7 @@ const everyDish = `/dishes/?q=${encodeURIComponent(plain)}`;
       </section>
     )}
 
-    <Sources sources={[cuisineSource(c)]} role="about" quoted={Boolean(intro)} lists={Boolean(allDishes.length || more.ingredients?.length)} />
+    <Sources sources={cuisineSources(c)} role="about" quoted={Boolean(intro)} lists={Boolean(allDishes.length || more.ingredients?.length)} />
   </div>
 </article>
 

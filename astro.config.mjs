@@ -24,9 +24,14 @@ const asksNotToBeIndexed = (page) => {
   }
 };
 
+const redirects = {
+  name: 'moved-ingredients',
+  hooks: { 'astro:config:setup': ({ injectRoute }) => injectRoute({ pattern: '/_redirects', entrypoint: './src/lib/redirects.ts', prerender: true }) },
+};
+
 export default defineConfig({
   site: 'https://cookreference.com',
   session: false,
   adapter: cloudflare({ imageService: 'compile' }),
-  integrations: [sitemap({ filter: (page) => !asksNotToBeIndexed(page) })],
+  integrations: [redirects, sitemap({ filter: (page) => !asksNotToBeIndexed(page) })],
 });

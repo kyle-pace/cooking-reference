@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { collectPages, mergeIngredients, onceEach, pageOf, photoOf } from './explorer-pages-lib.mjs';
+import { collectPages, dropWrongArticle, mergeIngredients, onceEach, pageOf, photoOf } from './explorer-pages-lib.mjs';
+import { introIsAbout } from './intros-lib.mjs';
 import { nameKey } from '../src/lib/name-key.mjs';
 import { collectRecipeLinks } from './recipe-links-lib.mjs';
 
@@ -105,9 +106,9 @@ test('the globe\'s duplicate ingredients merge, Latin names read plainly and non
     ],
   };
   const logged = [];
-  const out = mergeIngredients(raw, { names: { 'allium-tuberosum': 'Garlic chives' }, same: { anethum: 'dill', ghost: 'dill' }, notIngredients: ['charcoal'] }, { log: (m) => logged.push(m) });
+  const out = mergeIngredients(raw, { names: { 'allium-tuberosum': 'Garlic chives' }, same: { anethum: 'dill', ghost: 'dill' }, notIngredients: ['charcoal'], keepPage: ['allium-tuberosum', 'dill'] }, { log: (m) => logged.push(m) });
   const by = Object.fromEntries(out.ingredients.map((p) => [p.slug, p]));
-  assert.deepEqual(Object.keys(by).sort(), ['allium-tuberosum', 'apple', 'charcoal', 'dill']);
+  assert.deepEqual(Object.keys(by).sort(), ['allium-tuberosum', 'apple', 'dill']);
   assert.equal(by.apple.name, 'Apple');
   assert.deepEqual(by.apple.also, ['apples']);
   assert.ok(by.apple.intro, 'the intro comes over from the merged item');
@@ -118,13 +119,59 @@ test('the globe\'s duplicate ingredients merge, Latin names read plainly and non
   assert.deepEqual(by.dill.with, [['Apple', 'ingredient/apple']]);
   assert.deepEqual(by.dill.alsoNames, ['Anethum']);
   assert.equal(by['allium-tuberosum'].name, 'Garlic chives');
-  assert.equal(by.charcoal.hidden, true);
+  assert.deepEqual(out.gone, ['charcoal'], 'not an ingredient: no page');
   assert.equal(out.aliases.apples, 'apple');
   assert.equal(out.aliases.anethum, 'dill');
   assert.equal(out.keys[nameKey('Apples')], 'apple');
   assert.deepEqual(out.dishes[0].ingredients, [['Apple', 'ingredient/apple'], ['Dill', 'ingredient/dill']], 'charcoal is left out: not an ingredient');
   assert.equal(out.dishes[1].ingredients, undefined, 'a list of only non-ingredients goes away');
   assert.ok(logged.some((m) => m.includes('ghost')), 'a hand entry for a missing slug is logged');
+});
+
+test('an obscure ingredient folds into the broader page, or goes without a page', () => {
+  const ing = (slug, name, extra = {}) => ({ kind: 'ingredient', slug, name, ...extra });
+  const dish = (n) => [n, `dish/${n.toLowerCase()}`];
+  const raw = {
+    dishes: [{ kind: 'dish', slug: 'stigghiola', name: 'Stigghiola', ingredients: [['Intestine', 'ingredient/intestine'], ['Offal', 'ingredient/offal'], ['Rice hulls', 'ingredient/rice-hulls']] }],
+    ingredients: [
+      ing('intestine', 'Intestine', { photo: { path: 'x/Gut.jpg' }, catalog: 'gut', intro: 'The gastrointestinal tract, with the intestines, is the passageway of the digestive system.', wiki: { title: 'Intestine', url: 'x' }, cooked: [['Sicilian cuisine', 'cuisine/sicilian-cuisine', [dish('Stigghiola')]]] }),
+      ing('offal', 'Offal', { cooked: [['Scottish cuisine', 'cuisine/scottish-cuisine', [dish('Haggis'), dish('Pakora')]]] }),
+      ing('rice-hulls', 'Rice hulls', { cooked: [['Korean cuisine', 'cuisine/korean-cuisine', [dish('Bossam')]]] }),
+      ing('tahini', 'Tahini'),
+    ],
+  };
+  const out = mergeIngredients(raw, { foldInto: { intestine: 'offal' }, introWrong: ['intestine'] }, { log: () => {}, claimed: new Set(['tahini']) });
+  assert.deepEqual(out.ingredients.map((p) => p.slug), ['offal', 'tahini'], 'one a page of ours shows is kept');
+  const offal = out.ingredients[0];
+  assert.deepEqual(offal.cooked.map((c) => c[0]), ['Scottish cuisine', 'Sicilian cuisine']);
+  assert.deepEqual(offal.alsoNames, ['Intestine'], 'a search for it finds the broader page');
+  assert.equal(offal.photo ?? offal.catalog, undefined, 'the broader page keeps its own photo and recipes');
+  assert.equal(out.aliases.intestine, 'offal');
+  assert.deepEqual(out.folded, ['intestine']);
+  assert.deepEqual(out.gone, ['rice-hulls']);
+  assert.deepEqual(out.dishes[0].ingredients, [['Intestine', 'ingredient/offal'], ['Offal', 'ingredient/offal'], ['Rice hulls', 'ingredient/rice-hulls']], 'the dish still names it');
+});
+
+test('a wrong Wikipedia article comes off the page: quote, link and photo', () => {
+  const page = (name, intro, extra) => ({ kind: 'ingredient', slug: name.toLowerCase().replace(/ /g, '-'), name, intro, wiki: { title: name, url: 'x' }, photo: { path: 'a/500px-Diagram.jpg' }, ...extra });
+  const flour = dropWrongArticle(page('Refined flour', 'Flour is a powder used to make many different foods.'));
+  assert.deepEqual([flour.intro, flour.wiki, flour.photo, flour.articleWrong], [undefined, undefined, undefined, true]);
+  assert.ok(dropWrongArticle(page('Refined flour', 'Flour is a powder.', { photo: { path: 'a/500px-Refined_flour.jpg' } })).photo, 'a photo named for it stays');
+  assert.equal(dropWrongArticle(page('Kidney', 'The human kidneys are two organs.'), { introWrong: ['kidney'] }).intro, undefined);
+  assert.ok(dropWrongArticle(page('Eggplant', 'Solanum melongena is a plant.'), { introRight: ['eggplant'] }).intro);
+  assert.ok(dropWrongArticle(page('Clove', 'Cloves are the aromatic flower buds of a tree.')).intro);
+  assert.equal(dropWrongArticle(page('Red bean', 'Red bean is a common name for several plants and may refer to:')).intro, undefined);
+});
+
+test('the article behind each of our own ingredient pages has been read when it opens on another name', () => {
+  const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
+  const check = read('../src/data/ingredient-article-check.json');
+  const intros = read('../src/data/intros.json');
+  const known = new Set([...check.wrong, ...check.reviewed]);
+  const facts = read('../src/data/ingredient-facts.json');
+  const unread = Object.entries(facts).filter(([id, f]) => intros[f.title] && !known.has(id) && !introIsAbout(f.name, intros[f.title])).map(([id, f]) => `${id} (${f.title})`);
+  assert.deepEqual(unread, [], 'add each to wrong or reviewed in src/data/ingredient-article-check.json');
+  for (const id of known) assert.ok(facts[id], `${id} isn't an ingredient`);
 });
 
 test('the hand list names only real slugs', () => {

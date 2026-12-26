@@ -2,8 +2,8 @@
 // The globe's lists for a dish or an ingredient, as sections of its page here: for an ingredient,
 // where it's cooked (cuisines and their dishes), what it's often cooked with, where it's grown
 // and where it's mentioned; for a dish, where it's from, what goes in it, where to cook it from
-// and more from its cuisine. Every name links to its page here; a cuisine with no page here is
-// plain text.
+// and more from its cuisine. Every name links to its page here; a cuisine with no page here, or an
+// ingredient with too little for one, is plain text.
 import { plainName, refHref, type ExplorerPage } from '../data/explorer';
 
 interface Props {
@@ -33,7 +33,7 @@ const cuisineName = (n: string) => n.replace(/ cuisine$/i, '');
   <section aria-labelledby="in-h">
     <h2 id="in-h">What goes in it</h2>
     <p class="family">
-      {p.ingredients.map(([n, ref], i) => <><a href={refHref(ref)}>{plainName(n).toLowerCase()}</a>{i < p.ingredients!.length - 1 ? ', ' : ''}</>)}
+      {p.ingredients.map(([n, ref], i) => { const h = refHref(ref); const t = plainName(n).toLowerCase(); return <>{h ? <a href={h}>{t}</a> : t}{i < p.ingredients!.length - 1 ? ', ' : ''}</>; })}
     </p>
   </section>
 )}
@@ -74,7 +74,7 @@ const cuisineName = (n: string) => n.replace(/ cuisine$/i, '');
   <section aria-labelledby="with-h">
     <h2 id="with-h">Often cooked with</h2>
     <p class="family">
-      {p.with.map(([n, ref], i) => <><a href={refHref(ref)}>{plainName(n).toLowerCase()}</a>{i < p.with!.length - 1 ? ', ' : ''}</>)}
+      {p.with.map(([n, ref], i) => { const h = refHref(ref); const t = plainName(n).toLowerCase(); return <>{h ? <a href={h}>{t}</a> : t}{i < p.with!.length - 1 ? ', ' : ''}</>; })}
     </p>
   </section>
 )}

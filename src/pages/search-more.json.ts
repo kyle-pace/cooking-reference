@@ -28,7 +28,7 @@ const ingredientRows = [
   ...ingredients.map((p) => row(ingredientHref(p), p.name, short(cap(ingredientDesc(p) || '')), [...p.words, ...p.saidAs])),
   ...listedIngredients.map((p) => {
     const where = (p.cooked ?? []).slice(0, 2).map(([c]) => noCuisine(c));
-    return row(explorerIngredientHref(p.slug), plainName(p.name), where.length ? `Cooked in ${list(where)} cooking.` : '', p.alsoNames ?? []);
+    return row(explorerIngredientHref(p.slug)!, plainName(p.name), where.length ? `Cooked in ${list(where)} cooking.` : '', p.alsoNames ?? []);
   }),
 ];
 

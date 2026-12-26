@@ -8,6 +8,7 @@
 import seed from './cuisines.json';
 import recipeLinks from './recipe-links.json';
 import { blends, guides, meals, ratios, guideHref, mealHref, ratioHref } from './foundations';
+import { cuisineArticleFits } from './intros';
 import { B, type Blend, type Guide, type Meal, type Ratio, type Source } from './types';
 
 export interface Cuisine {
@@ -131,7 +132,7 @@ export const contentOf = (c: Pick<Cuisine, 'id'>): CuisineContent => content.get
 export const cuisinesWithContent = cuisines.filter((c) => contentOf(c).count > 0);
 
 /** The cuisine's Wikipedia article and Wikidata item, as a background source. */
-export const cuisineSource = (c: Cuisine): Source => ({ title: c.id.replace(/#.*$/, ''), url: c.url, wikidata: c.qid });
+export const cuisineSources = (c: Cuisine): Source[] => (cuisineArticleFits(c.id) ? [{ title: c.id.replace(/#.*$/, ''), url: c.url, wikidata: c.qid }] : []);
 /** Where it sits on Recipe Aha's globe. */
 export const globeHref = (c: Pick<Cuisine, 'slug'>) => `/globe/app/#${c.slug}`;
 

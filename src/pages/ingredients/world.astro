@@ -15,7 +15,7 @@ const SLUG = /^[a-z0-9][a-z0-9-]*$/;
 // Each ingredient once, under the name its page has, and only real ingredients.
 const placed = new Set<string>();
 const row = (i: Item) => {
-  const href = explorerIngredientHref(i.slug);
+  const href = explorerIngredientHref(i.slug)!;
   const name = pageForExplorer(i.slug)?.name ?? ingredientName(keptSlug(i.slug)) ?? plainName(i.name);
   return { href, name, summary: '', text: [name, i.name].join(' ') };
 };
@@ -23,7 +23,7 @@ const ok = (list?: Item[]) =>
   (list ?? []).filter((i) => {
     if (typeof i?.name !== 'string' || !SLUG.test(i?.slug ?? '') || notAnIngredient(i.slug)) return false;
     const href = explorerIngredientHref(i.slug);
-    if (placed.has(href)) return false;
+    if (!href || placed.has(href)) return false;
     placed.add(href);
     return true;
   });

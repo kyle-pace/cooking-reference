@@ -10,8 +10,8 @@ import Opener from './Opener.astro';
 import WikiIntro from './WikiIntro.astro';
 import { introFor } from '../data/intros';
 import ExplorerSections from './ExplorerSections.astro';
-import { explorerFor, hasLists } from '../data/explorer';
-import { ingredientSource, ingredientDesc, globeHref, recipesHref, guideHref, ratioHref, pairsFor, lowerName, B, type IngredientPage } from '../data/ingredients';
+import { explorerFor, ingredientPhoto, hasLists } from '../data/explorer';
+import { articleFits, ingredientSources, ingredientDesc, globeHref, recipesHref, guideHref, ratioHref, pairsFor, lowerName, B, type IngredientPage } from '../data/ingredients';
 import '../styles/foundation.css';
 import '../styles/guide.css';
 
@@ -22,7 +22,8 @@ const { p } = Astro.props;
 const desc = ingredientDesc(p);
 const pairs = pairsFor(p);
 const more = explorerFor(p);
-const photo = p.fact.photo ?? more?.photo;
+const fits = articleFits(p);
+const photo = ingredientPhoto(p);
 const globe = globeHref(p);
 const lower = lowerName(p.name);
 ---
@@ -33,7 +34,7 @@ const lower = lowerName(p.name);
   </Opener>
   <div class="intro">
     {desc && !introFor(p.fact.title) && <p class="lead">{desc}.</p>}
-    <WikiIntro title={p.fact.title} url={p.fact.url} />
+    {fits && <WikiIntro title={p.fact.title} url={p.fact.url} />}
   </div>
 
   <aside class="side" aria-label="Elsewhere">
@@ -93,7 +94,7 @@ const lower = lowerName(p.name);
 
     {more && <ExplorerSections p={more} name={lower} noWith={pairs.length > 0} />}
 
-    <Sources sources={[ingredientSource(p)]} role="about" quoted={Boolean(introFor(p.fact.title))} lists={Boolean(more && hasLists(more))} />
+    <Sources sources={ingredientSources(p)} role="about" quoted={fits && Boolean(introFor(p.fact.title))} lists={Boolean(more && hasLists(more))} />
   </div>
 </article>
 
